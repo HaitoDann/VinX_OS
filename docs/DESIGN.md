@@ -70,8 +70,8 @@ un **bord vert foncé**, et l'état se lit aussi par la position ou le texte (ja
   (`branding/appicons/`).
 - **Applications tierces** (Firefox, LibreOffice, Thunderbird…) : **leur logo officiel**, en pleine
   taille, sans tuile ni bordure.
-- Dossiers et types de fichiers : tuile neutre + pictogramme + point (thème d'icônes « VinX »,
-  généré par `branding/icon-theme/gen_icons.py`, hérite de Breeze pour le reste).
+- **Dossiers et types de fichiers** (ADR 0055) : style « Plat VinX », dossier et feuille pleins, une couleur
+  par type, pictogramme blanc (`branding/filetypes/`, repris par le thème d'icônes « VinX »).
 - **Curseurs** (ADR 0047) : thème `vinx-cursors`, flèche sans queue aux coins arrondis (encre, liseré
   blanc), main = même flèche en vert du logo, attente = grille 2 × 2 qui s'allume dans le sens des aiguilles
   d'une montre. Générés par `branding/cursors/gen_cursors.py`.

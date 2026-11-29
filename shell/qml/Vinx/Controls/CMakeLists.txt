@@ -4,6 +4,11 @@ foreach(f IN LISTS ICON_FILES)
     get_filename_component(name "${f}" NAME)
     set_source_files_properties("${f}" PROPERTIES QT_RESOURCE_ALIAS "icons/${name}")
 endforeach()
+file(GLOB FILETYPE_FILES "${VINX_BRANDING_DIR}/filetypes/*.svg")
+foreach(f IN LISTS FILETYPE_FILES)
+    get_filename_component(name "${f}" NAME)
+    set_source_files_properties("${f}" PROPERTIES QT_RESOURCE_ALIAS "filetypes/${name}")
+endforeach()
 file(GLOB APPICON_FILES "${VINX_BRANDING_DIR}/appicons/*.svg")
 foreach(f IN LISTS APPICON_FILES)
     get_filename_component(name "${f}" NAME)
@@ -27,6 +32,7 @@ qt_add_qml_module(vinxcontrols
         AppIcon.qml
         Switch.qml
         BatteryIcon.qml
+        FileTypeIcon.qml
         Slider.qml
         SegmentedControl.qml
         Tile.qml
@@ -34,7 +40,7 @@ qt_add_qml_module(vinxcontrols
         Menu.qml
         MenuItem.qml
         LogoWallpaper.qml
-    RESOURCES ${ICON_FILES} ${APPICON_FILES}
+    RESOURCES ${ICON_FILES} ${APPICON_FILES} ${FILETYPE_FILES}
 )
 target_link_libraries(vinxcontrols PRIVATE Qt6::Quick Qt6::Svg)
 

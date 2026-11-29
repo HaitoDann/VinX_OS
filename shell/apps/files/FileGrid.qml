@@ -33,6 +33,7 @@ GridView {
         required property bool isDir
         required property bool isImage
         required property string iconName
+        required property string mimeType
         readonly property bool selected: grid.host.selected[name] === true
         width: grid.cellWidth; height: grid.cellHeight
 
@@ -47,7 +48,7 @@ GridView {
             id: icon
             anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 10 }
             size: 52
-            iconName: cell.iconName; url: cell.url; isDir: cell.isDir; isImage: cell.isImage
+            iconName: cell.iconName; url: cell.url; isDir: cell.isDir; isImage: cell.isImage; name: cell.name; mimeType: cell.mimeType
         }
         Label {
             visible: grid.host.renaming !== cell.name

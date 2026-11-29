@@ -1,3 +1,10 @@
+vinx-shell (0.35.0) trixie; urgency=medium
+
+  * Icônes des dossiers et fichiers en style « Plat VinX » (ADR 0055) : bureau, Fichiers
+    et thème d'icônes VinX (fenêtres de fichiers des autres applications).
+
+ -- VinX OS <vinx@localhost>  Mon, 30 Nov 2026 10:00:00 +0000
+
 vinx-shell (0.34.9) trixie; urgency=medium
 
   * « vinx-dev recette » : recette guidée de la session sans Plasma (ADR 0053) —

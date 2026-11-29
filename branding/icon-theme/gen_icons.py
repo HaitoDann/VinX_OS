@@ -191,6 +191,31 @@ Context=Devices
 """
 
 
+FILETYPES = os.path.join(HERE, "..", "filetypes")
+# Dossiers et types de fichiers : icônes « Plat VinX » (ADR 0055, branding/filetypes).
+FILETYPE_ICONS = {
+    "places": {"folder": "folder", "inode-directory": "folder", "folder-documents": "folder", "folder-download": "folder",
+               "folder-pictures": "folder", "folder-music": "folder", "folder-videos": "folder", "user-desktop": "folder"},
+    "mimetypes": {
+        "inode-directory": "folder", "text-plain": "text", "text-x-generic": "text", "text-markdown": "text",
+        "application-vnd.oasis.opendocument.text": "writer", "x-office-document": "writer",
+        "application-vnd.openxmlformats-officedocument.wordprocessingml.document": "writer", "application-msword": "writer",
+        "application-vnd.oasis.opendocument.spreadsheet": "calc", "x-office-spreadsheet": "calc", "text-csv": "calc",
+        "application-vnd.openxmlformats-officedocument.spreadsheetml.sheet": "calc", "application-vnd.ms-excel": "calc",
+        "application-vnd.oasis.opendocument.presentation": "impress", "x-office-presentation": "impress",
+        "application-vnd.openxmlformats-officedocument.presentationml.presentation": "impress",
+        "application-vnd.ms-powerpoint": "impress",
+        "application-pdf": "pdf",
+        "image-x-generic": "image", "image-jpeg": "image", "image-png": "image", "image-webp": "image", "image-gif": "image",
+        "application-zip": "archive", "application-x-tar": "archive", "application-x-compressed-tar": "archive",
+        "application-x-xz-compressed-tar": "archive", "application-x-7z-compressed": "archive", "application-x-archive": "archive",
+        "audio-x-generic": "audio", "audio-mpeg": "audio", "audio-x-vorbis+ogg": "audio", "audio-flac": "audio",
+        "video-x-generic": "video", "video-mp4": "video", "video-x-matroska": "video", "video-webm": "video",
+        "application-x-generic": "other", "unknown": "other", "application-octet-stream": "other",
+    },
+}
+
+
 def main(out):
     for ctx in ("apps", "places", "mimetypes", "devices"):
         os.makedirs(os.path.join(out, "scalable", ctx), exist_ok=True)
@@ -206,7 +231,15 @@ def main(out):
             svg = icon_svg(glyph, dot)
         with open(os.path.join(out, "scalable", ctx, name + ".svg"), "w", encoding="utf-8") as f:
             f.write(svg)
-    print(f"{len(ICONS)} icônes générées dans {out}")
+    n = 0
+    for ctx, names in FILETYPE_ICONS.items():
+        for name, kind in names.items():
+            with open(os.path.join(FILETYPES, kind + ".svg"), encoding="utf-8") as f:
+                svg = f.read()
+            with open(os.path.join(out, "scalable", ctx, name + ".svg"), "w", encoding="utf-8") as f:
+                f.write(svg)
+            n += 1
+    print(f"{len(ICONS) + n} icônes générées dans {out}")
 
 
 if __name__ == "__main__":

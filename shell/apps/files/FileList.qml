@@ -42,6 +42,7 @@ ListView {
         required property bool isDir
         required property bool isImage
         required property string iconName
+        required property string mimeType
         required property string sizeText
         required property var modified
         readonly property bool selected: list.host.selected[name] === true
@@ -58,7 +59,7 @@ ListView {
             id: icon
             anchors { left: parent.left; leftMargin: Theme.space4; verticalCenter: parent.verticalCenter }
             size: 20
-            iconName: row.iconName; url: row.url; isDir: row.isDir; isImage: false
+            iconName: row.iconName; url: row.url; isDir: row.isDir; isImage: false; name: row.name; mimeType: row.mimeType
         }
         Label {
             visible: list.host.renaming !== row.name

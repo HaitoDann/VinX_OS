@@ -14,17 +14,6 @@ Item {
     Component.onCompleted: refresh()
     Timer { interval: 2500; running: root.visible; repeat: true; onTriggered: root.refresh() }
 
-    // Couleur et pictogramme selon le type (mêmes teintes que le thème d'icônes).
-    function style(e) {
-        if (e.isDir) return { glyph: "folder", tint: "#2F6FD0" }
-        const t = { odt: ["doc", "#2F6FD0"], doc: ["doc", "#2F6FD0"], docx: ["doc", "#2F6FD0"], txt: ["doc", "#8A8983"],
-                    ods: ["table", "#2B8A3E"], xls: ["table", "#2B8A3E"], xlsx: ["table", "#2B8A3E"], csv: ["table", "#2B8A3E"],
-                    odp: ["image", "#E8590C"], ppt: ["image", "#E8590C"], pptx: ["image", "#E8590C"], pdf: ["doc", "#E5484D"],
-                    png: ["image", "#C2255C"], jpg: ["image", "#C2255C"], jpeg: ["image", "#C2255C"], webp: ["image", "#C2255C"],
-                    zip: ["archive", "#D4A13C"], gz: ["archive", "#D4A13C"], xz: ["archive", "#D4A13C"] }[e.ext]
-        return t ? { glyph: t[0], tint: t[1] } : { glyph: "doc", tint: "#8A8983" }
-    }
-
     Grid {
         anchors { top: parent.top; right: parent.right; topMargin: 40 + Theme.space4; rightMargin: Theme.space4 }
         flow: Grid.TopToBottom
@@ -40,12 +29,13 @@ Item {
                 radius: Theme.radiusMd
                 color: root.selected === modelData.path ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.28)
                      : mouse.containsMouse ? Qt.rgba(1, 1, 1, Theme.dark ? 0.08 : 0.45) : "transparent"
-                AppIcon {
+                // Icônes « Plat VinX » des dossiers et types de fichiers (ADR 0055).
+                FileTypeIcon {
                     id: ico
-                    anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 8 }
-                    size: 44
-                    iconName: root.style(tile.modelData).glyph
-                    tint: root.style(tile.modelData).tint
+                    anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 6 }
+                    size: 48
+                    fileName: tile.modelData.name
+                    isDir: tile.modelData.isDir
                 }
                 Text {
                     anchors { top: ico.bottom; topMargin: 4; left: parent.left; right: parent.right; margins: 4 }

@@ -2,14 +2,16 @@ import QtQuick
 import Vinx.Theme
 import Vinx.Controls
 
-// Icône d'un élément : miniature pour les images locales, sinon icône du thème
-// (type de fichier), sinon pictogramme VinX.
+// Icône d'un élément : miniature pour les images locales, sinon icône VinX du type de fichier
+// (style « Plat VinX », ADR 0055).
 Item {
     id: root
     property string iconName
     property url url
     property bool isDir
     property bool isImage
+    property string name
+    property string mimeType
     property real size: 48
 
     width: size; height: size
@@ -23,19 +25,12 @@ Item {
         asynchronous: true
         cache: false
     }
-    Image {
-        id: themed
+    FileTypeIcon {
         anchors.fill: parent
-        visible: !thumb.visible && status === Image.Ready && implicitWidth > 1
-        source: root.iconName ? "image://theme/" + root.iconName : ""
-        sourceSize: Qt.size(root.size, root.size)
-        asynchronous: true
-    }
-    Icon {
-        visible: !thumb.visible && !themed.visible
-        anchors.centerIn: parent
-        width: root.size * 0.7; height: width
-        name: root.isDir ? "folder" : root.isImage ? "image" : "doc"
-        color: root.isDir ? Theme.accentForeground : Theme.textSecondary
+        visible: !thumb.visible
+        size: root.size
+        fileName: root.name
+        isDir: root.isDir
+        mimeType: root.mimeType
     }
 }
