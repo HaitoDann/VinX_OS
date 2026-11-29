@@ -6,7 +6,7 @@ GenericName=Capturer et annoter l'écran
 GenericName[en]=Capture and annotate the screen
 Comment=Capturer une zone, une fenêtre ou l'écran, puis l'annoter
 Comment[en]=Capture an area, a window or the screen, then annotate it
-Exec=vinx-screenshot
+Exec=/usr/bin/vinx-screenshot
 Icon=org.vinx.screenshot
 Terminal=false
 Categories=Utility;Graphics;
@@ -19,5 +19,5 @@ X-KDE-Shortcuts=Meta+Shift+S
 [Desktop Action FullScreen]
 Name=Capturer tout l'écran
 Name[en]=Capture the whole screen
-Exec=vinx-screenshot --full
+Exec=/usr/bin/vinx-screenshot --full
 X-KDE-Shortcuts=Print

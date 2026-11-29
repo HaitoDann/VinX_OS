@@ -1,3 +1,12 @@
+vinx-shell (0.34.7) trixie; urgency=medium
+
+  * Capture d'écran noire, vraie cause : KWin refusait la capture (« not authorized »).
+    Il reconnaît les programmes autorisés par le chemin complet de « Exec » dans leur
+    fichier .desktop : Exec=/usr/bin/vinx-screenshot (et /usr/bin/vinx-settings, autorisé
+    à gérer les bureaux virtuels).
+
+ -- VinX OS <vinx@localhost>  Sun, 29 Nov 2026 10:00:00 +0000
+
 vinx-shell (0.34.6) trixie; urgency=medium
 
   * Capture d'écran noire : l'image de KWin est traitée comme opaque (sur certaines
