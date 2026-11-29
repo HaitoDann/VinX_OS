@@ -1,0 +1,77 @@
+#!/bin/sh
+# Recette guidée de la session VinX sans Plasma (ADR 0053), lancée par « vinx-dev recette ».
+# Vérifie seule ce qui peut l'être, guide pas à pas pour le reste (Entrée = fait / ok, n = problème,
+# p = pas testé), puis écrit un rapport ~/recette-essai-AAAAMMJJ-HHMM.txt à envoyer.
+OUT=${VINX_RECETTE_OUT:-$HOME/recette-essai-$(date +%Y%m%d-%H%M).txt}
+ok=0; ko=0; nt=0
+vert() { printf '\033[1;32m%s\033[0m' "$*"; }
+rouge() { printf '\033[1;31m%s\033[0m' "$*"; }
+titre() { printf '\n\033[1m%s\033[0m\n' "$*"; }
+note() { printf '%-42s %s\n' "$1" "$2" >> "$OUT"; }
+pass() { echo "  $(vert ✅) $1"; note "$1" "✅ ${2:-}"; ok=$((ok + 1)); }
+fail() { echo "  $(rouge ❌) $1 ${2:+— $2}"; note "$1" "❌ ${2:-}"; ko=$((ko + 1)); }
+# Question : Entrée = ok, n = problème (avec un mot), p = pas testé.
+ask() {
+	label=$1; shift
+	for l in "$@"; do echo "  $l"; done
+	printf '  → Entrée si c’est bon, « n » si problème, « p » si pas testé : '
+	read -r r </dev/tty
+	case $r in
+		n|N) printf '    En un mot, que se passe-t-il ? '; read -r why </dev/tty; fail "$label" "$why" ;;
+		p|P) echo "  ⏭  $label (pas testé)"; note "$label" "pas testé"; nt=$((nt + 1)) ;;
+		*) pass "$label" ;;
+	esac
+}
+has_name() { busctl --user status "$1" >/dev/null 2>&1; }
+
+{ echo "Recette de la session VinX sans Plasma — $(date '+%d/%m/%Y %H:%M')"
+  echo "vinx-shell $(dpkg-query -W -f '${Version}' vinx-shell 2>/dev/null) · $(uname -r)"; echo; } > "$OUT"
+
+titre "Recette de la session VinX sans Plasma"
+if [ "${VINX_STANDALONE:-0}" != 1 ]; then
+	echo "  $(rouge 'Vous n’êtes pas dans la session d’essai.') Déconnectez-vous, choisissez"
+	echo "  « VinX OS (essai sans Plasma) » à l'écran de connexion, puis relancez : vinx-dev recette"
+	exit 1
+fi
+
+titre "1. Vérifications automatiques"
+systemctl --user -q is-active vinx-session.target && pass "Session (vinx-session.target)" || fail "Session (vinx-session.target)" "inactive"
+failed=$(systemctl --user --failed --no-legend --plain 2>/dev/null | awk '{print $1}' | tr '\n' ' ')
+[ -z "$failed" ] && pass "Aucun service en échec" || fail "Services en échec" "$failed"
+systemctl --user -q is-active vinx-shell.service && pass "Bureau VinX (vinx-shell)" || fail "Bureau VinX (vinx-shell)" "arrêté"
+has_name org.kde.StatusNotifierWatcher && pass "Zone de notification (service)" || fail "Zone de notification (service)" "absent"
+has_name org.freedesktop.portal.Desktop && pass "Portail des applications" || fail "Portail des applications" "absent"
+has_name org.kde.Solid.PowerManagement && pass "Énergie (powerdevil)" || fail "Énergie (powerdevil)" "absent"
+has_name org.kde.kglobalaccel && pass "Raccourcis globaux (KWin)" || fail "Raccourcis globaux (KWin)" "absent"
+layout=$(grep -s '^LayoutList=' "${XDG_CONFIG_HOME:-$HOME/.config}/kxkbrc" | cut -d= -f2)
+[ -n "$layout" ] || layout=$(sed -n 's/^XKBLAYOUT="\{0,1\}\([^"]*\)"\{0,1\}/\1/p' /etc/default/keyboard 2>/dev/null)
+note "Disposition du clavier attendue" "${layout:-inconnue}"
+if journalctl --user -b -1 -t vinx-session --no-pager 2>/dev/null | grep -q "fin de la session autonome"; then
+	pass "Session d'essai précédente fermée proprement"
+elif journalctl --user -b -1 -t vinx-session --no-pager 2>/dev/null | grep -q "session autonome"; then
+	fail "Session d'essai précédente" "pas de fermeture propre enregistrée"
+fi
+
+titre "2. Vérifications guidées"
+ask "Clavier (${layout:-?})" "Tapez « azerty » ici-même en regardant le clavier : les lettres affichées sont-elles les bonnes ?"
+ask "Pavé tactile" "Toucher (tap) pour cliquer, défilement à deux doigts : comme d'habitude ?"
+ask "Icône KDE Connect dans la barre" "En haut à droite de la barre, voyez-vous l'icône de KDE Connect (un petit téléphone) ?"
+ask "Bluetooth" "Centre de contrôle (en haut à droite) → Bluetooth : connectez un casque, une enceinte ou une souris."
+ask "Touches son et luminosité" "Appuyez sur F2/F3 (son) et F5/F6 (luminosité) : le niveau change et une bulle s'affiche ?"
+ask "Firefox : Enregistrer sous (Ctrl+S)" "Dans Firefox, sur n'importe quelle page, faites Ctrl+S : une fenêtre de choix de dossier s'ouvre ?"
+ask "Partage d'écran" "Dans Firefox : https://mozilla.github.io/webrtc-landing/gum_test.html → bouton « Screen » :" "une fenêtre propose-t-elle de choisir l'écran ?"
+ask "Capture d'écran" "Appuyez sur Méta+Maj+S : l'écran figé s'affiche (pas noir) et la capture marche ?"
+echo "  Couvercle : fermez-le 15 secondes, rouvrez-le, déverrouillez, puis revenez ici."
+since=$(date '+%Y-%m-%d %H:%M:%S')
+ask "Couvercle, veille et réveil" "L'écran de verrouillage est revenu et a accepté votre mot de passe ?"
+if journalctl -b --since "$since" --no-pager 2>/dev/null | grep -qi "suspend\|PM: suspend"; then
+	note "  (veille vue dans le journal)" "oui"
+fi
+ask "Verrouillage (Méta+L)" "Appuyez sur Méta+L, puis déverrouillez : tout revient normalement ?"
+
+{ echo; echo "Résumé : $ok ✅, $ko ❌, $nt pas testé(s)"; } >> "$OUT"
+titre "Terminé : $ok ✅, $ko ❌, $nt pas testé(s)"
+echo "  Rapport : $OUT"
+echo "  Dernière étape : menu d'extinction → « Fermer la session », reconnectez-vous dans l'essai,"
+echo "  puis « Redémarrer ». Au prochain « vinx-dev recette », la fermeture propre sera vérifiée."
+echo "  Envoyez le fichier $OUT à Claude."

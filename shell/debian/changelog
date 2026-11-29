@@ -1,3 +1,12 @@
+vinx-shell (0.34.9) trixie; urgency=medium
+
+  * « vinx-dev recette » : recette guidée de la session sans Plasma (ADR 0053) —
+    vérifications automatiques (services, zone de notification, portail, énergie,
+    raccourcis, fermeture propre de la session précédente) puis questions pas à pas ;
+    rapport ~/recette-essai-*.txt.
+
+ -- VinX OS <vinx@localhost>  Sun, 29 Nov 2026 23:30:00 +0000
+
 vinx-shell (0.34.8) trixie; urgency=medium
 
   * Paramètres → Apparence : quand les espaces de travail ont leur propre couleur (qui
