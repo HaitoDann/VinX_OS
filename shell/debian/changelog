@@ -1,3 +1,11 @@
+vinx-shell (0.34.8) trixie; urgency=medium
+
+  * Paramètres → Apparence : quand les espaces de travail ont leur propre couleur (qui
+    remplace l'accent sur le bureau, ADR 0044), un avertissement l'explique, avec un bouton
+    « Utiliser la couleur d'accent partout ».
+
+ -- VinX OS <vinx@localhost>  Sun, 29 Nov 2026 22:00:00 +0000
+
 vinx-shell (0.34.7) trixie; urgency=medium
 
   * Capture d'écran noire, vraie cause : KWin refusait la capture (« not authorized »).

@@ -519,4 +519,7 @@ T = {
 '« %1 » peut être retiré en toute sécurité.': '“%1” can now be safely removed.',
 'Éjecter': 'Eject',
 'Éjection': 'Ejecting',
+'Vos espaces de travail ont leur propre couleur': 'Your workspaces have their own colour',
+"Sur un espace coloré, sa couleur remplace la couleur d'accent sur le bureau (barre, dock, logo du fond).": 'On a coloured workspace, its colour replaces the accent colour on the desktop (bar, dock, wallpaper logo).',
+"Utiliser la couleur d'accent partout": 'Use the accent colour everywhere',
 }

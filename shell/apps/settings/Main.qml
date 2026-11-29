@@ -237,6 +237,14 @@ Window {
                         }
                     }
                 }
+                // Espaces de travail colorés (ADR 0044) : leur couleur remplace l'accent sur le bureau.
+                SettingsRow {
+                    readonly property var spaceColors: { try { return JSON.parse(String(win.pref("spaces/colors", "{}"))) || {} } catch (e) { return {} } }
+                    visible: Object.keys(spaceColors).length > 0
+                    title: qsTr("Vos espaces de travail ont leur propre couleur")
+                    description: qsTr("Sur un espace coloré, sa couleur remplace la couleur d'accent sur le bureau (barre, dock, logo du fond).")
+                    Button { text: qsTr("Utiliser la couleur d'accent partout"); onClicked: Preferences.setValue("spaces/colors", "{}") }
+                }
             }
 
             // Bureautique (ADR 0029)
