@@ -2,8 +2,8 @@
 Type=Application
 Name=VinX OS
 Name[en]=VinX OS
-Comment=Bureau VinX OS : barre supérieure et dock natifs sur KWin
-Comment[en]=VinX OS desktop: native top bar and dock on KWin
-Exec=/usr/bin/vinx-session
-TryExec=/usr/bin/startplasma-wayland
+Comment=Bureau VinX OS : KWin, le bureau VinX et les seuls services nécessaires (sans Plasma)
+Comment[en]=VinX OS desktop: KWin, the VinX desktop and only the services it needs (without Plasma)
+Exec=/usr/bin/vinx-session --standalone
+TryExec=/usr/bin/kwin_wayland
 DesktopNames=KDE

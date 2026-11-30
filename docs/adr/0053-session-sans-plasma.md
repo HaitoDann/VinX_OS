@@ -1,6 +1,6 @@
 # ADR 0053 — Étape 2 sans KDE : session VinX autonome, sans Plasma
 
-- **Statut** : accepté — **en essai** (session « VinX OS (essai sans Plasma) » à côté de « VinX OS »)
+- **Statut** : accepté — **en service depuis le 30/11/2026** (vinx-shell 0.37.0) : « VinX OS » démarre sans Plasma
 - **Date** : 2026-11-25
 
 ## Contexte
@@ -42,3 +42,11 @@ applications non restaurées à l'ouverture. Bascule par défaut seulement aprè
   audioshortcutsservice, gtkconfig, smbwatcher, devicenotifications, freespacenotifier… (à remplacer à
   l'étape 3). `gtkconfig` est désactivé en session VinX (il écrasait les réglages GTK de l'ADR 0052).
 - Le notificateur de Discover est masqué en session VinX (mises à jour annoncées par VinX).
+
+## Bascule du 30/11/2026
+
+Recette sur le portable : tout fonctionne (clavier, couvercle et veille, verrouillage, capture, énergie,
+Firefox, zone de notification et Bluetooth ajoutés par les ADR 0056 et 0057, partage d'écran).
+`vinx.desktop` lance désormais `vinx-session --standalone` ; l'entrée « essai » est masquée (gardée
+pour l'écran de connexion qui s'en souvient). Le démarrage par startplasma reste dans `vinx-session`
+(sans `--standalone`) pour revenir en arrière si besoin ; le secours reste le bureau Plasma.

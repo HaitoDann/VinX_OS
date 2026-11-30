@@ -1,9 +1,11 @@
 [Desktop Entry]
 Type=Application
+# Ancienne entrée « essai sans Plasma » (ADR 0053), devenue la session « VinX OS » le 30/11/2026.
+# Gardée masquée : l'écran de connexion qui s'en souvient comme dernière session l'ouvre encore.
 Name=VinX OS (essai sans Plasma)
 Name[en]=VinX OS (test, without Plasma)
-Comment=Session VinX démarrée sans Plasma : KWin, le bureau VinX et les seuls services nécessaires
-Comment[en]=VinX session started without Plasma: KWin, the VinX desktop and only the services it needs
 Exec=/usr/bin/vinx-session --standalone
 TryExec=/usr/bin/kwin_wayland
 DesktopNames=KDE
+NoDisplay=true
+Hidden=true

@@ -1,3 +1,10 @@
+vinx-shell (0.37.0) trixie; urgency=medium
+
+  * La session « VinX OS » démarre sans Plasma (ADR 0053) : KWin, vinx-session.target et les
+    seuls services nécessaires. Recette validée sur le portable. L'entrée « essai » est masquée.
+
+ -- VinX OS <vinx@localhost>  Mon, 30 Nov 2026 21:00:00 +0000
+
 vinx-shell (0.36.0) trixie; urgency=medium
 
   * Recette de la session sans Plasma : 14 ✅ sur 17 ; les trois ❌ venaient de fonctions
