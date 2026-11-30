@@ -11,7 +11,7 @@ Item {
 
     function sync() {
         const name = ShellState.openPanel
-        const all = { system: systemMenu, control: control, calendar: calendar, confirm: confirm, dock: dockMenu, windows: windowMenu, power: powerDialog, search: searchPanel, clipboard: clipboardPanel, desktop: desktopMenu, appmenu: appMenu, spaces: spacesPanel }
+        const all = { system: systemMenu, control: control, calendar: calendar, confirm: confirm, dock: dockMenu, windows: windowMenu, power: powerDialog, search: searchPanel, clipboard: clipboardPanel, desktop: desktopMenu, appmenu: appMenu, tray: trayMenu, spaces: spacesPanel }
         if (name === "search" || name === "clipboard") ShellState.anchorRect = Qt.rect(layer.width / 2 - 1, layer.height * 0.12, 2, 1)
         if (name === "power") ShellState.anchorRect = Qt.rect(layer.width / 2 - 1, layer.height * 0.3, 2, 1)
         for (const k in all) {
@@ -196,6 +196,23 @@ Item {
             if (e.submenu) { ShellState.openAppMenu(ShellState.anchorRect, e.action, ShellState.screenName); return }
             ShellState.close()
             MenuBridge.trigger(e.action)
+        }
+    }
+
+    // Menu d'une icône de la zone de notification (ADR 0057).
+    Menu {
+        id: trayMenu
+        property var entries: []
+        onClosed: if (ShellState.openPanel === "tray") ShellState.close()
+        Connections {
+            target: ShellState
+            function onOpenPanelChanged() { if (ShellState.openPanel === "tray") trayMenu.entries = Tray.menu(ShellState.trayKey) }
+        }
+        model: entries.map(e => e.separator ? { separator: true } : { text: e.text, enabled: e.enabled, checked: e.checkable ? e.checked : undefined })
+        onTriggered: (i) => {
+            const e = entries[i]
+            ShellState.close()
+            if (e) Tray.triggerMenu(ShellState.trayKey, e.id)
         }
     }
 

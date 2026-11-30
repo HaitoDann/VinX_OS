@@ -117,6 +117,14 @@ Column {
             sourceComponent: WifiNetworks { width: wifiSection.width; listHeight: 220 }
         }
     }
+    // Appareils Bluetooth (ADR 0056) : la page des Paramètres (recherche, association).
+    MenuItem {
+        visible: Bluetooth.available
+        width: parent.width
+        iconName: "bluetooth"
+        text: qsTr("Appareils Bluetooth…")
+        onTriggered: { ShellState.close(); Session.launch("vinx-settings", ["--page", "bluetooth"]) }
+    }
 
     Rectangle { width: parent.width; height: 1; color: Theme.border }
 

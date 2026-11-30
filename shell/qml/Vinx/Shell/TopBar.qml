@@ -96,6 +96,43 @@ Rectangle {
             Icon { name: "search"; color: Theme.text; anchors.verticalCenter: parent.verticalCenter }
         }
 
+        // Zone de notification (ADR 0057) : icônes des applications (KDE Connect, Nextcloud…).
+        // Clic : l'application ; clic droit : son menu.
+        Repeater {
+            model: Tray.items
+            Item {
+                id: trayItem
+                required property var modelData
+                width: 28; height: 28
+                anchors.verticalCenter: parent.verticalCenter
+                Accessible.role: Accessible.Button
+                Accessible.name: modelData.title || modelData.id
+                Rectangle { anchors.fill: parent; radius: Theme.radiusSm; color: trayMouse.containsMouse ? Theme.surfaceHover : "transparent" }
+                Image {
+                    anchors.centerIn: parent
+                    width: 18; height: 18
+                    sourceSize: Qt.size(36, 36)
+                    source: trayItem.modelData.iconSource
+                    smooth: true
+                }
+                MouseArea {
+                    id: trayMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+                    onClicked: (m) => {
+                        const p = trayItem.mapToItem(null, 0, 0)
+                        const scr = Window.window && Window.window.screen ? Window.window.screen.name : ""
+                        const d = trayItem.modelData
+                        if (m.button === Qt.MiddleButton) Tray.secondaryActivate(d.key, p.x, p.y + trayItem.height)
+                        else if (m.button === Qt.RightButton || d.itemIsMenu) {
+                            if (d.hasMenu) ShellState.openTrayMenu(Qt.rect(p.x, p.y, trayItem.width, trayItem.height + 6), d.key, scr)
+                        } else Tray.activate(d.key, p.x, p.y + trayItem.height)
+                    }
+                }
+            }
+        }
+
         TopBarButton {
             id: statusButton
             panel: "control"

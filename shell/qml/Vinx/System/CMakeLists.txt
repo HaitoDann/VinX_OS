@@ -8,7 +8,8 @@ qt_add_qml_module(vinxsystem
         dbusutil.h wpctl.h
         battery.h battery.cpp
         network.h network.cpp
-        bluetooth.h bluetooth.cpp
+        bluetooth.h bluetooth.cpp btparse.h
+        tray.h tray.cpp traypixmap.h
         audio.h audio.cpp
         session.h session.cpp
         desktopentry.h
@@ -32,7 +33,7 @@ qt_add_qml_module(vinxsystem
         debianpackages.h debianpackages.cpp
         cliphistory.h clipboard.h clipboard.cpp
 )
-target_link_libraries(vinxsystem PRIVATE Qt6::Qml Qt6::Gui Qt6::Widgets Qt6::DBus crypt)
+target_link_libraries(vinxsystem PRIVATE Qt6::Qml Qt6::Quick Qt6::Gui Qt6::Widgets Qt6::DBus crypt)
 # Presse-papiers sous Wayland sans le focus (historique Méta+V, ADR 0037).
 if(KF6GuiAddons_FOUND)
     target_compile_definitions(vinxsystem PRIVATE VINX_HAVE_GUIADDONS)

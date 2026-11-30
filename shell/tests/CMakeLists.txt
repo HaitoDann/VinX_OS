@@ -194,3 +194,24 @@ qt_add_executable(tst_filesbackend tst_filesbackend.cpp)
 target_include_directories(tst_filesbackend PRIVATE "${PROJECT_SOURCE_DIR}/apps/files")
 target_link_libraries(tst_filesbackend PRIVATE Qt6::Test)
 add_test(NAME files-backend COMMAND tst_filesbackend)
+
+# Bluetooth : appareils lus dans BlueZ (ADR 0056).
+qt_add_executable(tst_btparse tst_btparse.cpp)
+target_include_directories(tst_btparse PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/System")
+target_link_libraries(tst_btparse PRIVATE Qt6::Test Qt6::DBus)
+add_test(NAME bluetooth-parsing COMMAND tst_btparse)
+
+# Zone de notification (ADR 0057).
+qt_add_executable(tst_traypixmap tst_traypixmap.cpp)
+target_include_directories(tst_traypixmap PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/System")
+target_link_libraries(tst_traypixmap PRIVATE Qt6::Test Qt6::Gui)
+add_test(NAME tray-pixmap COMMAND tst_traypixmap)
+# Hôte de la zone de notification, de bout en bout sur un bus de test.
+qt_add_executable(tst_tray tst_tray.cpp ${PROJECT_SOURCE_DIR}/qml/Vinx/System/tray.cpp)
+target_include_directories(tst_tray PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/System")
+target_link_libraries(tst_tray PRIVATE Qt6::Test Qt6::Gui Qt6::Quick Qt6::DBus)
+find_program(DBUS_RUN_SESSION dbus-run-session)
+if(DBUS_RUN_SESSION)
+    add_test(NAME tray-host COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tst_tray>)
+    set_tests_properties(tray-host PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()

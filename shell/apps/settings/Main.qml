@@ -46,6 +46,7 @@ Window {
         { id: "sound", title: qsTr("Son"), icon: "volume", section: qsTr("Matériel") },
         { id: "power", title: qsTr("Énergie"), icon: "bolt", section: qsTr("Matériel") },
         { id: "network", title: qsTr("Réseau"), icon: "globe", section: qsTr("Matériel") },
+        { id: "bluetooth", title: qsTr("Bluetooth"), icon: "bluetooth", section: qsTr("Matériel") },
         { id: "printers", title: qsTr("Imprimantes"), icon: "printer", section: qsTr("Matériel") },
         { id: "drivers", title: qsTr("Pilotes"), icon: "chip", section: qsTr("Matériel") },
         { id: "accessibility", title: qsTr("Accessibilité"), icon: "eye", section: qsTr("Système") },
@@ -546,6 +547,9 @@ Window {
 
             // Imprimantes
             PrintersPage { visible: win.page === "printers"; width: parent.width }
+
+            // Bluetooth (ADR 0056)
+            BluetoothPage { visible: win.page === "bluetooth"; width: parent.width }
 
             // Pilotes
             DriversPage { visible: win.page === "drivers"; width: parent.width }

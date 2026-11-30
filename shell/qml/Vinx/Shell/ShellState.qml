@@ -38,6 +38,9 @@ QtObject {
         openPanel = "power"
     }
     function confirm(action) { pendingAction = action; openPanel = "confirm" }
+    // Zone de notification (ADR 0057) : élément dont le menu est ouvert.
+    property string trayKey: ""
+    function openTrayMenu(rect, key, screen) { anchorRect = rect; screenName = screen || ""; trayKey = key; openPanel = ""; openPanel = "tray" }
     function openDesktopMenu(rect, screen) { anchorRect = rect; screenName = screen || ""; openPanel = "desktop" }
     // Thème de fenêtre VinX (ADR 0024) : régénéré seulement quand l'accent ou le thème change
     // (un seul appel même avec plusieurs écrans).

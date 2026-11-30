@@ -1,3 +1,13 @@
+vinx-shell (0.36.0) trixie; urgency=medium
+
+  * Recette de la session sans Plasma : 14 ✅ sur 17 ; les trois ❌ venaient de fonctions
+    absentes de VinX, ajoutées :
+    - zone de notification : icônes des applications dans la barre, clic et menu (ADR 0057) ;
+    - Bluetooth : Paramètres → Bluetooth, recherche, association, connexion (ADR 0056) ;
+    - recette : nouvelle page de test du partage d'écran.
+
+ -- VinX OS <vinx@localhost>  Mon, 30 Nov 2026 18:00:00 +0000
+
 vinx-shell (0.35.0) trixie; urgency=medium
 
   * Icônes des dossiers et fichiers en style « Plat VinX » (ADR 0055) : bureau, Fichiers
