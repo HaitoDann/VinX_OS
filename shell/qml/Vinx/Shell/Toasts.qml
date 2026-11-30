@@ -23,7 +23,7 @@ Column {
         id: updateTimer
         readonly property int rev: Preferences.revision
         running: Session.environment("VINX_SESSION") === "1"
-                 && (rev, String(Preferences.value("updates/autoCheck", true)) !== "false")
+                 && (rev >= 0 && String(Preferences.value("updates/autoCheck", true)) !== "false")
         interval: 3 * 60 * 1000
         repeat: true
         onTriggered: { interval = 6 * 3600 * 1000; Updates.check() }

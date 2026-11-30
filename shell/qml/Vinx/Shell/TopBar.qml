@@ -168,7 +168,7 @@ Rectangle {
                 BatteryIcon { percentage: Battery.percentage; charging: Battery.charging; anchors.verticalCenter: parent.verticalCenter }
                 // Pourcentage : seulement quand il devient utile (batterie faible) ou si demandé.
                 Label {
-                    visible: Battery.percentage <= 20 || (Preferences.revision, String(Preferences.value("topbar/batteryPercent", false)) === "true")
+                    visible: Battery.percentage <= 20 || (Preferences.revision >= 0 && String(Preferences.value("topbar/batteryPercent", false)) === "true")
                     text: Battery.percentage + " %"; level: Label.Secondary; font.pixelSize: Theme.fsSm
                 }
             }
@@ -186,7 +186,7 @@ Rectangle {
             panel: "calendar"
             Accessible.name: qsTr("Calendrier et notifications")
             Label {
-                text: bar.now.toLocaleString(Qt.locale(), (Preferences.revision, (String(Preferences.value("topbar/showDate", true)) === "false" ? "" : "ddd d MMM  ")
+                text: bar.now.toLocaleString(Qt.locale(), (Preferences.revision >= 0 && (String(Preferences.value("topbar/showDate", true)) === "false" ? "" : "ddd d MMM  ")
                       + (String(Preferences.value("clock/24h", true)) === "false" ? "h:mm AP" : "HH:mm")))
                 font.weight: Font.Medium
             }

@@ -1,3 +1,15 @@
+vinx-shell (0.38.0) trixie; urgency=medium
+
+  * Fichiers : le bouton Icônes/Liste et Ctrl+H (fichiers cachés) agissent tout de suite,
+    sans attendre la relecture des préférences.
+  * Préférences : liaisons QML rendues explicites (« rev >= 0 && … » au lieu de « (rev, …) »),
+    pour le QML compilé de Qt 6.8.
+  * Les applications lancées par le bureau n'héritent plus de VINX_SHELL_PROCESS.
+  * Étape 3 sans KDE, briques 1 et 2 (ADR 0058) : recensement de la zone de notification par
+    vinx-shell ; modules kded inutiles désactivés en session VinX.
+
+ -- VinX OS <vinx@localhost>  Tue, 01 Dec 2026 10:00:00 +0000
+
 vinx-shell (0.37.0) trixie; urgency=medium
 
   * La session « VinX OS » démarre sans Plasma (ADR 0053) : KWin, vinx-session.target et les

@@ -1,4 +1,5 @@
 #include "applications.h"
+#include "launchutil.h"
 #include "desktopentry.h"
 
 #include <QCollator>
@@ -43,7 +44,7 @@ bool Applications::launch(const QString &desktopId) const
     if (!e.valid || args.isEmpty())
         return false;
     const QString program = args.takeFirst();
-    return QProcess::startDetached(program, args);
+    return vinxStartDetached(program, args);
 }
 
 QVariantList Applications::all() const

@@ -9,7 +9,7 @@ qt_add_qml_module(vinxsystem
         battery.h battery.cpp
         network.h network.cpp
         bluetooth.h bluetooth.cpp btparse.h
-        tray.h tray.cpp traypixmap.h
+        tray.h tray.cpp traypixmap.h traywatcher.h launchutil.h
         audio.h audio.cpp
         session.h session.cpp
         desktopentry.h

@@ -207,7 +207,7 @@ target_include_directories(tst_traypixmap PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vin
 target_link_libraries(tst_traypixmap PRIVATE Qt6::Test Qt6::Gui)
 add_test(NAME tray-pixmap COMMAND tst_traypixmap)
 # Hôte de la zone de notification, de bout en bout sur un bus de test.
-qt_add_executable(tst_tray tst_tray.cpp ${PROJECT_SOURCE_DIR}/qml/Vinx/System/tray.cpp)
+qt_add_executable(tst_tray tst_tray.cpp ${PROJECT_SOURCE_DIR}/qml/Vinx/System/tray.cpp ${PROJECT_SOURCE_DIR}/qml/Vinx/System/traywatcher.h)
 target_include_directories(tst_tray PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/System")
 target_link_libraries(tst_tray PRIVATE Qt6::Test Qt6::Gui Qt6::Quick Qt6::DBus)
 find_program(DBUS_RUN_SESSION dbus-run-session)

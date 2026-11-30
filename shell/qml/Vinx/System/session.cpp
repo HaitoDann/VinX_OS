@@ -1,4 +1,5 @@
 #include "session.h"
+#include "launchutil.h"
 #include "accentpick.h"
 #include "gtksync.h"
 
@@ -73,7 +74,7 @@ bool Session::launch(const QString &program, const QStringList &arguments)
 {
     if (QStandardPaths::findExecutable(program).isEmpty())
         return false;
-    return QProcess::startDetached(program, arguments);
+    return vinxStartDetached(program, arguments);
 }
 
 bool Session::fileExists(const QString &path) const

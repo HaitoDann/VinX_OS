@@ -19,13 +19,17 @@ Window {
     property url startUrl
     property url extractOnStart          // archive ouverte depuis le bureau ou une autre application
     readonly property int rev: Preferences.revision
-    readonly property bool listView: (rev, Preferences.value("files/view", "grid") === "list")
+    // Mode d'affichage : changé directement au clic, puis enregistré (ne dépend pas de la relecture des préférences).
+    property bool listView: Preferences.value("files/view", "grid") === "list"
+    function setListView(on) { listView = on; Preferences.setValue("files/view", on ? "list" : "grid") }
+    property bool showHiddenFiles: String(Preferences.value("files/showHidden", false)) === "true"
+    function setShowHidden(on) { showHiddenFiles = on; Preferences.setValue("files/showHidden", on) }
 
     // ---------- État ----------
     FolderModel {
         id: folder
         url: win.startUrl
-        showHidden: (win.rev, String(Preferences.value("files/showHidden", false)) === "true")
+        showHidden: win.showHiddenFiles
         onUrlChanged: { win.clearSelection(); filterField.text = "" }
         onCountChanged: if (win.current >= count) win.current = count - 1
     }
@@ -147,7 +151,7 @@ Window {
     Shortcut { sequence: "Alt+Home"; onActivated: win.go(folder.urlFromText("~")) }
     Shortcut { sequence: "Ctrl+L"; onActivated: pathBar.edit() }
     Shortcut { sequences: [StandardKey.Find]; onActivated: filterField.forceActiveFocus() }
-    Shortcut { sequence: "Ctrl+H"; onActivated: Preferences.setValue("files/showHidden", !folder.showHidden) }
+    Shortcut { sequence: "Ctrl+H"; onActivated: win.setShowHidden(!win.showHiddenFiles) }
     Shortcut { sequence: "Ctrl+Shift+N"; enabled: !win.inTrash; onActivated: win.newFolder() }
     Shortcut { sequence: "F5"; onActivated: folder.refresh() }
     Shortcut { sequences: [StandardKey.AddTab]; onActivated: win.newTab() }
@@ -221,7 +225,7 @@ Window {
                 anchors.verticalCenter: parent.verticalCenter
                 model: [qsTr("Icônes"), qsTr("Liste")]
                 currentIndex: win.listView ? 1 : 0
-                onActivated: (i) => Preferences.setValue("files/view", i === 1 ? "list" : "grid")
+                onActivated: (i) => win.setListView(i === 1)
             }
             IconButton { flat: true; iconName: "folder-plus"; toolTip: qsTr("Nouveau dossier (Ctrl+Maj+N)"); enabled: !win.inTrash; onClicked: win.newFolder(); anchors.verticalCenter: parent.verticalCenter }
         }
@@ -454,7 +458,7 @@ Window {
                 case "new": win.newFile(e.file); break
                 case "extract": FileOps.extract(folder.get(win.current).url); break
                 case "zip": { const z = FileOps.compress(win.selectedUrls(), folder.url); if (z !== "") { win.pendingSelect = z } break }
-                case "hidden": Preferences.setValue("files/showHidden", !folder.showHidden); break
+                case "hidden": win.setShowHidden(!win.showHiddenFiles); break
                 case "terminal": FileOps.openTerminal(folder.url); break
                 case "empty": FileOps.emptyTrash(); break
                 case "restore": FileOps.restore(win.selectedUrls()); break

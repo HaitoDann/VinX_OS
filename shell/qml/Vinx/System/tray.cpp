@@ -1,5 +1,6 @@
 #include "tray.h"
 #include "traypixmap.h"
+#include "traywatcher.h"
 
 #include <QCoreApplication>
 #include <QDBusArgument>
@@ -109,6 +110,18 @@ Tray::Tray(QObject *parent)
     if (qEnvironmentVariableIntValue("VINX_SHELL_PROCESS") != 1)
         return;
     auto bus = QDBusConnection::sessionBus();
+    // Recensement par VinX (ADR 0058) si personne ne le fait déjà (module kded désactivé en session VinX).
+    if (bus.interface() && !bus.interface()->isServiceRegistered(kWatcher)) {
+        auto *own = new TrayWatcher(this);
+        if (own->publish()) {
+            // Signaux de notre propre recensement : reliés directement, sans passer par le bus.
+            connect(own, &TrayWatcher::StatusNotifierItemRegistered, this, &Tray::itemRegistered);
+            connect(own, &TrayWatcher::StatusNotifierItemUnregistered, this, &Tray::itemUnregistered);
+            m_watcher = own;
+        } else {
+            delete own;
+        }
+    }
     m_hostName = QStringLiteral("org.kde.StatusNotifierHost-%1").arg(QCoreApplication::applicationPid());
     bus.registerService(m_hostName);
     bus.connect(kWatcher, kWatcherPath, kWatcher, QStringLiteral("StatusNotifierItemRegistered"), this, SLOT(itemRegistered(QString)));
@@ -121,6 +134,11 @@ Tray::Tray(QObject *parent)
 
 void Tray::watcherAppeared()
 {
+    if (m_watcher) {
+        for (const QString &item : m_watcher->registeredItems())
+            load(item);
+        return;
+    }
     auto bus = QDBusConnection::sessionBus();
     if (!bus.interface() || !bus.interface()->isServiceRegistered(kWatcher))
         return;

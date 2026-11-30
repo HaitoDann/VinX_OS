@@ -39,7 +39,13 @@ systemctl --user -q is-active vinx-session.target && pass "Session (vinx-session
 failed=$(systemctl --user --failed --no-legend --plain 2>/dev/null | awk '{print $1}' | tr '\n' ' ')
 [ -z "$failed" ] && pass "Aucun service en échec" || fail "Services en échec" "$failed"
 systemctl --user -q is-active vinx-shell.service && pass "Bureau VinX (vinx-shell)" || fail "Bureau VinX (vinx-shell)" "arrêté"
-has_name org.kde.StatusNotifierWatcher && pass "Zone de notification (service)" || fail "Zone de notification (service)" "absent"
+# Recensement de la zone de notification : tenu par vinx-shell depuis l'ADR 0058.
+owner=$(busctl --user status org.kde.StatusNotifierWatcher 2>/dev/null | sed -n 's/^Comm=//p')
+case $owner in
+	vinx-shell) pass "Zone de notification (tenue par VinX)" ;;
+	"") fail "Zone de notification (service)" "absent" ;;
+	*) fail "Zone de notification (service)" "tenue par $owner au lieu de vinx-shell" ;;
+esac
 has_name org.freedesktop.portal.Desktop && pass "Portail des applications" || fail "Portail des applications" "absent"
 has_name org.kde.Solid.PowerManagement && pass "Énergie (powerdevil)" || fail "Énergie (powerdevil)" "absent"
 has_name org.kde.kglobalaccel && pass "Raccourcis globaux (KWin)" || fail "Raccourcis globaux (KWin)" "absent"

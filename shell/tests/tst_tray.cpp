@@ -1,5 +1,6 @@
 #include <QtTest>
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
 #include <QDBusObjectPath>
 
 #include "tray.h"
@@ -76,6 +77,28 @@ private Q_SLOTS:
         QMetaObject::invokeMethod(&tray, "load", Q_ARG(QString, watcher.registered.first()));
         QTRY_COMPARE(tray.items().size(), 0);
         Q_EMIT watcher.StatusNotifierItemUnregistered(watcher.registered.first());
+        bus.unregisterObject(QStringLiteral("/StatusNotifierWatcher"));
+        bus.unregisterObject(QStringLiteral("/StatusNotifierItem"));
+        QVERIFY(bus.unregisterService(QStringLiteral("org.kde.StatusNotifierWatcher")));
+    }
+
+    // Sans kded : VinX tient lui-même le recensement (ADR 0058) ; une application s'y inscrit.
+    void ownWatcher()
+    {
+        auto bus = QDBusConnection::sessionBus();
+        if (!bus.isConnected())
+            QSKIP("pas de bus de session (lancer avec dbus-run-session)");
+        qputenv("VINX_SHELL_PROCESS", "1");
+        Tray tray;
+        QTRY_VERIFY(bus.interface()->isServiceRegistered(QStringLiteral("org.kde.StatusNotifierWatcher")));
+        FakeItem item;
+        QVERIFY(bus.registerObject(QStringLiteral("/StatusNotifierItem"), &item, QDBusConnection::ExportAllContents));
+        QDBusMessage reg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.StatusNotifierWatcher"), QStringLiteral("/StatusNotifierWatcher"),
+                                                          QStringLiteral("org.kde.StatusNotifierWatcher"), QStringLiteral("RegisterStatusNotifierItem"));
+        reg.setArguments({QStringLiteral("/StatusNotifierItem")});
+        bus.call(reg, QDBus::NoBlock);
+        QTRY_COMPARE(tray.items().size(), 1);
+        QCOMPARE(tray.items().first().toMap().value(QStringLiteral("title")).toString(), QStringLiteral("KDE Connect"));
     }
 };
 

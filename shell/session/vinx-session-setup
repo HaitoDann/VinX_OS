@@ -4,6 +4,8 @@
 # session de secours s'il est illisible, pour qu'une erreur ici n'empêche jamais de se connecter.
 # shellcheck disable=SC2034
 
+VINX_KDED_OFF="gtkconfig statusnotifierwatcher donationmessage browserintegrationreminder plasmavault remotenotifier baloosearchmodule"
+
 vinx_setup_start() {
 	export VINX_SESSION=1
 	# Écran de verrouillage VinX (ADR 0045) : kscreenlocker (Plasma 6) le lit dans le paquet de shell
@@ -66,7 +68,12 @@ vinx_setup_start() {
 		# Curseurs VinX (ADR 0047) : flèche arrondie, attente en grille 2 × 2.
 		"$KWC" --file kcminputrc --group Mouse --key cursorTheme vinx-cursors
 		# Réglages GTK écrits par VinX (ADR 0052) : le module KDE gtkconfig de kded les écraserait.
-		"$KWC" --file kded6rc --group Module-gtkconfig --key autoload false
+		# Modules de kded que VinX remplace ou n'utilise pas (ADR 0058) : gtkconfig (réglages GTK écrits par
+		# VinX), zone de notification (recensement par vinx-shell), message de don, rappel d'extension de
+		# navigateur, coffre-fort Plasma, notifications d'accès distant, recherche Baloo.
+		for m in $VINX_KDED_OFF; do
+			"$KWC" --file kded6rc --group "Module-$m" --key autoload false
+		done
 		# Mises à jour annoncées par VinX : pas de notificateur Discover en double (ADR 0025).
 		mkdir -p "$HOME/.config/autostart"
 		printf '[Desktop Entry]\nType=Application\nName=Discover\nHidden=true\nX-VinX=1\n' > "$HOME/.config/autostart/org.kde.discover.notifier.desktop"
@@ -90,7 +97,9 @@ vinx_setup_stop() {
 		done
 		"$KWC" --file kglobalshortcutsrc --group plasmashell --key "activate application launcher" --delete
 		"$KWC" --file kcminputrc --group Mouse --key cursorTheme --delete
-		"$KWC" --file kded6rc --group Module-gtkconfig --key autoload --delete
+		for m in $VINX_KDED_OFF; do
+			"$KWC" --file kded6rc --group "Module-$m" --key autoload --delete
+		done
 		grep -q '^X-VinX=1' "$HOME/.config/autostart/org.kde.discover.notifier.desktop" 2>/dev/null && rm -f "$HOME/.config/autostart/org.kde.discover.notifier.desktop"
 		"$KWC" --file ksplashrc --group KSplash --key Engine --delete
 		"$KWC" --file ksplashrc --group KSplash --key Theme --delete

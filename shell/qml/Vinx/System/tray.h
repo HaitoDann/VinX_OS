@@ -10,6 +10,8 @@
 #include <QQmlEngine>
 #include <QtQml/qqmlregistration.h>
 
+class TrayWatcher;
+
 // Zone de notification (ADR 0057) : hôte StatusNotifierItem. Lit les icônes des applications
 // (KDE Connect, Nextcloud, Discord…) auprès du service org.kde.StatusNotifierWatcher (kded), relaie
 // clics et menus (com.canonical.dbusmenu). Actif seulement dans le processus vinx-shell.
@@ -52,6 +54,7 @@ private:
     QHash<QString, QImage> m_pixmaps;
     QStringList m_order;
     QString m_hostName;
+    TrayWatcher *m_watcher = nullptr;   // recensement tenu par VinX (ADR 0058), sinon kded
     int m_revision = 0;
 };
 

@@ -97,6 +97,6 @@ Préférences utilisateur : `~/.config/vinx/shell.ini` (QSettings, clés `sectio
   restent : comptes en ligne et réseau expert (802.1X, proxy).
 - **À vérifier sur une nouvelle ISO** : installation en btrfs, instantanés automatiques, entrée « revenir à un
   état précédent » du menu de démarrage (grub-btrfs, ADR 0031).
-- **Se détacher de KDE au maximum** (ADR 0051) : étapes 1 (applications, faite : ADR 0052), 2 (session sans Plasma, en service : ADR 0053), 4 (Fichiers sans KIO : ADR 0054, réseau à faire), 3 (services) puis 5 (compositeur), chacune validée avant.
+- **Se détacher de KDE au maximum** (ADR 0051) : étapes 1 (applications, faite : ADR 0052), 2 (session sans Plasma, en service : ADR 0053), 4 (Fichiers sans KIO : ADR 0054, réseau à faire), 3 (services : briques 1-2 faites, ADR 0058 ; ensuite Bluetooth, Wi-Fi, énergie) puis 5 (compositeur), chacune validée avant.
 - Canaux (ADR 0049) : `main` = essai (`vinx-dev`), `stable` = publié par le dépôt APT (« passe en stable »).
 - Ensuite : version publique 1.0 (site, ISO signée, guide). Traduction anglaise faite (ADR 0034), y compris Store, accents et scripts.
