@@ -20,6 +20,12 @@ configure|triggered)
 		printf '# Thème de l'"'"'écran de connexion VinX OS (vinx-shell, ADR 0041).\n[Theme]\nCurrent=vinx\n' \
 			> /etc/sddm.conf.d/zz-vinx-theme.conf
 	fi
+	# Mises à jour de sécurité automatiques (ADR 0059) : activées une seule fois à l'installation ;
+	# ensuite le réglage appartient à l'utilisateur (fichier hors conffiles, jamais réécrit ici).
+	if [ "$1" = configure ] && [ -z "${DPKG_ROOT:-}" ] && [ ! -f /etc/apt/apt.conf.d/21vinx-auto-upgrades ] \
+		&& [ -f /usr/lib/vinx/21vinx-auto-upgrades ]; then
+		cp /usr/lib/vinx/21vinx-auto-upgrades /etc/apt/apt.conf.d/21vinx-auto-upgrades
+	fi
 	;;
 esac
 

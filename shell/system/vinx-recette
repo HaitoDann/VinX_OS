@@ -73,6 +73,16 @@ ask "Couvercle, veille et réveil" "L'écran de verrouillage est revenu et a acc
 if journalctl -b --since "$since" --no-pager 2>/dev/null | grep -qi "suspend\|PM: suspend"; then
 	note "  (veille vue dans le journal)" "oui"
 fi
+# VinX au quotidien (ADR 0059).
+ask "Applications par défaut" "Paramètres → Applications par défaut : changez le lecteur PDF, puis double-cliquez un PDF :" "il s'ouvre avec l'application choisie ?"
+ask "Fichiers : Ouvrir avec, Propriétés" "Clic droit sur un fichier → « Autre application… » puis « Propriétés » (Alt+Entrée) :" "la liste et la fenêtre s'affichent correctement ?"
+ask "Fichiers : téléphone" "Branchez un téléphone Android, choisissez « Transfert de fichiers » dessus :" "il apparaît dans Fichiers (Appareils) et ses photos s'ouvrent ? (« p » sans téléphone)"
+ask "Fichiers : réseau" "Fichiers → « Se connecter à un serveur… » avec l'adresse d'un NAS ou partage :" "le mot de passe est demandé et le partage s'ouvre ? (« p » sans partage)"
+if [ -f /etc/apt/apt.conf.d/21vinx-auto-upgrades ] && grep -q 'Unattended-Upgrade "1"' /etc/apt/apt.conf.d/21vinx-auto-upgrades; then
+	pass "Mises à jour de sécurité automatiques (activées)"
+else
+	fail "Mises à jour de sécurité automatiques" "désactivées ou unattended-upgrades absent"
+fi
 ask "Verrouillage (Méta+L)" "Appuyez sur Méta+L, puis déverrouillez : tout revient normalement ?"
 
 { echo; echo "Résumé : $ok ✅, $ko ❌, $nt pas testé(s)"; } >> "$OUT"

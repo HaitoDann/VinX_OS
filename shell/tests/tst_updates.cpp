@@ -68,6 +68,23 @@ private Q_SLOTS:
         QCOMPARE(l[0].toMap().value("tags").toString(), QString("D"));
         QCOMPARE(l[1].toMap().value("comment").toString(), QString("Avant mise à jour"));
     }
+    void unattendedLog()
+    {
+        const QString log = QStringLiteral("Start-Date: 2026-11-29  03:10:00\nCommandline: /usr/bin/unattended-upgrade\nUpgrade: openssl:amd64 (1, 2)\nEnd-Date: x\n\n"
+                                           "Start-Date: 2026-11-30  03:12:01\nCommandline: /usr/bin/unattended-upgrade\n"
+                                           "Upgrade: libssl3t64:amd64 (3.5.1-1, 3.5.1-1+deb13u1), firefox-esr:amd64 (1, 2)\nEnd-Date: x\n\n"
+                                           "Start-Date: 2026-11-30  10:00:00\nCommandline: apt-get install gimp\nInstall: gimp:amd64 (3.0)\nEnd-Date: x\n");
+        const QVariantMap m = parseUnattendedLog(log);
+        QCOMPARE(m.value("date").toString(), QStringLiteral("2026-11-30 03:12"));
+        QCOMPARE(m.value("packages").toStringList(), QStringList({"libssl3t64", "firefox-esr"}));
+        QVERIFY(parseUnattendedLog({}).isEmpty());
+    }
+    void autoUpgradesConf()
+    {
+        QVERIFY(parseAutoUpgradesEnabled(QStringLiteral("APT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"1\";")));
+        QVERIFY(!parseAutoUpgradesEnabled(QStringLiteral("APT::Periodic::Unattended-Upgrade \"1\";\nAPT::Periodic::Unattended-Upgrade \"0\";")));
+        QVERIFY(!parseAutoUpgradesEnabled({}));
+    }
 };
 
 QTEST_GUILESS_MAIN(TestUpdates)

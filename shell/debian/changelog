@@ -1,3 +1,18 @@
+vinx-shell (0.39.0) trixie; urgency=medium
+
+  * VinX au quotidien (ADR 0059) :
+    - Paramètres → Applications par défaut (navigateur, messagerie, documents, tableurs, PDF,
+      images, vidéos et musique), écrites dans mimeapps.list.
+    - Fichiers : « Ouvrir avec… » (avec « Toujours utiliser pour ce type »), Propriétés
+      (Alt+Entrée : taille des dossiers, emplacement, dates, application, lecture seule),
+      Favoris dans la barre latérale.
+    - Fichiers : téléphones et partages réseau par gvfs (gio), « Se connecter à un serveur… ».
+    - Mises à jour de sécurité automatiques activées par défaut (unattended-upgrades : sécurité
+      Debian seulement, sur secteur, instantané avant, jamais de redémarrage imposé) ; réglage dans
+      Mises à jour ; bulle « Système protégé ».
+
+ -- VinX OS <vinx@localhost>  Tue, 01 Dec 2026 18:00:00 +0000
+
 vinx-shell (0.38.1) trixie; urgency=medium
 
   * ISO : KDE Connect retiré (installé d'office avec Plasma, jamais choisi) ; recette : test de

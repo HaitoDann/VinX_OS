@@ -51,6 +51,7 @@ Window {
         { id: "drivers", title: qsTr("Pilotes"), icon: "chip", section: qsTr("Matériel") },
         { id: "accessibility", title: qsTr("Accessibilité"), icon: "eye", section: qsTr("Système") },
         { id: "keyboard", title: qsTr("Clavier"), icon: "keyboard", section: qsTr("Système") },
+        { id: "defaultapps", title: qsTr("Applications par défaut"), icon: "grid", section: qsTr("Système") },
         { id: "datetime", title: qsTr("Date et heure"), icon: "calendar", section: qsTr("Système") },
         { id: "users", title: qsTr("Utilisateurs"), icon: "user", section: qsTr("Système") },
         { id: "backup", title: qsTr("Sauvegarde"), icon: "drive", section: qsTr("Système") },
@@ -547,6 +548,9 @@ Window {
 
             // Imprimantes
             PrintersPage { visible: win.page === "printers"; width: parent.width }
+
+            // Applications par défaut (ADR 0059)
+            DefaultAppsPage { visible: win.page === "defaultapps"; width: parent.width }
 
             // Bluetooth (ADR 0056)
             BluetoothPage { visible: win.page === "bluetooth"; width: parent.width }

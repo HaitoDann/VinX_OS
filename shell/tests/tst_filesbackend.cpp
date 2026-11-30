@@ -1,6 +1,7 @@
 #include <QtTest>
 
 #include "devices.h"
+#include "gvfs.h"
 #include "trashspec.h"
 
 // Fichiers sans KIO (ADR 0054) : corbeille freedesktop et appareils amovibles.
@@ -61,6 +62,42 @@ private Q_SLOTS:
         QCOMPARE(d.first().toMap().value(QStringLiteral("label")).toString(), QStringLiteral("CLE"));
         QCOMPARE(devices::parseMountedAt(QStringLiteral("Mounted /dev/sdb1 at /media/vincent/CLE.\n")), QStringLiteral("/media/vincent/CLE"));
         QCOMPARE(devices::parseMountedAt(QStringLiteral("Error")), QString());
+    }
+    // Réseau et téléphones par gio/gvfs (ADR 0059).
+    void gvfsMounts()
+    {
+        const QString out = QStringLiteral("Drive(0): SSD\n  Type: GProxyDrive\n"
+                                           "Volume(0): Galaxy A52 -> mtp://SAMSUNG_Android_R58N/\n  Type: GProxyVolume\n"
+                                           "Mount(0): Galaxy A52 -> mtp://SAMSUNG_Android_R58N/\n"
+                                           "Mount(1): partage sur nas.local -> smb://nas.local/partage/\n"
+                                           "Mount(2): CLE -> file:///media/v/CLE\n");
+        const QVariantList l = gvfs::parseMountList(out);
+        QCOMPARE(l.size(), 2);
+        QCOMPARE(l[0].toMap().value("kind").toString(), QStringLiteral("phone"));
+        QVERIFY(l[0].toMap().value("mounted").toBool());
+        QCOMPARE(l[1].toMap().value("uri").toString(), QStringLiteral("smb://nas.local/partage/"));
+        QCOMPARE(l[1].toMap().value("kind").toString(), QStringLiteral("network"));
+    }
+    void gvfsNetwork()
+    {
+        const QString out = QStringLiteral("network:///dnssd-nas\t0\t(mountable)\tstandard::display-name=NAS du salon standard::target-uri=smb://nas.local/\n"
+                                           "network:///dnssd-nas2\t0\t(mountable)\tstandard::display-name=NAS du salon standard::target-uri=smb://nas.local/\n"
+                                           "network:///printer\t0\t(mountable)\tstandard::display-name=Imprimante standard::target-uri=ipp://p/\n");
+        const QVariantList l = gvfs::parseNetworkList(out);
+        QCOMPARE(l.size(), 1);
+        QCOMPARE(l[0].toMap().value("name").toString(), QStringLiteral("NAS du salon"));
+        QCOMPARE(gvfs::parseLocalPath(QStringLiteral("display name: partage\nlocal path: /run/user/1000/gvfs/smb-share:server=nas,share=p\nuri: smb://nas/p/\n")),
+                 QStringLiteral("/run/user/1000/gvfs/smb-share:server=nas,share=p"));
+    }
+    void gvfsAddress()
+    {
+        QCOMPARE(gvfs::normalizeAddress(QStringLiteral("nas.local/partage")), QStringLiteral("smb://nas.local/partage"));
+        QCOMPARE(gvfs::normalizeAddress(QStringLiteral("\\\\NAS\\Photos")), QStringLiteral("smb://nas/Photos"));
+        QCOMPARE(gvfs::normalizeAddress(QStringLiteral("sftp://serveur"), QStringLiteral("vincent")), QStringLiteral("sftp://vincent@serveur"));
+        QVERIFY(gvfs::normalizeAddress(QStringLiteral("http://site")).isEmpty());
+        QVERIFY(gvfs::normalizeAddress(QStringLiteral("")).isEmpty());
+        QCOMPARE(gvfs::mountAnswers(QStringLiteral("smb://nas/p"), QStringLiteral("x"), {}), QByteArray("WORKGROUP\nx\n"));
+        QCOMPARE(gvfs::mountAnswers(QStringLiteral("sftp://u@h"), QStringLiteral("x"), {}), QByteArray("x\n"));
     }
 };
 

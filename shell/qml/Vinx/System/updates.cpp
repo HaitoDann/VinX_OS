@@ -8,6 +8,7 @@
 #include <QProcess>
 #include <QStandardPaths>
 #include <QSysInfo>
+#include <QDir>
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -186,6 +187,30 @@ QVariantList Updates::history() const
 bool Updates::snapshotsEnabled() const
 {
     return QFile::exists(QStringLiteral("/etc/timeshift/timeshift.json"));
+}
+
+QVariantMap Updates::autoSecurity() const
+{
+    // Le dernier fichier lu l'emporte (ordre alphabétique d'APT) : 20auto-upgrades puis 21vinx-auto-upgrades.
+    QString conf;
+    const QDir d(QStringLiteral("/etc/apt/apt.conf.d"));
+    for (const QString &f : d.entryList({QStringLiteral("*auto-upgrades")}, QDir::Files, QDir::Name))
+        conf += readText(d.filePath(f)) + QLatin1Char('\n');
+    return {{QStringLiteral("available"), QFile::exists(QStringLiteral("/usr/bin/unattended-upgrade"))},
+            {QStringLiteral("enabled"), parseAutoUpgradesEnabled(conf)},
+            {QStringLiteral("last"), parseUnattendedLog(readText(QStringLiteral("/var/log/apt/history.log")))},
+            {QStringLiteral("rebootRequired"), QFile::exists(QStringLiteral("/run/reboot-required"))}};
+}
+
+void Updates::setAutoSecurity(bool on)
+{
+    auto *p = new QProcess(this);
+    connect(p, &QProcess::finished, this, [=](int code, QProcess::ExitStatus st) {
+        p->deleteLater();
+        Q_EMIT autoSecurityFinished(st == QProcess::NormalExit && code == 0);
+    });
+    p->start(QStringLiteral("pkexec"), {QStringLiteral("/usr/lib/vinx/vinx-admin"), QStringLiteral("auto-updates"),
+                                        on ? QStringLiteral("on") : QStringLiteral("off")});
 }
 
 QVariantList Updates::snapshots() const

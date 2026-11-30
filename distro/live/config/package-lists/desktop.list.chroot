@@ -22,6 +22,8 @@ packagekit-tools
 breeze-gtk-theme
 # Compléments du quotidien (pages Paramètres) : instantanés, impression, profils d'énergie
 timeshift
+# Mises à jour de sécurité automatiques (ADR 0059)
+unattended-upgrades
 rsync
 cups
 print-manager

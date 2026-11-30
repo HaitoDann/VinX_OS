@@ -10,7 +10,7 @@ levé en partie le 20/11 pour le design (écran de connexion, fenêtres aimanté
 | 2 — Design | Identité claire et verte, tokens, icônes, IBM Plex Sans, accents (ADR 0018, 0021) | ✅ |
 | 3 — Shell | Barre, dock, centre de contrôle, notifications, recherche, widgets, menu global, verrouillage, extinction, agent polkit (« sans KDE », ADR 0028) | ✅ |
 | 4 — Paramètres | Pages natives (écrans, Wi-Fi, son, énergie, imprimantes, pilotes, utilisateurs, sauvegarde, dépannage, mises à jour, accessibilité, clavier) | ✅ à valider sur matériel |
-| 5 — Applications | Store, Fichiers (KIO), Terminal, Mises à jour, Moniteur, Capture, Presse-papiers, Images | ✅ à valider sur matériel |
+| 5 — Applications | Store, Fichiers (sans KIO ; Ouvrir avec, Propriétés, Favoris, réseau et téléphones par gvfs : ADR 0059), Terminal, Mises à jour, Moniteur, Capture, Presse-papiers, Images | ✅ à valider sur matériel |
 | 5 bis — Système | Instantanés btrfs + retour arrière au démarrage (ADR 0031), sauvegarde des documents | ✅ à valider sur ISO neuve |
 | 5 ter — Traduction | Anglais (ADR 0034) | ✅ sauf catalogue du Store, noms d'accents, messages des scripts |
 | **6 — Consolidation** | Gel des fonctions, recette sur matériel ([RECETTE.md](RECETTE.md)), corrections, qualité | ⏳ **en cours** |

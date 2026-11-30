@@ -22,6 +22,10 @@ bad printer-add q "file:///etc/shadow"
 bad printer-add q "ipp://h/p;rm -rf /"
 bad printer-add q "ipp://h/p${NL}x"
 bad printer-remove "../x"
+ok auto-updates on
+ok auto-updates off
+bad auto-updates maybe
+bad auto-updates on x
 bad unknown
 [ "$fail" = 0 ] && echo "vinx-admin : OK"
 exit "$fail"

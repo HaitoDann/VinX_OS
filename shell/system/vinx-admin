@@ -8,6 +8,7 @@
 #   charge-limit 80|100       limite de charge de la batterie (si le matériel le permet)
 #   shell-rollback VERSION    réinstalle une version gardée de vinx-shell (/var/lib/vinx/versions)
 #   upgrade                   met à jour tout le système Debian (apt-get full-upgrade, sans question)
+#   auto-updates on|off       mises à jour de sécurité automatiques (unattended-upgrades, ADR 0059)
 #   journal                   avertissements et erreurs du journal système (assistant de dépannage)
 set -eu
 [ "$(id -u)" = 0 ] || [ "${VINX_ADMIN_CHECK:-0}" = 1 ] || { echo "À lancer via pkexec." >&2; exit 1; }
@@ -88,11 +89,20 @@ shell-rollback)
 	[ "${VINX_ADMIN_CHECK:-0}" = 1 ] && exit 0
 	DEBIAN_FRONTEND=noninteractive apt-get install -y --allow-downgrades "$deb"
 	;;
+auto-updates)
+	case "${2:-}" in on) v=1 ;; off) v=0 ;; *) echo "Arguments invalides." >&2; exit 2 ;; esac
+	[ $# -eq 2 ] || { echo "Arguments invalides." >&2; exit 2; }
+	[ "${VINX_ADMIN_CHECK:-0}" = 1 ] && exit 0
+	f=/etc/apt/apt.conf.d/21vinx-auto-upgrades
+	printf '%s\n' "// VinX OS (ADR 0059) : réglé par l'application Mises à jour." \
+		"APT::Periodic::Update-Package-Lists \"$v\";" "APT::Periodic::Unattended-Upgrade \"$v\";" > "$f.tmp"
+	mv "$f.tmp" "$f"
+	;;
 journal)
 	journalctl -b -p 4 -n 4000 -o short --no-pager
 	;;
 *)
-	echo "usage : vinx-admin printer-add FILE URI | printer-remove FILE | install PAQUET… | charge-limit 80|100 | shell-rollback VERSION | upgrade | journal" >&2
+	echo "usage : vinx-admin printer-add FILE URI | printer-remove FILE | install PAQUET… | charge-limit 80|100 | shell-rollback VERSION | upgrade | auto-updates on|off | journal" >&2
 	exit 2
 	;;
 esac

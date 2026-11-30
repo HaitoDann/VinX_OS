@@ -18,10 +18,25 @@ Window {
 
     property url startUrl
     property url extractOnStart          // archive ouverte depuis le bureau ou une autre application
+    property string propertiesOnStart: ""
+    property string openWithOnStart: ""
+    property string connectOnStart: ""
     readonly property int rev: Preferences.revision
     // Mode d'affichage : changé directement au clic, puis enregistré (ne dépend pas de la relecture des préférences).
     property bool listView: Preferences.value("files/view", "grid") === "list"
     function setListView(on) { listView = on; Preferences.setValue("files/view", on ? "list" : "grid") }
+    // Applications pour le fichier sous le menu (« Ouvrir avec », ADR 0059) ; vide pour un dossier.
+    readonly property var openWithEntries: {
+        if (win.current < 0 || win.inTrash) return []
+        const e = folder.get(win.current)
+        return e && !e.isDir && e.url.toString().startsWith("file:") ? DefaultApps.appsFor(DefaultApps.mimeOf(e.path)) : []
+    }
+    // Favoris (ADR 0059) : [{ name, url }] dans les préférences (files/favorites).
+    property var favorites: { try { return JSON.parse(String(Preferences.value("files/favorites", "[]"))) || [] } catch (e) { return [] } }
+    function isFavorite(u) { return favorites.some(f => f.url === u.toString()) }
+    function saveFavorites(list) { favorites = list; Preferences.setValue("files/favorites", JSON.stringify(list)) }
+    function addFavorite(u, name) { if (!isFavorite(u)) saveFavorites(favorites.concat([{ name: name, url: u.toString() }])) }
+    function removeFavorite(u) { saveFavorites(favorites.filter(f => f.url !== u.toString())) }
     property bool showHiddenFiles: String(Preferences.value("files/showHidden", false)) === "true"
     function setShowHidden(on) { showHiddenFiles = on; Preferences.setValue("files/showHidden", on) }
 
@@ -142,7 +157,8 @@ Window {
     // Archive extraite : on ouvre le dossier créé.
     Connections { target: FileOps; function onExtracted(dir) { win.go(dir) } }
     Connections { target: FileOps; function onMounted(dir) { win.go(dir) } }
-    Connections { target: FileOps; function onEjected(name) { banner.show(qsTr("« %1 » peut être retiré en toute sécurité.").arg(name)) } }
+    Connections { target: FileOps; function onEjected(name) { banner.show(name ? qsTr("« %1 » peut être retiré en toute sécurité.").arg(name) : qsTr("Déconnecté.")) } }
+    Connections { target: FileOps; function onCredentialsNeeded(uri, message) { connectDialog.askFor(uri, message) } }
 
     // ---------- Raccourcis ----------
     Shortcut { sequences: [StandardKey.Back, "Alt+Left", "Backspace"]; enabled: !win.renaming && !filterField.activeFocus && !pathBar.editing; onActivated: win.goBack() }
@@ -151,6 +167,7 @@ Window {
     Shortcut { sequence: "Alt+Home"; onActivated: win.go(folder.urlFromText("~")) }
     Shortcut { sequence: "Ctrl+L"; onActivated: pathBar.edit() }
     Shortcut { sequences: [StandardKey.Find]; onActivated: filterField.forceActiveFocus() }
+    Shortcut { sequence: "Alt+Return"; onActivated: properties.show(win.current >= 0 ? folder.get(win.current).url : folder.url) }
     Shortcut { sequence: "Ctrl+H"; onActivated: win.setShowHidden(!win.showHiddenFiles) }
     Shortcut { sequence: "Ctrl+Shift+N"; enabled: !win.inTrash; onActivated: win.newFolder() }
     Shortcut { sequence: "F5"; onActivated: folder.refresh() }
@@ -174,7 +191,15 @@ Window {
         currentUrl: folder.url
         source: folder
         // Appareil pas encore monté (ADR 0054) : monté, puis ouvert (signal FileOps.mounted).
-        onOpenRequested: (url) => url.toString().startsWith("device:") ? FileOps.mount(url) : win.go(url)
+        onOpenRequested: (url) => {
+            const u = url.toString()
+            if (u.startsWith("device:")) FileOps.mount(url)
+            else if (u.startsWith("gvfs:")) FileOps.mountRemote(u.slice(5))
+            else if (u === "connect:") connectDialog.openNew()
+            else win.go(url)
+        }
+        favorites: win.favorites
+        onRemoveFavorite: (url) => win.removeFavorite(url)
         onEjectRequested: (url) => { if (folder.url.toString().startsWith(url.toString())) win.go(folder.urlFromText("~")); FileOps.eject(url) }
         // Corbeille : y déposer = mettre à la corbeille.
         onDropRequested: (urls, dest, copy) => dest.toString().startsWith("trash:") ? FileOps.trash(urls) : win.dropUrls(urls, dest, copy)
@@ -421,8 +446,12 @@ Window {
                 ? (onItem ? [{ text: qsTr("Restaurer"), act: "restore" }, { separator: true }, { text: qsTr("Supprimer définitivement"), act: "delete" }]
                           : [{ text: qsTr("Vider la corbeille"), act: "empty", enabled: folder.count > 0 }])
                 : onItem
-                ? [{ text: qsTr("Ouvrir"), act: "open", shortcut: qsTr("Entrée") }].concat(
-                   win.current >= 0 && folder.get(win.current).isDir ? [{ text: qsTr("Ouvrir dans un nouvel onglet"), act: "tab" }] : []).concat(
+                ? [{ text: win.openWithEntries.length ? qsTr("Ouvrir avec %1").arg(win.openWithEntries[0].name) : qsTr("Ouvrir"), act: "open", shortcut: qsTr("Entrée") }].concat(
+                   // Ouvrir avec (ADR 0059) : autres applications capables d'ouvrir ce fichier, puis « Autre application… ».
+                   win.openWithEntries.slice(1, 4).map(a => ({ text: qsTr("Ouvrir avec %1").arg(a.name), act: "openwith", app: a.id })),
+                   win.openWithEntries.length ? [{ text: qsTr("Autre application…"), act: "openother" }] : [],
+                   win.current >= 0 && folder.get(win.current).isDir ? [{ text: qsTr("Ouvrir dans un nouvel onglet"), act: "tab" },
+                       win.isFavorite(folder.get(win.current).url) ? { text: qsTr("Retirer des favoris"), act: "unfav" } : { text: qsTr("Ajouter aux favoris"), act: "fav" }] : []).concat(
                    // Archives (ADR 0052) : extraire une archive, compresser la sélection.
                    folder.url.toString().startsWith("file:") ? (win.selectedCount <= 1 && win.current >= 0 && FileOps.isArchive(folder.get(win.current).name)
                        ? [{ separator: true }, { text: qsTr("Extraire ici"), act: "extract" }]
@@ -433,7 +462,9 @@ Window {
                    { text: qsTr("Coller"), act: "paste", shortcut: "Ctrl+V", enabled: FileOps.canPaste },
                    { separator: true },
                    { text: qsTr("Renommer…"), act: "rename", shortcut: "F2", enabled: win.selectedCount <= 1 },
-                   { text: qsTr("Mettre à la corbeille"), act: "trash", shortcut: qsTr("Suppr") }])
+                   { text: qsTr("Mettre à la corbeille"), act: "trash", shortcut: qsTr("Suppr") },
+                   { separator: true },
+                   { text: qsTr("Propriétés"), act: "props", shortcut: "Alt+Entrée", enabled: win.selectedCount <= 1 }])
                 : [{ text: qsTr("Nouveau dossier"), act: "mkdir", shortcut: "Ctrl+Maj+N" }].concat(folder.url.toString().startsWith("file:") ? [
                    { text: qsTr("Nouveau document texte"), act: "new", file: qsTr("Nouveau document") + ".txt" },
                    { text: qsTr("Nouveau document Writer"), act: "new", file: qsTr("Nouveau document") + ".odt" },
@@ -443,11 +474,18 @@ Window {
                    { text: qsTr("Coller"), act: "paste", shortcut: "Ctrl+V", enabled: FileOps.canPaste },
                    { separator: true },
                    { text: qsTr("Afficher les fichiers cachés"), act: "hidden", checked: folder.showHidden, shortcut: "Ctrl+H" },
-                   { text: qsTr("Ouvrir un terminal ici"), act: "terminal" }])
+                   { text: qsTr("Ouvrir un terminal ici"), act: "terminal" },
+                   { separator: true },
+                   { text: qsTr("Propriétés du dossier"), act: "props" }])
             model: entries
             onTriggered: (i, e) => {
                 switch (e.act) {
                 case "open": win.activate(win.current); break
+                case "openwith": DefaultApps.openWith(e.app, folder.get(win.current).path); break
+                case "openother": openWith.ask(folder.get(win.current).path); break
+                case "props": properties.show(contextMenu.onItem ? folder.get(win.current).url : folder.url); break
+                case "fav": win.addFavorite(folder.get(win.current).url, folder.get(win.current).name); break
+                case "unfav": win.removeFavorite(folder.get(win.current).url); break
                 case "tab": win.newTab(folder.get(win.current).url); break
                 case "cut": FileOps.setClipboard(win.selectedUrls(), true); break
                 case "copy": FileOps.setClipboard(win.selectedUrls(), false); break
@@ -470,6 +508,16 @@ Window {
     }
 
     ConflictDialog { id: conflict }
+    OpenWithDialog { id: openWith }
+    ConnectDialog { id: connectDialog }
+    PropertiesDialog { id: properties; model: folder; onChangeApp: (path) => openWith.ask(path) }
 
-    Component.onCompleted: { view.forceActiveFocus(); if (extractOnStart.toString() !== "") FileOps.extract(extractOnStart) }
+    Component.onCompleted: {
+        view.forceActiveFocus()
+        if (extractOnStart.toString() !== "") FileOps.extract(extractOnStart)
+        if (propertiesOnStart !== "") properties.show("file://" + propertiesOnStart)
+        if (openWithOnStart !== "") openWith.ask(openWithOnStart)
+        if (connectOnStart === "new") connectDialog.openNew()
+        else if (connectOnStart !== "") connectDialog.askFor(connectOnStart, "")
+    }
 }

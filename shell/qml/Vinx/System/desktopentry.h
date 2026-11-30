@@ -18,6 +18,8 @@ struct DesktopEntry {
     QString genericName;
     QString keywords;
     bool hidden = false;   // NoDisplay=true ou Hidden=true
+    bool deleted = false;  // Hidden=true : entrée supprimée (masque une entrée système)
+    QStringList mimeTypes; // types de fichiers que l'application sait ouvrir
 };
 
 inline DesktopEntry parseDesktopEntry(const QByteArray &content, const QString &lang = QLocale().name())
@@ -46,7 +48,11 @@ inline DesktopEntry parseDesktopEntry(const QByteArray &content, const QString &
         else if (key == QLatin1String("Exec")) e.exec = value;
         else if (key == QLatin1String("GenericName") || key == QStringLiteral("GenericName[%1]").arg(shortLang)) e.genericName = value;
         else if (key == QLatin1String("Keywords") || key == QStringLiteral("Keywords[%1]").arg(shortLang)) e.keywords = value;
-        else if ((key == QLatin1String("NoDisplay") || key == QLatin1String("Hidden")) && value == QLatin1String("true")) e.hidden = true;
+        else if ((key == QLatin1String("NoDisplay") || key == QLatin1String("Hidden")) && value == QLatin1String("true")) {
+            e.hidden = true;
+            e.deleted = e.deleted || key == QLatin1String("Hidden");
+        }
+        else if (key == QLatin1String("MimeType")) e.mimeTypes = value.split(QLatin1Char(';'), Qt::SkipEmptyParts);
     }
     if (!nameLang.isEmpty()) e.name = nameLang;
     else if (!nameShort.isEmpty()) e.name = nameShort;

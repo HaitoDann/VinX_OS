@@ -30,6 +30,14 @@ int main(int argc, char *argv[])
     parser.addVersionOption();
     const QCommandLineOption shot(QStringLiteral("screenshot"), QStringLiteral("Enregistre une capture puis quitte."), QStringLiteral("fichier"));
     parser.addOption(shot);
+    // Captures et tests : ouvre directement « Propriétés » ou « Ouvrir avec » sur un fichier (ADR 0059).
+    const QCommandLineOption props(QStringLiteral("properties"), QStringLiteral("Affiche les propriétés d'un fichier."), QStringLiteral("fichier"));
+    const QCommandLineOption openWith(QStringLiteral("open-with"), QStringLiteral("Affiche « Ouvrir avec » pour un fichier."), QStringLiteral("fichier"));
+    parser.addOption(props);
+    parser.addOption(openWith);
+    // « Se connecter à un serveur » : « new » pour une adresse à taper, ou une adresse dont on demande le mot de passe.
+    const QCommandLineOption connectTo(QStringLiteral("connect"), QStringLiteral("Affiche « Se connecter à un serveur »."), QStringLiteral("adresse|new"));
+    parser.addOption(connectTo);
     parser.addPositionalArgument(QStringLiteral("emplacement"), QStringLiteral("Dossier ou URL à ouvrir."));
     parser.process(app);
 
@@ -51,7 +59,11 @@ int main(int argc, char *argv[])
     engine.addImportPath(QStringLiteral("qrc:/qt/qml"));
     if (QDir(QStringLiteral(VINX_BUILD_QML_DIR)).exists())
         engine.addImportPath(QStringLiteral(VINX_BUILD_QML_DIR));
-    engine.setInitialProperties({{QStringLiteral("startUrl"), start}, {QStringLiteral("extractOnStart"), extractArchive}});
+    auto abs = [](const QString &f) { return f.isEmpty() ? QString() : QFileInfo(f).absoluteFilePath(); };
+    engine.setInitialProperties({{QStringLiteral("startUrl"), start}, {QStringLiteral("extractOnStart"), extractArchive},
+                                 {QStringLiteral("propertiesOnStart"), abs(parser.value(props))},
+                                 {QStringLiteral("openWithOnStart"), abs(parser.value(openWith))},
+                                 {QStringLiteral("connectOnStart"), parser.value(connectTo)}});
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.load(QUrl(QStringLiteral("qrc:/qt/qml/Vinx/Files/Main.qml")));
 

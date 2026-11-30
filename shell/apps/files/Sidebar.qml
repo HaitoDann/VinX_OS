@@ -10,6 +10,15 @@ Rectangle {
     property FolderModel source
     signal openRequested(url url)
     signal ejectRequested(url url)
+    signal removeFavorite(url url)
+    signal addFavorite(url url, string name)
+    // Favoris (ADR 0059) : [{ name, url }], insérés entre les emplacements et les appareils.
+    property var favorites: []
+    readonly property var entries: {
+        const fav = favorites.map(f => ({ name: f.name, url: f.url, icon: "folder", section: qsTr("Favoris"), favorite: true }))
+        const i = places.findIndex(p => p.section !== places[0].section)
+        return i < 0 ? places.concat(fav) : places.slice(0, i).concat(fav, places.slice(i))
+    }
     signal dropRequested(var urls, url dest, bool copy)
 
     width: 210
@@ -22,7 +31,7 @@ Rectangle {
 
     ListView {
         anchors { fill: parent; margins: Theme.space2; topMargin: Theme.space4; bottomMargin: diskInfo.height + Theme.space3 }
-        model: root.places
+        model: root.entries
         spacing: 1
         boundsBehavior: Flickable.StopAtBounds
         section.property: "section"
@@ -47,7 +56,17 @@ Rectangle {
                 Icon { name: place.modelData.icon; width: 16; height: 16; color: place.active ? Theme.accentText : Theme.textSecondary; anchors.verticalCenter: parent.verticalCenter }
                 Label { text: place.modelData.name; color: place.active ? Theme.accentText : Theme.text; font.weight: place.active ? Font.DemiBold : Font.Normal; elide: Text.ElideRight; width: parent.width - (place.modelData.ejectable ? 56 : 30) }
             }
-            MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.openRequested(place.modelData.url) }
+            MouseArea {
+                id: mouse
+                anchors.fill: parent
+                hoverEnabled: true
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                onClicked: (m) => {
+                    if (m.button === Qt.RightButton) {
+                        if (place.modelData.favorite) { favMenu.target = place.modelData.url; favMenu.show(place) }
+                    } else root.openRequested(place.modelData.url)
+                }
+            }
             // Clé USB ou disque externe monté : bouton d'éjection.
             IconButton {
                 visible: place.modelData.ejectable === true
@@ -76,5 +95,14 @@ Rectangle {
         spacing: 2
         Label { text: qsTr("Disque"); level: Label.Tertiary; font.pixelSize: Theme.fsXs }
         Label { text: diskInfo.summary; level: Label.Secondary; font.pixelSize: Theme.fsSm; width: parent.width; elide: Text.ElideRight }
+    }
+
+    // Clic droit sur un favori.
+    Menu {
+        id: favMenu
+        parent: root.Window.contentItem
+        property url target
+        model: [{ text: qsTr("Retirer des favoris") }]
+        onTriggered: { open = false; root.removeFavorite(target) }
     }
 }

@@ -54,8 +54,18 @@ public:
     Q_INVOKABLE static bool isArchive(const QString &name) { return !archiveStem(name).isEmpty(); }
     Q_INVOKABLE QString extract(const QUrl &archive);
     // Appareils amovibles (ADR 0054) : monter « device:/dev/sdb1 » (signal mounted), éjecter un volume.
+    // Propriétés (ADR 0059) : { name, isDir, size, modified, created, folder, path, mime, mimeDescription, readOnly } ;
+    // taille d'un dossier calculée en arrière-plan (signal folderSize) ; lecture seule.
+    Q_INVOKABLE QVariantMap properties(const QUrl &url) const;
+    Q_INVOKABLE void computeFolderSize(const QUrl &url);
+    Q_INVOKABLE bool setReadOnly(const QUrl &url, bool readOnly);
+    Q_INVOKABLE void copyText(const QString &text) const;
     Q_INVOKABLE void mount(const QUrl &device);
     Q_INVOKABLE void eject(const QUrl &mountPoint);
+    // Téléphones et partages réseau (ADR 0059) : « gio mount » puis ouverture du dossier local gvfs
+    // (signal mounted). Sans mot de passe connu, signal credentialsNeeded pour le demander.
+    Q_INVOKABLE void mountRemote(const QString &uri, const QString &password = {}, const QString &domain = {});
+    Q_INVOKABLE static QString normalizeAddress(const QString &text, const QString &user);
     Q_INVOKABLE QString compress(const QList<QUrl> &urls, const QUrl &dir);
     static QString archiveStem(const QString &name) { return archive::stem(name); }
     Q_INVOKABLE void open(const QUrl &url);
@@ -75,7 +85,9 @@ Q_SIGNALS:
     void done();
     void extracted(const QUrl &folder);
     void mounted(const QUrl &folder);
+    void folderSize(const QUrl &url, qint64 bytes, int items, bool done);
     void ejected(const QString &name);
+    void credentialsNeeded(const QString &uri, const QString &message);
 
 private:
     // Travail long hors du fil de l'interface : renvoie un message d'erreur, ou "" si tout va bien.

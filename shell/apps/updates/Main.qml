@@ -413,6 +413,37 @@ Window {
                 visible: win.page === "settings"
                 width: parent.width
                 Label { text: qsTr("Réglages"); font.pixelSize: Theme.fsXl; font.weight: Font.DemiBold; bottomPadding: Theme.space3 }
+                // Mises à jour de sécurité automatiques (ADR 0059), réglage système (mot de passe administrateur).
+                Item {
+                    id: sec
+                    property var info: Updates.autoSecurity()
+                    property bool busy: false
+                    visible: info.available
+                    width: parent.width
+                    height: visible ? Math.max(56, secTexts.implicitHeight + Theme.space3 * 2) : 0
+                    Connections {
+                        target: Updates
+                        function onAutoSecurityFinished(ok) { sec.busy = false; sec.info = Updates.autoSecurity(); secSwitch.checked = sec.info.enabled }
+                    }
+                    Column {
+                        id: secTexts
+                        anchors { left: parent.left; right: secSwitch.left; rightMargin: Theme.space4; verticalCenter: parent.verticalCenter }
+                        Label { text: qsTr("Installer les mises à jour de sécurité automatiquement"); width: parent.width }
+                        Label {
+                            text: qsTr("Seulement les correctifs de sécurité de Debian, quand l'ordinateur est branché. Un instantané est pris avant ; jamais de redémarrage imposé.")
+                                  + (sec.info.last && sec.info.last.date ? "\n" + qsTr("Dernière installation : %1 (%n paquet(s))", "", sec.info.last.packages.length).arg(sec.info.last.date) : "")
+                            level: Label.Secondary; font.pixelSize: Theme.fsSm; width: parent.width; wrapMode: Text.WordWrap
+                        }
+                    }
+                    Switch {
+                        id: secSwitch
+                        anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                        enabled: !sec.busy
+                        checked: sec.info.enabled
+                        onToggled: (c) => { sec.busy = true; Updates.setAutoSecurity(c) }
+                    }
+                    Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.border }
+                }
                 Repeater {
                     model: [
                         { key: "updates/autoCheck", def: true, title: qsTr("Rechercher automatiquement"),

@@ -1,6 +1,7 @@
 #include "foldermodel.h"
 #include "trashspec.h"
 #include "devices.h"
+#include "gvfs.h"
 
 #include <QProcess>
 
@@ -355,8 +356,37 @@ QVariantList FolderModel::places()
     std(QStandardPaths::MusicLocation, tr("Musique"), QStringLiteral("music"));
     std(QStandardPaths::MoviesLocation, tr("Vidéos"), QStringLiteral("video"));
     add(tr("Corbeille"), QUrl(QStringLiteral("trash:/")), QStringLiteral("trash"), tr("Emplacements"));
-    if (kioAvailable())
+    // Téléphones et partages réseau (ADR 0059) par gio/gvfs : montés → dossier local, sinon « gvfs:URI ».
+    const bool hasGio = !QStandardPaths::findExecutable(QStringLiteral("gio")).isEmpty();
+    QVariantList network;
+    if (hasGio) {
+        QProcess gio;
+        gio.start(QStringLiteral("gio"), {QStringLiteral("mount"), QStringLiteral("-l")});
+        QStringList known;
+        if (gio.waitForFinished(2000))
+            for (const QVariant &v : gvfs::parseMountList(QString::fromUtf8(gio.readAllStandardOutput()))) {
+                const QVariantMap d = v.toMap();
+                const QString uri = d.value(QStringLiteral("uri")).toString();
+                known << uri;
+                if (d.value(QStringLiteral("kind")).toString() == QLatin1String("network")) { network << d; continue; }
+                add(d.value(QStringLiteral("name")).toString(), QUrl(QStringLiteral("gvfs:") + uri), QStringLiteral("phone"), tr("Appareils"));
+                if (d.value(QStringLiteral("mounted")).toBool()) {
+                    QVariantMap m = out.last().toMap();
+                    m.insert(QStringLiteral("ejectable"), true);
+                    out.last() = m;
+                }
+            }
+        // Machines du réseau local annoncées (Avahi/Samba), puis partages montés.
+        QProcess list;
+        list.start(QStringLiteral("gio"), {QStringLiteral("list"), QStringLiteral("-u"), QStringLiteral("-a"),
+                                           QStringLiteral("standard::display-name,standard::target-uri"), QStringLiteral("network:///")});
+        if (list.waitForFinished(2000))
+            for (const QVariant &v : gvfs::parseNetworkList(QString::fromUtf8(list.readAllStandardOutput())))
+                if (!known.contains(v.toMap().value(QStringLiteral("uri")).toString()))
+                    network << v;
+    } else if (kioAvailable()) {
         add(tr("Réseau"), QUrl(QStringLiteral("remote:/")), QStringLiteral("globe"), tr("Appareils"));
+    }
     // Clés USB et disques amovibles pas encore montés (ADR 0054) : montés au clic (« device:/dev/… »).
     QProcess lsblk;
     lsblk.start(QStringLiteral("lsblk"), {QStringLiteral("-J"), QStringLiteral("-o"), QStringLiteral("PATH,LABEL,MOUNTPOINT,RM,HOTPLUG,TYPE,FSTYPE,SIZE")});
@@ -384,6 +414,19 @@ QVariantList FolderModel::places()
         out.last() = m;
     }
     add(tr("Système de fichiers"), QUrl::fromLocalFile(QStringLiteral("/")), QStringLiteral("drive"), tr("Appareils"));
+    if (hasGio) {
+        for (const QVariant &v : network) {
+            const QVariantMap d = v.toMap();
+            add(d.value(QStringLiteral("name")).toString(), QUrl(QStringLiteral("gvfs:") + d.value(QStringLiteral("uri")).toString()),
+                QStringLiteral("globe"), tr("Réseau"));
+            if (d.value(QStringLiteral("mounted")).toBool()) {
+                QVariantMap m = out.last().toMap();
+                m.insert(QStringLiteral("ejectable"), true);
+                out.last() = m;
+            }
+        }
+        add(tr("Se connecter à un serveur…"), QUrl(QStringLiteral("connect:")), QStringLiteral("plus"), tr("Réseau"));
+    }
     return out;
 }
 

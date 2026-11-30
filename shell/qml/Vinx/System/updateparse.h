@@ -123,3 +123,51 @@ inline QVariantList parseTimeshiftList(const QString &out)
     }
     return list;
 }
+
+// Dernière installation faite par unattended-upgrades, lue dans /var/log/apt/history.log (lisible par tous,
+// contrairement au journal d'unattended-upgrades) : bloc dont la ligne « Commandline: » cite unattended-upgrade.
+// → { date: "2026-11-30 03:12", packages: [..] }, vide si aucune.
+inline QVariantMap parseUnattendedLog(const QString &log)
+{
+    static const QRegularExpression parens(QStringLiteral("\\([^)]*\\)"));
+    QVariantMap last;
+    QString date;
+    bool unattended = false;
+    QStringList pkgs;
+    auto flush = [&] {
+        if (unattended && !pkgs.isEmpty())
+            last = {{QStringLiteral("date"), date}, {QStringLiteral("packages"), pkgs}};
+        unattended = false;
+        pkgs.clear();
+    };
+    for (const QString &raw : log.split(QLatin1Char('\n'))) {
+        const QString line = raw.trimmed();
+        if (line.startsWith(QLatin1String("Start-Date:"))) {
+            flush();
+            const QStringList parts = line.mid(11).simplified().split(QLatin1Char(' '));
+            date = parts.value(0) + QLatin1Char(' ') + parts.value(1).left(5);
+        } else if (line.startsWith(QLatin1String("Commandline:"))) {
+            unattended = line.contains(QLatin1String("unattended-upgrade"));
+        } else if (line.startsWith(QLatin1String("Upgrade:")) || line.startsWith(QLatin1String("Install:"))) {
+            QString v = line.section(QLatin1Char(':'), 1);
+            v.remove(parens);
+            for (QString p : v.split(QLatin1Char(','), Qt::SkipEmptyParts))
+                if (!(p = p.trimmed().section(QLatin1Char(':'), 0, 0)).isEmpty())
+                    pkgs << p;
+        }
+    }
+    flush();
+    return last;
+}
+
+// /etc/apt/apt.conf.d/*auto-upgrades : APT::Periodic::Unattended-Upgrade "1";
+// → true si la dernière valeur lue est non nulle.
+inline bool parseAutoUpgradesEnabled(const QString &conf)
+{
+    static const QRegularExpression re(QStringLiteral("APT::Periodic::Unattended-Upgrade\\s+\"(\\d+)\""));
+    bool on = false;
+    auto it = re.globalMatch(conf);
+    while (it.hasNext())
+        on = it.next().captured(1).toInt() != 0;
+    return on;
+}

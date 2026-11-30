@@ -2,10 +2,13 @@
 #include "folderentry.h"
 #include "trashspec.h"
 #include "devices.h"
+#include "gvfs.h"
 
 #include <QClipboard>
 #include <QDesktopServices>
 #include <QDir>
+#include <QDirIterator>
+#include <QMimeDatabase>
 #include <QFile>
 #include <QGuiApplication>
 #include <QMimeData>
@@ -396,6 +399,55 @@ QString FileOps::extract(const QUrl &archive)
     return name;
 }
 
+QVariantMap FileOps::properties(const QUrl &url) const
+{
+    const QFileInfo fi(url.toLocalFile());
+    static const QMimeDatabase db;
+    const QMimeType mt = fi.isDir() ? db.mimeTypeForName(QStringLiteral("inode/directory")) : db.mimeTypeForFile(fi);
+    return {{QStringLiteral("name"), fi.fileName().isEmpty() ? fi.absoluteFilePath() : fi.fileName()},
+            {QStringLiteral("isDir"), fi.isDir()}, {QStringLiteral("size"), fi.isDir() ? qint64(-1) : fi.size()},
+            {QStringLiteral("modified"), fi.lastModified()}, {QStringLiteral("created"), fi.birthTime()},
+            {QStringLiteral("folder"), fi.absolutePath()}, {QStringLiteral("path"), fi.absoluteFilePath()},
+            {QStringLiteral("mime"), mt.name()}, {QStringLiteral("mimeDescription"), mt.comment()},
+            {QStringLiteral("readOnly"), fi.exists() && !fi.isWritable()}};
+}
+
+void FileOps::computeFolderSize(const QUrl &url)
+{
+    const QString root = url.toLocalFile();
+    QThread *t = QThread::create([this, url, root] {
+        qint64 bytes = 0;
+        int items = 0;
+        QDirIterator it(root, QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System, QDirIterator::Subdirectories);
+        while (it.hasNext()) {
+            it.next();
+            const QFileInfo fi = it.fileInfo();
+            ++items;
+            if (!fi.isDir() && !fi.isSymLink())
+                bytes += fi.size();
+            if (items % 500 == 0)   // résultat partiel, pour les gros dossiers
+                QMetaObject::invokeMethod(this, [this, url, bytes, items] { Q_EMIT folderSize(url, bytes, items, false); }, Qt::QueuedConnection);
+        }
+        QMetaObject::invokeMethod(this, [this, url, bytes, items] { Q_EMIT folderSize(url, bytes, items, true); }, Qt::QueuedConnection);
+    });
+    connect(t, &QThread::finished, t, &QObject::deleteLater);
+    t->start();
+}
+
+bool FileOps::setReadOnly(const QUrl &url, bool readOnly)
+{
+    QFile f(url.toLocalFile());
+    QFileDevice::Permissions p = f.permissions();
+    const QFileDevice::Permissions write = QFileDevice::WriteOwner | QFileDevice::WriteUser;
+    p = readOnly ? (p & ~(write | QFileDevice::WriteGroup | QFileDevice::WriteOther)) : (p | write);
+    return f.setPermissions(p);
+}
+
+void FileOps::copyText(const QString &text) const
+{
+    QGuiApplication::clipboard()->setText(text);
+}
+
 void FileOps::mount(const QUrl &device)
 {
     const QString dev = device.path();
@@ -412,9 +464,67 @@ void FileOps::mount(const QUrl &device)
     p->start(QStringLiteral("udisksctl"), {QStringLiteral("mount"), QStringLiteral("-b"), dev});
 }
 
+QString FileOps::normalizeAddress(const QString &text, const QString &user) { return gvfs::normalizeAddress(text, user); }
+
+void FileOps::mountRemote(const QString &uri, const QString &password, const QString &domain)
+{
+    const bool phone = gvfs::kindOf(uri) == QLatin1String("phone");
+    begin(phone ? tr("Ouverture du téléphone") : tr("Connexion au serveur"));
+    // Ouvre le dossier local que gvfs expose pour cet emplacement.
+    auto openLocal = [this, uri]() {
+        QProcess info;
+        info.start(QStringLiteral("gio"), {QStringLiteral("info"), uri});
+        info.waitForFinished(5000);
+        const QString local = gvfs::parseLocalPath(QString::fromUtf8(info.readAllStandardOutput()));
+        if (local.isEmpty())
+            return false;
+        Q_EMIT mounted(QUrl::fromLocalFile(local));
+        return true;
+    };
+    auto *p = new QProcess(this);
+    connect(p, &QProcess::finished, this, [=](int code, QProcess::ExitStatus st) {
+        const QString out = QString::fromUtf8(p->readAllStandardOutput() + p->readAllStandardError());
+        p->deleteLater();
+        // Déjà monté : gio répond par une erreur, mais le dossier est là.
+        const bool ok = (st == QProcess::NormalExit && code == 0) || out.contains(QLatin1String("already mounted"), Qt::CaseInsensitive);
+        if (ok && openLocal()) {
+            finish(true, {});
+            return;
+        }
+        if (!phone && (out.contains(QLatin1String("assword")) || out.contains(QLatin1String("denied"), Qt::CaseInsensitive))) {
+            finish(true, {});
+            Q_EMIT credentialsNeeded(uri, password.isEmpty() ? QString() : tr("Nom d'utilisateur ou mot de passe incorrect."));
+            return;
+        }
+        finish(false, phone ? tr("Impossible d'ouvrir le téléphone : déverrouillez-le et choisissez « Transfert de fichiers » dans la notification USB.")
+                            : tr("Impossible de joindre ce serveur. Vérifiez l'adresse et que vous êtes sur le même réseau."));
+    });
+    p->start(QStringLiteral("gio"), {QStringLiteral("mount"), uri});
+    // gio pose ses questions sur l'entrée standard : réponses données d'avance, ou fin immédiate
+    // (sans mot de passe, la question reste sans réponse et gio échoue : on le demande alors).
+    if (!password.isEmpty())
+        p->write(gvfs::mountAnswers(uri, password, domain));
+    p->closeWriteChannel();
+}
+
 void FileOps::eject(const QUrl &mountPoint)
 {
     const QString path = mountPoint.toLocalFile();
+    // Téléphone ou partage réseau (gvfs) : « gio mount -u » accepte l'adresse ou le dossier local.
+    if (mountPoint.scheme() == QLatin1String("gvfs") || path.contains(QLatin1String("/gvfs/"))) {
+        const QString target = mountPoint.scheme() == QLatin1String("gvfs") ? mountPoint.toString().mid(5) : path;
+        begin(tr("Éjection"));
+        auto *p = new QProcess(this);
+        connect(p, &QProcess::finished, this, [this, p](int code, QProcess::ExitStatus st) {
+            const bool ok = st == QProcess::NormalExit && code == 0;
+            finish(ok, tr("Cet emplacement est encore utilisé : fermez les fichiers ouverts dessus, puis réessayez."));
+            if (ok)
+                Q_EMIT ejected(QString());
+            p->deleteLater();
+        });
+        p->start(QStringLiteral("gio"), {QStringLiteral("mount"), QStringLiteral("-u"), target});
+        return;
+    }
     QProcess findmnt;
     findmnt.start(QStringLiteral("findmnt"), {QStringLiteral("-n"), QStringLiteral("-o"), QStringLiteral("SOURCE"), QStringLiteral("--target"), path});
     findmnt.waitForFinished(2000);

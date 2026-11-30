@@ -48,6 +48,10 @@ public:
     Q_INVOKABLE QVariantList history() const;
     // Instantanés du système (ADR 0031) : activés ?, liste [{ name, date, tags, comment }].
     Q_INVOKABLE bool snapshotsEnabled() const;
+    // Mises à jour de sécurité automatiques (unattended-upgrades, ADR 0059).
+    // { enabled, available, last: { date, packages }, rebootRequired }
+    Q_INVOKABLE QVariantMap autoSecurity() const;
+    Q_INVOKABLE void setAutoSecurity(bool on);
     Q_INVOKABLE QVariantList snapshots() const;
     // Actions administrateur (pkexec /usr/lib/vinx/vinx-snapshots) : enable, disable, create, restore.
     Q_INVOKABLE void snapshotAction(const QString &action, const QString &argument = {});
@@ -55,6 +59,7 @@ public:
     Q_INVOKABLE void applyAll(bool appsOnly = false);
 
 Q_SIGNALS:
+    void autoSecurityFinished(bool ok);
     void stateChanged();
     void listChanged();
     void finished(bool success, const QString &message);

@@ -28,6 +28,23 @@ Column {
         repeat: true
         onTriggered: { interval = 6 * 3600 * 1000; Updates.check() }
     }
+    // Mises à jour de sécurité installées seules (ADR 0059) : une bulle discrète, une fois par installation.
+    Timer {
+        running: Session.environment("VINX_SESSION") === "1"
+        interval: 2 * 60 * 1000
+        repeat: true
+        onTriggered: { interval = 3600 * 1000; toasts.checkSecurity() }
+    }
+    function checkSecurity() {
+        const s = Updates.autoSecurity()
+        if (!s.last || !s.last.date) return
+        if (String(Preferences.value("updates/securitySeen", "")) === s.last.date) return
+        Preferences.setValue("updates/securitySeen", s.last.date)
+        Notifications.notifyFull(qsTr("Mises à jour"), qsTr("Système protégé"),
+                                 qsTr("%n mise(s) à jour de sécurité installée(s) automatiquement.", "", s.last.packages.length)
+                                 + (s.rebootRequired ? " " + qsTr("Redémarrez quand cela vous arrange pour les appliquer.") : ""),
+                                 ["vinx-updates", qsTr("Détails")], { "desktop-entry": "org.vinx.updates" })
+    }
     property int notifiedCount: 0
     Connections {
         target: Updates
