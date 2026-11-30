@@ -1,3 +1,10 @@
+vinx-shell (0.38.1) trixie; urgency=medium
+
+  * ISO : KDE Connect retiré (installé d'office avec Plasma, jamais choisi) ; recette : test de
+    la zone de notification avec n'importe quelle application qui y met une icône.
+
+ -- VinX OS <vinx@localhost>  Tue, 01 Dec 2026 12:00:00 +0000
+
 vinx-shell (0.38.0) trixie; urgency=medium
 
   * Fichiers : le bouton Icônes/Liste et Ctrl+H (fichiers cachés) agissent tout de suite,

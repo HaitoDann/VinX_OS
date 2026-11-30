@@ -4,6 +4,9 @@ set -e
 
 # Accueil : l'assistant VinX remplace le Centre de bienvenue de KDE.
 apt-get purge -y plasma-welcome 2>/dev/null || true
+# KDE Connect (liaison avec le téléphone) : installé d'office avec Plasma, jamais choisi pour VinX.
+# Disponible dans le Store pour qui en a besoin.
+apt-get purge -y kdeconnect 2>/dev/null || true
 
 # Écran de connexion : dernière session = VinX OS (le système installé hérite de ce choix).
 mkdir -p /var/lib/sddm
