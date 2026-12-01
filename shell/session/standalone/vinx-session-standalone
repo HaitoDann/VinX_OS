@@ -25,4 +25,10 @@ if ! grep -qs '^LayoutList=.' "${XDG_CONFIG_HOME:-$HOME/.config}/kxkbrc"; then
 	[ -n "${XKBOPTIONS:-}" ] && export XKB_DEFAULT_OPTIONS="$XKBOPTIONS"
 fi
 KWIN=$(command -v kwin_wayland_wrapper || command -v kwin_wayland) || { logger -t vinx-session "KWin introuvable"; exit 1; }
+# Transmis à systemd et D-Bus AVANT KWin, comme le faisait startplasma : KWin active le portail XDG dès
+# son démarrage, et sans XDG_CURRENT_DESKTOP le portail se rabattait sur GTK (sélecteur de fichiers,
+# impression, thème sombre des Flatpak). vinx-session-inner complète avec WAYLAND_DISPLAY et DISPLAY.
+dbus-update-activation-environment --systemd XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_MENU_PREFIX \
+	KDE_FULL_SESSION KDE_SESSION_VERSION KDE_APPLICATIONS_AS_SCOPE KDE_SESSION_UID VINX_STANDALONE QT_WAYLAND_RECONNECT \
+	>/dev/null 2>&1 || logger -t vinx-session "environnement non transmis avant KWin" 2>/dev/null || true
 exec "$KWIN" --xwayland --exit-with-session=/usr/lib/vinx/vinx-session-inner

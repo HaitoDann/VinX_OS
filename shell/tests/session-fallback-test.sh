@@ -42,4 +42,21 @@ VINX_SESSION_SETUP="$T/ok" sh "$SRC/session/vinx-session" --standalone
 for _ in 1 2; do VINX_SESSION_SETUP="$T/ok" FAKE_STATUS=1 sh "$SRC/session/vinx-session" --standalone || true; done
 VINX_SESSION_SETUP="$T/ok" sh "$SRC/session/vinx-session" --standalone
 [ "$(tail -1 "$RUNS")" = "crash 0" ] || fail "session autonome en échec → secours Plasma attendu"
+
+# Session autonome : l'environnement de bureau part vers systemd et D-Bus AVANT KWin (sinon le portail
+# XDG, activé par KWin dès son démarrage, se rabat sur GTK faute de XDG_CURRENT_DESKTOP).
+mkdir -p "$T/bin"
+cat > "$T/bin/dbus-update-activation-environment" <<'S'
+#!/bin/sh
+echo "env $XDG_CURRENT_DESKTOP $*" >> "$RUNS"
+S
+cat > "$T/bin/kwin_wayland_wrapper" <<'S'
+#!/bin/sh
+echo "kwin" >> "$RUNS"
+S
+chmod +x "$T/bin/dbus-update-activation-environment" "$T/bin/kwin_wayland_wrapper"
+: > "$RUNS"
+(unset XDG_CURRENT_DESKTOP; PATH="$T/bin:$PATH" XDG_CONFIG_HOME="$T" sh "$SRC/session/standalone/vinx-session-standalone")
+head -1 "$RUNS" | grep -q '^env KDE --systemd .*XDG_CURRENT_DESKTOP' || fail "XDG_CURRENT_DESKTOP=KDE transmis avant KWin attendu"
+[ "$(tail -1 "$RUNS")" = "kwin" ] || fail "KWin lancé après la transmission de l'environnement"
 echo "session de secours : OK"
