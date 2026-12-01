@@ -13,7 +13,9 @@
 #                             --check : affiche seulement celles qui sont installées
 #   journal                   avertissements et erreurs du journal système (assistant de dépannage)
 set -eu
-[ "$(id -u)" = 0 ] || [ "${VINX_ADMIN_CHECK:-0}" = 1 ] || { echo "À lancer via pkexec." >&2; exit 1; }
+# Seule exception sans droits : « cleanup --check » (simple lecture de la liste des paquets installés).
+[ "$(id -u)" = 0 ] || [ "${VINX_ADMIN_CHECK:-0}" = 1 ] || { [ "${1:-}" = cleanup ] && [ "${2:-}" = --check ] && [ $# -eq 2 ]; } \
+	|| { echo "À lancer via pkexec." >&2; exit 1; }
 
 # Une seule ligne : grep valide ligne par ligne, « nom-valide\nautre chose » passerait sinon.
 NL='
