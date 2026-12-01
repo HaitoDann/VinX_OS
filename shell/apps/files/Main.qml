@@ -21,6 +21,7 @@ Window {
     property string propertiesOnStart: ""
     property string openWithOnStart: ""
     property string connectOnStart: ""
+    property string previewOnStart: ""
     readonly property int rev: Preferences.revision
     // Mode d'affichage : changé directement au clic, puis enregistré (ne dépend pas de la relecture des préférences).
     property bool listView: Preferences.value("files/view", "grid") === "list"
@@ -167,6 +168,12 @@ Window {
     Shortcut { sequence: "Alt+Home"; onActivated: win.go(folder.urlFromText("~")) }
     Shortcut { sequence: "Ctrl+L"; onActivated: pathBar.edit() }
     Shortcut { sequences: [StandardKey.Find]; onActivated: filterField.forceActiveFocus() }
+    // Aperçu rapide (ADR 0060).
+    Shortcut {
+        sequence: "Space"
+        enabled: !win.renaming && !filterField.activeFocus && !pathBar.editing && !quickLook.visible
+        onActivated: if (win.current >= 0 && !folder.get(win.current).isDir) quickLook.show(win.current)
+    }
     Shortcut { sequence: "Alt+Return"; onActivated: properties.show(win.current >= 0 ? folder.get(win.current).url : folder.url) }
     Shortcut { sequence: "Ctrl+H"; onActivated: win.setShowHidden(!win.showHiddenFiles) }
     Shortcut { sequence: "Ctrl+Shift+N"; enabled: !win.inTrash; onActivated: win.newFolder() }
@@ -510,6 +517,7 @@ Window {
     ConflictDialog { id: conflict }
     OpenWithDialog { id: openWith }
     ConnectDialog { id: connectDialog }
+    QuickLook { id: quickLook; model: folder; onMoved: (i) => win.select(i, 0) }
     PropertiesDialog { id: properties; model: folder; onChangeApp: (path) => openWith.ask(path) }
 
     Component.onCompleted: {
@@ -517,6 +525,7 @@ Window {
         if (extractOnStart.toString() !== "") FileOps.extract(extractOnStart)
         if (propertiesOnStart !== "") properties.show("file://" + propertiesOnStart)
         if (openWithOnStart !== "") openWith.ask(openWithOnStart)
+        if (previewOnStart !== "") Qt.callLater(() => { for (let i = 0; i < folder.count; ++i) if (folder.get(i).path === previewOnStart) { win.select(i, 0); quickLook.show(i) } })
         if (connectOnStart === "new") connectDialog.openNew()
         else if (connectOnStart !== "") connectDialog.askFor(connectOnStart, "")
     }

@@ -9,6 +9,7 @@ qt_add_qml_module(vinx-files
         folderentry.h
         foldermodel.h foldermodel.cpp
         fileops.h fileops.cpp
+        quicklook.h
     QML_FILES
         Main.qml
         Sidebar.qml
@@ -18,11 +19,12 @@ qt_add_qml_module(vinx-files
         FileIcon.qml
         RenameField.qml
         ConflictDialog.qml
-        OpenWithDialog.qml ConnectDialog.qml
+        OpenWithDialog.qml ConnectDialog.qml QuickLook.qml
         PropertiesDialog.qml
 )
 target_include_directories(vinx-files PRIVATE "${PROJECT_SOURCE_DIR}/apps" "${CMAKE_CURRENT_SOURCE_DIR}")
-target_link_libraries(vinx-files PRIVATE Qt6::Gui Qt6::Widgets Qt6::Quick)
+find_package(Qt6 REQUIRED COMPONENTS Pdf)
+target_link_libraries(vinx-files PRIVATE Qt6::Gui Qt6::Widgets Qt6::Quick Qt6::Pdf)
 target_compile_definitions(vinx-files PRIVATE VINX_BUILD_QML_DIR="${QT_QML_OUTPUT_DIRECTORY}" VINX_VERSION="${PROJECT_VERSION}")
 if(KF6KIO_FOUND)
     target_compile_definitions(vinx-files PRIVATE VINX_HAVE_KIO)

@@ -37,10 +37,48 @@ Item {
         CalendarGrid { width: parent.width; compact: true }
     }
 
+    // Prochains rendez-vous (agenda, ADR 0060).
+    Widget {
+        id: agendaW
+        key: "agenda"
+        visible: widgets.isOn("agenda", false)
+        defaultPosition: Qt.point(Theme.space5, calendarW.visible ? calendarW.y + calendarW.height + Theme.space4
+                                              : clockW.visible ? clockW.y + clockW.height + Theme.space4 : widgets.firstY)
+        readonly property var items: { Agenda.revision; widgets.now; return Agenda.upcoming(7, 4) }
+        Column {
+            width: parent.width
+            spacing: Theme.space2
+            Label { text: qsTr("PROCHAINS RENDEZ-VOUS"); level: Label.Tertiary; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold; font.letterSpacing: 0.5 }
+            Label { visible: agendaW.items.length === 0; text: qsTr("Rien de prévu cette semaine."); level: Label.Secondary; font.pixelSize: Theme.fsSm }
+            Repeater {
+                model: agendaW.items
+                Column {
+                    required property var modelData
+                    width: parent.width
+                    Label { text: modelData.title; font.weight: Font.DemiBold; width: parent.width; elide: Text.ElideRight }
+                    Label {
+                        width: parent.width; elide: Text.ElideRight
+                        level: Label.Secondary; font.pixelSize: Theme.fsSm
+                        text: {
+                            const s = modelData.start, t = new Date(widgets.now)
+                            const d0 = new Date(t.getFullYear(), t.getMonth(), t.getDate())
+                            const days = Math.round((new Date(s.getFullYear(), s.getMonth(), s.getDate()) - d0) / 86400000)
+                            const dayText = days === 0 ? qsTr("Aujourd'hui") : days === 1 ? qsTr("Demain") : s.toLocaleDateString(Qt.locale(), "dddd")
+                            if (modelData.allDay) return dayText + " · " + qsTr("toute la journée")
+                            const mins = Math.round((s - widgets.now) / 60000)
+                            return dayText + " · " + Qt.formatTime(s, "HH:mm") + (mins > 0 && mins < 60 ? " · " + qsTr("dans %1 min").arg(mins) : "")
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     Widget {
         key: "note"
         visible: widgets.isOn("note", false)
-        defaultPosition: Qt.point(Theme.space5, calendarW.visible ? calendarW.y + calendarW.height + Theme.space4
+        defaultPosition: Qt.point(Theme.space5, agendaW.visible ? agendaW.y + agendaW.height + Theme.space4
+                                              : calendarW.visible ? calendarW.y + calendarW.height + Theme.space4
                                               : clockW.visible ? clockW.y + clockW.height + Theme.space4 : widgets.firstY)
         Column {
             width: parent.width

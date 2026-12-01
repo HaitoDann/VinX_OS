@@ -59,7 +59,11 @@ public:
     Q_INVOKABLE void copy();
     Q_INVOKABLE QString save();
     Q_INVOKABLE void openFolder() const;
-    Q_INVOKABLE void notifySaved();     // bulle « Capture enregistrée » avec « Annoter »
+    Q_INVOKABLE void notifySaved();
+    // Réglages de l'enregistrement (shell.ini) et bulle simple (ADR 0060).
+    Q_INVOKABLE bool setting(const QString &key, bool def) const;
+    Q_INVOKABLE void setSetting(const QString &key, bool value) const;
+    Q_INVOKABLE void notify(const QString &title, const QString &body) const;     // bulle « Capture enregistrée » avec « Annoter »
 
 Q_SIGNALS:
     void screensReady();

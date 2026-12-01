@@ -12,6 +12,7 @@
 
 #include "foldermodel.h"
 #include "themeicons.h"
+#include "quicklook.h"
 
 // Fichiers : gestionnaire de fichiers de VinX OS. QApplication : les dialogues KIO
 // (conflits de noms, « Ouvrir avec ») sont des fenêtres Qt Widgets.
@@ -38,6 +39,8 @@ int main(int argc, char *argv[])
     // « Se connecter à un serveur » : « new » pour une adresse à taper, ou une adresse dont on demande le mot de passe.
     const QCommandLineOption connectTo(QStringLiteral("connect"), QStringLiteral("Affiche « Se connecter à un serveur »."), QStringLiteral("adresse|new"));
     parser.addOption(connectTo);
+    const QCommandLineOption preview(QStringLiteral("preview"), QStringLiteral("Affiche l'aperçu rapide d'un fichier."), QStringLiteral("fichier"));
+    parser.addOption(preview);
     parser.addPositionalArgument(QStringLiteral("emplacement"), QStringLiteral("Dossier ou URL à ouvrir."));
     parser.process(app);
 
@@ -56,6 +59,7 @@ int main(int argc, char *argv[])
 
     QQmlApplicationEngine engine;
     engine.addImageProvider(QStringLiteral("theme"), new ThemeIconProvider);
+    engine.addImageProvider(QStringLiteral("quicklook"), new QuickLookProvider);
     engine.addImportPath(QStringLiteral("qrc:/qt/qml"));
     if (QDir(QStringLiteral(VINX_BUILD_QML_DIR)).exists())
         engine.addImportPath(QStringLiteral(VINX_BUILD_QML_DIR));
@@ -63,7 +67,8 @@ int main(int argc, char *argv[])
     engine.setInitialProperties({{QStringLiteral("startUrl"), start}, {QStringLiteral("extractOnStart"), extractArchive},
                                  {QStringLiteral("propertiesOnStart"), abs(parser.value(props))},
                                  {QStringLiteral("openWithOnStart"), abs(parser.value(openWith))},
-                                 {QStringLiteral("connectOnStart"), parser.value(connectTo)}});
+                                 {QStringLiteral("connectOnStart"), parser.value(connectTo)},
+                                 {QStringLiteral("previewOnStart"), abs(parser.value(preview))}});
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.load(QUrl(QStringLiteral("qrc:/qt/qml/Vinx/Files/Main.qml")));
 

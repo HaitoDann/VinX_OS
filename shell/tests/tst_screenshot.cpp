@@ -1,6 +1,8 @@
 #include <QtTest>
 
 #include "captureutil.h"
+#include "recordpipeline.h"
+#include "shortcutdefs.h"
 
 // Capture d'écran (ADR 0036) : image brute de KWin, nom de fichier, annotations.
 class TestScreenshot : public QObject
@@ -86,6 +88,44 @@ private Q_SLOTS:
         const QColor yellow = out.pixelColor(250, 40);          // surlignage : jaune translucide
         QVERIFY(yellow.blue() < 200 && yellow.red() > 200);
         QCOMPARE(source.pixelColor(200, 250), QColor(Qt::black)); // l'original n'est pas modifié
+    }
+    // Enregistrement de l'écran (ADR 0060).
+    void recordPipeline()
+    {
+        const auto crop = record::cropFor(QSize(2560, 1600), QRect(601, 401, 1000, 600));
+        QCOMPARE(crop.left, 600);
+        QCOMPARE(crop.top, 400);
+        QCOMPARE(crop.right, 958);   // 2560 - 1601 = 959, arrondi pair
+        QVERIFY(crop.right % 2 == 0 && crop.bottom % 2 == 0);
+        QVERIFY(!record::cropFor(QSize(100, 100), QRect()).any());
+
+        const QStringList plain = record::gstArguments(42, {}, false, false, QStringLiteral("/tmp/a b.webm"));
+        QCOMPARE(plain.first(), QStringLiteral("-e"));
+        QVERIFY(plain.contains(QStringLiteral("path=42")));
+        QVERIFY(plain.contains(QStringLiteral("location=/tmp/a b.webm")));
+        QVERIFY(!plain.contains(QStringLiteral("videocrop")));
+        QVERIFY(!plain.contains(QStringLiteral("pulsesrc")));
+
+        const QStringList both = record::gstArguments(7, crop, true, true, QStringLiteral("o.webm"));
+        QVERIFY(both.contains(QStringLiteral("videocrop")));
+        QVERIFY(both.contains(QStringLiteral("audiomixer")));
+        QCOMPARE(both.count(QStringLiteral("pulsesrc")), 2);
+        QVERIFY(both.contains(QStringLiteral("device=@DEFAULT_MONITOR@")));
+        const QStringList mic = record::gstArguments(7, {}, true, false, QStringLiteral("o.webm"));
+        QCOMPARE(mic.count(QStringLiteral("pulsesrc")), 1);
+        QVERIFY(!mic.contains(QStringLiteral("device=@DEFAULT_MONITOR@")));
+    }
+    // Raccourcis (ADR 0060) : combinaison tapée → texte, touches seules refusées.
+    void shortcutKeys()
+    {
+        QCOMPARE(shortcuts::fromKey(Qt::Key_S, Qt::MetaModifier | Qt::ShiftModifier), QStringLiteral("Meta+Shift+S"));
+        QCOMPARE(shortcuts::fromKey(Qt::Key_Period, Qt::MetaModifier), QStringLiteral("Meta+."));
+        QCOMPARE(shortcuts::fromKey(Qt::Key_Print, Qt::NoModifier), QStringLiteral("Print"));
+        QVERIFY(shortcuts::fromKey(Qt::Key_A, Qt::NoModifier).isEmpty());
+        QVERIFY(shortcuts::fromKey(Qt::Key_Shift, Qt::ShiftModifier).isEmpty());
+        QStringList ids;
+        for (const auto &d : shortcuts::defs()) { QVERIFY(!ids.contains(QLatin1String(d.id))); ids << QLatin1String(d.id); }
+        QVERIFY(shortcuts::find(QStringLiteral("emoji")));
     }
 };
 

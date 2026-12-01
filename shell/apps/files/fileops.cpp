@@ -3,6 +3,7 @@
 #include "trashspec.h"
 #include "devices.h"
 #include "gvfs.h"
+#include "quicklook.h"
 
 #include <QClipboard>
 #include <QDesktopServices>
@@ -638,3 +639,6 @@ void FileOps::paste(const QUrl &destDir, int conflict)
         copy(urls, destDir, conflict);
     }
 }
+
+QString FileOps::previewText(const QString &path) const { return quickLookText(path); }
+int FileOps::pdfPages(const QString &path) const { return QuickLookProvider::pageCount(path); }

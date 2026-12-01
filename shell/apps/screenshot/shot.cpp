@@ -1,5 +1,7 @@
 #include "shot.h"
 
+#include <QSettings>
+
 #include <QClipboard>
 #include <QColor>
 #include <QCursor>
@@ -345,4 +347,24 @@ QImage ShotImageProvider::requestImage(const QString &id, QSize *size, const QSi
     if (size)
         *size = image.size();
     return image;
+}
+
+bool Shot::setting(const QString &key, bool def) const
+{
+    QSettings s(QSettings::IniFormat, QSettings::UserScope, QStringLiteral("vinx"), QStringLiteral("shell"));
+    return s.value(key, def).toBool();
+}
+
+void Shot::setSetting(const QString &key, bool value) const
+{
+    QSettings s(QSettings::IniFormat, QSettings::UserScope, QStringLiteral("vinx"), QStringLiteral("shell"));
+    s.setValue(key, value);
+}
+
+void Shot::notify(const QString &title, const QString &body) const
+{
+    QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.Notifications"), QStringLiteral("/org/freedesktop/Notifications"),
+                                                      QStringLiteral("org.freedesktop.Notifications"), QStringLiteral("Notify"));
+    msg.setArguments({title, uint(0), QStringLiteral("org.vinx.screenshot"), title, body, QStringList(), QVariantMap(), 8000});
+    QDBusConnection::sessionBus().call(msg, QDBus::Block, 3000);
 }

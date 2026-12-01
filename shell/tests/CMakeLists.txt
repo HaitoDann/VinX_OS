@@ -93,7 +93,8 @@ add_test(NAME shell-autostart-restart
 qt_add_executable(tst_files tst_files.cpp
     ${PROJECT_SOURCE_DIR}/apps/files/foldermodel.cpp ${PROJECT_SOURCE_DIR}/apps/files/fileops.cpp)
 target_include_directories(tst_files PRIVATE "${PROJECT_SOURCE_DIR}/apps/files")
-target_link_libraries(tst_files PRIVATE Qt6::Test Qt6::Gui Qt6::Qml)
+find_package(Qt6 REQUIRED COMPONENTS Pdf Quick)
+target_link_libraries(tst_files PRIVATE Qt6::Test Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Pdf)
 add_test(NAME files-local COMMAND tst_files)
 set_tests_properties(files-local PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LANG=C.UTF-8")
 
@@ -127,7 +128,7 @@ set_tests_properties(monitor PROPERTIES ENVIRONMENT "LANG=C.UTF-8")
 
 # Capture d'écran : image brute de KWin, nom de fichier, annotations (ADR 0036).
 qt_add_executable(tst_screenshot tst_screenshot.cpp)
-target_include_directories(tst_screenshot PRIVATE "${PROJECT_SOURCE_DIR}/apps/screenshot")
+target_include_directories(tst_screenshot PRIVATE "${PROJECT_SOURCE_DIR}/apps/screenshot" "${PROJECT_SOURCE_DIR}/qml/Vinx/System")
 target_link_libraries(tst_screenshot PRIVATE Qt6::Test Qt6::Gui)
 add_test(NAME screenshot COMMAND tst_screenshot)
 set_tests_properties(screenshot PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -215,3 +216,10 @@ if(DBUS_RUN_SESSION)
     add_test(NAME tray-host COMMAND ${DBUS_RUN_SESSION} -- $<TARGET_FILE:tst_tray>)
     set_tests_properties(tray-host PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
+
+# Agenda : lecture iCalendar (ADR 0060).
+qt_add_executable(tst_agenda tst_agenda.cpp)
+target_include_directories(tst_agenda PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/System")
+target_link_libraries(tst_agenda PRIVATE Qt6::Test)
+add_test(NAME agenda COMMAND tst_agenda)
+set_tests_properties(agenda PROPERTIES ENVIRONMENT "TZ=Europe/Paris")

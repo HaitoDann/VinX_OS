@@ -24,6 +24,10 @@ breeze-gtk-theme
 timeshift
 # Mises à jour de sécurité automatiques (ADR 0059)
 unattended-upgrades
+# Enregistrement de l'écran (ADR 0060) : GStreamer, flux PipeWire du portail, VP8/WebM
+gstreamer1.0-tools
+gstreamer1.0-pipewire
+gstreamer1.0-plugins-base
 rsync
 cups
 print-manager

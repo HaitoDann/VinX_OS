@@ -33,8 +33,12 @@ qt_add_qml_module(vinxsystem
         diagparse.h diagnostics.h diagnostics.cpp
         debianpackages.h debianpackages.cpp
         cliphistory.h clipboard.h clipboard.cpp
+        icsparse.h agenda.h agenda.cpp
+        shortcutdefs.h shortcuts.h shortcuts.cpp
+        screenrecorder.h screenrecorder.cpp
 )
-target_link_libraries(vinxsystem PRIVATE Qt6::Qml Qt6::Quick Qt6::Gui Qt6::Widgets Qt6::DBus crypt)
+find_package(Qt6 REQUIRED COMPONENTS Network)
+target_link_libraries(vinxsystem PRIVATE Qt6::Qml Qt6::Quick Qt6::Gui Qt6::Widgets Qt6::DBus Qt6::Network crypt)
 # Presse-papiers sous Wayland sans le focus (historique Méta+V, ADR 0037).
 if(KF6GuiAddons_FOUND)
     target_compile_definitions(vinxsystem PRIVATE VINX_HAVE_GUIADDONS)

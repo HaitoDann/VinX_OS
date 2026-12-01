@@ -4,9 +4,18 @@
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
 #include <QRegularExpression>
+#include <QDir>
+#include <QLocale>
+#include <QFileInfo>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QSaveFile>
+#include <QStandardPaths>
 
 namespace {
-constexpr int kMaxHistory = 50;
+constexpr int kMaxHistory = 300;
+constexpr int kKeepDays = 7;
 }
 
 // Adaptateur D-Bus conforme à la spécification Desktop Notifications 1.2.
@@ -50,6 +59,15 @@ private:
 Notifications::Notifications(QObject *parent)
     : QAbstractListModel(parent)
 {
+    // Historique persistant (ADR 0060) : dans vinx-shell, ou fichier imposé (tests).
+    m_store = qEnvironmentVariable("VINX_NOTIFICATIONS_FILE");
+    if (m_store.isEmpty() && qEnvironmentVariableIntValue("VINX_SHELL_PROCESS") == 1)
+    {
+        // XDG_STATE_HOME (QStandardPaths::GenericStateLocation n'existe qu'à partir de Qt 6.7).
+        const QString state = qEnvironmentVariable("XDG_STATE_HOME", QDir::homePath() + QStringLiteral("/.local/state"));
+        m_store = state + QStringLiteral("/vinx/notifications.json");
+    }
+    load();
     // Le serveur n'est publié que dans le processus vinx-shell (pas dans les applications ni les tests).
     if (qEnvironmentVariableIntValue("VINX_SHELL_PROCESS") != 1)
         return;
@@ -115,28 +133,89 @@ QVariantMap Notifications::get(uint id) const
     return row < 0 ? QVariantMap() : toMap(m_items.at(row));
 }
 
-QVariantList Notifications::groups() const
+QVariantList Notifications::groups(const QString &filter) const
 {
-    QStringList order;                      // applications, de la plus récente à la plus ancienne
+    const QDate today = QDate::currentDate();
+    auto dayLabel = [&](const QDate &d) {
+        if (d == today)
+            return tr("Aujourd'hui");
+        if (d == today.addDays(-1))
+            return tr("Hier");
+        return QLocale().toString(d, QStringLiteral("dddd d MMMM"));
+    };
+    QStringList order;                      // « jour|application », du plus récent au plus ancien
     QHash<QString, QVariantList> items;
-    QHash<QString, QString> icons;
+    QHash<QString, QVariantMap> heads;
     for (const Item &it : m_items) {        // m_items : plus récentes en premier
-        const QString key = it.appName.isEmpty() ? tr("Système") : it.appName;
+        const QString app = it.appName.isEmpty() ? tr("Système") : it.appName;
+        if (!filter.isEmpty() && !it.summary.contains(filter, Qt::CaseInsensitive)
+            && !it.body.contains(filter, Qt::CaseInsensitive) && !app.contains(filter, Qt::CaseInsensitive))
+            continue;
+        const QString day = dayLabel(it.time.date());
+        const QString key = day + QLatin1Char('|') + app;
         if (!items.contains(key)) {
             order.append(key);
-            icons.insert(key, it.appIcon);
+            heads.insert(key, {{QStringLiteral("appName"), app}, {QStringLiteral("appIcon"), it.appIcon}, {QStringLiteral("day"), day}});
         }
         items[key].append(toMap(it));
     }
     QVariantList out;
-    for (const QString &key : order)
-        out.append(QVariantMap{{QStringLiteral("appName"), key}, {QStringLiteral("appIcon"), icons.value(key)},
-                               {QStringLiteral("count"), items.value(key).size()}, {QStringLiteral("items"), items.value(key)}});
+    for (const QString &key : order) {
+        QVariantMap g = heads.value(key);
+        g.insert(QStringLiteral("count"), items.value(key).size());
+        g.insert(QStringLiteral("items"), items.value(key));
+        out.append(g);
+    }
     return out;
+}
+
+void Notifications::load()
+{
+    if (m_store.isEmpty())
+        return;
+    QFile f(m_store);
+    if (!f.open(QIODevice::ReadOnly))
+        return;
+    const QDateTime limit = QDateTime::currentDateTime().addDays(-kKeepDays);
+    for (const QJsonValue &v : QJsonDocument::fromJson(f.readAll()).array()) {
+        const QJsonObject o = v.toObject();
+        Item it;
+        it.time = QDateTime::fromString(o.value(QStringLiteral("time")).toString(), Qt::ISODate);
+        if (!it.time.isValid() || it.time < limit || m_items.size() >= kMaxHistory)
+            continue;
+        it.id = m_nextId++;
+        it.appName = o.value(QStringLiteral("appName")).toString();
+        it.appIcon = o.value(QStringLiteral("appIcon")).toString();
+        it.summary = o.value(QStringLiteral("summary")).toString();
+        it.body = o.value(QStringLiteral("body")).toString();
+        it.urgency = o.value(QStringLiteral("urgency")).toInt(1);
+        it.desktopEntry = o.value(QStringLiteral("desktopEntry")).toString();
+        // Les boutons d'action ne sont pas gardés : l'application qui les proposait n'écoute plus.
+        m_items.append(it);
+    }
+}
+
+void Notifications::save() const
+{
+    if (m_store.isEmpty())
+        return;
+    QJsonArray a;
+    for (const Item &it : m_items)
+        a.append(QJsonObject{{QStringLiteral("time"), it.time.toString(Qt::ISODate)}, {QStringLiteral("appName"), it.appName},
+                             {QStringLiteral("appIcon"), it.appIcon}, {QStringLiteral("summary"), it.summary},
+                             {QStringLiteral("body"), it.body}, {QStringLiteral("urgency"), it.urgency},
+                             {QStringLiteral("desktopEntry"), it.desktopEntry}});
+    QDir().mkpath(QFileInfo(m_store).absolutePath());
+    QSaveFile f(m_store);
+    if (f.open(QIODevice::WriteOnly)) {
+        f.write(QJsonDocument(a).toJson(QJsonDocument::Compact));
+        f.commit();
+    }
 }
 
 void Notifications::bump()
 {
+    save();
     ++m_revision;
     Q_EMIT changed();
 }

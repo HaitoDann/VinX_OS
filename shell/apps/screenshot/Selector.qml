@@ -109,7 +109,8 @@ Window {
         width: hint.implicitWidth + Theme.space5 * 2; height: 36; radius: 18
         color: Theme.surfaceGlassStrong
         border.width: 1; border.color: Theme.border
-        Label { id: hint; anchors.centerIn: parent; text: qsTr("Faites glisser pour choisir une zone · Entrée pour capturer · Échap pour annuler") }
+        Label { id: hint; anchors.centerIn: parent; text: controller.video ? qsTr("Faites glisser pour choisir la zone à filmer · Entrée pour enregistrer · Échap pour annuler")
+                                                                    : qsTr("Faites glisser pour choisir une zone · Entrée pour capturer · Échap pour annuler") }
     }
 
     // ---------- Barre d'outils ----------
@@ -125,6 +126,10 @@ Window {
             id: bar
             anchors.centerIn: parent
             spacing: 4
+            // Photo ou vidéo (ADR 0060).
+            ToolChip { text: qsTr("Photo"); checked: !controller.video; onClicked: controller.video = false }
+            ToolChip { objectName: "videoButton"; text: qsTr("Vidéo"); checked: controller.video; onClicked: controller.video = true }
+            Rectangle { width: 1; height: 24; color: Theme.border; anchors.verticalCenter: parent.verticalCenter }
             Repeater {
                 model: [
                     { id: "zone", text: qsTr("Zone") },
@@ -140,14 +145,27 @@ Window {
             }
             Rectangle { width: 1; height: 24; color: Theme.border; anchors.verticalCenter: parent.verticalCenter }
             ToolChip {
+                visible: !controller.video
                 text: controller.delay ? qsTr("Retardateur : %1 s").arg(controller.delay) : qsTr("Retardateur")
                 checked: controller.delay > 0
                 onClicked: controller.cycleDelay()
             }
+            ToolChip {
+                visible: controller.video
+                text: qsTr("Micro")
+                checked: controller.microphone
+                onClicked: { controller.microphone = !controller.microphone; Shot.setSetting("record/microphone", controller.microphone) }
+            }
+            ToolChip {
+                visible: controller.video
+                text: qsTr("Son de l'ordinateur")
+                checked: controller.desktopAudio
+                onClicked: { controller.desktopAudio = !controller.desktopAudio; Shot.setSetting("record/desktopAudio", controller.desktopAudio) }
+            }
             Rectangle { width: 1; height: 24; color: Theme.border; anchors.verticalCenter: parent.verticalCenter }
             ToolChip {
                 objectName: "captureButton"
-                text: qsTr("Capturer")
+                text: controller.video ? qsTr("Lancer l'enregistrement") : qsTr("Capturer")
                 primary: true
                 enabled: controller.tool === "screen" || !!controller.selection
                 onClicked: controller.take(win.name)

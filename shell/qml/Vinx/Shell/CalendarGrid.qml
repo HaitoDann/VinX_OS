@@ -1,12 +1,17 @@
 import QtQuick
 import Vinx.Theme
 import Vinx.Controls
+import Vinx.System
 
 // Grille d'un mois (lundi en premier), partagée par le panneau calendrier et le widget.
 Column {
     id: cal
     property int offset: 0
     property bool compact: false
+    // Jour choisi (agenda, ADR 0060) ; null : aucun. Les jours avec rendez-vous ont un point.
+    property var selected: null
+    signal picked(date day)
+    readonly property var marked: { Agenda.revision; return Agenda.markedDays(shown.getFullYear(), shown.getMonth() + 1) }
     readonly property date today: new Date()
     readonly property date shown: new Date(today.getFullYear(), today.getMonth() + offset, 1)
     spacing: compact ? Theme.space2 : Theme.space3
@@ -54,11 +59,28 @@ Column {
                 readonly property int n: index - grid.firstDay + 1
                 readonly property bool inMonth: n >= 1 && n <= grid.daysInMonth
                 readonly property bool isToday: inMonth && cal.offset === 0 && n === cal.today.getDate()
+                readonly property bool isSelected: inMonth && cal.selected !== null && cal.selected.getFullYear() === cal.shown.getFullYear()
+                                                   && cal.selected.getMonth() === cal.shown.getMonth() && cal.selected.getDate() === n
                 width: grid.cell; height: cal.compact ? 28 : 32
                 Rectangle {
                     anchors.centerIn: parent
                     width: cal.compact ? 24 : 28; height: width; radius: width / 2
-                    color: parent.isToday ? Theme.accent : "transparent"
+                    color: parent.isToday ? Theme.accent : dayMouse.containsMouse && parent.inMonth ? Theme.surfaceHover : "transparent"
+                    border.width: parent.isSelected && !parent.isToday ? 1.5 : 0
+                    border.color: Theme.accent
+                }
+                Rectangle {
+                    visible: parent.inMonth && cal.marked.indexOf(parent.n) >= 0
+                    anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: cal.compact ? 0 : 1 }
+                    width: 4; height: 4; radius: 2
+                    color: parent.isToday ? Theme.accentText : Theme.accent
+                }
+                MouseArea {
+                    id: dayMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    enabled: parent.inMonth
+                    onClicked: cal.picked(new Date(cal.shown.getFullYear(), cal.shown.getMonth(), parent.n))
                 }
                 Label {
                     anchors.centerIn: parent

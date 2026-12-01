@@ -22,6 +22,19 @@ QtObject {
     property string activeScreen: Shot.cursorScreen()
     property string pending: ""              // capture à faire dès que les écrans sont rafraîchis
     property string error: ""
+    // Vidéo (ADR 0060) : même sélection (zone, fenêtre, écran), puis enregistrement.
+    property bool video: false
+    property bool microphone: Shot.setting("record/microphone", true)
+    property bool desktopAudio: Shot.setting("record/desktopAudio", false)
+    function record(screenName) {
+        const source = tool === "zone" ? "zone" : "screen"
+        if (tool === "zone" && !selection) return
+        hidden = true
+        const scr = tool === "zone" ? selection.screen : (screenName || activeScreen)
+        const z = tool === "zone" ? Qt.rect(selection.x, selection.y, selection.width, selection.height) : Qt.rect(0, 0, 0, 0)
+        Recorder.start(source, scr, z, microphone, desktopAudio)
+    }
+    function recordWindow() { hidden = true; Recorder.start("window", activeScreen, Qt.rect(0, 0, 0, 0), microphone, desktopAudio) }
 
     function cancel() {
         if (!editorOpen) Qt.quit()
@@ -29,12 +42,14 @@ QtObject {
     }
     function cycleDelay() { delay = delays[(delays.indexOf(delay) + 1) % delays.length] }
     function take(screenName) {
+        if (video) { record(screenName); return }
         if (tool === "zone" && !selection) return
         const target = tool === "zone" ? "zone" : "screen:" + (screenName || activeScreen)
         if (delay > 0) { pending = target; hidden = true; delayTimer.start() }
         else run(target)
     }
     function takeWindow() {
+        if (video) { recordWindow(); return }
         hidden = true
         windowTimer.interval = Math.max(250, delay * 1000)
         windowTimer.start()
@@ -71,6 +86,15 @@ QtObject {
             if (root.startMode === "full") Qt.quit()
         }
         function onAnnotateRequested() { root.quitTimer.stop(); root.editorOpen = true }
+    }
+
+    property Connections recorderEvents: Connections {
+        target: Recorder
+        function onFailed(message) {
+            if (message) Shot.notify(qsTr("Enregistrement de l'écran"), message)
+            Qt.quit()
+        }
+        function onFinished(file) { Qt.quit() }
     }
 
     property Instantiator selectors: Instantiator {

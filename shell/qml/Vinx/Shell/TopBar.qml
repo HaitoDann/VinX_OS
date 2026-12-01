@@ -133,6 +133,35 @@ Rectangle {
             }
         }
 
+        // Enregistrement de l'écran en cours (ADR 0060) : point rouge, durée ; un clic arrête.
+        Rectangle {
+            id: recChip
+            visible: ScreenRecorder.active
+            property int secs: 0
+            Timer {
+                running: ScreenRecorder.active; repeat: true; interval: 1000; triggeredOnStart: true
+                onTriggered: recChip.secs = Math.max(0, Math.floor((Date.now() - ScreenRecorder.startedAt.getTime()) / 1000))
+            }
+            anchors.verticalCenter: parent.verticalCenter
+            width: recRow.implicitWidth + Theme.space3 * 2; height: 24; radius: 12
+            color: recMouse.containsMouse ? Qt.rgba(Theme.danger.r, Theme.danger.g, Theme.danger.b, 0.26) : Qt.rgba(Theme.danger.r, Theme.danger.g, Theme.danger.b, 0.16)
+            Accessible.name: qsTr("Arrêter l'enregistrement de l'écran")
+            Row {
+                id: recRow
+                anchors.centerIn: parent
+                spacing: Theme.space2
+                Rectangle {
+                    width: 8; height: 8; radius: 4; color: Theme.danger; anchors.verticalCenter: parent.verticalCenter
+                    SequentialAnimation on opacity { running: recChip.visible; loops: Animation.Infinite; NumberAnimation { to: 0.35; duration: 700 } NumberAnimation { to: 1; duration: 700 } }
+                }
+                Label {
+                    text: String(Math.floor(recChip.secs / 60)).padStart(2, "0") + ":" + String(recChip.secs % 60).padStart(2, "0") + " · " + qsTr("Arrêter")
+                    color: Theme.danger; font.weight: Font.DemiBold; font.pixelSize: Theme.fsSm
+                }
+            }
+            MouseArea { id: recMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ScreenRecorder.stop() }
+        }
+
         TopBarButton {
             id: statusButton
             panel: "control"

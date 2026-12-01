@@ -46,7 +46,9 @@ public:
     Q_INVOKABLE QVariantMap get(uint id) const;
     // Historique regroupé par application, groupes du plus récent au plus ancien :
     // [{ appName, appIcon, count, items: [détails…] }].
-    Q_INVOKABLE QVariantList groups() const;
+    // Historique gardé 7 jours (ADR 0060) : groupes par jour puis par application, champ « day »
+    // (« Aujourd'hui », « Hier », date) ; filtre facultatif sur le titre, le texte et l'application.
+    Q_INVOKABLE QVariantList groups(const QString &filter = {}) const;
     // Action choisie par l'utilisateur (bouton, ou « default » pour un clic sur la notification).
     Q_INVOKABLE void invokeAction(uint id, const QString &key);
     // Clic sur une notification : action par défaut si elle existe, sinon ouverture de l'application.
@@ -87,6 +89,9 @@ private:
     QVariantMap toMap(const Item &it) const;
     void removeRow(int row, uint reason);
     void bump();
+    void load();
+    void save() const;
+    QString m_store;       // fichier de l'historique (vide : pas de sauvegarde)
 
     QList<Item> m_items;   // plus récentes en premier
     uint m_nextId = 1;

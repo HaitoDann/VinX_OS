@@ -60,6 +60,9 @@ public:
     Q_INVOKABLE void computeFolderSize(const QUrl &url);
     Q_INVOKABLE bool setReadOnly(const QUrl &url, bool readOnly);
     Q_INVOKABLE void copyText(const QString &text) const;
+    // Aperçu rapide (ADR 0060) : texte du début d'un fichier, nombre de pages d'un PDF.
+    Q_INVOKABLE QString previewText(const QString &path) const;
+    Q_INVOKABLE int pdfPages(const QString &path) const;
     Q_INVOKABLE void mount(const QUrl &device);
     Q_INVOKABLE void eject(const QUrl &mountPoint);
     // Téléphones et partages réseau (ADR 0059) : « gio mount » puis ouverture du dossier local gvfs

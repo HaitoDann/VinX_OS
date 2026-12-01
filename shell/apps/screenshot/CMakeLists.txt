@@ -8,6 +8,7 @@ qt_add_qml_module(vinx-screenshot
     SOURCES
         captureutil.h
         shot.h shot.cpp
+        recordpipeline.h recorder.h recorder.cpp
     QML_FILES
         Main.qml
         Selector.qml

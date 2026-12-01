@@ -45,6 +45,24 @@ Column {
                                  + (s.rebootRequired ? " " + qsTr("Redémarrez quand cela vous arrange pour les appliquer.") : ""),
                                  ["vinx-updates", qsTr("Détails")], { "desktop-entry": "org.vinx.updates" })
     }
+    // Rappel 10 minutes avant un rendez-vous (agenda, ADR 0060), une seule fois par rendez-vous.
+    property var reminded: ({})
+    Timer {
+        interval: 60 * 1000; running: true; repeat: true
+        onTriggered: {
+            const now = new Date()
+            for (const e of Agenda.upcoming(1, 20)) {
+                if (e.allDay) continue
+                const mins = (e.start - now) / 60000
+                const key = e.uid + e.start.getTime()
+                if (mins > 0 && mins <= 10 && !toasts.reminded[key]) {
+                    toasts.reminded[key] = true
+                    Notifications.notify(qsTr("Agenda"), e.title,
+                                         qsTr("À %1").arg(Qt.formatTime(e.start, "HH:mm")) + (e.location ? " · " + e.location : ""))
+                }
+            }
+        }
+    }
     property int notifiedCount: 0
     Connections {
         target: Updates

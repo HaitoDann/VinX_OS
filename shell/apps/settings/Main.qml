@@ -53,6 +53,7 @@ Window {
         { id: "keyboard", title: qsTr("Clavier"), icon: "keyboard", section: qsTr("Système") },
         { id: "defaultapps", title: qsTr("Applications par défaut"), icon: "grid", section: qsTr("Système") },
         { id: "datetime", title: qsTr("Date et heure"), icon: "calendar", section: qsTr("Système") },
+        { id: "agenda", title: qsTr("Agenda"), icon: "calendar", section: qsTr("Système") },
         { id: "users", title: qsTr("Utilisateurs"), icon: "user", section: qsTr("Système") },
         { id: "backup", title: qsTr("Sauvegarde"), icon: "drive", section: qsTr("Système") },
         { id: "troubleshoot", title: qsTr("Dépannage"), icon: "shield", section: qsTr("Système") },
@@ -338,6 +339,7 @@ Window {
                 }
                 SettingsRow { title: qsTr("Widget Horloge"); Switch { checked: win.on("widgets/clock", true); onToggled: (c) => Preferences.setValue("widgets/clock", c) } }
                 SettingsRow { title: qsTr("Widget Calendrier"); Switch { checked: win.on("widgets/calendar", false); onToggled: (c) => Preferences.setValue("widgets/calendar", c) } }
+                SettingsRow { title: qsTr("Widget Prochains rendez-vous"); description: qsTr("Agendas : Paramètres → Agenda."); Switch { checked: win.on("widgets/agenda", false); onToggled: (c) => Preferences.setValue("widgets/agenda", c) } }
                 SettingsRow { title: qsTr("Widget Note rapide"); Switch { checked: win.on("widgets/note", false); onToggled: (c) => Preferences.setValue("widgets/note", c) } }
                 // Bureaux virtuels (ADR 0030) : nombre et noms, sans le module KDE.
                 SettingsRow {
@@ -551,6 +553,7 @@ Window {
 
             // Applications par défaut (ADR 0059)
             DefaultAppsPage { visible: win.page === "defaultapps"; width: parent.width }
+            AgendaPage { visible: win.page === "agenda"; width: parent.width }
 
             // Bluetooth (ADR 0056)
             BluetoothPage { visible: win.page === "bluetooth"; width: parent.width }
@@ -983,35 +986,8 @@ Window {
                 }
             }
 
-            // Clavier : raccourcis (source unique : Shortcuts.js)
-            Column {
-                visible: win.page === "keyboard"
-                width: parent.width
-                Repeater {
-                    model: [
-                        // Noms de touches traduits (« Méta », « Maj », « Échap »…) ; « ou » sépare deux raccourcis.
-                        [qsTr("Méta") + " " + qsTr("ou") + " " + qsTr("Méta") + " + " + qsTr("Espace"), qsTr("Recherche")],
-                        [qsTr("Méta") + " + A", qsTr("Centre de contrôle")],
-                        [qsTr("Méta") + " + N", qsTr("Calendrier et notifications")],
-                        [qsTr("Méta") + " + V", qsTr("Presse-papiers")],
-                        [qsTr("Méta") + " + L", qsTr("Verrouiller la session")],
-                        [qsTr("Méta") + " + W", qsTr("Vue d'ensemble des fenêtres")],
-                        [qsTr("Méta") + " + Tab", qsTr("Changer de fenêtre")],
-                        [qsTr("Méta") + " + ← / →", qsTr("Placer la fenêtre à gauche / à droite")],
-                        [qsTr("Méta") + " + ↑", qsTr("Agrandir la fenêtre")],
-                        ["Ctrl + " + qsTr("Méta") + " + ← / →", qsTr("Bureau virtuel précédent / suivant")],
-                        [qsTr("Méta") + " + " + qsTr("Maj") + " + S", qsTr("Capture d'écran")],
-                        [qsTr("Impr. écran"), qsTr("Capture de tout l'écran")],
-                        ["Ctrl + " + qsTr("Échap"), qsTr("Moniteur système")],
-                        [qsTr("Échap"), qsTr("Fermer le panneau ou le menu ouvert")]
-                    ]
-                    delegate: SettingsRow {
-                        required property var modelData
-                        title: modelData[1]
-                        Label { text: modelData[0]; level: Label.Secondary }
-                    }
-                }
-            }
+            // Clavier : raccourcis modifiables (ADR 0060).
+            ShortcutsPage { visible: win.page === "keyboard"; width: parent.width }
 
             // À propos
             Column {

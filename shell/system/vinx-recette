@@ -83,6 +83,12 @@ if [ -f /etc/apt/apt.conf.d/21vinx-auto-upgrades ] && grep -q 'Unattended-Upgrad
 else
 	fail "Mises à jour de sécurité automatiques" "désactivées ou unattended-upgrades absent"
 fi
+# Six nouveautés (ADR 0060).
+ask "Emoji (Méta+.)" "Dans un texte (Firefox, LibreOffice), Méta+. puis « fête » et Entrée :" "l'emoji est inséré, ou une bulle propose Ctrl+V qui le colle ?"
+ask "Raccourcis modifiables" "Paramètres → Clavier : changez « Fichiers » en Méta+F, puis appuyez sur Méta+F :" "Fichiers s'ouvre ? (sinon : après déconnexion/reconnexion ?)"
+ask "Aperçu rapide" "Fichiers : sélectionnez un PDF ou une photo et appuyez sur Espace : l'aperçu s'affiche ?"
+ask "Agenda" "Clic sur l'horloge → « + Ajouter » un rendez-vous dans 12 minutes :" "il apparaît, et une bulle de rappel arrive 10 minutes avant ?"
+ask "Enregistrement de l'écran" "Méta+Maj+R → Écran → Lancer l'enregistrement, parlez 10 s, puis « Arrêter » dans la barre :" "la vidéo dans Vidéos est lisible, avec le son ?"
 ask "Verrouillage (Méta+L)" "Appuyez sur Méta+L, puis déverrouillez : tout revient normalement ?"
 
 { echo; echo "Résumé : $ok ✅, $ko ❌, $nt pas testé(s)"; } >> "$OUT"

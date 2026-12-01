@@ -6,6 +6,12 @@
 
 VINX_KDED_OFF="gtkconfig statusnotifierwatcher donationmessage browserintegrationreminder plasmavault remotenotifier baloosearchmodule"
 
+# Raccourci choisi par l'utilisateur (shell.ini, groupe [shortcuts]) ou valeur par défaut ($2).
+vinx_shortcut() {
+	_v=$(kreadconfig6 --file "${XDG_CONFIG_HOME:-$HOME/.config}/vinx/shell.ini" --group shortcuts --key "$1" 2>/dev/null)
+	printf '%s' "${_v:-$2}"
+}
+
 vinx_setup_start() {
 	export VINX_SESSION=1
 	# Écran de verrouillage VinX (ADR 0045) : kscreenlocker (Plasma 6) le lit dans le paquet de shell
@@ -41,10 +47,27 @@ vinx_setup_start() {
 		# Touche Windows seule (Plasma 6 passe par kglobalaccel ; ModifierOnlyShortcuts ci-dessus pour les KWin plus anciens).
 		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.shellctl.search.desktop --key _launch "$(printf 'Meta\tMeta+Space')"
 		"$KWC" --file kglobalshortcutsrc --group plasmashell --key "activate application launcher" "none,Meta	Alt+F1,Activer le lanceur d'applications"
-		for p in control:Meta+A calendar:Meta+N clipboard:Meta+V \
+		# Raccourcis modifiables (Paramètres → Clavier, ADR 0060) : choix de l'utilisateur dans shell.ini
+		# [shortcuts], sinon valeur par défaut (mêmes identifiants que shortcutdefs.h).
+		for p in control:Meta+A calendar:Meta+N clipboard:Meta+V emoji:Meta+. \
 			volume-up:"Volume Up" volume-down:"Volume Down" volume-mute:"Volume Mute" \
 			brightness-up:"Monitor Brightness Up" brightness-down:"Monitor Brightness Down"; do
-			"$KWC" --file kglobalshortcutsrc --group services --group "org.vinx.shellctl.${p%%:*}.desktop" --key _launch "${p#*:}"
+			"$KWC" --file kglobalshortcutsrc --group services --group "org.vinx.shellctl.${p%%:*}.desktop" --key _launch "$(vinx_shortcut "${p%%:*}" "${p#*:}")"
+		done
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.files.desktop --key _launch "$(vinx_shortcut files Meta+E)"
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.terminal.desktop --key _launch "$(vinx_shortcut terminal Ctrl+Alt+T)"
+		# Raccourcis de KWin et du verrouillage : seulement s'ils ont été changés.
+		for p in "lock|ksmserver|Lock Session|Meta+L" "overview|kwin|Overview|Meta+W" \
+			"showdesktop|kwin|Show Desktop|Meta+D" "close|kwin|Window Close|Alt+F4"; do
+			id=${p%%|*}; rest=${p#*|}; comp=${rest%%|*}; rest=${rest#*|}; act=${rest%%|*}; def=${rest#*|}
+			v=$(vinx_shortcut "$id" "")
+			[ -n "$v" ] && "$KWC" --file kglobalshortcutsrc --group "$comp" --key "$act" "$v,$def,$act"
+		done
+		# Raccourcis personnels : ~/.local/share/applications/vinx-shortcut-*.desktop.
+		for f in "${XDG_DATA_HOME:-$HOME/.local/share}"/applications/vinx-shortcut-*.desktop; do
+			[ -f "$f" ] || continue
+			k=$(sed -n 's/^X-VinX-Shortcut=//p' "$f" | head -n1)
+			[ -n "$k" ] && "$KWC" --file kglobalshortcutsrc --group services --group "$(basename "$f")" --key _launch "$k"
 		done
 		# Un « ShellPackage » écrit dans plasmashellrc passerait avant PLASMA_DEFAULT_SHELL : on retire
 		# seulement la valeur par défaut de Plasma (sans effet sur la session Plasma, qui y revient d'office).
@@ -79,10 +102,12 @@ vinx_setup_start() {
 		printf '[Desktop Entry]\nType=Application\nName=Discover\nHidden=true\nX-VinX=1\n' > "$HOME/.config/autostart/org.kde.discover.notifier.desktop"
 		export XCURSOR_THEME=vinx-cursors
 		# Moniteur système VinX à la place de celui de KDE (ADR 0035).
-		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.monitor.desktop --key _launch "Ctrl+Esc"
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.monitor.desktop --key _launch "$(vinx_shortcut monitor Ctrl+Esc)"
 		# Capture d'écran VinX (ADR 0036) : Méta+Maj+S pour choisir, Impr. écran pour tout l'écran.
-		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key _launch "Meta+Shift+S"
-		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key FullScreen "Print"
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key _launch "$(vinx_shortcut screenshot Meta+Shift+S)"
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key FullScreen "$(vinx_shortcut screenfull Print)"
+		# Enregistrement de l'écran (ADR 0060).
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key Record "$(vinx_shortcut record Meta+Shift+R)"
 	fi
 
 	# Sauvegarde des documents : vérification toutes les heures (ADR 0032).
@@ -103,7 +128,7 @@ vinx_setup_stop() {
 		grep -q '^X-VinX=1' "$HOME/.config/autostart/org.kde.discover.notifier.desktop" 2>/dev/null && rm -f "$HOME/.config/autostart/org.kde.discover.notifier.desktop"
 		"$KWC" --file ksplashrc --group KSplash --key Engine --delete
 		"$KWC" --file ksplashrc --group KSplash --key Theme --delete
-		for n in search control calendar clipboard volume-up volume-down volume-mute brightness-up brightness-down; do
+		for n in search control calendar clipboard emoji volume-up volume-down volume-mute brightness-up brightness-down; do
 			"$KWC" --file kglobalshortcutsrc --group services --group "org.vinx.shellctl.$n.desktop" --key _launch --delete
 		done
 		for n in 1 2 3 4 5 6 7 8 9; do
@@ -112,5 +137,8 @@ vinx_setup_stop() {
 		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.monitor.desktop --key _launch --delete
 		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key _launch --delete
 		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key FullScreen --delete
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key Record --delete
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.files.desktop --key _launch --delete
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.terminal.desktop --key _launch --delete
 	fi
 }

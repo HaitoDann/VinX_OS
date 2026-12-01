@@ -8,12 +8,17 @@
 #include <QTimer>
 
 #include "shot.h"
+#include "recorder.h"
+#include <QDBusConnection>
+#include <QDBusConnectionInterface>
+#include <QDBusMessage>
 #include "vinxi18n.h"
 
 // Capture d'écran VinX (ADR 0036).
 //   vinx-screenshot            Méta+Maj+S : zone, fenêtre ou écran, puis annotation
 //   vinx-screenshot --full     Impr. écran : tout l'écran, copié et enregistré
 //   vinx-screenshot --edit F   annoter une image
+//   vinx-screenshot --record   Méta+Maj+R : enregistrer l'écran (ou arrêter l'enregistrement en cours)
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
@@ -32,22 +37,32 @@ int main(int argc, char *argv[])
     const QCommandLineOption image(QStringLiteral("image"), QStringLiteral("Image utilisée à la place de l'écran (tests)."), QStringLiteral("fichier"));
     const QCommandLineOption area(QStringLiteral("area"), QStringLiteral("Zone présélectionnée x,y,l,h (tests)."), QStringLiteral("zone"));
     const QCommandLineOption shot(QStringLiteral("screenshot"), QStringLiteral("Enregistre une capture de la fenêtre puis quitte."), QStringLiteral("fichier"));
-    parser.addOptions({full, edit, image, area, shot});
+    const QCommandLineOption rec(QStringLiteral("record"), QStringLiteral("Enregistre l'écran en vidéo (ou arrête l'enregistrement en cours)."));
+    parser.addOptions({full, edit, image, area, shot, rec});
     parser.process(app);
     if (parser.isSet(image))
         qputenv("VINX_SCREENSHOT_IMAGE", parser.value(image).toUtf8());
 
+    // Deuxième Méta+Maj+R pendant un enregistrement : on l'arrête.
+    if (parser.isSet(rec) && QDBusConnection::sessionBus().interface()
+        && QDBusConnection::sessionBus().interface()->isServiceRegistered(QStringLiteral("org.vinx.Recorder"))) {
+        QDBusConnection::sessionBus().call(QDBusMessage::createMethodCall(QStringLiteral("org.vinx.Recorder"), QStringLiteral("/Recorder"),
+                                                                          QStringLiteral("org.vinx.Recorder"), QStringLiteral("Stop")));
+        return 0;
+    }
     const QString mode = parser.isSet(edit) ? QStringLiteral("edit") : parser.isSet(full) ? QStringLiteral("full") : QStringLiteral("select");
     Shot *capture = Shot::instance();
     capture->setMode(mode);
 
     qmlRegisterSingletonInstance("Vinx.Screenshot", 1, 0, "Shot", capture);
+    auto *recorder = new Recorder(&app);
+    qmlRegisterSingletonInstance("Vinx.Screenshot", 1, 0, "Recorder", recorder);
     QQmlApplicationEngine engine;
     engine.addImageProvider(QStringLiteral("shot"), new ShotImageProvider);
     engine.addImportPath(QStringLiteral("qrc:/qt/qml"));
     if (QDir(QStringLiteral(VINX_BUILD_QML_DIR)).exists())
         engine.addImportPath(QStringLiteral(VINX_BUILD_QML_DIR));
-    engine.setInitialProperties({{QStringLiteral("startMode"), mode}});
+    engine.setInitialProperties({{QStringLiteral("startMode"), mode}, {QStringLiteral("video"), parser.isSet(rec)}});
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.load(QUrl(QStringLiteral("qrc:/qt/qml/Vinx/Screenshot/Main.qml")));
     if (engine.rootObjects().isEmpty())

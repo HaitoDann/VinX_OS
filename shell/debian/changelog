@@ -1,3 +1,16 @@
+vinx-shell (0.40.0) trixie; urgency=medium
+
+  * Six nouveautés (ADR 0060) :
+    - Historique des notifications gardé 7 jours, classé par jour, avec recherche.
+    - Paramètres → Clavier : raccourcis modifiables (conflits signalés), raccourcis personnels.
+    - Sélecteur d'emoji (Méta+.), recherche en français.
+    - Fichiers : aperçu rapide avec Espace (images, PDF, texte).
+    - Agenda : rendez-vous sous le calendrier, widget « Prochains rendez-vous », rappel 10 min
+      avant, agendas Google/Nextcloud/Outlook par adresse iCal (Paramètres → Agenda).
+    - Enregistrement de l'écran (Méta+Maj+R ou Vidéo dans l'outil de capture), indicateur dans la barre.
+
+ -- VinX OS <vinx@localhost>  Wed, 02 Dec 2026 09:00:00 +0000
+
 vinx-shell (0.39.0) trixie; urgency=medium
 
   * VinX au quotidien (ADR 0059) :

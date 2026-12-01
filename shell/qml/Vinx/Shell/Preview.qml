@@ -74,6 +74,8 @@ Window {
                 return
             }
             if (win.startOpen === "search") { ShellState.toggle("search", Qt.rect(0, 0, 0, 0)); return }
+            if (win.startOpen === "recording") { ScreenRecorder.preview(true); return }
+            if (win.startOpen === "emoji") { ShellState.toggle("emoji", Qt.rect(0, 0, 0, 0)); return }
             if (win.startOpen === "clipboard") {      // historique d'exemple
                 if (win.demo) {
                     for (const t of ["IBAN FR76 3000 6000 0112 3456 7890 189", "https://www.service-public.fr/particuliers",
