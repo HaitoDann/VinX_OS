@@ -27,7 +27,8 @@ case "${1:-}" in
 		if [ -n "$max" ] && [ "$max" -gt 0 ]; then
 			cur=$(busctl --user call $BC brightness | awk '{print $2}')
 			step=$(( max / 20 )); [ "$step" -lt 1 ] && step=1
-			new=$(( cur $sign step )); [ "$new" -lt 1 ] && new=1; [ "$new" -gt "$max" ] && new=$max
+			if [ "$sign" = + ]; then new=$((cur + step)); else new=$((cur - step)); fi
+			[ "$new" -lt 1 ] && new=1; [ "$new" -gt "$max" ] && new=$max
 			busctl --user call $BC setBrightness i "$new" >/dev/null
 			osd brightnessChanged $(( new * 100 / max ))
 		elif command -v brightnessctl >/dev/null; then

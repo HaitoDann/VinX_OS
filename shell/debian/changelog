@@ -1,3 +1,15 @@
+vinx-shell (0.42.6) trixie; urgency=medium
+
+  * Applications lancées depuis le dock, la recherche ou les panneaux : chacune dans son propre
+    scope systemd (app-vinx-<programme>-<aléa>.scope, sous app.slice), comme sous Plasma. Elles
+    restaient dans le groupe de vinx-shell.service : un redémarrage du bureau (mise à jour par
+    vinx-dev, relance après plantage) fermait Firefox, les terminaux… et la mémoire de Firefox
+    était comptée au bureau (« 8,6 Go » dans le journal). Test app-launch-scope.
+  * vinx-shellctl : calcul de la luminosité sans « $(( cur $sign step )) » (refusé par shellcheck,
+    workflow Vérifications en échec).
+
+ -- VinX OS <vinx@localhost>  Tue, 01 Dec 2026 14:55:00 +0100
+
 vinx-shell (0.42.5) trixie; urgency=medium
 
   * Dock : retour de la racine Item de KdeTasksBackend (0.42.3). La racine QtObject de la

@@ -24,3 +24,14 @@ Légende : ✅ vérifié à l'écran · ❌ bogue ouvert · ⚠️ partiel · no
 | F | Avertissement QML « KdeTasksBackend: Created graphical object was not placed in the graphics scene » à chaque démarrage | ⚠️ inoffensif, laissé tel quel | Racine `Item` créée sous le `QtObject` de `Tasks.qml`, donc hors scène | Essai en 0.42.4 (racine `QtObject` + propriété par défaut) : **régression**, « Cannot assign to non-existent default property » (ligne 43, `TasksModel`) → dock en mode aperçu, plus de fenêtres ouvertes. Retour à la racine `Item` en 0.42.5 ; journal de 13 h 58 : backend KDE chargé, seul l'avertissement reste | 0.42.5 | — |
 | F | « Cannot find "cwd" », « KPtyProcess… SIGHUP » | pas un bogue VinX | Messages de QTermWidget (Terminal VinX lancé depuis le bureau, d'où l'étiquette vinx-shell) | — | — | — |
 | F | « The cached device pixel ratio value was stale » | pas un bogue VinX | Message interne de Qt 6.8 avec l'échelle fractionnaire 1,15 | — | — | — |
+
+## Domaine B — session en cours (lot 0.42.6)
+
+Bilan sans gêner la session : aucun service en échec ; Wi-Fi connecté ; son (sortie haut-parleurs,
+micro numérique coupé) ; batterie 82 % ; luminosité par PowerDevil ; 1 icône dans la zone de notification.
+
+| Domaine | Élément | État | Cause | Correction | Version | Capture |
+|---|---|---|---|---|---|---|
+| B | Le redémarrage du bureau ferme les applications ; « vinx-shell : 8,6 Go de mémoire » dans le journal | ✅ cause vérifiée, correction testée ici · à revérifier après installation | Les applications lancées par vinx-shell (dock, recherche) restaient dans le groupe systemd de `vinx-shell.service` (`systemd-cgls` : Firefox, Terminal VinX, bash…). À l'arrêt du service (mise à jour `vinx-dev`, relance après plantage), systemd tuait tout le groupe ; la mémoire de Firefox était comptée au bureau (vinx-shell lui-même : 350 Mo) | `vinxStartDetached` place chaque application dans `app.slice/app-vinx-<programme>-<aléa>.scope` (`StartTransientUnit`, comme Plasma) ; test `app-launch-scope` (vérifie le groupe d'un vrai processus) | 0.42.6 | — |
+| B | Interfaces virtuelles (virbr0, ponts tp4-*, vnet*, tailscale) | ✅ pas un bogue | La barre suit la connexion principale de NetworkManager, pas la liste des interfaces | — | — | — |
+| B | Workflow « Vérifications » en échec depuis la 0.40.0 | ✅ corrigé | shellcheck refuse `$(( cur $sign step ))` dans `vinx-shellctl` | `if`/`else` explicite | 0.42.6 | — |
