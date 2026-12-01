@@ -197,6 +197,7 @@ int main(int argc, char *argv[])
             sync->start();
             w.corners << corner;
         }
+        qInfo("vinx-shell: coins arrondis : %lld surface(s) sur %s", qlonglong(w.corners.size()), qPrintable(screen->name()));
         watchBlur(w.bar, nullptr, 0);
         watchBlur(w.panels, "blurRect", 12);
         w.background->show();

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Shapes
 import Vinx.Theme
 import Vinx.System
 
@@ -14,19 +15,22 @@ Window {
     color: "transparent"
     visible: false
     title: "vinx-corner"
-    Canvas {
+    // Coin dessiné en vectoriel (Shape) : toujours rendu, même quand la surface apparaît après coup
+    // (un Canvas pouvait rester vide sur une surface d'abord cachée). Coin haut gauche, retourné pour les autres.
+    Shape {
         anchors.fill: parent
-        onPaint: {
-            const c = getContext("2d"), r = win.radius
-            c.reset()
-            c.fillStyle = "#000000"
-            // Carré noir dont on retire le disque centré sur l'angle opposé à celui de l'écran.
-            const left = win.corner === 0 || win.corner === 2, top = win.corner < 2
-            c.fillRect(0, 0, r, r)
-            c.globalCompositeOperation = "destination-out"
-            c.beginPath()
-            c.arc(left ? r : 0, top ? r : 0, r, 0, 2 * Math.PI)
-            c.fill()
+        transform: Scale {
+            origin.x: win.radius / 2; origin.y: win.radius / 2
+            xScale: win.corner === 0 || win.corner === 2 ? 1 : -1
+            yScale: win.corner < 2 ? 1 : -1
+        }
+        ShapePath {
+            strokeWidth: -1
+            fillColor: "#000000"
+            startX: 0; startY: 0
+            PathLine { x: win.radius; y: 0 }
+            PathArc { x: 0; y: win.radius; radiusX: win.radius; radiusY: win.radius; direction: PathArc.Counterclockwise }
+            PathLine { x: 0; y: 0 }
         }
     }
 }

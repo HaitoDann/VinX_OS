@@ -1,3 +1,10 @@
+vinx-shell (0.42.2) trixie; urgency=medium
+
+  * Coins de l'écran arrondis invisibles sur le portable : dessin vectoriel (Shape) au lieu d'un
+    Canvas, qui pouvait rester vide sur une surface d'abord cachée ; trace dans le journal.
+
+ -- VinX OS <vinx@localhost>  Wed, 02 Dec 2026 20:00:00 +0000
+
 vinx-shell (0.42.1) trixie; urgency=medium
 
   * « vinx-dev nettoyage » s'arrêtait sur « À lancer via pkexec » : la lecture de la liste
