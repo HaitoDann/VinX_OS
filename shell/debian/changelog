@@ -1,3 +1,12 @@
+vinx-shell (0.42.5) trixie; urgency=medium
+
+  * Dock : retour de la racine Item de KdeTasksBackend (0.42.3). La racine QtObject de la
+    0.42.4 empêchait le chargement du gestionnaire de tâches KDE (« Cannot assign to
+    non-existent default property ») : le dock passait en mode aperçu et n'affichait plus
+    les fenêtres ouvertes (Terminal VinX, Firefox…).
+
+ -- VinX OS <vinx@localhost>  Tue, 01 Dec 2026 14:10:00 +0100
+
 vinx-shell (0.42.4) trixie; urgency=medium
 
   * Session VinX : le portail XDG démarrait avant que KWin ne connaisse le bureau

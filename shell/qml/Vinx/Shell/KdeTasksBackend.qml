@@ -5,11 +5,8 @@ import "AppStyle.js" as AppStyle
 
 // Tâches réelles : gestionnaire de tâches de KDE (libtaskmanager), alimenté par KWin.
 // Chargé dynamiquement par Tasks.qml ; absent hors session Plasma/KWin.
-// Objet non graphique (comme PreviewTasksBackend) : un Item créé sous le QtObject de Tasks.qml
-// restait hors scène (avertissement à chaque démarrage).
-QtObject {
+Item {
     id: root
-    default property list<QtObject> _objects
     readonly property bool live: true
     readonly property alias model: tasks
     property var pinned: AppStyle.asList(Preferences.value("dock/pinned"), AppStyle.defaultPinned)
