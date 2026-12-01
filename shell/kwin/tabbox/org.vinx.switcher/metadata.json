@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Authors": [{ "Name": "VinX OS" }],
+        "Description": "Window previews in a glass strip; the green frame slides from one window to the next.",
+        "Description[fr]": "Aperçus des fenêtres dans une bande en verre ; le cadre vert glisse d'une fenêtre à l'autre.",
+        "Id": "org.vinx.switcher",
+        "License": "GPL-3.0-or-later",
+        "Name": "VinX",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

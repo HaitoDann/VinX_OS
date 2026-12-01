@@ -7,6 +7,9 @@ import Vinx.System
 QtObject {
     // Panneau ouvert : "" | "system" | "control" | "calendar" | "confirm" | "dock" | "windows" | …
     property string openPanel: ""
+    // Arrivée sur le bureau (ADR 0061) : vrai pendant l'animation d'ouverture de session.
+    property bool arriving: Session.firstArrival()
+    property Timer arrivalEnd: Timer { running: true; interval: 1700; onTriggered: arriving = false }
     property rect anchorRect
     // Écran où s'ouvre le panneau (multi-écran) ; "" = écran principal.
     property string screenName: ""

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(vinx-shell VERSION 0.40.1 LANGUAGES CXX)
+project(vinx-shell VERSION 0.41.0 LANGUAGES CXX)
 
 # Shell de bureau VinX OS — Qt 6 / QML, au-dessus de KWin.
 # Modules : Vinx.Theme, Vinx.Controls, Vinx.System, Vinx.Shell ; programmes vinx-shell et vinx-gallery.
@@ -45,6 +45,7 @@ add_subdirectory(windowtheme)
 add_subdirectory(polkitagent)
 add_subdirectory(office)
 add_subdirectory(session)
+add_subdirectory(kwin)
 add_subdirectory(system)
 add_subdirectory(sddm)
 add_subdirectory(apps)

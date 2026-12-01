@@ -20,6 +20,7 @@ struct DesktopEntry {
     bool hidden = false;   // NoDisplay=true ou Hidden=true
     bool deleted = false;  // Hidden=true : entrée supprimée (masque une entrée système)
     QStringList mimeTypes; // types de fichiers que l'application sait ouvrir
+    QStringList categories; // Categories= (lanceur, ADR 0061)
 };
 
 inline DesktopEntry parseDesktopEntry(const QByteArray &content, const QString &lang = QLocale().name())
@@ -53,6 +54,7 @@ inline DesktopEntry parseDesktopEntry(const QByteArray &content, const QString &
             e.deleted = e.deleted || key == QLatin1String("Hidden");
         }
         else if (key == QLatin1String("MimeType")) e.mimeTypes = value.split(QLatin1Char(';'), Qt::SkipEmptyParts);
+        else if (key == QLatin1String("Categories")) e.categories = value.split(QLatin1Char(';'), Qt::SkipEmptyParts);
     }
     if (!nameLang.isEmpty()) e.name = nameLang;
     else if (!nameShort.isEmpty()) e.name = nameShort;

@@ -9,6 +9,7 @@ Window {
     color: "transparent"
     visible: false   // affichée par le C++ après configuration layer-shell
     title: "vinx-topbar"
+    property bool glass: Theme.glass       // effet verre (ADR 0061) : barre floutée par KWin
     // Une barre par écran ; seule celle de l'écran principal pilote les tâches de session.
     property bool isPrimary: true
     AppearanceSync { windowTheme: true; spaces: true }
@@ -18,7 +19,14 @@ Window {
         enabled: isPrimary
         function onDarkChanged() { Session.launch("plasma-apply-colorscheme", [Theme.dark ? "VinXDark" : "VinXLight"]) }
     }
-    TopBar { anchors.fill: parent }
+    // Arrivée (ADR 0061) : la barre descend après l'apparition du fond.
+    TopBar {
+        id: topBar
+        anchors.fill: parent
+        property real drop: ShellState.arriving ? -height : 0
+        Behavior on drop { SequentialAnimation { PauseAnimation { duration: 650 } NumberAnimation { duration: 380; easing.type: Easing.OutCubic } } }
+        transform: Translate { y: topBar.drop }
+    }
 
     // Premier démarrage : assistant de bienvenue (une seule fois).
     Timer {

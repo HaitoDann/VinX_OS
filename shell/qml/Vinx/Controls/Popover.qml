@@ -30,6 +30,16 @@ Item {
     function close() { if (open) { open = false; closed() } }
     function toggle(item) { open ? close() : show(item) }
 
+    // Effet verre (ADR 0061) : la fenêtre des panneaux floute la zone du panneau ouvert.
+    function publishBlur() {
+        const w = root.Window.window
+        if (!w || w.blurRect === undefined) return
+        if (open) { const p = panel.mapToItem(null, 0, 0); w.blurRect = Qt.rect(p.x, p.y, panel.width, panel.height) }
+        else if (w.blurOwner === root) w.blurRect = Qt.rect(0, 0, 0, 0)
+        if (open) w.blurOwner = root
+    }
+    onOpenChanged: publishBlur()
+
     function reposition() {
         let a
         if (anchorItem) {
@@ -42,6 +52,7 @@ Item {
               : align === Popover.Center ? a.x + (a.width - panel.width) / 2 : a.x
         panel.x = Math.max(8, Math.min(x, width - panel.width - 8))
         panel.y = edge === Popover.Above ? a.y - panel.height - 6 : a.y + a.height + 6
+        publishBlur()
     }
 
     anchors.fill: parent

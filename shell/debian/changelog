@@ -1,3 +1,15 @@
+vinx-shell (0.41.0) trixie; urgency=medium
+
+  * VinX vivant (ADR 0061) :
+    - Arrivée sur le bureau animée, une fois par session.
+    - Recherche qui s'ouvre en lanceur (grille d'applications par catégorie).
+    - Espaces de travail glissés ; Alt+Tab VinX (bande d'aperçus, cadre qui glisse).
+    - Bulles de notification vivantes (pile, survol, balayage pour fermer).
+    - Jauges son et luminosité animées.
+    - Effet verre en option (Paramètres → Apparence).
+
+ -- VinX OS <vinx@localhost>  Wed, 02 Dec 2026 15:00:00 +0000
+
 vinx-shell (0.40.1) trixie; urgency=medium
 
   * Méta+. ouvrait le sélecteur d'émoticônes de KDE au lieu de celui de VinX : celui de KDE est

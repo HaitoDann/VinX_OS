@@ -21,6 +21,19 @@ CenterSnapZone=0
 [Compositing]
 AnimationSpeed=2
 
+# Espaces de travail glissés (ADR 0061) : effet « slide » de KWin.
+[Plugins]
+slideEnabled=true
+
+[Effect-slide]
+SlideBackground=false
+
+# Alt+Tab VinX (ADR 0061) : bande d'aperçus en verre (shell/kwin/tabbox/org.vinx.switcher).
+[TabBox]
+LayoutName=org.vinx.switcher
+HighlightWindows=false
+ShowTabBox=true
+
 [org.kde.kdecoration2]
 # Fenêtres VinX (ADR 0024) : thème Aurorae « VinX » (pastilles), boutons à droite comme sous Windows :
 # réduire, agrandir, fermer. Pas de bouton à gauche.

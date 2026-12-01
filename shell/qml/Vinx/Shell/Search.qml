@@ -6,10 +6,37 @@ import "AppStyle.js" as AppStyle
 import "Calc.js" as Calc
 
 // Recherche globale : calcul, applications, réglages, fichiers, web. Navigation au clavier.
+// Lanceur (ADR 0061) : sans saisie, la barre s'étire puis s'ouvre en grille d'applications par catégorie
+// (après un court instant, ou tout de suite avec ↓). Taper revient aux résultats.
 Column {
     id: search
-    width: 600
+    width: launcher ? 720 : 600
+    Behavior on width { NumberAnimation { duration: Theme.reduceMotion ? 0 : 320; easing.type: Easing.OutBack; easing.overshoot: 1.1 } }
     spacing: Theme.space2
+
+    property bool launcher: false
+    property string category: "all"
+    property int gridIndex: 0
+    readonly property var categories: [
+        { id: "all", label: qsTr("Toutes") },
+        { id: "office", label: qsTr("Bureautique"), keys: ["Office", "TextEditor", "Spreadsheet", "WordProcessor", "Presentation"] },
+        { id: "internet", label: qsTr("Internet"), keys: ["Network", "WebBrowser", "Email", "Chat", "InstantMessaging"] },
+        { id: "media", label: qsTr("Multimédia"), keys: ["AudioVideo", "Audio", "Video", "Graphics", "Photography", "Player"] },
+        { id: "games", label: qsTr("Jeux"), keys: ["Game"] },
+        { id: "tools", label: qsTr("Outils"), keys: ["Utility", "System", "Settings", "Development", "Accessories", "FileManager"] }
+    ]
+    function categoryOf(a) {
+        const c = a.categories || []
+        for (const cat of categories.slice(1))
+            if (cat.id !== "tools" && cat.keys.some(k => c.indexOf(k) >= 0)) return cat.id
+        return "tools"
+    }
+    readonly property var gridApps: {
+        const list = apps.slice().sort((x, y) => x.name.localeCompare(y.name))
+        return category === "all" ? list : list.filter(a => categoryOf(a) === category)
+    }
+    function openLauncher() { if (field.text === "") { launcher = true; gridIndex = 0 } }
+    Timer { id: launcherDelay; interval: 380; onTriggered: search.openLauncher() }
 
     property var apps: []
     property var items: []          // résultats aplatis : { kind, title, subtitle, glyph, appId, run }
@@ -17,10 +44,13 @@ Column {
     signal done()
 
     function reset() {
+        launcher = false
+        category = "all"
         field.text = ""
         apps = Applications.all()
         refresh()
         field.forceActiveFocus()
+        launcherDelay.restart()
     }
 
     function fold(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase() }
@@ -68,15 +98,16 @@ Column {
                 out.push({ kind: qsTr("Fichiers"), title: f.name, subtitle: f.folder, glyph: "doc", run: () => FileSearch.open(f.path) })
             out.push({ kind: qsTr("Web"), title: qsTr("Rechercher « %1 » sur le web").arg(field.text.trim()), glyph: "globe",
                        run: () => FileSearch.openUrl("https://duckduckgo.com/?q=" + encodeURIComponent(field.text.trim())) })
-        } else {
-            // Sans saisie : les applications épinglées, pour un accès immédiat.
-            for (const id of AppStyle.asList(Preferences.value("dock/pinned"), AppStyle.defaultPinned)) {
-                const a = apps.find(x => x.id === id)
-                if (a) out.push({ kind: qsTr("Applications"), title: a.name, subtitle: a.genericName, appId: a.id, run: () => Applications.launch(a.id) })
-            }
         }
         items = out
         selected = 0
+    }
+
+    function launchGrid(i) {
+        const a = gridApps[i]
+        if (!a) return
+        done()
+        Applications.launch(a.id)
     }
 
     function run(i) {
@@ -102,11 +133,27 @@ Column {
             color: Theme.text
             selectionColor: Theme.accent
             clip: true
-            onTextChanged: search.refresh()
-            Keys.onDownPressed: search.selected = Math.min(search.items.length - 1, search.selected + 1)
-            Keys.onUpPressed: search.selected = Math.max(0, search.selected - 1)
-            Keys.onReturnPressed: search.run(search.selected)
-            Keys.onEnterPressed: search.run(search.selected)
+            onTextChanged: { search.launcher = false; search.refresh(); if (text === "") launcherDelay.restart(); else launcherDelay.stop() }
+            // En mode lanceur, les flèches parcourent la grille ; Tab change de catégorie.
+            Keys.onDownPressed: {
+                if (search.launcher) search.gridIndex = Math.min(search.gridApps.length - 1, search.gridIndex + grid.columns)
+                else if (text === "") search.openLauncher()
+                else search.selected = Math.min(search.items.length - 1, search.selected + 1)
+            }
+            Keys.onUpPressed: {
+                if (search.launcher) search.gridIndex = Math.max(0, search.gridIndex - grid.columns)
+                else search.selected = Math.max(0, search.selected - 1)
+            }
+            Keys.onLeftPressed: (e) => { if (search.launcher) search.gridIndex = Math.max(0, search.gridIndex - 1); else e.accepted = false }
+            Keys.onRightPressed: (e) => { if (search.launcher) search.gridIndex = Math.min(search.gridApps.length - 1, search.gridIndex + 1); else e.accepted = false }
+            Keys.onTabPressed: {
+                if (!search.launcher) return
+                const i = search.categories.findIndex(c => c.id === search.category)
+                search.category = search.categories[(i + 1) % search.categories.length].id
+                search.gridIndex = 0
+            }
+            Keys.onReturnPressed: search.launcher ? search.launchGrid(search.gridIndex) : search.run(search.selected)
+            Keys.onEnterPressed: search.launcher ? search.launchGrid(search.gridIndex) : search.run(search.selected)
             Keys.onEscapePressed: search.done()
             Label {
                 visible: field.text === ""
@@ -118,9 +165,83 @@ Column {
         }
     }
 
+    // ---------- Lanceur : catégories et grille ----------
+    Column {
+        id: launcherBox
+        visible: search.launcher
+        width: parent.width
+        spacing: Theme.space3
+        opacity: search.launcher ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: Theme.durNormal } }
+        Row {
+            spacing: Theme.space1
+            Repeater {
+                model: search.categories
+                Rectangle {
+                    required property var modelData
+                    height: 28; width: catLabel.implicitWidth + Theme.space3 * 2; radius: 14
+                    color: search.category === modelData.id ? Theme.accent : catMouse.containsMouse ? Theme.surfaceActive : Theme.surfaceHover
+                    Label { id: catLabel; anchors.centerIn: parent; text: modelData.label; font.pixelSize: Theme.fsSm
+                            font.weight: search.category === modelData.id ? Font.DemiBold : Font.Normal
+                            color: search.category === modelData.id ? Theme.accentForeground : Theme.text }
+                    MouseArea { id: catMouse; anchors.fill: parent; hoverEnabled: true; onClicked: { search.category = modelData.id; search.gridIndex = 0; field.forceActiveFocus() } }
+                }
+            }
+        }
+        GridView {
+            id: grid
+            readonly property int columns: 6
+            width: parent.width
+            cellWidth: width / columns
+            cellHeight: 96
+            height: Math.min(Math.ceil(count / columns), 4) * cellHeight
+            Behavior on height { NumberAnimation { duration: Theme.reduceMotion ? 0 : 260; easing.type: Easing.OutCubic } }
+            clip: true
+            model: search.gridApps
+            currentIndex: search.gridIndex
+            onCurrentIndexChanged: positionViewAtIndex(currentIndex, GridView.Contain)
+            delegate: Item {
+                id: cell
+                required property int index
+                required property var modelData
+                readonly property var style: AppStyle.forApp(modelData.id)
+                width: grid.cellWidth; height: grid.cellHeight
+                // Apparition en vague : chaque icône grossit avec un petit décalage.
+                scale: search.launcher ? 1 : 0.6
+                Behavior on scale { SequentialAnimation { PauseAnimation { duration: Theme.reduceMotion ? 0 : Math.min(cell.index, 18) * 12 }
+                                                          NumberAnimation { duration: Theme.reduceMotion ? 0 : 260; easing.type: Easing.OutBack } } }
+                Rectangle {
+                    anchors { fill: parent; margins: 3 }
+                    radius: Theme.radiusMd
+                    color: cell.index === search.gridIndex ? Theme.surfaceActive : cellMouse.containsMouse ? Theme.surfaceHover : "transparent"
+                }
+                Column {
+                    anchors.centerIn: parent
+                    spacing: Theme.space1
+                    Item {
+                        width: 44; height: 44
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        AppIcon { anchors.fill: parent; size: 44; visible: cell.style !== null; iconName: cell.style ? cell.style.glyph : ""; tint: cell.style ? cell.style.tint : "#5F6270"; art: cell.style && cell.style.art ? cell.style.art : "" }
+                        Image { id: cellImg; anchors.fill: parent; visible: cell.style === null && status === Image.Ready; source: cell.style === null ? "image://theme/" + (cell.modelData.icon || cell.modelData.id) : ""; sourceSize: Qt.size(88, 88) }
+                        // Sans icône : tuile neutre à l'initiale.
+                        Rectangle {
+                            anchors.fill: parent; radius: 12
+                            visible: cell.style === null && cellImg.status !== Image.Ready
+                            color: Theme.surfaceActive
+                            Label { anchors.centerIn: parent; text: cell.modelData.name.charAt(0).toUpperCase(); font.pixelSize: 20; font.weight: Font.DemiBold; level: Label.Secondary }
+                        }
+                    }
+                    Label { text: cell.modelData.name; width: grid.cellWidth - 8; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; font.pixelSize: Theme.fsSm }
+                }
+                MouseArea { id: cellMouse; anchors.fill: parent; hoverEnabled: true; onEntered: search.gridIndex = cell.index; onClicked: search.launchGrid(cell.index) }
+            }
+        }
+    }
+
     // ---------- Résultats ----------
     ListView {
         id: list
+        visible: !search.launcher
         width: parent.width
         height: Math.min(contentHeight, 420)
         clip: true
@@ -186,7 +307,7 @@ Column {
         }
     }
     Label {
-        visible: search.items.length === 0
+        visible: search.items.length === 0 && field.text !== ""
         width: parent.width; height: 40
         horizontalAlignment: Text.AlignHCenter
         text: qsTr("Aucun résultat")

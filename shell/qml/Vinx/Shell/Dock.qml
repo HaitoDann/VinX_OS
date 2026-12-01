@@ -25,7 +25,11 @@ Item {
     // Masquage automatique (Paramètres → Dock) : le dock glisse sous le bord de l'écran et
     // revient quand le pointeur touche le bas de l'écran. Il ne réserve alors plus de place.
     readonly property bool autohide: { rev; const v = Preferences.value("dock/autohide", false); return v === true || v === "true" }
-    property bool shown: true
+    // Arrivée (ADR 0061) : le dock monte juste après la barre.
+    property bool shown: !ShellState.arriving
+    Connections { target: ShellState; function onArrivingChanged() { if (!ShellState.arriving) arrivalShow.start() } }
+    Timer { id: arrivalShow; interval: 1; onTriggered: dock.shown = dock.wantShown }
+    Timer { running: ShellState.arriving; interval: 800; onTriggered: dock.shown = dock.wantShown }
     readonly property bool wantShown: !autohide || hover.hovered || ShellState.openPanel === "dock"
     onWantShownChanged: if (wantShown) { hideDelay.stop(); shown = true } else hideDelay.restart()
     onAutohideChanged: shown = wantShown

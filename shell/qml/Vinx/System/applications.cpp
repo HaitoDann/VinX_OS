@@ -49,7 +49,7 @@ bool Applications::launch(const QString &desktopId) const
 
 QVariantList Applications::all() const
 {
-    struct App { QString id, name, icon, generic, keywords; };
+    struct App { QString id, name, icon, generic, keywords; QStringList categories; };
     QList<App> apps;
     QSet<QString> seen;
     // Les premiers dossiers XDG (utilisateur) masquent les suivants (système).
@@ -65,7 +65,7 @@ QVariantList Applications::all() const
                 continue;
             const DesktopEntry e = parseDesktopEntry(f.readAll());
             if (e.valid && !e.hidden && !e.exec.isEmpty())
-                apps.append({id, e.name, e.icon, e.genericName, e.keywords});
+                apps.append({id, e.name, e.icon, e.genericName, e.keywords, e.categories});
         }
     }
     QCollator collator;
@@ -74,6 +74,7 @@ QVariantList Applications::all() const
     QVariantList out;
     for (const App &a : apps)
         out.append(QVariantMap{{QStringLiteral("id"), a.id}, {QStringLiteral("name"), a.name}, {QStringLiteral("icon"), a.icon},
-                               {QStringLiteral("genericName"), a.generic}, {QStringLiteral("keywords"), a.keywords}});
+                               {QStringLiteral("genericName"), a.generic}, {QStringLiteral("keywords"), a.keywords},
+                               {QStringLiteral("categories"), a.categories}});
     return out;
 }

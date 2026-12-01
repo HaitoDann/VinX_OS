@@ -77,6 +77,23 @@ bool Session::launch(const QString &program, const QStringList &arguments)
     return vinxStartDetached(program, arguments);
 }
 
+bool Session::firstArrival() const
+{
+    const QByteArray force = qgetenv("VINX_ARRIVAL");
+    if (!force.isEmpty())
+        return force == "1";
+    if (qEnvironmentVariable("VINX_SESSION") != QLatin1String("1"))
+        return false;
+    const QString runtime = qEnvironmentVariable("XDG_RUNTIME_DIR");
+    if (runtime.isEmpty())
+        return false;
+    QFile mark(runtime + QStringLiteral("/vinx-arrived"));
+    if (mark.exists())
+        return false;
+    mark.open(QIODevice::WriteOnly);
+    return true;
+}
+
 bool Session::fileExists(const QString &path) const
 {
     return !path.isEmpty() && QFile::exists(path);

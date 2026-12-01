@@ -40,6 +40,38 @@ static void configureLayer(QWindow *window, LayerShellQt::Window::Layer level, L
 }
 #endif
 
+#ifdef VINX_HAVE_KWINDOWEFFECTS
+#include <KWindowEffects>
+#include <QPainterPath>
+// Effet verre (ADR 0061) : flou de KWin derrière une zone de la fenêtre (propriété QML « rectProperty »,
+// ou toute la fenêtre), seulement si sa propriété « glass » est vraie. Coins arrondis selon « radius ».
+static void watchBlur(QWindow *window, const char *rectProperty, qreal radius)
+{
+    auto *timer = new QTimer(window);
+    timer->setSingleShot(true);
+    timer->setInterval(0);
+    QObject::connect(timer, &QTimer::timeout, window, [window, rectProperty, radius] {
+        const bool on = window->property("glass").toBool();
+        const QRect r = rectProperty ? window->property(rectProperty).toRectF().toRect() : QRect(QPoint(0, 0), window->size());
+        QRegion region;
+        if (on && !r.isEmpty()) {
+            QPainterPath path;
+            path.addRoundedRect(QRectF(r), radius, radius);
+            region = QRegion(path.toFillPolygon().toPolygon());
+        }
+        KWindowEffects::enableBlurBehind(window, on && !region.isEmpty(), region);
+    });
+    QQmlProperty(window, QStringLiteral("glass")).connectNotifySignal(timer, SLOT(start()));
+    if (rectProperty)
+        QQmlProperty(window, QString::fromLatin1(rectProperty)).connectNotifySignal(timer, SLOT(start()));
+    QObject::connect(window, &QWindow::widthChanged, timer, qOverload<>(&QTimer::start));
+    QObject::connect(window, &QWindow::heightChanged, timer, qOverload<>(&QTimer::start));
+    timer->start();
+}
+#else
+static void watchBlur(QWindow *, const char *, qreal) {}
+#endif
+
 int main(int argc, char *argv[])
 {
     // QApplication (et non QGuiApplication) : les menus d'application importés en DBusMenu
@@ -104,7 +136,7 @@ int main(int argc, char *argv[])
             return 1;
         if (parser.isSet(shot)) {
             const QString file = parser.value(shot);
-            QTimer::singleShot(900, &app, [window, file] {
+            QTimer::singleShot(qEnvironmentVariableIntValue("VINX_SCREENSHOT_DELAY") > 0 ? qEnvironmentVariableIntValue("VINX_SCREENSHOT_DELAY") : 900, &app, [window, file] {
                 const bool ok = window && window->grabWindow().save(file);
                 // Mode capture (aperçus, CI) : on quitte sans détruire le moteur QML ni les modèles
                 // KDE (libtaskmanager), dont la destruction plantait par intermittence sous Qt 6.8.
@@ -147,6 +179,8 @@ int main(int argc, char *argv[])
                        w.bar->height(), LSW::KeyboardInteractivityOnDemand, QStringLiteral("vinx-topbar"));
         // Panneaux : plein écran au-dessus de tout, clavier exclusif tant qu'ils sont visibles.
         configureLayer(w.panels, LSW::LayerOverlay, all, -1, LSW::KeyboardInteractivityExclusive, QStringLiteral("vinx-panels"));
+        watchBlur(w.bar, nullptr, 0);
+        watchBlur(w.panels, "blurRect", 12);
         w.background->show();
         w.bar->show();
         perScreen.insert(screen, w);
@@ -192,6 +226,7 @@ int main(int argc, char *argv[])
         QQmlProperty(dock, QStringLiteral("exclusiveZone")).connectNotifySignal(syncTimer, SLOT(start()));
         QQmlProperty(dock, QStringLiteral("inputRect")).connectNotifySignal(syncTimer, SLOT(start()));
         syncDock();
+        watchBlur(dock, "inputRect", 16);
         // Changement de position (bas / gauche) : la surface est recréée avec le nouvel ancrage.
         auto *replace = new QTimer(dock);
         replace->setSingleShot(true);

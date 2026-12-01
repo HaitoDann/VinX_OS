@@ -723,4 +723,10 @@ T = {
 'Ouvrir': 'Open',
 'Ajouter': 'Add',
 "Lancer l'enregistrement": 'Start recording',
+# VinX vivant (ADR 0061)
+'Barre, dock, menus et bulles translucides et floutés. Un peu plus gourmand sur batterie.': 'Bar, dock, menus and bubbles translucent and blurred. Uses a little more battery.',
+'Effet verre': 'Glass effect',
+'Multimédia': 'Multimedia',
+'Outils': 'Tools',
+'Toutes': 'All',
 }

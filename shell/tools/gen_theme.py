@@ -79,6 +79,8 @@ def main() -> None:
 
     out += ["", "    // Accessibilité (réglées par AppearanceSync depuis les préférences)",
             "    property bool reduceMotion: false",
+            "    // Effet verre (ADR 0061) : panneaux, barre, dock et bulles translucides (flou par KWin).",
+            "    property bool glass: false",
             "    property real textScale: 1.0",
             "    // Style des formes : « soft » (coins arrondis, biseau réservé aux signatures) ou « bevel ».",
             "    property string shapeStyle: \"soft\""]

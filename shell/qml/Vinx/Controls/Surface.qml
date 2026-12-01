@@ -13,9 +13,12 @@ Item {
     // Couleur de bordure imposée (ex. notification critique) ; sinon celle du matériau.
     property alias edgeProgress: shape.edgeProgress
     property color borderColor: kind === Surface.Strong ? Theme.borderStrong : Theme.border
-    readonly property color color: kind === Surface.Strong ? Theme.surfaceGlassStrong
+    readonly property color baseColor: kind === Surface.Strong ? Theme.surfaceGlassStrong
          : kind === Surface.Window ? Theme.surfaceWindow
          : kind === Surface.Sunken ? Theme.surfaceSunken : Theme.surfaceGlass
+    // Effet verre (ADR 0061) : barre, dock, menus et bulles laissent deviner ce qui est derrière.
+    readonly property bool glassy: Theme.glass && (kind === Surface.Glass || kind === Surface.Strong)
+    readonly property color color: glassy ? Qt.rgba(baseColor.r, baseColor.g, baseColor.b, Theme.highContrast ? 0.9 : 0.72) : baseColor
 
     Elevation { anchors.fill: parent; radius: Theme.radiusXs; level: root.elevation }
     Bevel {

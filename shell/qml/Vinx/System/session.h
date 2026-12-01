@@ -26,6 +26,9 @@ public:
     // Lance un programme (ex. « systemsettings »). Renvoie false s'il est introuvable.
     Q_INVOKABLE bool launch(const QString &program, const QStringList &arguments = {});
     Q_INVOKABLE bool fileExists(const QString &path) const;
+    // Arrivée sur le bureau (ADR 0061) : vrai une seule fois par ouverture de session (pas après une
+    // relance de vinx-shell). VINX_ARRIVAL=1 la force (aperçu), =0 la coupe.
+    Q_INVOKABLE bool firstArrival() const;
     // Bureau (ADR 0048) : dossier « Bureau » de l'utilisateur, son contenu, et création d'éléments.
     // Applications GTK aux couleurs de VinX (ADR 0052) : settings.ini, gtk.css, gsettings.
     Q_INVOKABLE void syncGtk(bool dark, const QString &accentId, const QString &fill, const QString &ink) const;

@@ -5,10 +5,32 @@ import Vinx.System
 
 // Bulles de notification (3 au maximum), en haut à droite, sous la barre.
 // Disparition après 6 s ; un clic ferme la bulle (la notification reste dans l'historique).
-Column {
+// Bulles vivantes (ADR 0061) : arrivée par la droite avec rebond, pile (les plus anciennes reculent
+// derrière la dernière), dépliée au survol, fermeture en poussant la bulle vers la droite.
+Item {
     id: toasts
-    spacing: Theme.space2
+    readonly property int spacing: Theme.space2
     width: 360
+    property bool expanded: stackHover.hovered
+    property real frontHeight: 60
+    HoverHandler { id: stackHover }
+    // Hauteur : bulle du dessus + bords des suivantes (pile), ou toutes (dépliée).
+    height: {
+        let h = 0
+        for (let i = 0; i < stack.count; i++) {
+            const it = stack.itemAt(i)
+            if (!it) continue
+            if (i === 0) h = it.height
+            else if (expanded) h += toasts.spacing + it.height
+            else h = Math.max(h, it.height + 8 * Math.min(i, 2))
+        }
+        return h
+    }
+    function offsetOf(i) {
+        let y = 0
+        for (let k = 0; k < i; k++) { const it = stack.itemAt(k); if (it) y += it.height + toasts.spacing }
+        return y
+    }
     // Pas de bulles par-dessus un panneau ouvert (elles restent dans l'historique).
     visible: ShellState.openPanel === ""
 
@@ -93,21 +115,33 @@ Column {
             for (let i = 0; i < live.count; i++)
                 if (live.get(i).nid === id) { live.set(i, entry); return }
             live.insert(0, entry)
-            if (live.count > 3) live.remove(3)
+            if (live.count > 5) live.remove(5)
         }
         function onClosed(id) { toasts.remove(id) }
         // Notification sans action par défaut : on ouvre l'application qui l'a envoyée.
         function onLaunchRequested(desktopEntry) { Applications.launch(desktopEntry) }
     }
+    // Fermeture animée : la bulle glisse vers la droite, puis quitte la liste.
     function remove(id) {
+        for (let i = 0; i < live.count; i++)
+            if (live.get(i).nid === id) {
+                const it = stack.itemAt(i)
+                if (it && !Theme.reduceMotion) it.leave()
+                else live.remove(i)
+                return
+            }
+    }
+    function drop(id) {
         for (let i = 0; i < live.count; i++)
             if (live.get(i).nid === id) { live.remove(i); return }
     }
 
     Repeater {
+        id: stack
         model: live
         delegate: Surface {
             id: toast
+            required property int index
             required property int nid
             required property string appName
             required property string summary
@@ -119,23 +153,43 @@ Column {
             kind: Surface.Strong
             elevation: 2
             width: toasts.width
-            height: content.implicitHeight + Theme.space3 * 2 + (actionRow.visible ? actionRow.height + Theme.space2 : 0)
+            readonly property real naturalHeight: content.implicitHeight + Theme.space3 * 2 + (toast.actions.length > 0 ? actionRow.height + Theme.space2 : 0)
+            // Empilée : même hauteur que la bulle de devant, contenu caché (seul le bord dépasse).
+            readonly property bool front: expanded || depth === 0
+            height: front ? naturalHeight : toasts.frontHeight
+            readonly property bool isTop: depth === 0
+            onIsTopChanged: if (isTop) toasts.frontHeight = Qt.binding(() => toast.naturalHeight)
             borderColor: critical ? Theme.danger : Theme.borderStrong
 
-            // Arrivée signature : glissement le long de la diagonale du biseau, trait d'accent.
+            // Place dans la pile : la plus récente devant ; les autres reculent (dépliées au survol).
+            readonly property int depth: index
+            z: -depth
+            visible: expanded || depth < 3
+            property bool expanded: toasts.expanded
+            y: expanded ? toasts.offsetOf(depth) : 8 * Math.min(depth, 2)
+            scale: expanded || depth === 0 ? 1 : 1 - 0.04 * Math.min(depth, 2)
+            transformOrigin: Item.Bottom
+            Behavior on y { NumberAnimation { duration: Theme.reduceMotion ? 0 : 260; easing.type: Easing.OutCubic } }
+            Behavior on scale { NumberAnimation { duration: Theme.reduceMotion ? 0 : 260; easing.type: Easing.OutCubic } }
+            property real fade: expanded || depth === 0 ? 1 : depth === 1 ? 0.9 : 0.7
+            // Arrivée : glissement depuis la droite avec un léger rebond.
+            x: toasts.width + 24
             opacity: 0
-            property real shift: 14
-            transform: Translate { x: toast.shift; y: -toast.shift }
-            Behavior on shift { NumberAnimation { duration: Theme.durNormal; easing.type: Easing.OutCubic } }
-            Behavior on edgeProgress { NumberAnimation { duration: Theme.durSlow; easing.type: Easing.OutCubic } }
-            Component.onCompleted: { opacity = 1; shift = 0; edgeProgress = 1 }
+            property bool leaving: false
+            Component.onCompleted: { if (isTop) toasts.frontHeight = Qt.binding(() => toast.naturalHeight); x = 0; opacity = Qt.binding(() => toast.leaving ? 0 : toast.fade) }
+            Behavior on x { enabled: !toast.swiping; NumberAnimation { duration: Theme.reduceMotion ? 0 : 340; easing.type: Easing.OutBack; easing.overshoot: 1.1 } }
             Behavior on opacity { NumberAnimation { duration: Theme.durNormal } }
+            function leave() { leaving = true; x = toasts.width + 40; leaveTimer.start() }
+            Timer { id: leaveTimer; interval: 260; onTriggered: toasts.drop(toast.nid) }
+            property bool swiping: false
 
             // Les notifications critiques restent affichées jusqu'à ce qu'on les ferme.
-            Timer { interval: 6000; running: !toast.critical && !hover.containsMouse; onTriggered: toasts.remove(toast.nid) }
+            Timer { interval: 6000; running: !toast.critical && !hover.containsMouse && !toasts.expanded && !toast.leaving; onTriggered: toasts.remove(toast.nid) }
 
             Row {
                 id: content
+                opacity: toast.front ? 1 : 0
+                Behavior on opacity { NumberAnimation { duration: Theme.durFast } }
                 x: Theme.space3; y: Theme.space3
                 width: parent.width - Theme.space3 * 2
                 spacing: Theme.space3
@@ -171,11 +225,26 @@ Column {
                 }
             }
             // Clic : action par défaut de l'application (ou ouverture de l'application).
+            // Glisser vers la droite ferme la bulle (souris ou doigt) ; un simple clic l'ouvre.
             MouseArea {
                 id: hover
                 anchors.fill: parent
                 hoverEnabled: true
-                onClicked: { toasts.remove(toast.nid); Notifications.activate(toast.nid) }
+                property real pressX: 0
+                property bool moved: false
+                onPressed: (m) => { pressX = mapToItem(toasts, m.x, 0).x; moved = false }
+                onPositionChanged: (m) => {
+                    if (!pressed) return
+                    const dx = mapToItem(toasts, m.x, 0).x - pressX
+                    if (Math.abs(dx) > 6) { moved = true; toast.swiping = true }
+                    if (toast.swiping) toast.x = Math.max(0, dx)
+                }
+                onReleased: {
+                    if (!toast.swiping) return
+                    toast.swiping = false
+                    if (toast.x > toast.width * 0.3) toast.leave(); else toast.x = 0
+                }
+                onClicked: if (!moved) { toasts.remove(toast.nid); Notifications.activate(toast.nid) }
             }
             IconButton {
                 anchors { right: parent.right; top: parent.top; margins: 6 }
@@ -183,13 +252,13 @@ Column {
                 flat: true
                 iconName: "close"
                 toolTip: qsTr("Fermer")
-                visible: hover.containsMouse || toast.critical
+                visible: (hover.containsMouse || toast.critical) && toast.front
                 onClicked: toasts.remove(toast.nid)
             }
             // Boutons d'action (« Répondre », « Ouvrir »…).
             Row {
                 id: actionRow
-                visible: toast.actions.length > 0
+                visible: toast.actions.length > 0 && toast.front
                 anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: Theme.space3 }
                 spacing: Theme.space2
                 Repeater {

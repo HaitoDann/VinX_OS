@@ -2,6 +2,7 @@ import QtQuick
 import Vinx.Theme
 import Vinx.System
 import Vinx.Controls
+import QtQuick.Shapes
 
 // Fond d'écran (en session VinX, plasmashell ne le dessine plus).
 Rectangle {
@@ -30,6 +31,64 @@ Rectangle {
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
         sourceSize: Qt.size(bg.width, bg.height)
+    }
+
+    // Arrivée sur le bureau (ADR 0061), une fois par session : le noir s'efface, la grille s'éclaire
+    // depuis le centre (disque qui s'élargit), un halo vert passe derrière le logo.
+    Item {
+        id: arrival
+        anchors.fill: parent
+        z: 50
+        visible: progress < 1
+        property real progress: ShellState.arriving ? 0 : 1
+        Behavior on progress { NumberAnimation { duration: Theme.reduceMotion ? 0 : 1100; easing.type: Easing.InOutCubic } }
+        Component.onCompleted: if (ShellState.arriving) Qt.callLater(() => { arrival.progress = 1 })
+        // Centre du logo dans la composition « VinX Logo » (3840 × 2160, recadrée) ; sinon centre de l'écran.
+        readonly property real unit: Math.max(width / 3840, height / 2160)
+        readonly property real cx: bg.logoMatch !== null ? (width - 3840 * unit) / 2 + (1680 + 512 * 1.8164) * unit : width / 2
+        readonly property real cy: bg.logoMatch !== null ? (height - 2160 * unit) / 2 + (510 + 367.5 * 1.8164) * unit : height / 2
+        readonly property real diag: Math.sqrt(Math.max(cx, width - cx) ** 2 + Math.max(cy, height - cy) ** 2)
+        // Halo d'accent derrière le logo.
+        Shape {
+            anchors.fill: parent
+            opacity: Math.max(0, Math.sin(arrival.progress * Math.PI)) * 0.7
+            ShapePath {
+                strokeWidth: -1
+                fillGradient: RadialGradient {
+                    centerX: arrival.cx; centerY: arrival.cy
+                    focalX: centerX; focalY: centerY
+                    centerRadius: Math.max(1, Math.min(arrival.width, arrival.height) * (0.25 + 0.25 * arrival.progress))
+                    GradientStop { position: 0.0; color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.5) }
+                    GradientStop { position: 1.0; color: "transparent" }
+                }
+                startX: 0; startY: 0
+                PathLine { x: arrival.width; y: 0 }
+                PathLine { x: arrival.width; y: arrival.height }
+                PathLine { x: 0; y: arrival.height }
+                PathLine { x: 0; y: 0 }
+            }
+        }
+        // Voile sombre percé d'un disque qui grandit depuis le centre.
+        Shape {
+            anchors.fill: parent
+            ShapePath {
+                strokeWidth: -1
+                fillGradient: RadialGradient {
+                    centerX: arrival.cx; centerY: arrival.cy
+                    focalX: centerX; focalY: centerY
+                    centerRadius: Math.max(1, arrival.diag * 1.25 * arrival.progress)
+                    focalRadius: 0
+                    GradientStop { position: 0.0; color: "transparent" }
+                    GradientStop { position: 0.82; color: "transparent" }
+                    GradientStop { position: 1.0; color: "#050806" }
+                }
+                startX: 0; startY: 0
+                PathLine { x: arrival.width; y: 0 }
+                PathLine { x: arrival.width; y: arrival.height }
+                PathLine { x: 0; y: arrival.height }
+                PathLine { x: 0; y: 0 }
+            }
+        }
     }
 
     MouseArea {

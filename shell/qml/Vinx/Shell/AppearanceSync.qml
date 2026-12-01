@@ -20,6 +20,7 @@ QtObject {
         if (spaces) ShellState.spaceTinted = spaceAccent !== ""
         const g = Theme.accents.find(a => a.id === globalAccent) || Theme.accents[0]
         Theme.reduceMotion = truthy(Preferences.value("accessibility/reduceMotion"), false)
+        Theme.glass = truthy(Preferences.value("appearance/glass"), false)
         Theme.highContrast = truthy(Preferences.value("accessibility/highContrast"), false)
         Theme.shapeStyle = String(Preferences.value("appearance/shape", "soft"))
         Theme.textScale = Number(Preferences.value("accessibility/textScale", 1.0)) || 1.0

@@ -19,6 +19,7 @@ Window {
     color: "transparent"
     visible: false
     title: "vinx-dock"
+    property bool glass: Theme.glass       // effet verre (ADR 0061) : plateau flouté par KWin
     Dock {
         id: dock
         anchors.fill: parent
