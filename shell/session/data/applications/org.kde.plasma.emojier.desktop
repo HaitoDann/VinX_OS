@@ -1,0 +1,5 @@
+[Desktop Entry]
+# Masqué en session VinX (ADR 0060) : remplacé par le sélecteur d'emoji du bureau VinX (Méta+.).
+Type=Application
+Name=Emoji Selector
+Hidden=true

@@ -1,3 +1,10 @@
+vinx-shell (0.40.1) trixie; urgency=medium
+
+  * Méta+. ouvrait le sélecteur d'émoticônes de KDE au lieu de celui de VinX : celui de KDE est
+    masqué et perd son raccourci en session VinX.
+
+ -- VinX OS <vinx@localhost>  Wed, 02 Dec 2026 12:00:00 +0000
+
 vinx-shell (0.40.0) trixie; urgency=medium
 
   * Six nouveautés (ADR 0060) :

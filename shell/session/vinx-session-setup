@@ -54,6 +54,8 @@ vinx_setup_start() {
 			brightness-up:"Monitor Brightness Up" brightness-down:"Monitor Brightness Down"; do
 			"$KWC" --file kglobalshortcutsrc --group services --group "org.vinx.shellctl.${p%%:*}.desktop" --key _launch "$(vinx_shortcut "${p%%:*}" "${p#*:}")"
 		done
+		# Sélecteur d'émoticônes de KDE : il prenait Méta+. avant celui de VinX (ADR 0060).
+		"$KWC" --file kglobalshortcutsrc --group services --group org.kde.plasma.emojier.desktop --key _launch none
 		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.files.desktop --key _launch "$(vinx_shortcut files Meta+E)"
 		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.terminal.desktop --key _launch "$(vinx_shortcut terminal Ctrl+Alt+T)"
 		# Raccourcis de KWin et du verrouillage : seulement s'ils ont été changés.
@@ -139,6 +141,7 @@ vinx_setup_stop() {
 		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key FullScreen --delete
 		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key Record --delete
 		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.files.desktop --key _launch --delete
+		"$KWC" --file kglobalshortcutsrc --group services --group org.kde.plasma.emojier.desktop --key _launch --delete
 		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.terminal.desktop --key _launch --delete
 	fi
 }
