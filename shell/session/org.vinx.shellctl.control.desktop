@@ -3,6 +3,7 @@ Type=Application
 Name=Centre de contrôle VinX
 Name[en]=VinX Control Center
 Exec=vinx-shellctl control
+StartupNotify=false
 NoDisplay=true
 OnlyShowIn=KDE;
 X-KDE-Shortcuts=Meta+A

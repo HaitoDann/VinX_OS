@@ -1,3 +1,14 @@
+vinx-shell (0.42.3) trixie; urgency=medium
+
+  * Petite icône rose qui flotte près du curseur : Impr. écran et les raccourcis vinx-shellctl
+    (emoji, son, luminosité, panneaux) n'ouvrent pas de fenêtre, et KWin affichait l'icône de
+    lancement jusqu'au délai d'attente. StartupNotify=false sur ces entrées (test
+    desktop-startup-notify).
+  * Effet verre : la zone floutée d'un panneau était calculée pendant l'animation d'entrée,
+    décalée de 10 px ; une bande nette restait en bas et à gauche du panneau.
+
+ -- VinX OS <vinx@localhost>  Tue, 01 Dec 2026 11:50:00 +0100
+
 vinx-shell (0.42.2) trixie; urgency=medium
 
   * Coins de l'écran arrondis invisibles sur le portable : dessin vectoriel (Shape) au lieu d'un

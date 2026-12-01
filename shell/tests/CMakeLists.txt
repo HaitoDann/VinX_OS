@@ -181,6 +181,11 @@ add_test(NAME snapshots COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/snapshots-test.s
 add_test(NAME shell-scripts-syntax
          COMMAND sh -c "fail=0; for f in \"$1\"/session/vinx-session \"$1\"/session/vinx-session-setup \"$1\"/session/vinx-safe-notice \"$1\"/session/standalone/vinx-session-standalone \"$1\"/session/standalone/vinx-session-inner \"$1\"/session/vinx-shellctl \"$1\"/session/vinx-shell-autostart \"$1\"/system/vinx-*; do case \"$f\" in *.service|*.timer|*.in) continue;; esac; head -1 \"$f\" | grep -q '^#!/bin/\\(ba\\)\\?sh' || continue; sh -n \"$f\" || fail=1; done; if grep -rIlE '^(<<<<<<<|>>>>>>>) ' \"$1\"/.. --exclude-dir=.git; then fail=1; fi; exit $fail" sh "${CMAKE_SOURCE_DIR}")
 
+# Raccourcis sans fenêtre (vinx-shellctl, capture) : pas d'indicateur de lancement, sinon KWin fait
+# flotter l'icône près du curseur jusqu'au délai d'attente (icône rose de la capture, 0.42.3).
+add_test(NAME desktop-startup-notify
+         COMMAND sh -c "fail=0; for f in \"$1\"/session/org.vinx.shellctl.*.desktop \"$1\"/apps/screenshot/org.vinx.screenshot.desktop; do grep -qx 'StartupNotify=false' \"$f\" || { echo \"StartupNotify=false manquant : $f\"; fail=1; }; done; exit $fail" sh "${CMAKE_SOURCE_DIR}")
+
 # Session de secours (ADR 0049).
 add_test(NAME session-fallback COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/session-fallback-test.sh" "${CMAKE_SOURCE_DIR}")
 

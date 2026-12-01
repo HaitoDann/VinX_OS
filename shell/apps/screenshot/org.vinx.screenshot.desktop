@@ -7,6 +7,7 @@ GenericName[en]=Capture and annotate the screen
 Comment=Capturer une zone, une fenêtre ou l'écran, puis l'annoter
 Comment[en]=Capture an area, a window or the screen, then annotate it
 Exec=/usr/bin/vinx-screenshot
+StartupNotify=false
 Icon=org.vinx.screenshot
 Terminal=false
 Categories=Utility;Graphics;

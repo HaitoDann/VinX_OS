@@ -3,6 +3,7 @@ Type=Application
 Name=Baisser la luminosité
 Name[en]=Brightness down
 Exec=vinx-shellctl brightness down
+StartupNotify=false
 NoDisplay=true
 OnlyShowIn=KDE;
 X-KDE-Shortcuts=Monitor Brightness Down

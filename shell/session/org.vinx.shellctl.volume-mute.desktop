@@ -3,6 +3,7 @@ Type=Application
 Name=Couper le son
 Name[en]=Mute
 Exec=vinx-shellctl volume mute
+StartupNotify=false
 NoDisplay=true
 OnlyShowIn=KDE;
 X-KDE-Shortcuts=Volume Mute

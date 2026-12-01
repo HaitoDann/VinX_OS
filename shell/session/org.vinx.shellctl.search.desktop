@@ -3,6 +3,7 @@ Type=Application
 Name=Recherche VinX
 Name[en]=VinX Search
 Exec=vinx-shellctl search
+StartupNotify=false
 NoDisplay=true
 OnlyShowIn=KDE;
 X-KDE-Shortcuts=Meta+Space

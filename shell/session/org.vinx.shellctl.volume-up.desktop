@@ -3,6 +3,7 @@ Type=Application
 Name=Monter le son
 Name[en]=Volume up
 Exec=vinx-shellctl volume up
+StartupNotify=false
 NoDisplay=true
 OnlyShowIn=KDE;
 X-KDE-Shortcuts=Volume Up

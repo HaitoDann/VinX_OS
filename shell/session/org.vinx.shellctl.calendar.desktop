@@ -3,6 +3,7 @@ Type=Application
 Name=Calendrier VinX
 Name[en]=VinX Calendar
 Exec=vinx-shellctl calendar
+StartupNotify=false
 NoDisplay=true
 OnlyShowIn=KDE;
 X-KDE-Shortcuts=Meta+N

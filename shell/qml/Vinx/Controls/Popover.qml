@@ -34,7 +34,9 @@ Item {
     function publishBlur() {
         const w = root.Window.window
         if (!w || w.blurRect === undefined) return
-        if (open) { const p = panel.mapToItem(null, 0, 0); w.blurRect = Qt.rect(p.x, p.y, panel.width, panel.height) }
+        // Position finale du panneau (sans le décalage de l'animation d'entrée), sinon la zone
+        // floutée reste décalée de 10 px et laisse une bande nette en bas et à gauche.
+        if (open) { const p = root.mapToItem(null, panel.x, panel.y); w.blurRect = Qt.rect(p.x, p.y, panel.width, panel.height) }
         else if (w.blurOwner === root) w.blurRect = Qt.rect(0, 0, 0, 0)
         if (open) w.blurOwner = root
     }
