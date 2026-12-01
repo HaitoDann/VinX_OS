@@ -60,6 +60,10 @@ QVariantList Applications::all() const
             if (seen.contains(id))
                 continue;
             seen.insert(id);
+            // Installateur (Calamares) : seulement sur le système de démonstration (clé USB), pas une fois installé.
+            if ((id == QLatin1String("install-debian") || id == QLatin1String("calamares") || id.startsWith(QLatin1String("calamares-")))
+                && !QFile::exists(QStringLiteral("/run/live/medium")))
+                continue;
             QFile f(dir + QLatin1Char('/') + file);
             if (!f.open(QIODevice::ReadOnly))
                 continue;

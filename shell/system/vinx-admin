@@ -9,6 +9,8 @@
 #   shell-rollback VERSION    réinstalle une version gardée de vinx-shell (/var/lib/vinx/versions)
 #   upgrade                   met à jour tout le système Debian (apt-get full-upgrade, sans question)
 #   auto-updates on|off       mises à jour de sécurité automatiques (unattended-upgrades, ADR 0059)
+#   cleanup [--check]         retire les applications KDE remplacées par VinX (liste fixe ci-dessous) ;
+#                             --check : affiche seulement celles qui sont installées
 #   journal                   avertissements et erreurs du journal système (assistant de dépannage)
 set -eu
 [ "$(id -u)" = 0 ] || [ "${VINX_ADMIN_CHECK:-0}" = 1 ] || { echo "À lancer via pkexec." >&2; exit 1; }
@@ -98,11 +100,28 @@ auto-updates)
 		"APT::Periodic::Update-Package-Lists \"$v\";" "APT::Periodic::Unattended-Upgrade \"$v\";" > "$f.tmp"
 	mv "$f.tmp" "$f"
 	;;
+cleanup)
+	# Applications KDE en double avec VinX ou inutiles ici (ADR 0061). Rien d'autre n'est retiré :
+	# tout le reste est d'abord marqué « installé manuellement » (pas de suppression en cascade).
+	PKGS="khelpcenter kmenuedit kdeconnect kfind konqueror kwalletmanager kcalc ark plasma-welcome kwrite yelp"
+	case "${2:-}" in ""|--check) ;; *) echo "Arguments invalides." >&2; exit 2 ;; esac
+	[ $# -le 2 ] || { echo "Arguments invalides." >&2; exit 2; }
+	present=""
+	for p in $PKGS; do
+		dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "install ok installed" && present="$present $p"
+	done
+	if [ "${2:-}" = --check ] || [ "${VINX_ADMIN_CHECK:-0}" = 1 ]; then echo "${present# }"; exit 0; fi
+	[ -n "$present" ] || { echo "Rien à retirer."; exit 0; }
+	auto=$(apt-mark showauto)
+	[ -z "$auto" ] || apt-mark manual $auto >/dev/null
+	# shellcheck disable=SC2086
+	DEBIAN_FRONTEND=noninteractive apt-get purge -y $present
+	;;
 journal)
 	journalctl -b -p 4 -n 4000 -o short --no-pager
 	;;
 *)
-	echo "usage : vinx-admin printer-add FILE URI | printer-remove FILE | install PAQUET… | charge-limit 80|100 | shell-rollback VERSION | upgrade | auto-updates on|off | journal" >&2
+	echo "usage : vinx-admin printer-add FILE URI | printer-remove FILE | install PAQUET… | charge-limit 80|100 | shell-rollback VERSION | upgrade | auto-updates on|off | cleanup [--check] | journal" >&2
 	exit 2
 	;;
 esac

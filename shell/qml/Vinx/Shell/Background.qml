@@ -41,8 +41,14 @@ Rectangle {
         z: 50
         visible: progress < 1
         property real progress: ShellState.arriving ? 0 : 1
-        Behavior on progress { NumberAnimation { duration: Theme.reduceMotion ? 0 : 1100; easing.type: Easing.InOutCubic } }
-        Component.onCompleted: if (ShellState.arriving) Qt.callLater(() => { arrival.progress = 1 })
+        NumberAnimation { id: reveal; target: arrival; property: "progress"; from: 0; to: 1; duration: Theme.reduceMotion ? 0 : 1100; easing.type: Easing.InOutCubic }
+        Connections {
+            target: ShellState
+            function onArrivingChanged() {
+                if (ShellState.arriving) { reveal.stop(); arrival.progress = 0 }
+                else reveal.restart()
+            }
+        }
         // Centre du logo dans la composition « VinX Logo » (3840 × 2160, recadrée) ; sinon centre de l'écran.
         readonly property real unit: Math.max(width / 3840, height / 2160)
         readonly property real cx: bg.logoMatch !== null ? (width - 3840 * unit) / 2 + (1680 + 512 * 1.8164) * unit : width / 2

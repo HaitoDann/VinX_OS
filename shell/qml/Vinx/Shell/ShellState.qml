@@ -8,8 +8,17 @@ QtObject {
     // Panneau ouvert : "" | "system" | "control" | "calendar" | "confirm" | "dock" | "windows" | …
     property string openPanel: ""
     // Arrivée sur le bureau (ADR 0061) : vrai pendant l'animation d'ouverture de session.
+    // Vrai = bureau « caché » (avant l'animation) ; le passage à faux lance l'animation d'arrivée.
+    // Ouverture de session : une fois ; verrouillage : caché pendant le verrouillage, rejoué au retour.
     property bool arriving: Session.firstArrival()
-    property Timer arrivalEnd: Timer { running: true; interval: 1700; onTriggered: arriving = false }
+    property Timer arrivalEnd: Timer { running: true; interval: 150; onTriggered: arriving = false }
+    property Connections lockEvents: Connections {
+        target: Session
+        function onScreenLockChanged(locked) {
+            if (locked) { arrivalEnd.stop(); arriving = true }
+            else arrivalEnd.restart()
+        }
+    }
     property rect anchorRect
     // Écran où s'ouvre le panneau (multi-écran) ; "" = écran principal.
     property string screenName: ""

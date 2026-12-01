@@ -1,0 +1,14 @@
+#!/bin/sh
+# Applications KDE en double avec VinX (ADR 0061), tirées par les recommandations de Plasma :
+# retirées de l'ISO. Le reste est d'abord marqué « installé manuellement » (pas de cascade).
+set -e
+PKGS="khelpcenter kmenuedit kdeconnect kfind konqueror kwalletmanager kcalc ark plasma-welcome kwrite yelp"
+present=""
+for p in $PKGS; do
+	dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "install ok installed" && present="$present $p"
+done
+[ -n "$present" ] || exit 0
+auto=$(apt-mark showauto)
+[ -z "$auto" ] || apt-mark manual $auto >/dev/null
+# shellcheck disable=SC2086
+DEBIAN_FRONTEND=noninteractive apt-get purge -y $present

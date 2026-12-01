@@ -170,6 +170,12 @@ Window {
                         onActivated: (i) => Preferences.setValue("appearance/dark", i === 1)
                     }
                 }
+                // Coins de l'écran arrondis (ADR 0061).
+                SettingsRow {
+                    title: qsTr("Coins de l'écran arrondis")
+                    description: qsTr("Arrondit les quatre angles de l'écran, comme sur un téléphone.")
+                    Switch { checked: win.on("appearance/roundCorners", true); onToggled: (c) => Preferences.setValue("appearance/roundCorners", c) }
+                }
                 // Effet verre (ADR 0061).
                 SettingsRow {
                     title: qsTr("Effet verre")

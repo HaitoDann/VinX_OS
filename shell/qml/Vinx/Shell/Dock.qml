@@ -27,15 +27,21 @@ Item {
     readonly property bool autohide: { rev; const v = Preferences.value("dock/autohide", false); return v === true || v === "true" }
     // Arrivée (ADR 0061) : le dock monte juste après la barre.
     property bool shown: !ShellState.arriving
-    Connections { target: ShellState; function onArrivingChanged() { if (!ShellState.arriving) arrivalShow.start() } }
-    Timer { id: arrivalShow; interval: 1; onTriggered: dock.shown = dock.wantShown }
-    Timer { running: ShellState.arriving; interval: 800; onTriggered: dock.shown = dock.wantShown }
+    property bool instantHide: false
+    Connections {
+        target: ShellState
+        function onArrivingChanged() {
+            if (ShellState.arriving) { arrivalShow.stop(); dock.instantHide = true; dock.shown = false; dock.instantHide = false }
+            else arrivalShow.restart()
+        }
+    }
+    Timer { id: arrivalShow; interval: Theme.reduceMotion ? 0 : 800; onTriggered: dock.shown = dock.wantShown }
     readonly property bool wantShown: !autohide || hover.hovered || ShellState.openPanel === "dock"
     onWantShownChanged: if (wantShown) { hideDelay.stop(); shown = true } else hideDelay.restart()
     onAutohideChanged: shown = wantShown
     Timer { id: hideDelay; interval: 700; onTriggered: dock.shown = dock.wantShown }
     property real hideOffset: shown ? 0 : reservedHeight + 8   // vers le bas, ou vers la gauche en vertical
-    Behavior on hideOffset { NumberAnimation { duration: Theme.durNormal; easing.type: Easing.OutCubic } }
+    Behavior on hideOffset { enabled: !dock.instantHide; NumberAnimation { duration: Theme.durNormal; easing.type: Easing.OutCubic } }
     // Lus par vinx-shell (main.cpp) : zone réservée et zone qui reçoit le pointeur.
     readonly property int exclusiveZone: autohide ? 0 : reservedHeight
     // Affiché : seulement le plateau, prolongé jusqu'au bord de l'écran (cible facile à atteindre).

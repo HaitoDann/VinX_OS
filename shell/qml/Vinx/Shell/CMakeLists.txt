@@ -37,6 +37,7 @@ qt_add_qml_module(vinxshell
         Calc.js
         Emoji.js
         EmojiPanel.qml
+        ScreenCorner.qml
         AppearanceSync.qml
         WorkspaceIndicator.qml
         SpacesPanel.qml

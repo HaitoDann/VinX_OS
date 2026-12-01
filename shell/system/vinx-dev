@@ -10,6 +10,7 @@
 #   vinx-dev status      version installée, branche, historique des versions construites
 #   vinx-dev log         dernières lignes du journal du shell
 #   vinx-dev rapport     captures de toutes les pages + journaux + matériel, dans une archive à partager
+#   vinx-dev nettoyage   retire les applications KDE remplacées par VinX (liste affichée, confirmation)
 #   vinx-dev recette     recette guidée de la session sans Plasma (vérifications + questions), rapport à envoyer
 #
 # Options : --no-pull (ne pas faire « git pull »), --repo CHEMIN (dépôt, défaut ~/Mon_Propre_OS).
@@ -27,7 +28,7 @@ while [ $# -gt 0 ]; do
 	--no-pull) PULL=0 ;;
 	--repo) shift; REPO=${1:?chemin manquant} ;;
 	-h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
-	update|build|install|rollback|restart|preview|status|log|rapport|recette) CMD=$1 ;;
+	update|build|install|rollback|restart|preview|status|log|rapport|recette|nettoyage) CMD=$1 ;;
 	*) echo "vinx-dev : option inconnue « $1 » (vinx-dev --help)" >&2; exit 2 ;;
 	esac
 	shift
@@ -205,6 +206,16 @@ rapport)
 	tar -czf "$out.tar.gz" -C "$(dirname "$out")" "$(basename "$out")"
 	say "Rapport prêt : $out.tar.gz ($(ls "$out/captures" | wc -l) captures)"
 	echo "Dossier : $out — joindre les captures ou l'archive à la conversation avec Claude."
+	;;
+nettoyage)
+	list=$(/usr/lib/vinx/vinx-admin cleanup --check)
+	if [ -z "$list" ]; then say "Rien à retirer : aucune application KDE en double n'est installée."; exit 0; fi
+	say "Applications KDE en double avec VinX, à retirer :"
+	for p in $list; do echo "  - $p"; done
+	printf 'Continuer ? [o/N] '
+	read -r answer
+	case "$answer" in o|O|oui|Oui) ;; *) echo "Annulé."; exit 0 ;; esac
+	pkexec /usr/lib/vinx/vinx-admin cleanup && say "Nettoyage terminé."
 	;;
 recette)
 	exec "${VINX_RECETTE:-/usr/lib/vinx/vinx-recette}"

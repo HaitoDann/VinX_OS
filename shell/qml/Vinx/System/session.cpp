@@ -24,6 +24,12 @@ const QString kLogin = QStringLiteral("org.freedesktop.login1");
 Session::Session(QObject *parent)
     : QObject(parent)
 {
+    // Verrouillage (kscreenlocker) : l'arrivée sur le bureau est rejouée au déverrouillage (ADR 0061).
+    auto bus = QDBusConnection::sessionBus();
+    if (bus.isConnected())
+        for (const QString &path : {QStringLiteral("/ScreenSaver"), QStringLiteral("/org/freedesktop/ScreenSaver")})
+            bus.connect(QString(), path, QStringLiteral("org.freedesktop.ScreenSaver"), QStringLiteral("ActiveChanged"),
+                        this, SLOT(onScreenSaverActive(bool)));
 }
 
 QString Session::userName() const

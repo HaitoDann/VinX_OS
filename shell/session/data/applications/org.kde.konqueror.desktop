@@ -1,0 +1,5 @@
+[Desktop Entry]
+# Masqué en session VinX (nettoyage, ADR 0061) : doublon d'une application VinX ou outil KDE inutile ici.
+Type=Application
+Name=org.kde.konqueror
+Hidden=true

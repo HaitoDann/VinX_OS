@@ -159,6 +159,7 @@ int main(int argc, char *argv[])
     // ---------- Par écran : fond d'écran, barre, couche des panneaux ----------
     struct ScreenWindows {
         QPointer<QWindow> background, bar, panels;
+        QList<QPointer<QWindow>> corners;
     };
     QHash<QScreen *, ScreenWindows> perScreen;
 
@@ -179,6 +180,23 @@ int main(int argc, char *argv[])
                        w.bar->height(), LSW::KeyboardInteractivityOnDemand, QStringLiteral("vinx-topbar"));
         // Panneaux : plein écran au-dessus de tout, clavier exclusif tant qu'ils sont visibles.
         configureLayer(w.panels, LSW::LayerOverlay, all, -1, LSW::KeyboardInteractivityExclusive, QStringLiteral("vinx-panels"));
+        // Coins arrondis (ADR 0061) : un quart de cercle noir par angle, sans clic ni zone réservée.
+        const LSW::Anchors cornerAnchors[4] = {LSW::Anchors(LSW::AnchorTop | LSW::AnchorLeft), LSW::Anchors(LSW::AnchorTop | LSW::AnchorRight),
+                                               LSW::Anchors(LSW::AnchorBottom | LSW::AnchorLeft), LSW::Anchors(LSW::AnchorBottom | LSW::AnchorRight)};
+        for (int c = 0; c < 4; ++c) {
+            QWindow *corner = create("ScreenCorner", {{QStringLiteral("screen"), QVariant::fromValue(screen)}, {QStringLiteral("corner"), c}});
+            if (!corner)
+                continue;
+            configureLayer(corner, LSW::LayerOverlay, cornerAnchors[c], -1, LSW::KeyboardInteractivityNone, QStringLiteral("vinx-corner"));
+            corner->setMask(QRegion(0, 0, 1, 1));
+            auto *sync = new QTimer(corner);
+            sync->setSingleShot(true);
+            sync->setInterval(0);
+            QObject::connect(sync, &QTimer::timeout, corner, [corner] { corner->setVisible(corner->property("wanted").toBool()); });
+            QQmlProperty(corner, QStringLiteral("wanted")).connectNotifySignal(sync, SLOT(start()));
+            sync->start();
+            w.corners << corner;
+        }
         watchBlur(w.bar, nullptr, 0);
         watchBlur(w.panels, "blurRect", 12);
         w.background->show();
@@ -190,6 +208,9 @@ int main(int argc, char *argv[])
         for (QWindow *win : {w.background.data(), w.bar.data(), w.panels.data()})
             if (win)
                 win->deleteLater();
+        for (const QPointer<QWindow> &c : w.corners)
+            if (c)
+                c->deleteLater();
     };
     for (QScreen *screen : QGuiApplication::screens())
         addScreen(screen);

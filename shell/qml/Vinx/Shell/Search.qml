@@ -183,7 +183,7 @@ Column {
                     color: search.category === modelData.id ? Theme.accent : catMouse.containsMouse ? Theme.surfaceActive : Theme.surfaceHover
                     Label { id: catLabel; anchors.centerIn: parent; text: modelData.label; font.pixelSize: Theme.fsSm
                             font.weight: search.category === modelData.id ? Font.DemiBold : Font.Normal
-                            color: search.category === modelData.id ? Theme.accentForeground : Theme.text }
+                            color: search.category === modelData.id ? Theme.accentText : Theme.text }
                     MouseArea { id: catMouse; anchors.fill: parent; hoverEnabled: true; onClicked: { search.category = modelData.id; search.gridIndex = 0; field.forceActiveFocus() } }
                 }
             }

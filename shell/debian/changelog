@@ -1,3 +1,15 @@
+vinx-shell (0.42.0) trixie; urgency=medium
+
+  * Retours du portable sur « VinX vivant » (ADR 0061) :
+    - L'arrivée sur le bureau est rejouée au déverrouillage de la session.
+    - La jauge son/luminosité se remplit depuis zéro à son apparition.
+    - Effet verre plus visible ; catégorie active du lanceur lisible.
+    - Coins de l'écran arrondis (Paramètres → Apparence).
+    - Nettoyage : applications KDE en double masquées, « Installer le système » seulement en
+      session de démonstration, « vinx-dev nettoyage » pour retirer leurs paquets.
+
+ -- VinX OS <vinx@localhost>  Wed, 02 Dec 2026 18:00:00 +0000
+
 vinx-shell (0.41.0) trixie; urgency=medium
 
   * VinX vivant (ADR 0061) :

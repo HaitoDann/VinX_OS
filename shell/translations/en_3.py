@@ -729,4 +729,6 @@ T = {
 'Multimédia': 'Multimedia',
 'Outils': 'Tools',
 'Toutes': 'All',
+"Arrondit les quatre angles de l'écran, comme sur un téléphone.": 'Rounds the four corners of the screen, like on a phone.',
+"Coins de l'écran arrondis": 'Rounded screen corners',
 }

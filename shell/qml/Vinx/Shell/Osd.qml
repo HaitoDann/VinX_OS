@@ -24,7 +24,10 @@ Item {
     transform: Translate { y: osd.shown ? 0 : 14; Behavior on y { NumberAnimation { duration: Theme.reduceMotion ? 0 : 280; easing.type: Easing.OutBack } } }
 
     function show(k, i, p, t) {
+        // Première apparition : la jauge part de zéro et se remplit jusqu'à la valeur (ADR 0061).
+        if (!shown && p >= 0 && !Theme.reduceMotion) { fillAnim.enabled = false; shownTarget = 0; fillAnim.enabled = true }
         kind = k; icon = i; percent = p; text = t
+        if (p >= 0) shownTarget = Math.max(0, Math.min(100, p))
         shown = true
         hide.restart()
     }
@@ -47,8 +50,10 @@ Item {
     }
     // Jauge vivante (ADR 0061) : remplissage amorti, pourcentage qui défile comme un compteur,
     // ondes du haut-parleur qui suivent le volume, soleil qui tourne avec la luminosité.
-    property real shownPercent: Math.max(0, Math.min(100, percent))
-    Behavior on shownPercent { NumberAnimation { duration: Theme.reduceMotion ? 0 : 260; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
+    property real shownTarget: Math.max(0, Math.min(100, percent))
+    property real shownPercent: shownTarget
+    onPercentChanged: shownTarget = Math.max(0, Math.min(100, percent))
+    Behavior on shownPercent { id: fillAnim; NumberAnimation { duration: Theme.reduceMotion ? 0 : 420; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
     readonly property bool isVolume: icon === "volume" || icon === "volume-off"
     readonly property bool isBrightness: icon === "brightness" || icon === "sun"
     Row {

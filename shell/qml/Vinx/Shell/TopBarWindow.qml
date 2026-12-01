@@ -24,7 +24,15 @@ Window {
         id: topBar
         anchors.fill: parent
         property real drop: ShellState.arriving ? -height : 0
-        Behavior on drop { SequentialAnimation { PauseAnimation { duration: 650 } NumberAnimation { duration: 380; easing.type: Easing.OutCubic } } }
+        SequentialAnimation {
+            id: barIn
+            PauseAnimation { duration: Theme.reduceMotion ? 0 : 650 }
+            NumberAnimation { target: topBar; property: "drop"; from: -topBar.height; to: 0; duration: Theme.reduceMotion ? 0 : 380; easing.type: Easing.OutCubic }
+        }
+        Connections {
+            target: ShellState
+            function onArrivingChanged() { if (ShellState.arriving) { barIn.stop(); topBar.drop = -topBar.height } else barIn.restart() }
+        }
         transform: Translate { y: topBar.drop }
     }
 

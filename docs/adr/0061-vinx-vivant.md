@@ -36,3 +36,18 @@ Toutes les animations respectent « Réduire les animations ».
 - Non testé sur matériel : sélecteur Alt+Tab dans KWin (API `TabBoxSwitcher` de KWin 6, aperçus
   `WindowThumbnail`), flou réel, fluidité de l'arrivée et du lanceur, balayage des bulles au pavé
   tactile.
+
+## Retours du portable (0.42.0)
+
+- **Arrivée rejouée au déverrouillage** : vinx-shell écoute `org.freedesktop.ScreenSaver.ActiveChanged`
+  (kscreenlocker) ; le bureau se cache pendant le verrouillage et l'animation repart au retour.
+- **Jauge** : à sa première apparition, elle part de zéro et se remplit jusqu'à la valeur.
+- **Verre** plus marqué (opacité 0,55 en sombre, 0,6 en clair) ; catégorie active du lanceur lisible
+  (encre de l'accent).
+- **Coins de l'écran arrondis** (option B des coins, activés par défaut, Paramètres → Apparence) :
+  quatre surfaces layer-shell de 14 px par écran, sans clic.
+- **Nettoyage** : applications KDE en double masquées en session VinX (Aide, Éditeur de menus,
+  KDE Connect, KFind, Konqueror, KWalletManager, KCalc, Ark, KWrite, Bienvenue Plasma…) ;
+  « Installer le système » seulement sur la clé USB ; `vinx-dev nettoyage` (liste, confirmation)
+  retire les paquets correspondants sans cascade (tout le reste marqué « manuel »), et le même retrait
+  est fait dans l'ISO (crochet 0930-vinx-nettoyage).

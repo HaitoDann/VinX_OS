@@ -26,6 +26,10 @@ ok auto-updates on
 ok auto-updates off
 bad auto-updates maybe
 bad auto-updates on x
+ok cleanup
+ok cleanup --check
+bad cleanup --all
+bad cleanup --check x
 bad unknown
 [ "$fail" = 0 ] && echo "vinx-admin : OK"
 exit "$fail"
