@@ -1,6 +1,6 @@
 # ADR 0058 — Étape 3 sans KDE : services de kded, briques 1 et 2
 
-- **Statut** : accepté — briques 1 et 2 faites ; briques suivantes à valider une par une
+- **Statut** : accepté — briques 1 à 3 faites (brique 3 : ADR 0062) ; briques suivantes à valider une par une
 - **Date** : 2026-12-01
 
 ## Contexte
@@ -18,7 +18,7 @@ ktimezoned, inotify, oom-notifier, kwrited, plasma_accentcolor_service, plasma-s
 2. **Modules sans utilité pour VinX** désactivés en session VinX (`kded6rc`, `autoload=false`, rétabli à la
    fermeture) : donationmessage, browserintegrationreminder, plasmavault, remotenotifier,
    baloosearchmodule (et gtkconfig, ADR 0052). ✅
-3. Agent d'association Bluetooth (bluedevil) → agent VinX, code affiché dans une bulle.
+3. Agent d'association Bluetooth (bluedevil) → agent VinX, code affiché dans une fenêtre VinX (ADR 0062). ✅
 4. Agent de mots de passe réseau (networkmanagement : Wi-Fi, VPN) → agent VinX.
 5. Énergie (powerdevil : veille, couvercle, luminosité, batterie faible) → service VinX.
 6. Au cas par cas : appmenu (menu global), keyboard, audioshortcutsservice, mprisservice (touches

@@ -1,3 +1,16 @@
+vinx-shell (0.43.0) trixie; urgency=medium
+
+  * Étape 3 sans KDE, brique 3 (ADR 0062) : agent d'association Bluetooth VinX à la place de
+    bluedevil. vinx-shell s'enregistre auprès de BlueZ (org.bluez.Agent1, « KeyboardDisplay »,
+    agent par défaut) et affiche une fenêtre VinX au centre de l'écran : code à confirmer
+    (téléphones, ordinateurs), code à taper sur un clavier (chiffres tapés surlignés), code à saisir,
+    appareil qui demande à s'associer ou à se connecter (Autoriser, Toujours autoriser, Refuser).
+    Anciens appareils : code « 0000 », ou code aléatoire à taper pour un clavier. Module kded
+    bluedevil désactivé en session VinX (rétabli à la fermeture). Test bluetooth-parsing étendu.
+  * Roadmap mise à jour (lots 0.30 à 0.42, étapes « sans KDE »).
+
+ -- VinX OS <vinx@localhost>  Wed, 02 Dec 2026 10:00:00 +0100
+
 vinx-shell (0.42.6) trixie; urgency=medium
 
   * Applications lancées depuis le dock, la recherche ou les panneaux : chacune dans son propre

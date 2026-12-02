@@ -59,6 +59,7 @@ Window {
             }
             if (win.startOpen === "osd") { osd.show("volume", "volume", 64, ""); return }
             if (win.startOpen === "power") { ShellState.askPower("all"); return }
+            if (win.startOpen === "bluetooth") { ShellState.askBluetooth(); return }   // VINX_BLUETOOTH_DEMO_REQUEST
             if (win.startOpen.startsWith("spaces")) {     // espaces nommés (ADR 0044)
                 const b = Tasks.backend
                 if (win.demo && b) {

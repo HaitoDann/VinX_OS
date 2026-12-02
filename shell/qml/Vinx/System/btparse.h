@@ -55,4 +55,25 @@ inline QString kind(const QString &icon)
     return QStringLiteral("other");
 }
 
+// Code à six chiffres de l'association (passkey BlueZ, 0 à 999999), toujours sur six chiffres.
+inline QString passkey(uint value)
+{
+    return QStringLiteral("%1").arg(value % 1000000, 6, 10, QLatin1Char('0'));
+}
+
+// Ancienne association (code PIN, appareils d'avant Bluetooth 2.1) demandée par BlueZ :
+// - clavier : code aléatoire à six chiffres, affiché, à taper sur le clavier puis Entrée ;
+// - autres (casques, souris, voitures) : « 0000 », le code fixe de la quasi-totalité de ces appareils.
+// random : nombre aléatoire fourni par l'appelant (testable).
+struct LegacyPin {
+    QString code;
+    bool show = false;
+};
+inline LegacyPin legacyPin(const QString &icon, quint32 random)
+{
+    if (icon == QLatin1String("input-keyboard"))
+        return {passkey(random % 1000000), true};
+    return {QStringLiteral("0000"), false};
+}
+
 } // namespace btparse

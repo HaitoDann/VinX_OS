@@ -308,12 +308,12 @@
 <context>
     <name>Bluetooth</name>
     <message>
-        <location filename="../qml/Vinx/System/bluetooth.cpp" line="137" />
+        <location filename="../qml/Vinx/System/bluetooth.cpp" line="269" />
         <source>Connexion impossible : vérifiez que l'appareil est allumé et à proximité.</source>
         <translation>Could not connect: check that the device is on and nearby.</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/System/bluetooth.cpp" line="149" />
+        <location filename="../qml/Vinx/System/bluetooth.cpp" line="282" />
         <source>Association impossible : mettez l'appareil en mode d'association (souvent un appui long sur son bouton), puis réessayez.</source>
         <translation>Pairing failed: put the device in pairing mode (often a long press on its button), then try again.</translation>
     </message>
@@ -444,6 +444,69 @@
         <location filename="../apps/settings/BluetoothPage.qml" line="88" />
         <source>Aucun nouvel appareil trouvé pour l'instant.</source>
         <translation>No new device found yet.</translation>
+    </message>
+</context>
+<context>
+    <name>BluetoothPairDialog</name>
+    <message>
+        <location filename="../qml/Vinx/Shell/BluetoothPairDialog.qml" line="19" />
+        <source>Appareil Bluetooth</source>
+        <translation>Bluetooth device</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/BluetoothPairDialog.qml" line="65" />
+        <source>Vérifiez que ce code s'affiche aussi sur l'appareil.</source>
+        <translation>Check that this code is also shown on the device.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/BluetoothPairDialog.qml" line="66" />
+        <source>Tapez ce code sur le clavier, puis appuyez sur Entrée.</source>
+        <translation>Type this code on the keyboard, then press Enter.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/BluetoothPairDialog.qml" line="67" />
+        <source>Saisissez le code affiché sur l'appareil.</source>
+        <translation>Enter the code shown on the device.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/BluetoothPairDialog.qml" line="68" />
+        <source>Cet appareil demande à s'associer à l'ordinateur.</source>
+        <translation>This device wants to pair with the computer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/BluetoothPairDialog.qml" line="69" />
+        <source>Cet appareil demande à se connecter à l'ordinateur.</source>
+        <translation>This device wants to connect to the computer.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/BluetoothPairDialog.qml" line="117" />
+        <source>Code d'association</source>
+        <translation>Pairing code</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/BluetoothPairDialog.qml" line="127" />
+        <source>Annuler</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/BluetoothPairDialog.qml" line="127" />
+        <source>Refuser</source>
+        <translation>Decline</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/BluetoothPairDialog.qml" line="132" />
+        <source>Toujours autoriser</source>
+        <translation>Always allow</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/BluetoothPairDialog.qml" line="139" />
+        <source>Autoriser</source>
+        <translation>Authorize</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/BluetoothPairDialog.qml" line="139" />
+        <source>Associer</source>
+        <translation>Pair</translation>
     </message>
 </context>
 <context>
@@ -4887,7 +4950,7 @@
     </message>
     <message>
         <location filename="../qml/Vinx/Shell/Panels.qml" line="59" />
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="164" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="178" />
         <source>Paramètres…</source>
         <translation>Settings…</translation>
     </message>
@@ -4954,123 +5017,123 @@
         <translation>Quit</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="149" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="163" />
         <source>Nouveau</source>
         <translation>New</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="150" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="164" />
         <source>Dossier</source>
         <translation>Folder</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="151" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="165" />
         <source>Document texte</source>
         <translation>Text document</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="151" />
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="152" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="165" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="166" />
         <source>Nouveau document</source>
         <translation>New document</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="152" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="166" />
         <source>Document Writer</source>
         <translation>Writer document</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="153" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="167" />
         <source>Classeur Calc</source>
         <translation>Calc spreadsheet</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="153" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="167" />
         <source>Nouveau classeur</source>
         <translation>New spreadsheet</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="154" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="168" />
         <source>Présentation Impress</source>
         <translation>Impress presentation</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="154" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="168" />
         <source>Nouvelle présentation</source>
         <translation>New presentation</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="156" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="170" />
         <source>Ouvrir le Terminal ici</source>
         <translation>Open Terminal here</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="158" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="172" />
         <source>Widgets</source>
         <translation>Widgets</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="159" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="173" />
         <source>Horloge</source>
         <translation>Clock</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="160" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="174" />
         <source>Calendrier</source>
         <translation>Calendar</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="161" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="175" />
         <source>Note rapide</source>
         <translation>Quick note</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="163" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="177" />
         <source>Changer le fond d'écran…</source>
         <translation>Change wallpaper…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="169" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="183" />
         <source>Nouveau dossier</source>
         <translation>New folder</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="279" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="293" />
         <source>Éteindre l'ordinateur ?</source>
         <translation>Shut down the computer?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="279" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="293" />
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="280" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="294" />
         <source>Redémarrer l'ordinateur ?</source>
         <translation>Restart the computer?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="280" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="294" />
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="281" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="295" />
         <source>Fermer la session ?</source>
         <translation>Log out?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="281" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="295" />
         <source>Fermer la session</source>
         <translation>Log out</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="290" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="304" />
         <source>Les documents non enregistrés seront perdus.</source>
         <translation>Unsaved documents will be lost.</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="295" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="309" />
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>

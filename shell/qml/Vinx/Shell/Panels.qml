@@ -11,9 +11,9 @@ Item {
 
     function sync() {
         const name = ShellState.openPanel
-        const all = { system: systemMenu, control: control, calendar: calendar, confirm: confirm, dock: dockMenu, windows: windowMenu, power: powerDialog, search: searchPanel, clipboard: clipboardPanel, emoji: emojiPanel, desktop: desktopMenu, appmenu: appMenu, tray: trayMenu, spaces: spacesPanel }
+        const all = { system: systemMenu, control: control, calendar: calendar, confirm: confirm, dock: dockMenu, windows: windowMenu, power: powerDialog, search: searchPanel, clipboard: clipboardPanel, emoji: emojiPanel, desktop: desktopMenu, appmenu: appMenu, tray: trayMenu, spaces: spacesPanel, bluetooth: bluetoothDialog }
         if (name === "search" || name === "clipboard" || name === "emoji") ShellState.anchorRect = Qt.rect(layer.width / 2 - 1, layer.height * 0.12, 2, 1)
-        if (name === "power") ShellState.anchorRect = Qt.rect(layer.width / 2 - 1, layer.height * 0.3, 2, 1)
+        if (name === "power" || name === "bluetooth") ShellState.anchorRect = Qt.rect(layer.width / 2 - 1, layer.height * 0.3, 2, 1)
         for (const k in all) {
             const p = all[k]
             if (k === name) { p.anchorRect = ShellState.anchorRect; if (!p.open) p.show() }
@@ -125,6 +125,20 @@ Item {
             if (entry.text === qsTr("Nouvelle fenêtre")) Tasks.backend.newInstance(idx)
             else if (entry.text === qsTr("Quitter")) Tasks.backend.close(idx)
             else Tasks.backend.togglePin(idx)
+        }
+    }
+
+    // Demande d'association Bluetooth de l'agent VinX (ADR 0062) : ouverte à l'arrivée, fermée quand
+    // BlueZ abandonne ou que l'appareil est associé.
+    BluetoothPairDialog {
+        id: bluetoothDialog
+        onClosed: if (ShellState.openPanel === "bluetooth") ShellState.close()
+    }
+    Connections {
+        target: Bluetooth
+        function onRequestChanged() {
+            if (Bluetooth.request.type) ShellState.askBluetooth()
+            else if (ShellState.openPanel === "bluetooth") ShellState.close()
         }
     }
 

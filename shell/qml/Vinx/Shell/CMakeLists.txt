@@ -32,6 +32,7 @@ qt_add_qml_module(vinxshell
         Osd.qml
         OsdWindow.qml
         PowerDialog.qml
+        BluetoothPairDialog.qml
         Search.qml
         ClipboardPanel.qml
         Calc.js

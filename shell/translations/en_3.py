@@ -731,4 +731,14 @@ T = {
 'Toutes': 'All',
 "Arrondit les quatre angles de l'écran, comme sur un téléphone.": 'Rounds the four corners of the screen, like on a phone.',
 "Coins de l'écran arrondis": 'Rounded screen corners',
+# Agent d'association Bluetooth (ADR 0062)
+'Appareil Bluetooth': 'Bluetooth device',
+"Cet appareil demande à s'associer à l'ordinateur.": 'This device wants to pair with the computer.',
+"Cet appareil demande à se connecter à l'ordinateur.": 'This device wants to connect to the computer.',
+"Code d'association": 'Pairing code',
+'Refuser': 'Decline',
+"Saisissez le code affiché sur l'appareil.": 'Enter the code shown on the device.',
+'Tapez ce code sur le clavier, puis appuyez sur Entrée.': 'Type this code on the keyboard, then press Enter.',
+'Toujours autoriser': 'Always allow',
+"Vérifiez que ce code s'affiche aussi sur l'appareil.": 'Check that this code is also shown on the device.',
 }

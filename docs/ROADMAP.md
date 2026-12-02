@@ -1,16 +1,18 @@
 # Roadmap
 
-État au 20 novembre 2026 — shell 0.29.0. Phase en cours : **consolidation vers la 1.0** (ADR 0039), gel des fonctions
-levé en partie le 20/11 pour le design (écran de connexion, fenêtres aimantées, icônes, animations, fonds).
+État au 2 décembre 2026 — shell 0.43.0. Phase en cours : **consolidation vers la 1.0**. Le gel des fonctions
+(ADR 0039) est remplacé par une règle d'entrée (ADR 0050) : une nouveauté entre si elle est maquettée, validée et
+testable. En parallèle : **se détacher de KDE** (ADR 0051), étape par étape.
 
 | Phase | Contenu | État |
 |---|---|---|
 | 0 — Fondations | Monorepo, ADR, CI, branding, licence (GPL-3) | ✅ |
 | 1 — ISO | live-build trixie, Calamares (chiffrement, Secure Boot, btrfs), Plymouth, GRUB, SDDM VinX | ✅ |
 | 2 — Design | Identité claire et verte, tokens, icônes, IBM Plex Sans, accents (ADR 0018, 0021) | ✅ |
-| 3 — Shell | Barre, dock, centre de contrôle, notifications, recherche, widgets, menu global, verrouillage, extinction, agent polkit (« sans KDE », ADR 0028) | ✅ |
-| 4 — Paramètres | Pages natives (écrans, Wi-Fi, son, énergie, imprimantes, pilotes, utilisateurs, sauvegarde, dépannage, mises à jour, accessibilité, clavier) | ✅ à valider sur matériel |
-| 5 — Applications | Store, Fichiers (sans KIO ; Ouvrir avec, Propriétés, Favoris, réseau et téléphones par gvfs : ADR 0059), Terminal, Mises à jour, Moniteur, Capture, Presse-papiers, Images | ✅ à valider sur matériel |
+| 3 — Shell | Barre, dock, centre de contrôle, notifications (et historique), recherche, widgets, menu global, verrouillage, extinction, agent polkit (ADR 0028), zone de notification (ADR 0057), emoji, agenda, animations « VinX vivant » (ADR 0060, 0061) | ✅ |
+| 4 — Paramètres | Pages natives (écrans, Wi-Fi, Bluetooth, son, énergie, imprimantes, pilotes, utilisateurs, sauvegarde, dépannage, mises à jour, accessibilité, clavier, raccourcis, applications par défaut) | ✅ à valider sur matériel |
+| 5 — Applications | Store, Fichiers (sans KIO ; Ouvrir avec, Propriétés, Favoris, réseau et téléphones par gvfs : ADR 0059 ; aperçu rapide), Terminal, Mises à jour, Moniteur, Capture et enregistrement d'écran, Presse-papiers, Images et PDF, Calculatrice | ✅ à valider sur matériel |
+| 5 quater — Installation d'applications | Ouvrir un `.deb`, une `.AppImage` ou un `.flatpakref` téléchargé : fenêtre d'installation VinX claire et visuelle | ⏳ maquettes à choisir |
 | 5 bis — Système | Instantanés btrfs + retour arrière au démarrage (ADR 0031), sauvegarde des documents | ✅ à valider sur ISO neuve |
 | 5 ter — Traduction | Anglais (ADR 0034) | ✅ sauf catalogue du Store, noms d'accents, messages des scripts |
 | **6 — Consolidation** | Gel des fonctions, recette sur matériel ([RECETTE.md](RECETTE.md)), corrections, qualité | ⏳ **en cours** |
@@ -36,12 +38,34 @@ levé en partie le 20/11 pour le design (écran de connexion, fenêtres aimanté
 | D.1 | Écran de connexion : panneau latéral, thème de la session, Breeze ne le remplace plus (ADR 0041) | ✅ à voir sur le portable |
 | D.2 | Fenêtres aimantées : aperçu VinX (ADR 0042) | ✅ à voir sur le portable |
 | D.3 | Icônes des utilitaires par défaut (ADR 0043) | ✅ |
-| D.4 | Animations et transitions (maquette du 20/11) | en attente du choix |
+| D.4 | Animations et transitions : « VinX vivant » (ADR 0061, 0.41-0.42) | ✅ à voir sur le portable |
 | D.5 | Variantes du fond « VinX Logo » (maquette du 20/11) | en attente du choix |
 | D.6 | Espaces de travail (ADR 0044) : étape 1 — menu, noms, Méta+1…9, bandeau | ✅ à voir sur le portable |
 | D.7 | Espaces : couleur par espace (accent et logo du fond, sans halo), étape 2 | ✅ à voir sur le portable |
 | D.9 | Essentiels du quotidien dans l'ISO : correcteur français, exFAT/NTFS, MTP/SMB, codecs GStreamer, numérisation (Skanlite, scanners sans pilote), pare-feu ufw actif | ✅ à vérifier sur une ISO neuve |
 | D.8 | Espaces : tiroir latéral et documents récents (étapes 3 et 4) | ✖ abandonné (ADR 0044) |
+
+## Se détacher de KDE (ADR 0051)
+
+| Étape | Contenu | État |
+|---|---|---|
+| 1 | Applications KDE remplacées (ADR 0052) | ✅ |
+| 2 | Session VinX sans Plasma (ADR 0053) | ✅ en service depuis le 30/11 |
+| 3 | Services de kded (ADR 0058) : 1. zone de notification ✅ · 2. modules inutiles ✅ · 3. agent Bluetooth VinX (ADR 0062) ✅ à vérifier sur le portable · 4. mots de passe Wi-Fi/VPN · 5. énergie (powerdevil) · 6. touches, menu global, imprimantes… au cas par cas | ⏳ |
+| 4 | Fichiers sans KIO (ADR 0054) ; réseau et téléphones par gvfs (ADR 0059) | ✅ à vérifier sur le portable |
+| 5 | Compositeur : garder KWin seul (ADR dédié à écrire) | à venir |
+
+## Lots livrés depuis la 0.29
+
+| Version | Lot | ADR |
+|---|---|---|
+| 0.30-0.31 | Retours du portable, filet de sécurité (session de secours, canal « stable ») | 0049, 0050 |
+| 0.32-0.34 | Sans KDE : applications remplacées, session sans Plasma en essai, Fichiers sans KIO | 0051-0054 |
+| 0.35 | Icônes des dossiers et fichiers « Plat VinX » | 0055 |
+| 0.36-0.38 | Zone de notification, page Bluetooth, bascule sans Plasma, services kded (briques 1-2) | 0053, 0056-0058 |
+| 0.39 | VinX au quotidien : applications par défaut, Fichiers enrichi, sécurité automatique | 0059 |
+| 0.40 | Historique des notifications, raccourcis, emoji, aperçu rapide, agenda, enregistrement d'écran | 0060 |
+| 0.41-0.42 | VinX vivant (animations, verre, jauges) et retours du portable ; applications dans leur propre scope systemd | 0061 |
 
 ## Phase 7 — Publication 1.0
 

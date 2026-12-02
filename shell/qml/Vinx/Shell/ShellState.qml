@@ -49,6 +49,12 @@ QtObject {
         openPanel = ""
         openPanel = "power"
     }
+    // Demande d'association Bluetooth (ADR 0062), au centre de l'écran principal.
+    function askBluetooth() {
+        anchorRect = Qt.rect(0, 0, 0, 0)
+        screenName = ""
+        if (openPanel !== "bluetooth") openPanel = "bluetooth"
+    }
     function confirm(action) { pendingAction = action; openPanel = "confirm" }
     // Zone de notification (ADR 0057) : élément dont le menu est ouvert.
     property string trayKey: ""

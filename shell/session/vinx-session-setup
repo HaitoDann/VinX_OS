@@ -4,7 +4,7 @@
 # session de secours s'il est illisible, pour qu'une erreur ici n'empêche jamais de se connecter.
 # shellcheck disable=SC2034
 
-VINX_KDED_OFF="gtkconfig statusnotifierwatcher donationmessage browserintegrationreminder plasmavault remotenotifier baloosearchmodule"
+VINX_KDED_OFF="gtkconfig statusnotifierwatcher bluedevil donationmessage browserintegrationreminder plasmavault remotenotifier baloosearchmodule"
 
 # Raccourci choisi par l'utilisateur (shell.ini, groupe [shortcuts]) ou valeur par défaut ($2).
 vinx_shortcut() {
@@ -95,7 +95,8 @@ vinx_setup_start() {
 		# Réglages GTK écrits par VinX (ADR 0052) : le module KDE gtkconfig de kded les écraserait.
 		# Modules de kded que VinX remplace ou n'utilise pas (ADR 0058) : gtkconfig (réglages GTK écrits par
 		# VinX), zone de notification (recensement par vinx-shell), message de don, rappel d'extension de
-		# navigateur, coffre-fort Plasma, notifications d'accès distant, recherche Baloo.
+		# navigateur, coffre-fort Plasma, notifications d'accès distant, recherche Baloo, agent Bluetooth
+		# bluedevil (remplacé par l'agent de vinx-shell, ADR 0062).
 		for m in $VINX_KDED_OFF; do
 			"$KWC" --file kded6rc --group "Module-$m" --key autoload false
 		done

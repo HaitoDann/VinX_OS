@@ -29,6 +29,18 @@ private Q_SLOTS:
         QCOMPARE(btparse::kind(QStringLiteral("input-mouse")), QStringLiteral("input"));
         QCOMPARE(btparse::kind(QString()), QStringLiteral("other"));
     }
+    // Agent d'association VinX (ADR 0062) : codes affichés et anciens codes PIN.
+    void pairingCodes()
+    {
+        QCOMPARE(btparse::passkey(482915), QStringLiteral("482915"));
+        QCOMPARE(btparse::passkey(42), QStringLiteral("000042"));          // toujours six chiffres
+        const btparse::LegacyPin kb = btparse::legacyPin(QStringLiteral("input-keyboard"), 1234567);
+        QVERIFY(kb.show);                                                 // clavier : code à taper
+        QCOMPARE(kb.code, QStringLiteral("234567"));
+        const btparse::LegacyPin audio = btparse::legacyPin(QStringLiteral("audio-headset"), 1234567);
+        QVERIFY(!audio.show);
+        QCOMPARE(audio.code, QStringLiteral("0000"));                     // casques, souris : code fixe
+    }
 };
 
 QTEST_GUILESS_MAIN(TestBtParse)
