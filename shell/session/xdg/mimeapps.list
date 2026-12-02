@@ -12,6 +12,11 @@ image/heic=org.vinx.images.desktop;org.kde.gwenview.desktop;
 image/heif=org.vinx.images.desktop;org.kde.gwenview.desktop;
 image/avif=org.vinx.images.desktop;org.kde.gwenview.desktop;
 application/pdf=org.vinx.pdf.desktop;org.kde.okular.desktop;
+application/vnd.debian.binary-package=org.vinx.installer.desktop;
+application/x-deb=org.vinx.installer.desktop;
+application/vnd.appimage=org.vinx.installer.desktop;
+application/x-iso9660-appimage=org.vinx.installer.desktop;
+application/vnd.flatpak.ref=org.vinx.installer.desktop;
 
 [Added Associations]
 inode/directory=org.vinx.files.desktop;
@@ -26,3 +31,8 @@ image/heic=org.vinx.images.desktop;
 image/heif=org.vinx.images.desktop;
 image/avif=org.vinx.images.desktop;
 application/pdf=org.vinx.pdf.desktop;
+application/vnd.debian.binary-package=org.vinx.installer.desktop;
+application/x-deb=org.vinx.installer.desktop;
+application/vnd.appimage=org.vinx.installer.desktop;
+application/x-iso9660-appimage=org.vinx.installer.desktop;
+application/vnd.flatpak.ref=org.vinx.installer.desktop;

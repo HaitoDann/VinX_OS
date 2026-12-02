@@ -212,6 +212,13 @@ target_include_directories(tst_btparse PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/S
 target_link_libraries(tst_btparse PRIVATE Qt6::Test Qt6::DBus)
 add_test(NAME bluetooth-parsing COMMAND tst_btparse)
 
+# Installer un .deb, une AppImage ou un .flatpakref (ADR 0063).
+qt_add_executable(tst_pkgfile tst_pkgfile.cpp "${PROJECT_SOURCE_DIR}/qml/Vinx/System/localapps.cpp")
+target_include_directories(tst_pkgfile PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/System")
+target_link_libraries(tst_pkgfile PRIVATE Qt6::Test Qt6::DBus Qt6::Qml)
+add_test(NAME package-files COMMAND tst_pkgfile)
+set_tests_properties(package-files PROPERTIES ENVIRONMENT "LANG=C.UTF-8" TIMEOUT 240)
+
 # Zone de notification (ADR 0057).
 qt_add_executable(tst_traypixmap tst_traypixmap.cpp)
 target_include_directories(tst_traypixmap PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/System")

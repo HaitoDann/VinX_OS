@@ -145,6 +145,12 @@ QtObject {
         if (pinned.indexOf(id) < 0) model.remove(i)
         _sync()
     }
+    function pinApp(id) {
+        if (!id || pinned.indexOf(id) >= 0) return
+        pinned = pinned.concat([id])
+        Preferences.setValue("dock/pinned", pinned)
+        rebuild()
+    }
     function togglePin(i) {
         const id = model.get(i).AppId
         const list = pinned.slice()

@@ -44,7 +44,7 @@ Abandonnés (ne pas réintroduire) : violet/indigo, biseau partout, étiquettes 
 | `shell/qml/Vinx/System` | Singletons C++ : Network, Wifi (nmcli), Audio (wpctl), Bluetooth, Battery, Session, Preferences, Notifications, Flatpak, DebianPackages, Updates, Printers, Drivers, Accounts, Diagnostics, MenuBridge… ; analyseurs testés `sysparse.h`, `diagparse.h`, `updateparse.h`, `wpctl.h` |
 | `shell/qml/Vinx/Shell` | Bureau : TopBar, Dock, ControlCenter, Toasts, Panels, Search, WifiNetworks, DisplayHotplug… |
 | `shell/src/main.cpp` | Process `vinx-shell` (fenêtres layer-shell par écran) |
-| `shell/apps/` | `settings` (pages *Page.qml), `store`, `files` (Qt seul, KIO en option : ADR 0054), `calculator`, `viewer` (images et PDF), `welcome`, `updates` (Mises à jour), `terminal` (Qt Widgets + QTermWidget, compilé seulement en CI Debian) |
+| `shell/apps/` | `settings` (pages *Page.qml), `store`, `files` (Qt seul, KIO en option : ADR 0054), `calculator`, `viewer` (images et PDF), `installer` (.deb, AppImage, .flatpakref : ADR 0063), `welcome`, `updates` (Mises à jour), `terminal` (Qt Widgets + QTermWidget, compilé seulement en CI Debian) |
 | `shell/windowtheme/` | `vinx-window-theme` : décoration de fenêtre Aurorae « pastilles » générée (accent, clair/sombre) |
 | `shell/polkitagent/` | `vinx-polkit-agent` : fenêtre de mot de passe administrateur (polkit-qt6, facultatif) |
 | `shell/system/` | `vinx-admin` (pkexec, polkit), `vinx-update`, `vinx-snapshots`, `vinx-backup` (documents), `vinx-dev` |

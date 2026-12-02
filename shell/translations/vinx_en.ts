@@ -2593,6 +2593,66 @@
     </message>
 </context>
 <context>
+    <name>LocalApps</name>
+    <message>
+        <location filename="../qml/Vinx/System/localapps.cpp" line="403" />
+        <source>Installation annulée : mot de passe administrateur non fourni.</source>
+        <translation>Installation cancelled: administrator password not provided.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/System/localapps.cpp" line="425" />
+        <location filename="../qml/Vinx/System/localapps.cpp" line="440" />
+        <source>%1 est installé.</source>
+        <translation>%1 is installed.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/System/localapps.cpp" line="425" />
+        <source>L'installation de %1 a échoué.</source>
+        <translation>Installing %1 failed.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/System/localapps.cpp" line="440" />
+        <source>L'installation de %1 a échoué. Vérifiez la connexion à Internet.</source>
+        <translation>Installing %1 failed. Check the Internet connection.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/System/localapps.cpp" line="446" />
+        <source>%1 est ajouté à vos applications.</source>
+        <translation>%1 has been added to your applications.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/System/localapps.cpp" line="446" />
+        <source>Impossible d'ajouter %1 (dossier Applications inaccessible ?).</source>
+        <translation>Could not add %1 (Applications folder not accessible?).</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/System/localapps.cpp" line="597" />
+        <location filename="../qml/Vinx/System/localapps.cpp" line="601" />
+        <source>%1 a été supprimé.</source>
+        <translation>%1 has been removed.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/System/localapps.cpp" line="601" />
+        <source>La suppression de %1 a échoué.</source>
+        <translation>Removing %1 failed.</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/System/pkgfile.h" line="238" />
+        <source>%1 Ko</source>
+        <translation>%1 KB</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/System/pkgfile.h" line="239" />
+        <source>%1 Mo</source>
+        <translation>%1 MB</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/System/pkgfile.h" line="240" />
+        <source>%1 Go</source>
+        <translation>%1 GB</translation>
+    </message>
+</context>
+<context>
     <name>LockScreen</name>
     <message>
         <location filename="../lockscreen/LockScreen.qml" line="106" />
@@ -2743,6 +2803,8 @@
     </message>
     <message>
         <location filename="../apps/files/Main.qml" line="456" />
+        <location filename="../apps/installer/Main.qml" line="38" />
+        <location filename="../apps/installer/Main.qml" line="295" />
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
@@ -3004,11 +3066,203 @@
         <translation>Troubleshooting</translation>
     </message>
     <message>
+        <location filename="../apps/installer/Main.qml" line="17" />
+        <source>Installer une application</source>
+        <translation>Install an application</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="38" />
+        <source>Ajouter aux applications</source>
+        <translation>Add to applications</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="39" />
+        <source>Mettre à jour</source>
+        <translation>Update</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="40" />
+        <source>Réinstaller</source>
+        <translation>Reinstall</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="41" />
+        <source>Revenir à cette version</source>
+        <translation>Go back to this version</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="42" />
+        <source>Paquet Debian · .deb</source>
+        <translation>Debian package · .deb</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="43" />
+        <location filename="../apps/store/Main.qml" line="377" />
+        <source>AppImage</source>
+        <translation>AppImage</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="43" />
+        <source>Flatpak</source>
+        <translation>Flatpak</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="62" />
+        <source>Ce fichier ne peut pas être installé</source>
+        <translation>This file cannot be installed</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="65" />
+        <source>Ouvrez un paquet .deb, une AppImage ou un fichier .flatpakref depuis Fichiers.</source>
+        <translation>Open a .deb package, an AppImage or a .flatpakref file from Files.</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="66" />
+        <source>Le fichier est introuvable : il a peut-être été déplacé.</source>
+        <translation>The file cannot be found: it may have been moved.</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="67" />
+        <source>Le fichier est abîmé ou n'est pas une application. Téléchargez-le à nouveau.</source>
+        <translation>The file is damaged or isn't an application. Download it again.</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="103" />
+        <source>Lecture du fichier…</source>
+        <translation>Reading the file…</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="136" />
+        <source>Version</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="137" />
+        <source>%1 (installée : %2)</source>
+        <translation>%1 (installed: %2)</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="138" />
+        <source>Éditeur</source>
+        <translation>Publisher</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="139" />
+        <source>Provenance</source>
+        <translation>Source</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="139" />
+        <source>Téléchargé depuis Internet</source>
+        <translation>Downloaded from the Internet</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="139" />
+        <source>Fichier de cet ordinateur</source>
+        <translation>File on this computer</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="140" />
         <location filename="../apps/settings/Main.qml" line="60" />
         <location filename="../apps/store/Main.qml" line="70" />
         <location filename="../apps/updates/Main.qml" line="14" />
         <source>Mises à jour</source>
         <translation>Updates</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="140" />
+        <source>Avec le système, si l'éditeur le prévoit</source>
+        <translation>With the system, if the publisher provides them</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="141" />
+        <source>Automatiques, comme le Store</source>
+        <translation>Automatic, like the Store</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="141" />
+        <source>Sur le site de l'éditeur</source>
+        <translation>On the publisher's website</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="142" />
+        <source>Emplacement</source>
+        <translation>Location</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="142" />
+        <source>Dossier Applications de votre dossier personnel</source>
+        <translation>Applications folder in your home folder</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../apps/installer/Main.qml" line="162" />
+        <source>%n composant(s) nécessaire(s) seront ajoutés.</source>
+        <translation><numerusform>%n required component will be added.</numerusform><numerusform>%n required components will be added.</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="169" />
+        <source>Ce fichier est fait pour un autre type de processeur (%1) : il ne peut pas fonctionner sur cet ordinateur.</source>
+        <translation>This file is made for another type of processor (%1): it cannot run on this computer.</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="174" />
+        <source>Des composants nécessaires à cette application sont introuvables : elle est sans doute faite pour une autre version de Debian.</source>
+        <translation>Some components this application needs cannot be found: it is probably made for another version of Debian.</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="195" />
+        <source>%1 existe aussi dans le Store : isolé du reste du système et mis à jour tout seul.</source>
+        <translation>%1 is also in the Store: isolated from the rest of the system and updated automatically.</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="200" />
+        <source>Voir dans le Store</source>
+        <translation>See in the Store</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="209" />
+        <source>Cette application ne vient pas du Store et n'est pas isolée. Ajoutez-la seulement si vous faites confiance à son éditeur.</source>
+        <translation>This application doesn't come from the Store and isn't isolated. Only add it if you trust its publisher.</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="210" />
+        <source>Cette application ne vient pas du Store. Installez-la seulement si vous faites confiance à son éditeur : elle aura accès à tout l'ordinateur.</source>
+        <translation>This application doesn't come from the Store. Only install it if you trust its publisher: it will have access to the whole computer.</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="218" />
+        <source>Installation de %1…</source>
+        <translation>Installing %1…</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="241" />
+        <source>Une fenêtre va vous demander le mot de passe administrateur.</source>
+        <translation>A window will ask you for the administrator password.</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="261" />
+        <source>Elle est dans le lanceur. Pour la retirer : Store → Installées.</source>
+        <translation>It's in the launcher. To remove it: Store → Installed.</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="282" />
+        <source>Ouvrir sans l'ajouter</source>
+        <translation>Open without adding</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="287" />
+        <source>Garder dans le dock</source>
+        <translation>Keep in dock</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="288" />
+        <source>Dans le dock</source>
+        <translation>In the dock</translation>
+    </message>
+    <message>
+        <location filename="../apps/installer/Main.qml" line="295" />
+        <source>Réessayer</source>
+        <translation>Try again</translation>
     </message>
     <message>
         <location filename="../apps/settings/Main.qml" line="61" />
@@ -3166,6 +3420,7 @@
         <translation>Missing: %1. Without them, the layout of Word documents may change.</translation>
     </message>
     <message>
+        <location filename="../apps/installer/Main.qml" line="41" />
         <location filename="../apps/settings/Main.qml" line="295" />
         <location filename="../apps/settings/Main.qml" line="988" />
         <location filename="../apps/store/Main.qml" line="194" />
@@ -3625,6 +3880,7 @@
     </message>
     <message>
         <location filename="../apps/settings/Main.qml" line="733" />
+        <location filename="../apps/store/Main.qml" line="385" />
         <source>Supprimer</source>
         <translation>Delete</translation>
     </message>
@@ -3731,6 +3987,7 @@
         <translation>%1/s</translation>
     </message>
     <message>
+        <location filename="../apps/installer/Main.qml" line="242" />
         <location filename="../apps/monitor/Main.qml" line="43" />
         <location filename="../apps/settings/Main.qml" line="813" />
         <location filename="../apps/viewer/Main.qml" line="180" />
@@ -3919,6 +4176,8 @@
         <translation>Unknown</translation>
     </message>
     <message>
+        <location filename="../apps/installer/Main.qml" line="69" />
+        <location filename="../apps/installer/Main.qml" line="277" />
         <location filename="../apps/monitor/Main.qml" line="377" />
         <location filename="../apps/monitor/Main.qml" line="396" />
         <location filename="../apps/settings/Main.qml" line="862" />
@@ -4115,7 +4374,7 @@
     </message>
     <message>
         <location filename="../apps/store/Main.qml" line="69" />
-        <location filename="../apps/store/Main.qml" line="334" />
+        <location filename="../apps/store/Main.qml" line="335" />
         <source>Installées</source>
         <translation>Installed</translation>
     </message>
@@ -4181,14 +4440,39 @@
         <translation>No results.</translation>
     </message>
     <message>
-        <location filename="../apps/store/Main.qml" line="330" />
+        <location filename="../apps/store/Main.qml" line="331" />
         <source>Version %1</source>
         <translation>Version %1</translation>
     </message>
     <message>
-        <location filename="../apps/store/Main.qml" line="343" />
+        <location filename="../apps/store/Main.qml" line="344" />
         <source>Aucun logiciel du Store installé pour l'instant.</source>
         <translation>No software installed from the Store yet.</translation>
+    </message>
+    <message>
+        <location filename="../apps/store/Main.qml" line="350" />
+        <source>Depuis un fichier</source>
+        <translation>From a file</translation>
+    </message>
+    <message>
+        <location filename="../apps/store/Main.qml" line="377" />
+        <source>Paquet Debian</source>
+        <translation>Debian package</translation>
+    </message>
+    <message>
+        <location filename="../apps/store/Main.qml" line="379" />
+        <source>mises à jour : sur le site de l'éditeur</source>
+        <translation>updates: on the publisher's website</translation>
+    </message>
+    <message>
+        <location filename="../apps/store/Main.qml" line="379" />
+        <source>installé depuis un fichier</source>
+        <translation>installed from a file</translation>
+    </message>
+    <message>
+        <location filename="../apps/store/Main.qml" line="385" />
+        <source>Désinstaller</source>
+        <translation>Uninstall</translation>
     </message>
     <message>
         <location filename="../apps/updates/Main.qml" line="20" />
@@ -4455,6 +4739,7 @@
         <translation>System programs and settings go back to this state. Your documents, photos and downloads are not touched. The computer will need to restart.</translation>
     </message>
     <message>
+        <location filename="../apps/installer/Main.qml" line="277" />
         <location filename="../apps/updates/Main.qml" line="399" />
         <location filename="../apps/viewer/Main.qml" line="155" />
         <source>Annuler</source>
@@ -4944,196 +5229,196 @@
 <context>
     <name>Panels</name>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="57" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="58" />
         <source>À propos de cet ordinateur</source>
         <translation>About this computer</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="59" />
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="178" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="60" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="179" />
         <source>Paramètres…</source>
         <translation>Settings…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="60" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="61" />
         <source>Store…</source>
         <translation>Store…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="62" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="63" />
         <source>Verrouiller l'écran</source>
         <translation>Lock screen</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="63" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="64" />
         <source>Mettre en veille</source>
         <translation>Sleep</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="64" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="65" />
         <source>Fermer la session…</source>
         <translation>Log out…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="65" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="66" />
         <source>Redémarrer…</source>
         <translation>Restart…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="66" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="67" />
         <source>Éteindre…</source>
         <translation>Shut down…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="97" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="98" />
         <source>Réduite</source>
         <translation>Minimized</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="98" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="99" />
         <source>Toutes les fenêtres</source>
         <translation>All windows</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="117" />
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="125" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="118" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="126" />
         <source>Nouvelle fenêtre</source>
         <translation>New window</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="118" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="119" />
         <source>Retirer du dock</source>
         <translation>Remove from dock</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="118" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="119" />
         <source>Garder dans le dock</source>
         <translation>Keep in dock</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="119" />
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="126" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="120" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="127" />
         <source>Quitter</source>
         <translation>Quit</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="163" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="164" />
         <source>Nouveau</source>
         <translation>New</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="164" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="165" />
         <source>Dossier</source>
         <translation>Folder</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="165" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="166" />
         <source>Document texte</source>
         <translation>Text document</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="165" />
         <location filename="../qml/Vinx/Shell/Panels.qml" line="166" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="167" />
         <source>Nouveau document</source>
         <translation>New document</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="166" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="167" />
         <source>Document Writer</source>
         <translation>Writer document</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="167" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="168" />
         <source>Classeur Calc</source>
         <translation>Calc spreadsheet</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="167" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="168" />
         <source>Nouveau classeur</source>
         <translation>New spreadsheet</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="168" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="169" />
         <source>Présentation Impress</source>
         <translation>Impress presentation</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="168" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="169" />
         <source>Nouvelle présentation</source>
         <translation>New presentation</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="170" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="171" />
         <source>Ouvrir le Terminal ici</source>
         <translation>Open Terminal here</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="172" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="173" />
         <source>Widgets</source>
         <translation>Widgets</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="173" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="174" />
         <source>Horloge</source>
         <translation>Clock</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="174" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="175" />
         <source>Calendrier</source>
         <translation>Calendar</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="175" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="176" />
         <source>Note rapide</source>
         <translation>Quick note</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="177" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="178" />
         <source>Changer le fond d'écran…</source>
         <translation>Change wallpaper…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="183" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="184" />
         <source>Nouveau dossier</source>
         <translation>New folder</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="293" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="294" />
         <source>Éteindre l'ordinateur ?</source>
         <translation>Shut down the computer?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="293" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="294" />
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="294" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="295" />
         <source>Redémarrer l'ordinateur ?</source>
         <translation>Restart the computer?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="294" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="295" />
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="295" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="296" />
         <source>Fermer la session ?</source>
         <translation>Log out?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="295" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="296" />
         <source>Fermer la session</source>
         <translation>Log out</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="304" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="305" />
         <source>Les documents non enregistrés seront perdus.</source>
         <translation>Unsaved documents will be lost.</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="309" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="310" />
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>

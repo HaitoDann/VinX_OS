@@ -32,6 +32,10 @@ done
 for a in store/vinx-store files/vinx-files updates/vinx-updates welcome/vinx-welcome monitor/vinx-monitor; do
 	[ -x "$B/apps/$a" ] && run "$(basename "$a")" "$B/apps/$a"
 done
+# Installer (ADR 0063) : sans fichier, avec un fichier inconnu, et sur le store en mode « Installées ».
+[ -x "$B/apps/installer/vinx-installer" ] && run installer "$B/apps/installer/vinx-installer"
+[ -x "$B/apps/installer/vinx-installer" ] && run installer-introuvable "$B/apps/installer/vinx-installer" "$T/absent.deb"
+run store-installed "$B/apps/store/vinx-store" --page installed
 run shell "$B/src/vinx-shell" --preview
 for o in control system calendar; do run "shell-$o" "$B/src/vinx-shell" --preview --open "$o"; done
 [ "$fail" = 0 ] && echo "applications : aucune erreur QML"

@@ -71,7 +71,9 @@ Recommends: plasma-workspace,
             upower,
             qt6-image-formats-plugins,
             kimageformat6-plugins,
-            xdg-utils
+            xdg-utils,
+            libfuse2t64,
+            squashfs-tools
 Description: Shell de bureau et applications de VinX OS
  vinx-shell : barre supérieure (menu système, centre de contrôle, calendrier)
  ancrée via layer-shell sous KWin, ou fenêtre d'aperçu (--preview).

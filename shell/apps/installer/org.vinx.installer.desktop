@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Installer
+Name[en]=Installer
+GenericName=Installer une application
+GenericName[en]=Install an application
+Comment=Installer un paquet .deb, une AppImage ou une application Flatpak téléchargée
+Comment[en]=Install a downloaded .deb package, AppImage or Flatpak application
+Exec=vinx-installer %f
+Icon=org.vinx.store
+Terminal=false
+NoDisplay=true
+Categories=System;PackageManager;
+MimeType=application/vnd.debian.binary-package;application/x-deb;application/vnd.appimage;application/x-iso9660-appimage;application/vnd.flatpak.ref;

@@ -36,6 +36,7 @@ qt_add_qml_module(vinxsystem
         icsparse.h agenda.h agenda.cpp
         shortcutdefs.h shortcuts.h shortcuts.cpp
         screenrecorder.h screenrecorder.cpp
+        pkgfile.h localapps.h localapps.cpp
 )
 find_package(Qt6 REQUIRED COMPONENTS Network)
 target_link_libraries(vinxsystem PRIVATE Qt6::Qml Qt6::Quick Qt6::Gui Qt6::Widgets Qt6::DBus Qt6::Network crypt)

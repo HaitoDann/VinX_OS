@@ -18,6 +18,9 @@ libkf6config-bin
 # Mises à jour système depuis le Store (PackageKit + polkit)
 packagekit
 packagekit-tools
+# Installer (ADR 0063) : AppImage (FUSE 2) et lecture de leur icône sans les exécuter
+libfuse2t64
+squashfs-tools
 # Applications GTK aux couleurs de VinX : réglages écrits par vinx-shell (ADR 0052), plus de module KDE.
 breeze-gtk-theme
 # Compléments du quotidien (pages Paramètres) : instantanés, impression, profils d'énergie

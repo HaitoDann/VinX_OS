@@ -322,6 +322,7 @@ Window {
             // ---------- Installées ----------
             Column {
                 visible: win.page === "installed"
+                onVisibleChanged: if (visible) LocalApps.refreshInstalled()
                 width: parent.width
                 spacing: Theme.space4
                 readonly property var apps: {
@@ -341,6 +342,53 @@ Window {
                     }
                 }
                 Label { visible: parent.apps.length === 0; text: qsTr("Aucun logiciel du Store installé pour l'instant."); level: Label.Secondary }
+
+                // Installées depuis un fichier téléchargé (.deb, AppImage) avec l'Installer (ADR 0063).
+                Label {
+                    visible: LocalApps.installed.length > 0
+                    topPadding: Theme.space3
+                    text: qsTr("Depuis un fichier"); font.pixelSize: Theme.fsLg; font.weight: Font.DemiBold
+                }
+                Column {
+                    visible: LocalApps.installed.length > 0
+                    width: Math.min(parent.width, 720)
+                    spacing: Theme.space2
+                    Repeater {
+                        model: LocalApps.installed
+                        Rectangle {
+                            id: localRow
+                            required property var modelData
+                            width: parent.width; height: 64
+                            radius: Theme.radiusMd
+                            color: Theme.surfaceWindow
+                            border.width: 1; border.color: Theme.border
+                            Item {
+                                id: localIcon
+                                x: Theme.space3; anchors.verticalCenter: parent.verticalCenter
+                                width: 40; height: 40
+                                Image { id: localImg; anchors.fill: parent; source: localRow.modelData.iconUrl || ""; sourceSize: Qt.size(80, 80); fillMode: Image.PreserveAspectFit; visible: status === Image.Ready }
+                                AppIcon { anchors.fill: parent; size: 40; iconName: "install"; visible: localImg.status !== Image.Ready }
+                            }
+                            Column {
+                                anchors { left: localIcon.right; leftMargin: Theme.space3; right: localRemove.left; rightMargin: Theme.space3; verticalCenter: parent.verticalCenter }
+                                Label { width: parent.width; elide: Text.ElideRight; text: localRow.modelData.name; font.weight: Font.Medium }
+                                Label {
+                                    width: parent.width; elide: Text.ElideRight; level: Label.Secondary; font.pixelSize: Theme.fsSm
+                                    text: (localRow.modelData.kind === "appimage" ? qsTr("AppImage") : qsTr("Paquet Debian"))
+                                          + (localRow.modelData.version ? " · " + localRow.modelData.version : "")
+                                          + " · " + (localRow.modelData.kind === "appimage" ? qsTr("mises à jour : sur le site de l'éditeur") : qsTr("installé depuis un fichier"))
+                                }
+                            }
+                            Button {
+                                id: localRemove
+                                anchors { right: parent.right; rightMargin: Theme.space3; verticalCenter: parent.verticalCenter }
+                                text: localRow.modelData.kind === "appimage" ? qsTr("Supprimer") : qsTr("Désinstaller")
+                                enabled: LocalApps.state !== "working"
+                                onClicked: LocalApps.remove(localRow.modelData.kind, localRow.modelData.id, localRow.modelData.name)
+                            }
+                        }
+                    }
+                }
             }
         }
     }

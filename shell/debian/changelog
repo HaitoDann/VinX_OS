@@ -1,3 +1,24 @@
+vinx-shell (0.44.0) trixie; urgency=medium
+
+  * Installer (ADR 0063, maquette A choisie le 02/12/2026) : nouvelle application vinx-installer,
+    ouverte par un double-clic sur un paquet .deb, une AppImage ou un fichier .flatpakref.
+    Présente l'application (icône et nom lus dans le fichier, version, éditeur, provenance, mises
+    à jour), prévient quand elle ne vient pas du Store, propose la version du Store (Flathub)
+    quand elle existe, signale un fichier fait pour un autre processeur ou des composants
+    introuvables, puis installe avec une jauge et propose « Ouvrir » et « Garder dans le dock ».
+    - .deb : PackageKit (install-local), mot de passe administrateur ; « Mettre à jour » ou
+      « Réinstaller » si le paquet est déjà là ; composants ajoutés annoncés (simulation APT).
+    - AppImage : lue sans être exécutée (image squashfs), rangée dans ~/Applications, rendue
+      exécutable et ajoutée au lanceur ; « Ouvrir sans l'ajouter » ; sans mot de passe.
+    - .flatpakref : installation pour l'utilisateur, comme le Store.
+  * Store → Installées : section « Depuis un fichier » (AppImage ajoutées, paquets installés
+    depuis un fichier), avec Supprimer / Désinstaller.
+  * org.vinx.Shell.pinApp : une application peut demander au dock d'en garder une autre.
+  * Associations de fichiers par défaut vers l'Installer ; paquet : recommande libfuse2t64 et
+    squashfs-tools (ajoutés aussi à l'ISO). Test package-files (vrai .deb et vraie AppImage).
+
+ -- VinX OS <vinx@localhost>  Wed, 02 Dec 2026 15:00:00 +0100
+
 vinx-shell (0.43.0) trixie; urgency=medium
 
   * Étape 3 sans KDE, brique 3 (ADR 0062) : agent d'association Bluetooth VinX à la place de

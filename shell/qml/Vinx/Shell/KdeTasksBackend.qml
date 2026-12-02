@@ -108,6 +108,12 @@ Item {
     }
     function newInstance(i) { if (!Applications.launch(_appId(i))) tasks.requestNewInstance(_index(i)) }
     function close(i) { tasks.requestClose(_index(i)) }
+    // Ajout au dock depuis une autre application (org.vinx.Shell.pinApp, ADR 0063).
+    function pinApp(id) {
+        if (!id || root.pinned.indexOf(id) >= 0) return
+        root.pinned = root.pinned.concat([id])
+        Preferences.setValue("dock/pinned", root.pinned)
+    }
     function togglePin(i) {
         const id = _appId(i)
         const list = root.pinned.slice()

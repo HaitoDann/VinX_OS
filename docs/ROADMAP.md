@@ -1,6 +1,6 @@
 # Roadmap
 
-État au 2 décembre 2026 — shell 0.43.0. Phase en cours : **consolidation vers la 1.0**. Le gel des fonctions
+État au 2 décembre 2026 — shell 0.44.0. Phase en cours : **consolidation vers la 1.0**. Le gel des fonctions
 (ADR 0039) est remplacé par une règle d'entrée (ADR 0050) : une nouveauté entre si elle est maquettée, validée et
 testable. En parallèle : **se détacher de KDE** (ADR 0051), étape par étape.
 
@@ -12,7 +12,7 @@ testable. En parallèle : **se détacher de KDE** (ADR 0051), étape par étape.
 | 3 — Shell | Barre, dock, centre de contrôle, notifications (et historique), recherche, widgets, menu global, verrouillage, extinction, agent polkit (ADR 0028), zone de notification (ADR 0057), emoji, agenda, animations « VinX vivant » (ADR 0060, 0061) | ✅ |
 | 4 — Paramètres | Pages natives (écrans, Wi-Fi, Bluetooth, son, énergie, imprimantes, pilotes, utilisateurs, sauvegarde, dépannage, mises à jour, accessibilité, clavier, raccourcis, applications par défaut) | ✅ à valider sur matériel |
 | 5 — Applications | Store, Fichiers (sans KIO ; Ouvrir avec, Propriétés, Favoris, réseau et téléphones par gvfs : ADR 0059 ; aperçu rapide), Terminal, Mises à jour, Moniteur, Capture et enregistrement d'écran, Presse-papiers, Images et PDF, Calculatrice | ✅ à valider sur matériel |
-| 5 quater — Installation d'applications | Ouvrir un `.deb`, une `.AppImage` ou un `.flatpakref` téléchargé : fenêtre d'installation VinX claire et visuelle | ⏳ maquettes à choisir |
+| 5 quater — Installation d'applications | Installer : ouvrir un `.deb`, une `.AppImage` ou un `.flatpakref` téléchargé (ADR 0063, maquette A) | ✅ à vérifier sur le portable |
 | 5 bis — Système | Instantanés btrfs + retour arrière au démarrage (ADR 0031), sauvegarde des documents | ✅ à valider sur ISO neuve |
 | 5 ter — Traduction | Anglais (ADR 0034) | ✅ sauf catalogue du Store, noms d'accents, messages des scripts |
 | **6 — Consolidation** | Gel des fonctions, recette sur matériel ([RECETTE.md](RECETTE.md)), corrections, qualité | ⏳ **en cours** |
@@ -66,6 +66,8 @@ testable. En parallèle : **se détacher de KDE** (ADR 0051), étape par étape.
 | 0.39 | VinX au quotidien : applications par défaut, Fichiers enrichi, sécurité automatique | 0059 |
 | 0.40 | Historique des notifications, raccourcis, emoji, aperçu rapide, agenda, enregistrement d'écran | 0060 |
 | 0.41-0.42 | VinX vivant (animations, verre, jauges) et retours du portable ; applications dans leur propre scope systemd | 0061 |
+| 0.43 | Agent d'association Bluetooth VinX | 0062 |
+| 0.44 | Installer : .deb, AppImage, .flatpakref | 0063 |
 
 ## Phase 7 — Publication 1.0
 
