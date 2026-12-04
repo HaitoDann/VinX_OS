@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+@font-face{font-family:Plex;src:url(file:///home/user/VinX_OS/branding/fonts/ibm-plex-sans/IBMPlexSans-Regular.otf)}
+@font-face{font-family:Plex;font-weight:500;src:url(file:///home/user/VinX_OS/branding/fonts/ibm-plex-sans/IBMPlexSans-Medium.otf)}
+@font-face{font-family:Plex;font-weight:600;src:url(file:///home/user/VinX_OS/branding/fonts/ibm-plex-sans/IBMPlexSans-SemiBold.otf)}
+*{box-sizing:border-box;margin:0}body{font-family:Plex;font-size:13px;color:#1b2420;width:1280px;height:800px;overflow:hidden;position:relative;
+background:#eef2f0;background-image:radial-gradient(#c9d6cf 1.2px,transparent 1.3px);background-size:22px 22px}
+.top{height:32px;background:rgba(255,255,255,.92);display:flex;align-items:center;padding:0 12px;gap:14px;border-bottom:1px solid #dde4e0;font-weight:500}
+.logo{width:18px;height:18px;border-radius:5px;background:#10DD8C}.ai{width:18px;height:18px;border-radius:5px;background:#10DD8C;display:grid;place-items:center}
+.ai::after{content:"";width:10px;height:7px;border:2px solid #06130D;border-radius:2px}
+.ws{display:flex;gap:4px}.ws span{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;color:#55635c;background:#e6ece9}
+.ws .on{background:#10DD8C;color:#06130D;font-weight:600}.dots span{width:7px;height:7px;border-radius:50%;background:#b8c3bd}.dots .on{background:#1b2420}
+.right{margin-left:auto;display:flex;gap:14px;color:#3a4741}
+.term{position:absolute;left:60px;top:70px;width:640px;height:420px;background:#1d2421;border-radius:10px;color:#9fe9c6;font:12px monospace;padding:40px 16px}
+.ff{position:absolute;right:40px;top:110px;width:600px;height:560px;background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.ff div{height:38px;background:#f0f0f4;border-radius:10px 10px 0 0}
+.win{position:absolute;left:230px;top:150px;width:820px;height:560px;background:#fbfcfb;display:flex;flex-direction:column;overflow:hidden}
+.B .win{border-radius:12px;box-shadow:0 0 0 2px #000,0 3px 8px rgba(0,0,0,.18)}
+.A .win{border-radius:12px;box-shadow:0 0 0 1px rgba(6,19,13,.14),0 24px 60px rgba(6,19,13,.28),0 6px 16px rgba(6,19,13,.14)}
+.B .win .tb{border-top-left-radius:4px;border-top-right-radius:4px}
+.tb{height:46px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#f4f7f5;border-bottom:1px solid #e3e9e5}
+.nav{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#55635c;font-size:16px}
+.crumb{font-weight:600;margin-left:4px}.filter{margin-left:auto;width:200px;height:28px;border-radius:8px;background:#fff;border:1px solid #d6ded9;color:#8a968f;padding:5px 10px}
+.seg{display:flex;border:1px solid #d6ded9;border-radius:8px;overflow:hidden}.seg span{padding:5px 10px;font-size:12px}.seg .on{background:#10DD8C;color:#06130D}
+.pills{display:flex;gap:7px}.pills i{width:13px;height:13px;border-radius:50%;background:#d4dbd7}.pills i:last-child{background:#ff6b5e}
+.sep{width:1px;height:20px;background:#d6ded9;margin:0 4px}.ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#55635c}
+.ico.on{background:#dff8ec;color:#0A7A4E}
+.body{flex:1;display:flex;min-height:0}.side{width:190px;background:#f4f7f5;border-right:1px solid #e3e9e5;padding:10px 8px}
+.side h6{font-size:11px;color:#7c8982;font-weight:500;margin:10px 8px 4px}.side p{padding:6px 10px;border-radius:6px;display:flex;gap:8px;align-items:center}
+.side p b{width:14px;height:14px;border-radius:4px;background:#c4cfc9}
+.B .side .sel{background:#dfe6e2;border-left:3px solid #0A7A4E;border-radius:0}
+.A .side .sel{background:#10DD8C;color:#06130D;border-radius:999px;font-weight:500}.A .side .sel b{background:#06130D}
+.disk{font-size:11px;color:#7c8982;padding:4px 10px}.bar{height:6px;border-radius:3px;background:#e1e8e4;margin:6px 10px 2px;overflow:hidden}.bar i{display:block;height:100%;width:62%;background:#10DD8C;border-radius:3px}
+.grid{flex:1;padding:16px;display:grid;align-content:start;gap:8px}
+.B .grid{grid-template-columns:repeat(8,1fr)}.A .grid{grid-template-columns:repeat(6,1fr);gap:12px}
+.it{text-align:center;padding:6px 2px;border-radius:8px}.it.sel{background:#dff8ec}
+.f{margin:0 auto 6px;border-radius:7px;display:grid;place-items:center;font-weight:600;color:#fff;position:relative}
+.B .f{width:40px;height:44px;font-size:7px}.A .f{width:64px;height:64px;font-size:15px;border-radius:12px}
+.dir{background:#10DD8C}.A .dir::before{content:"";position:absolute;top:-5px;left:6px;width:24px;height:10px;background:#10DD8C;border-radius:4px 4px 0 0}
+.mp3{background:#e0548a}.zip{background:#d79a1c}.deb{background:#c4295a}.pdf{background:#e14c3a}.img{background:#3d8ee0}.txt{background:#7c8982}
+.n{word-break:break-all}.B .n{font-size:12.5px}
+.A .n{font-size:11.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.st{height:30px;border-top:1px solid #e3e9e5;background:#f4f7f5;display:flex;align-items:center;padding:0 14px;font-size:12px;color:#55635c}
+.sz{margin-left:auto;display:flex;align-items:center;gap:8px}.sl{width:110px;height:4px;border-radius:2px;background:#d6ded9;position:relative}
+.sl::before{content:"";position:absolute;left:0;width:55%;height:100%;background:#10DD8C;border-radius:2px}.sl::after{content:"";position:absolute;left:55%;top:-6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.tag{position:absolute;left:16px;bottom:14px;background:#06130D;color:#10DD8C;padding:6px 12px;border-radius:8px;font-weight:600;font-size:15px}
+.num{position:absolute;width:22px;height:22px;border-radius:50%;background:#06130D;color:#10DD8C;font-size:12px;font-weight:600;display:grid;place-items:center;z-index:9}
+.B-only{display:none!important}</style></head><body class="A">
+<div class="top"><span class="logo"></span>
+<span class="A-only ai"></span><span>Fichiers</span>
+<span class="B-only ws dots" style="display:flex;gap:5px"><span></span><span class="on"></span><span></span></span>
+<span class="A-only ws"><span>1</span><span class="on">2</span><span>3</span></span>
+<span class="right"><span>Wi-Fi</span><span>🔊</span><span>87 %</span><span>jeu. 4 déc. 14:32</span></span></div>
+<div class="term">$ vinx-dev rapport<br>✓ rapport envoyé</div><div class="ff"><div></div></div>
+<div class="win"><div class="tb"><span class="nav">‹</span><span class="nav">›</span><span class="crumb">Dossier personnel › Téléchargements</span>
+<span class="B-only filter">Filtrer…</span><span class="B-only seg"><span class="on">Icônes</span><span>Liste</span></span>
+<span class="A-only ico" style="margin-left:auto">⌕</span><span class="A-only ico on">▦</span><span class="A-only ico">☰</span><span class="A-only sep"></span>
+<span class="pills"><i></i><i></i><i></i></span></div>
+<div class="body"><div class="side"><h6>Raccourcis</h6><p><b></b>Dossier personnel</p><p><b></b>Documents</p><p class="sel"><b></b>Téléchargements</p><p><b></b>Images</p><p><b></b>Musique</p>
+<h6>Appareils</h6><p><b></b>Disque système</p><div class="B-only disk">142 Go libres sur 237 Go</div><div class="A-only bar"><i></i></div><div class="A-only disk">142 Go libres sur 237 Go</div></div>
+<div class="grid"><div class="it"><div class="f dir"></div><div class="n">Projets</div></div><div class="it"><div class="f dir"></div><div class="n">Factures 2026</div></div><div class="it"><div class="f mp3">MP3</div><div class="n">podcast-episode-12-entretien.mp3</div></div><div class="it"><div class="f zip">ZIP</div><div class="n">sauvegarde-documents.zip</div></div><div class="it sel"><div class="f deb">DEB</div><div class="n">vinx-shell_0.94.0_amd64.deb</div></div><div class="it"><div class="f pdf">PDF</div><div class="n">Contrat de location.pdf</div></div><div class="it"><div class="f img">PNG</div><div class="n">capture-2026-12-03.png</div></div><div class="it"><div class="f txt">TXT</div><div class="n">notes.txt</div></div><div class="it"><div class="f img">JPG</div><div class="n">vacances.jpg</div></div><div class="it"><div class="f pdf">PDF</div><div class="n">Relevé novembre.pdf</div></div><div class="it"><div class="f zip">ZIP</div><div class="n">photos.zip</div></div><div class="it"><div class="f mp3">MP3</div><div class="n">chanson.mp3</div></div></div></div>
+<div class="st">14 éléments · 1 sélectionné<span class="A-only sz">Taille <span class="sl"></span></span></div></div>
+<div class="tag">APRÈS — Fichiers</div><div class="num" style="left:240px;top:142px">1</div><div class="num" style="left:1036px;top:160px">2</div><div class="num" style="left:440px;top:215px">3</div><div class="num" style="left:830px;top:148px">4</div><div class="num" style="left:210px;top:300px">5</div><div class="num" style="left:150px;top:36px">6</div></body></html>
