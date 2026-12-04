@@ -48,7 +48,7 @@ Item {
         Column {
             width: parent.width
             spacing: Theme.space2
-            Label { text: qsTr("PROCHAINS RENDEZ-VOUS"); level: Label.Tertiary; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold; font.letterSpacing: 0.5 }
+            Label { text: qsTr("Prochains rendez-vous"); level: Label.Tertiary; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold }
             Label { visible: agendaW.items.length === 0; text: qsTr("Rien de prévu cette semaine."); level: Label.Secondary; font.pixelSize: Theme.fsSm }
             Repeater {
                 model: agendaW.items
@@ -83,7 +83,7 @@ Item {
         Column {
             width: parent.width
             spacing: Theme.space2
-            Label { text: qsTr("NOTE RAPIDE"); level: Label.Tertiary; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold; font.letterSpacing: 0.5 }
+            Label { text: qsTr("Note rapide"); level: Label.Tertiary; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold }
             TextEdit {
                 id: note
                 width: parent.width

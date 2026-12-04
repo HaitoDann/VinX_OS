@@ -62,7 +62,8 @@ danger = "#E5484D"
 
 [font]
 family = "IBM Plex Sans"
-xs = 11
+# Quatre tailles (ADR 0064) : légende 12 (xs = sm), texte 13, sous-titre 15, titre 20 ; display = horloge.
+xs = 12
 sm = 12
 md = 13
 lg = 15
@@ -96,17 +97,19 @@ slow = 320
 
 # Couleurs dépendant du thème : [sombre, clair]
 [themed]
-background = ["#121413", "#ECEBE6"]
-surface_glass = ["#1A1C1BEB", "#F8F7F4EB"]         # barre, dock (flou fourni par KWin)
-surface_glass_strong = ["#1E2120", "#F8F7F4"]       # menus et panneaux : opaques (surface « élevée »)
-surface_window = ["#1A1C1B", "#F8F7F4"]
-surface_sunken = ["#151716", "#EFEEE9"]
-surface_hover = ["#FFFFFF0F", "#1414140A"]
+# Sombre en trois niveaux nets (ADR 0064) : fond < fenêtre < panneau surélevé, sans bordure nécessaire.
+background = ["#0F1211", "#ECEBE6"]
+surface_glass = ["#1A1F1DEB", "#F8F7F4EB"]         # barre, dock (flou fourni par KWin)
+surface_glass_strong = ["#242A27", "#FFFFFF"]       # menus et panneaux : opaques (surface « élevée »)
+surface_window = ["#1A1F1D", "#F8F7F4"]
+surface_sunken = ["#141816", "#EFEEE9"]
+surface_group = ["#242A27", "#FFFFFF"]              # groupes de réglages (listes groupées, ADR 0064)
+surface_hover = ["#FFFFFF12", "#1414140A"]
 surface_active = ["#FFFFFF1A", "#14141414"]
 text = ["#ECECEA", "#141414"]
 text_secondary = ["#A3A6A3", "#5F5E5A"]
 text_tertiary = ["#7A7D7A", "#888781"]
-border = ["#FFFFFF14", "#D8D6CF"]
+border = ["#FFFFFF12", "#E2E0DA"]
 border_strong = ["#FFFFFF24", "#C9C7C0"]
 shadow = ["#00000066", "#0000001F"]
 

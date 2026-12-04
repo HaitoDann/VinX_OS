@@ -9,6 +9,10 @@ import Vinx.Shell
 // prévient quand elle ne vient pas du Store, propose la version du Store si elle existe, installe
 // avec une jauge, puis propose de l'ouvrir ou de la garder dans le dock.
 Window {
+    // En-tête intégré (ADR 0064) : pas de barre de titre KWin ; pastilles et déplacement dans la fenêtre.
+    // Paramètres → Apparence permet de revenir à la barre de titre classique (windows/integratedTitle).
+    readonly property bool integratedTitle: String(Preferences.value("windows/integratedTitle", true)) !== "false"
+    flags: integratedTitle ? (Qt.Window | Qt.FramelessWindowHint) : Qt.Window
     id: win
     width: 520
     height: Math.max(260, page.implicitHeight + Theme.space5 * 2)
@@ -327,4 +331,5 @@ Window {
             font.pixelSize: Theme.fsSm
         }
     }
+    WindowChrome { id: chrome; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

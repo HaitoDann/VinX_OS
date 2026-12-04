@@ -16,7 +16,7 @@ Column {
 
     Label { visible: !Printers.available; text: qsTr("Le service d'impression (CUPS) n'est pas installé."); level: Label.Secondary }
 
-    Label { text: qsTr("IMPRIMANTES"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 24; verticalAlignment: Text.AlignBottom }
+    Label { text: qsTr("Imprimantes"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 24; verticalAlignment: Text.AlignBottom }
     Label { visible: Printers.available && Printers.printers.length === 0; text: qsTr("Aucune imprimante installée."); level: Label.Secondary }
     Repeater {
         model: Printers.printers
@@ -74,7 +74,7 @@ Column {
     Item { width: 1; height: Theme.space3 }
     Item {
         width: parent.width; height: 28
-        Label { text: qsTr("IMPRIMANTES DÉTECTÉES SUR LE RÉSEAU"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; anchors.bottom: parent.bottom }
+        Label { text: qsTr("Imprimantes détectées sur le réseau"); level: Label.Secondary; font.pixelSize: Theme.fsXs; anchors.bottom: parent.bottom }
         Button { anchors.right: parent.right; text: Printers.searching ? qsTr("Recherche…") : qsTr("Rechercher"); variant: Button.Ghost; enabled: !Printers.searching; onClicked: Printers.discover() }
     }
     Label {

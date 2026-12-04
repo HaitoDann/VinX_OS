@@ -17,11 +17,7 @@ Rectangle {
     color: Theme.surfaceGlass
     Behavior on color { ColorAnimation { duration: Theme.durNormal } }
 
-    Rectangle {   // filet inférieur
-        anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
-        height: 1
-        color: Theme.border
-    }
+    // Barre épurée (ADR 0064) : plus de filet inférieur ; à droite, les espaces, la pilule d'état et l'heure.
 
     Timer {
         interval: 1000 * (60 - new Date().getSeconds())   // aligné sur la minute
@@ -64,6 +60,8 @@ Rectangle {
         TopBarButton {
             id: overviewButton
             objectName: "overviewButton"
+            visible: false        // retiré de la barre (ADR 0064) : Méta+W ou coin… gardé pour les tests
+            width: 0
             command: true
             Accessible.name: qsTr("Toutes les fenêtres")
             onActivated: Session.invokeKWinShortcut("Overview")
@@ -91,6 +89,8 @@ Rectangle {
 
         TopBarButton {
             id: searchButton
+            visible: false        // retiré de la barre (ADR 0064) : la touche Méta ouvre la recherche
+            width: 0
             panel: "search"
             Accessible.name: qsTr("Rechercher")
             Icon { name: "search"; color: Theme.text; anchors.verticalCenter: parent.verticalCenter }
@@ -165,6 +165,8 @@ Rectangle {
         TopBarButton {
             id: statusButton
             panel: "control"
+            pill: true
+            spacing: Theme.space2
             Accessible.name: qsTr("Centre de contrôle")
             // Barre minimale : un indicateur n'apparaît que s'il apporte une information
             // (Wi-Fi, réseau coupé, son coupé, Ne pas déranger, batterie).

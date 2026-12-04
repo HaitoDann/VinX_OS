@@ -168,7 +168,7 @@ Column {
                     Label {
                         visible: group.index === 0 || groupsRepeater.model[group.index - 1].day !== group.modelData.day
                         text: group.modelData.day
-                        level: Label.Tertiary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.6; font.capitalization: Font.AllUppercase
+                        level: Label.Tertiary; font.pixelSize: Theme.fsXs
                         topPadding: group.index === 0 ? 0 : Theme.space2
                     }
                     width: groupsColumn.width

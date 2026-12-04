@@ -39,7 +39,7 @@ Column {
         Timer { running: parent.visible; interval: 9000; onTriggered: page.message = "" }
     }
 
-    Label { visible: Bluetooth.powered; text: qsTr("MES APPAREILS"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 28; verticalAlignment: Text.AlignBottom }
+    Label { visible: Bluetooth.powered; text: qsTr("Mes appareils"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 28; verticalAlignment: Text.AlignBottom }
     Label { visible: Bluetooth.powered && page.paired.length === 0; text: qsTr("Aucun appareil associé pour l'instant."); level: Label.Secondary }
     Repeater {
         model: Bluetooth.powered ? page.paired : []

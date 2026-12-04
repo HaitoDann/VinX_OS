@@ -1,3 +1,15 @@
+vinx-shell (0.45.0) trixie; urgency=medium
+
+  * VinX épuré (ADR 0064) :
+    - Paramètres en listes groupées (une surface par groupe, traits fins).
+    - Barre du haut allégée : pilule d'état, plus de loupe ni de vue d'ensemble, plus de filet.
+    - Fond « VinX Logo » adouci (logo un peu plus petit et moins opaque, points plus légers).
+    - Quatre tailles de texte ; intitulés en minuscules.
+    - Sombre en trois niveaux nets ; panneaux blancs en clair.
+    - En-tête intégré des fenêtres VinX (pastilles et déplacement dans la fenêtre), réglable.
+
+ -- VinX OS <vinx@localhost>  Fri, 04 Dec 2026 12:00:00 +0000
+
 vinx-shell (0.44.1) trixie; urgency=medium
 
   * Capture (Méta+Maj+S) comme sous Windows : la zone est copiée et enregistrée aussitôt, sans

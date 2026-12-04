@@ -55,7 +55,7 @@ Column {
         color: page.ok ? Theme.accentForeground : Theme.danger
     }
 
-    Label { visible: Drivers.devices.length > 0; text: qsTr("COMPOSANTS"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 36; verticalAlignment: Text.AlignBottom }
+    Label { visible: Drivers.devices.length > 0; text: qsTr("Composants"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 36; verticalAlignment: Text.AlignBottom }
     Repeater {
         model: Drivers.devices
         delegate: SettingsRow {

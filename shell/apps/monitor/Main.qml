@@ -8,6 +8,10 @@ import Vinx.Monitor
 // Moniteur système (ADR 0035) : bandeau de mini-graphiques (processeur, mémoire, disque, réseau)
 // et une seule liste par application, dépliable en processus. Les valeurs fortes se colorent.
 Window {
+    // En-tête intégré (ADR 0064) : pas de barre de titre KWin ; pastilles et déplacement dans la fenêtre.
+    // Paramètres → Apparence permet de revenir à la barre de titre classique (windows/integratedTitle).
+    readonly property bool integratedTitle: String(Preferences.value("windows/integratedTitle", true)) !== "false"
+    flags: integratedTitle ? (Qt.Window | Qt.FramelessWindowHint) : Qt.Window
     id: win
     width: 900; height: 620
     minimumWidth: 640; minimumHeight: 420
@@ -103,7 +107,7 @@ Window {
             Timer { id: filterDelay; interval: 200; onTriggered: procs.filter = search.text }
         }
         Label {
-            anchors { right: parent.right; rightMargin: Theme.space4; verticalCenter: parent.verticalCenter }
+            anchors { right: parent.right; rightMargin: Theme.space4 + (chrome.visible ? chrome.controlsWidth : 0); verticalCenter: parent.verticalCenter }
             level: Label.Tertiary
             font.pixelSize: Theme.fsSm
             text: qsTr("%1 processus").arg(procs.processCount)
@@ -177,10 +181,9 @@ Window {
                     readonly property bool active: procs.sortColumn === modelData.sort
                     Label {
                         anchors { verticalCenter: parent.verticalCenter; left: colHead.index === 0 ? parent.left : undefined; right: colHead.index === 0 ? undefined : parent.right; rightMargin: Theme.space2 }
-                        text: colHead.modelData.title.toUpperCase() + (colHead.active ? (colHead.index === 0 ? "  ▴" : "  ▾") : "")
+                        text: colHead.modelData.title + (colHead.active ? (colHead.index === 0 ? "  ▴" : "  ▾") : "")
                         font.pixelSize: Theme.fsXs
                         font.weight: Font.DemiBold
-                        font.letterSpacing: 0.4
                         color: colHead.active ? Theme.text : Theme.textTertiary
                     }
                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: procs.sortColumn = colHead.modelData.sort }
@@ -417,4 +420,5 @@ Window {
             }
         }
     }
+    WindowChrome { id: chrome; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

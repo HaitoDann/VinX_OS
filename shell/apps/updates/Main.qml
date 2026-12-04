@@ -7,6 +7,10 @@ import Vinx.Shell
 // Mises à jour de VinX OS (ADR 0026) : versions, mises à jour disponibles (Debian, bureau VinX,
 // applications), historique et réglages. L'installation passe par /usr/lib/vinx/vinx-update.
 Window {
+    // En-tête intégré (ADR 0064) : pas de barre de titre KWin ; pastilles et déplacement dans la fenêtre.
+    // Paramètres → Apparence permet de revenir à la barre de titre classique (windows/integratedTitle).
+    readonly property bool integratedTitle: String(Preferences.value("windows/integratedTitle", true)) !== "false"
+    flags: integratedTitle ? (Qt.Window | Qt.FramelessWindowHint) : Qt.Window
     id: win
     width: 920; height: 640
     minimumWidth: 720; minimumHeight: 480
@@ -473,4 +477,5 @@ Window {
             }
         }
     }
+    WindowChrome { id: chrome; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

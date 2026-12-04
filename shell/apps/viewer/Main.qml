@@ -8,6 +8,10 @@ import Vinx.Viewer
 // Visionneur d'images VinX (ADR 0038), proposition A « immersive » : l'image sur fond sombre,
 // barre flottante et miniatures qui s'effacent quand la souris ne bouge plus.
 Window {
+    // En-tête intégré (ADR 0064) : pas de barre de titre KWin ; pastilles et déplacement dans la fenêtre.
+    // Paramètres → Apparence permet de revenir à la barre de titre classique (windows/integratedTitle).
+    readonly property bool integratedTitle: String(Preferences.value("windows/integratedTitle", true)) !== "false"
+    flags: integratedTitle ? (Qt.Window | Qt.FramelessWindowHint) : Qt.Window
     id: win
     width: 1100; height: 760
     minimumWidth: 560; minimumHeight: 400
@@ -301,4 +305,5 @@ Window {
 
     // Mouvements de la souris : barres visibles, puis masquées après 2,5 s d'immobilité.
     HoverHandler { onPointChanged: win.poke() }
+    WindowChrome { id: chrome; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

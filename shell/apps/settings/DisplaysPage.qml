@@ -106,7 +106,7 @@ Column {
     Column {
         visible: page.current !== null
         width: parent.width
-        Label { text: page.current ? page.label(page.current).toUpperCase() : ""; level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 28; verticalAlignment: Text.AlignBottom }
+        Label { text: page.current ? page.label(page.current) : ""; level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 28; verticalAlignment: Text.AlignBottom }
         SettingsRow {
             visible: page.outputs.length > 1
             title: qsTr("Utiliser cet écran")

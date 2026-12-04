@@ -98,7 +98,7 @@ Column {
     Label {
         text: field.text !== "" ? (panel.shown.length ? qsTr("Résultats") : qsTr("Aucun emoji trouvé"))
               : panel.category === "recent" ? qsTr("Récents") : panel.labels[panel.category] || ""
-        level: Label.Tertiary; font.pixelSize: Theme.fsXs; font.capitalization: Font.AllUppercase; font.letterSpacing: 0.6
+        level: Label.Tertiary; font.pixelSize: Theme.fsXs
     }
     GridView {
         id: gridView

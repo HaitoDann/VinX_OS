@@ -110,3 +110,14 @@ un **bord vert foncé**, et l'état se lit aussi par la position ou le texte (ja
 
 Gris foncé + violet (abandonné : générique) → biseau partout (abandonné : trop chargé) →
 **industriel clair et vert** (en vigueur). Détails : ADR 0015, 0017, 0018.
+
+## VinX épuré (ADR 0064)
+
+- **Réglages en listes groupées** : une surface arrondie par groupe, traits fins décalés entre les lignes ;
+  pas de carte encadrée par ligne.
+- **Texte** : quatre tailles (légende 12, texte 13, sous-titre 15, titre 20) ; intitulés de section en
+  minuscules grises, jamais en MAJUSCULES espacées.
+- **Sombre** : fond `#0F1211`, fenêtre `#1A1F1D`, panneau `#242A27` ; on sépare par le niveau de gris,
+  pas par des bordures.
+- **Barre du haut** : logo et application à gauche ; espaces, pilule d'état et heure à droite.
+- **Fenêtres VinX** : en-tête intégré (`WindowChrome`), pastilles à droite dans la barre d'outils.

@@ -47,14 +47,14 @@ Rectangle {
                     required property var modelData
                     width: parent.width
                     spacing: 2
-                    Label { text: modelData[0].toUpperCase(); color: "#7A7D7A"; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold; font.letterSpacing: 0.4 }
+                    Label { text: modelData[0]; color: "#7A7D7A"; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold }
                     Label { width: parent.width; text: modelData[1]; color: "#ECECEA"; wrapMode: Text.WrapAnywhere }
                 }
             }
             Column {
                 width: parent.width
                 spacing: 2
-                Label { text: qsTr("Dossier").toUpperCase(); color: "#7A7D7A"; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold; font.letterSpacing: 0.4 }
+                Label { text: qsTr("Dossier"); color: "#7A7D7A"; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold }
                 Label {
                     width: parent.width
                     text: Viewer.info.folder || ""

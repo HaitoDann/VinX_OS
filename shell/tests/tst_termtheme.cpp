@@ -14,7 +14,7 @@ private slots:
             for (const char *sec : {"[Background]", "[Foreground]", "[Color0]", "[Color7Intense]", "[General]"})
                 QVERIFY2(s.contains(QString::fromLatin1(sec)), sec);
         }
-        QVERIFY(termtheme::colorScheme(true).contains("Color=18,20,19") || termtheme::colorScheme(true).contains("Color=26,28,27"));
+        QVERIFY(termtheme::colorScheme(true).contains("Color=26,31,29"));   // fenêtre sombre (ADR 0064)
         QVERIFY(termtheme::colorScheme(false).contains("[Foreground]\nColor=20,20,20"));
     }
     void readsVinxPreferences()

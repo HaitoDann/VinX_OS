@@ -59,8 +59,8 @@ Column {
             width: page.width
             Label {
                 visible: row.index === 0 || page.items[row.index - 1].section !== row.modelData.section
-                text: row.modelData.section.toUpperCase()
-                level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 32; verticalAlignment: Text.AlignBottom; bottomPadding: 4
+                text: row.modelData.section
+                level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 32; verticalAlignment: Text.AlignBottom; bottomPadding: 4
             }
             SettingsRow {
                 width: parent.width
@@ -112,7 +112,7 @@ Column {
         visible: page.adding
         width: parent.width
         spacing: Theme.space2
-        Label { text: qsTr("NOUVEAU RACCOURCI"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8 }
+        Label { text: qsTr("Nouveau raccourci"); level: Label.Secondary; font.pixelSize: Theme.fsXs }
         component Field: Rectangle {
             property alias input: inp
             property string placeholder
@@ -161,7 +161,7 @@ Column {
     }
 
     // ---------- Raccourcis fixes ----------
-    Label { text: qsTr("AUTRES RACCOURCIS"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 40; verticalAlignment: Text.AlignBottom; bottomPadding: 4 }
+    Label { text: qsTr("Autres raccourcis"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 40; verticalAlignment: Text.AlignBottom; bottomPadding: 4 }
     Repeater {
         model: [
             [qsTr("Méta") + " " + qsTr("ou") + " " + qsTr("Méta") + " + " + qsTr("Espace"), qsTr("Recherche")],

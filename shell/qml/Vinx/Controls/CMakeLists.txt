@@ -31,6 +31,7 @@ qt_add_qml_module(vinxcontrols
         IconButton.qml
         AppIcon.qml
         Switch.qml
+        WindowChrome.qml
         BatteryIcon.qml
         FileTypeIcon.qml
         Slider.qml

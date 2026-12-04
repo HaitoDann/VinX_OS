@@ -1,14 +1,19 @@
 import QtQuick
 import Vinx.Theme
 import Vinx.Controls
+import Vinx.System
 import Vinx.Shell
 import "qrc:/qt/qml/Vinx/Shell/Calc.js" as Calc
 
 // Calculatrice VinX (ADR 0052) : grandes touches, dernier calcul au-dessus du résultat, virgule
 // française, pavé numérique. Moteur partagé avec la recherche (Calc.js, sans eval).
 Window {
+    // En-tête intégré (ADR 0064) : pas de barre de titre KWin ; pastilles et déplacement dans la fenêtre.
+    // Paramètres → Apparence permet de revenir à la barre de titre classique (windows/integratedTitle).
+    readonly property bool integratedTitle: String(Preferences.value("windows/integratedTitle", true)) !== "false"
+    flags: integratedTitle ? (Qt.Window | Qt.FramelessWindowHint) : Qt.Window
     id: win
-    width: 340; height: 520
+    width: 340; height: 548
     minimumWidth: 300; minimumHeight: 460
     visible: true
     title: qsTr("Calculatrice")
@@ -92,7 +97,7 @@ Window {
     TextEdit { id: copyHelper; visible: false }
 
     Column {
-        anchors { fill: parent; margins: Theme.space4 }
+        anchors { fill: parent; margins: Theme.space4; topMargin: chrome.visible ? 40 : Theme.space4 }
         spacing: Theme.space3
 
         // Écran
@@ -134,7 +139,7 @@ Window {
                     required property string modelData
                     readonly property bool op: ["÷", "×", "−", "+"].indexOf(modelData) >= 0
                     readonly property bool eq: modelData === "="
-                    width: keys.cell; height: Math.min(keys.cell * 0.78, (win.height - 120 - Theme.space4 * 3 - Theme.space2 * 4) / 5)
+                    width: keys.cell; height: Math.min(keys.cell * 0.78, (win.height - 120 - Theme.space4 * 3 - (chrome.visible ? 24 : 0) - Theme.space2 * 4) / 5)
                     radius: Theme.radiusMd
                     color: eq ? (keyMouse.pressed ? Qt.darker(Theme.accent, 1.1) : Theme.accent)
                          : op ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, keyMouse.pressed ? 0.38 : 0.22)
@@ -152,4 +157,5 @@ Window {
             }
         }
     }
+    WindowChrome { id: chrome; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

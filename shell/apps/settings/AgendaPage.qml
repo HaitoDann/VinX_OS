@@ -14,7 +14,7 @@ Column {
         text: qsTr("Vos rendez-vous s'affichent sous le calendrier (clic sur l'horloge) et dans le widget « Prochains rendez-vous ». Ajoutez votre agenda Google, Nextcloud ou Outlook avec son adresse iCal (lecture seule) ; les rendez-vous ajoutés depuis la barre restent sur cet ordinateur.")
         bottomPadding: Theme.space2
     }
-    Label { text: qsTr("AGENDAS ABONNÉS"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 24; verticalAlignment: Text.AlignBottom }
+    Label { text: qsTr("Agendas abonnés"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 24; verticalAlignment: Text.AlignBottom }
     Label { visible: Agenda.sources.length === 0; text: qsTr("Aucun agenda abonné."); level: Label.Tertiary }
     Repeater {
         model: Agenda.sources
@@ -30,7 +30,7 @@ Column {
         }
     }
 
-    Label { text: qsTr("AJOUTER UN AGENDA"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 32; verticalAlignment: Text.AlignBottom }
+    Label { text: qsTr("Ajouter un agenda"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 32; verticalAlignment: Text.AlignBottom }
     component Field: Rectangle {
         property alias input: inp
         property string placeholder

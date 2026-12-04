@@ -8,6 +8,10 @@ import QtQuick.Dialogs
 // Paramètres de VinX OS. Les réglages sont enregistrés dans les préférences partagées :
 // le shell les applique immédiatement.
 Window {
+    // En-tête intégré (ADR 0064) : pas de barre de titre KWin ; pastilles et déplacement dans la fenêtre.
+    // Paramètres → Apparence permet de revenir à la barre de titre classique (windows/integratedTitle).
+    readonly property bool integratedTitle: String(Preferences.value("windows/integratedTitle", true)) !== "false"
+    flags: integratedTitle ? (Qt.Window | Qt.FramelessWindowHint) : Qt.Window
     id: win
     width: 940; height: 680
     minimumWidth: 760; minimumHeight: 480
@@ -107,7 +111,7 @@ Window {
             section.property: "section"
             section.delegate: Label {
                 required property string section
-                text: section.toUpperCase(); level: Label.Tertiary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.6
+                text: section; level: Label.Tertiary; font.pixelSize: Theme.fsXs
                 height: 28; leftPadding: Theme.space2; verticalAlignment: Text.AlignBottom; bottomPadding: 4
             }
             delegate: Rectangle {
@@ -169,6 +173,12 @@ Window {
                         currentIndex: Theme.dark ? 1 : 0
                         onActivated: (i) => Preferences.setValue("appearance/dark", i === 1)
                     }
+                }
+                // En-tête intégré des fenêtres VinX (ADR 0064).
+                SettingsRow {
+                    title: qsTr("En-tête intégré des fenêtres VinX")
+                    description: qsTr("Titre et boutons dans la barre d'outils des applications VinX. Désactivé : barre de titre classique (à la prochaine ouverture).")
+                    Switch { checked: win.on("windows/integratedTitle", true); onToggled: (c) => Preferences.setValue("windows/integratedTitle", c) }
                 }
                 // Coins de l'écran arrondis (ADR 0061).
                 SettingsRow {
@@ -425,7 +435,7 @@ Window {
             Column {
                 visible: win.page === "desktop"
                 width: parent.width
-                Label { text: qsTr("BARRE SUPÉRIEURE"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 32; verticalAlignment: Text.AlignBottom }
+                Label { text: qsTr("Barre supérieure"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 32; verticalAlignment: Text.AlignBottom }
                 SettingsRow { title: qsTr("Afficher la date"); Switch { checked: win.on("topbar/showDate", true); onToggled: (c) => Preferences.setValue("topbar/showDate", c) } }
                 SettingsRow {
                     title: qsTr("Pourcentage de batterie")
@@ -605,7 +615,7 @@ Window {
                 Component.onCompleted: if (visible) load()
                 Timer { interval: 3000; repeat: true; running: backup.visible; onTriggered: backup.load() }
 
-                Label { text: qsTr("VOS DOCUMENTS"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 24; verticalAlignment: Text.AlignBottom }
+                Label { text: qsTr("Vos documents"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 24; verticalAlignment: Text.AlignBottom }
                 SettingsRow {
                     title: backup.st.destination ? qsTr("Disque de sauvegarde : %1").arg(backup.st.destination.split("/").pop()) : qsTr("Disque de sauvegarde")
                     description: !backup.st.destination ? qsTr("Branchez une clé USB ou un disque externe, puis choisissez-le.")
@@ -668,7 +678,7 @@ Window {
                         onClicked: { Session.launch("vinx-backup", ["run"]); backup.message = "" }
                     }
                 }
-                Label { visible: backup.st.connected === true && (backup.st.versions || []).length > 0; text: qsTr("VERSIONS"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 36; verticalAlignment: Text.AlignBottom; bottomPadding: 4 }
+                Label { visible: backup.st.connected === true && (backup.st.versions || []).length > 0; text: qsTr("Versions"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 36; verticalAlignment: Text.AlignBottom; bottomPadding: 4 }
                 Repeater {
                     model: backup.st.connected === true ? (backup.st.versions || []).slice(0, 10) : []
                     SettingsRow {
@@ -687,7 +697,7 @@ Window {
                 }
                 Label { visible: backup.message !== ""; text: backup.message; width: parent.width; wrapMode: Text.WordWrap; color: Theme.accentForeground; topPadding: Theme.space2 }
 
-                Label { text: qsTr("SYSTÈME"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 40; verticalAlignment: Text.AlignBottom; bottomPadding: 4 }
+                Label { text: qsTr("Système"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 40; verticalAlignment: Text.AlignBottom; bottomPadding: 4 }
                 SettingsRow {
                     title: qsTr("Instantanés du système")
                     description: qsTr("Programmes et réglages, pour revenir en arrière après une mise à jour.")
@@ -714,7 +724,7 @@ Window {
                 // VPN et adresse IP fixe (ADR 0030), sans le module réseau de KDE.
                 Item {
                     width: parent.width; height: 36
-                    Label { text: qsTr("VPN"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; anchors.bottom: parent.bottom; anchors.bottomMargin: 4 }
+                    Label { text: qsTr("VPN"); level: Label.Secondary; font.pixelSize: Theme.fsXs; anchors.bottom: parent.bottom; anchors.bottomMargin: 4 }
                     Button { anchors { right: parent.right; bottom: parent.bottom } text: qsTr("Importer…"); variant: Button.Ghost; onClicked: vpnDialog.open() }
                 }
                 Label {
@@ -745,7 +755,7 @@ Window {
                     onAccepted: NetConfig.importVpn(String(selectedFile))
                 }
 
-                Label { text: qsTr("ADRESSE IP"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 36; verticalAlignment: Text.AlignBottom; bottomPadding: 4; visible: NetConfig.activeConnection !== "" }
+                Label { text: qsTr("Adresse IP"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 36; verticalAlignment: Text.AlignBottom; bottomPadding: 4; visible: NetConfig.activeConnection !== "" }
                 SettingsRow {
                     visible: NetConfig.activeConnection !== ""
                     title: qsTr("Adresse de « %1 »").arg(NetConfig.activeConnection)
@@ -817,7 +827,7 @@ Window {
                     title: qsTr("Couper le son")
                     Switch { checked: Audio.muted; enabled: Audio.available; onToggled: (c) => Audio.muted = c }
                 }
-                Label { visible: Audio.sinks.length > 0; text: qsTr("SORTIE"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 32; verticalAlignment: Text.AlignBottom }
+                Label { visible: Audio.sinks.length > 0; text: qsTr("Sortie"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 32; verticalAlignment: Text.AlignBottom }
                 Repeater {
                     model: Audio.sinks
                     delegate: SettingsRow {
@@ -922,7 +932,7 @@ Window {
                 width: parent.width
                 // Accessibilité (ADR 0033) : vue, lecture, mouvement.
                 function kw(file, group, key, value) { Session.run("kwriteconfig6", ["--file", file, "--group", group, "--key", key, String(value)]) }
-                Label { text: qsTr("VOIR"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 24; verticalAlignment: Text.AlignBottom }
+                Label { text: qsTr("Voir"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 24; verticalAlignment: Text.AlignBottom }
                 SettingsRow {
                     title: qsTr("Taille du texte")
                     SegmentedControl {
@@ -962,7 +972,7 @@ Window {
                         }
                     }
                 }
-                Label { text: qsTr("ENTENDRE"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 40; verticalAlignment: Text.AlignBottom; bottomPadding: 4 }
+                Label { text: qsTr("Entendre"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 40; verticalAlignment: Text.AlignBottom; bottomPadding: 4 }
                 SettingsRow {
                     id: orcaRow
                     readonly property bool installed: Session.fileExists("/usr/bin/orca")
@@ -990,7 +1000,7 @@ Window {
                         }
                     }
                 }
-                Label { text: qsTr("BOUGER"); level: Label.Secondary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.8; height: 40; verticalAlignment: Text.AlignBottom; bottomPadding: 4 }
+                Label { text: qsTr("Bouger"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 40; verticalAlignment: Text.AlignBottom; bottomPadding: 4 }
                 SettingsRow {
                     title: qsTr("Réduire les animations")
                     description: qsTr("Ouvre panneaux et menus sans transition.")
@@ -1029,4 +1039,5 @@ Window {
             }
         }
     }
+    WindowChrome { id: chrome; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

@@ -1,6 +1,7 @@
 import QtQuick
 import Vinx.Theme
 import Vinx.Controls
+import Vinx.System
 import Vinx.Shell
 import Vinx.Viewer
 
@@ -13,6 +14,9 @@ Window {
     visible: true
     title: Pdf.ready ? Pdf.name : qsTr("Lecteur PDF")
     color: Theme.surfaceWindow
+    // En-tête intégré (ADR 0064).
+    readonly property bool integratedTitle: String(Preferences.value("windows/integratedTitle", true)) !== "false"
+    flags: integratedTitle ? (Qt.Window | Qt.FramelessWindowHint) : Qt.Window
     AppearanceSync {}
 
     property string startMode: ""        // options communes avec le visionneur (ignorées ici)
@@ -70,7 +74,7 @@ Window {
             IconButton { flat: true; iconName: "plus"; toolTip: qsTr("Agrandir (+)"); onClicked: win.zoomBy(1.2); anchors.verticalCenter: parent.verticalCenter }
         }
         Row {
-            anchors { right: parent.right; rightMargin: Theme.space4; verticalCenter: parent.verticalCenter }
+            anchors { right: parent.right; rightMargin: Theme.space4 + (chrome.visible ? chrome.controlsWidth : 0); verticalCenter: parent.verticalCenter }
             spacing: Theme.space2
             Rectangle {
                 width: 220; height: 32; radius: Theme.radiusSm
@@ -185,4 +189,5 @@ Window {
         Label { id: noticeLabel; anchors.centerIn: parent; text: win.notice }
         Timer { running: parent.visible; interval: 3500; onTriggered: win.notice = "" }
     }
+    WindowChrome { id: chrome; visible: win.integratedTitle }
 }

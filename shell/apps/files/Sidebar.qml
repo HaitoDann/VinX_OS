@@ -37,8 +37,8 @@ Rectangle {
         section.property: "section"
         section.delegate: Label {
             required property string section
-            text: section.toUpperCase()
-            level: Label.Tertiary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.6
+            text: section
+            level: Label.Tertiary; font.pixelSize: Theme.fsXs
             height: 30; leftPadding: Theme.space2; verticalAlignment: Text.AlignVCenter
         }
         delegate: Rectangle {

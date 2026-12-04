@@ -8,6 +8,10 @@ import Vinx.Files
 // Fichiers : gestionnaire de fichiers minimal de VinX OS.
 // Interface VinX ; copies, corbeille, réseau et conflits délégués à KIO (KDE).
 Window {
+    // En-tête intégré (ADR 0064) : pas de barre de titre KWin ; pastilles et déplacement dans la fenêtre.
+    // Paramètres → Apparence permet de revenir à la barre de titre classique (windows/integratedTitle).
+    readonly property bool integratedTitle: String(Preferences.value("windows/integratedTitle", true)) !== "false"
+    flags: integratedTitle ? (Qt.Window | Qt.FramelessWindowHint) : Qt.Window
     id: win
     width: 1040; height: 680
     minimumWidth: 640; minimumHeight: 420
@@ -232,7 +236,7 @@ Window {
         }
         Row {
             id: tools
-            anchors { right: parent.right; rightMargin: Theme.space3; verticalCenter: parent.verticalCenter }
+            anchors { right: parent.right; rightMargin: Theme.space3 + (chrome.visible ? chrome.controlsWidth : 0); verticalCenter: parent.verticalCenter }
             spacing: Theme.space2
             Rectangle {
                 width: 200; height: 30; radius: Theme.radiusSm
@@ -529,4 +533,5 @@ Window {
         if (connectOnStart === "new") connectDialog.openNew()
         else if (connectOnStart !== "") connectDialog.askFor(connectOnStart, "")
     }
+    WindowChrome { id: chrome; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

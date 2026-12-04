@@ -56,11 +56,10 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
         }
         Label {
-            text: root.header ? root.text.toUpperCase() : root.text
+            text: root.text
             color: row.fg
             font.pixelSize: root.header ? Theme.fsXs : Theme.fsMd
             font.weight: root.header ? Font.DemiBold : Font.Normal
-            font.letterSpacing: root.header ? 0.5 : 0
             anchors.verticalCenter: parent.verticalCenter
         }
         Item { width: root.shortcut ? Theme.space5 : 0; height: 1 }

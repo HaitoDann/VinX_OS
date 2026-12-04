@@ -11,9 +11,10 @@ Item {
     readonly property bool active: ShellState.openPanel === panel
     property var menuAction: null      // menu global : QAction racine à ouvrir
     property bool command: false       // bouton d'action simple (pas de panneau) : seulement activated()
+    property bool pill: false          // pilule d'état (ADR 0064) : fond discret permanent, coins ronds
     signal activated()
 
-    implicitWidth: row.implicitWidth + Theme.space2 * 2
+    implicitWidth: row.implicitWidth + (pill ? Theme.space3 : Theme.space2) * 2
     implicitHeight: 24
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
@@ -31,8 +32,8 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: Theme.radiusSm
-        color: root.active ? Theme.surfaceActive : mouse.containsMouse ? Theme.surfaceHover : "transparent"
+        radius: root.pill ? height / 2 : Theme.radiusSm
+        color: root.active ? Theme.surfaceActive : mouse.containsMouse ? Theme.surfaceHover : root.pill ? Theme.surfaceHover : "transparent"
         border.width: root.activeFocus ? 2 : 0
         border.color: Theme.accentForeground
         Behavior on color { ColorAnimation { duration: Theme.durFast } }

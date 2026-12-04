@@ -259,11 +259,10 @@ Column {
             height: 44 + (firstOfKind ? 26 : 0)
             Label {
                 visible: row.firstOfKind
-                text: row.modelData.kind.toUpperCase()
+                text: row.modelData.kind
                 level: Label.Tertiary
                 font.pixelSize: Theme.fsXs
                 font.weight: Font.DemiBold
-                font.letterSpacing: 0.5
                 height: 26
                 leftPadding: Theme.space2
                 verticalAlignment: Text.AlignBottom

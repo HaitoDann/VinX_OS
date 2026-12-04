@@ -8,6 +8,10 @@ import "Catalog.js" as Catalog
 // Store de VinX OS (ADR 0027) : vitrine avec rayons à gauche, « Sélection VinX », logiciels Debian
 // et Flathub mélangés (badge de source ; Debian d'abord quand les deux existent), logos AppStream.
 Window {
+    // En-tête intégré (ADR 0064) : pas de barre de titre KWin ; pastilles et déplacement dans la fenêtre.
+    // Paramètres → Apparence permet de revenir à la barre de titre classique (windows/integratedTitle).
+    readonly property bool integratedTitle: String(Preferences.value("windows/integratedTitle", true)) !== "false"
+    flags: integratedTitle ? (Qt.Window | Qt.FramelessWindowHint) : Qt.Window
     id: win
     width: 1080; height: 720
     minimumWidth: 820; minimumHeight: 520
@@ -76,7 +80,7 @@ Window {
                     Label {
                         visible: !!modelData.section
                         anchors { left: parent.left; leftMargin: Theme.space2; bottom: parent.bottom; bottomMargin: 4 }
-                        text: (modelData.section || "").toUpperCase(); level: Label.Tertiary; font.pixelSize: Theme.fsXs; font.letterSpacing: 0.6
+                        text: (modelData.section || ""); level: Label.Tertiary; font.pixelSize: Theme.fsXs
                     }
                     Rectangle {
                         visible: !modelData.section
@@ -184,7 +188,7 @@ Window {
                     Column {
                         anchors { left: heroLogo.right; leftMargin: Theme.space5; right: heroButton.left; rightMargin: Theme.space4; verticalCenter: parent.verticalCenter }
                         spacing: 2
-                        Label { text: qsTr("SÉLECTION VINX"); color: "#10DD8C"; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold; font.letterSpacing: 0.8 }
+                        Label { text: qsTr("Sélection VinX"); color: "#10DD8C"; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold }
                         Label { text: hero.app ? hero.app.name : ""; color: "#FFFFFF"; font.pixelSize: 24; font.weight: Font.DemiBold }
                         Label { text: win.pick.tagline; color: "#CCFFFFFF"; width: parent.width; wrapMode: Text.WordWrap }
                     }
@@ -394,4 +398,5 @@ Window {
     }
 
     AppDetail { id: detail }
+    WindowChrome { id: chrome; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

@@ -9,6 +9,10 @@ import Vinx.Shell
 // automatiquement et LibreOffice enregistre au format Microsoft Office par défaut.
 // Lancé une fois par vinx-shell (préférence welcome/done), relançable depuis la recherche.
 Window {
+    // En-tête intégré (ADR 0064) : pas de barre de titre KWin ; pastilles et déplacement dans la fenêtre.
+    // Paramètres → Apparence permet de revenir à la barre de titre classique (windows/integratedTitle).
+    readonly property bool integratedTitle: String(Preferences.value("windows/integratedTitle", true)) !== "false"
+    flags: integratedTitle ? (Qt.Window | Qt.FramelessWindowHint) : Qt.Window
     id: win
     width: 760; height: 560
     minimumWidth: 760; minimumHeight: 560
@@ -178,4 +182,5 @@ Window {
             }
         }
     }
+    WindowChrome { id: chrome; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

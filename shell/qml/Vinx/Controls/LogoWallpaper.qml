@@ -20,7 +20,7 @@ Rectangle {
     Canvas {
         id: dots
         anchors.fill: parent
-        readonly property color dotColor: root.dark ? "#2C302E" : "#D2D0C9"
+        readonly property color dotColor: root.dark ? "#262A28" : "#DAD8D1"   // points plus légers (ADR 0064)
         onDotColorChanged: requestPaint()
         onWidthChanged: requestPaint()
         onHeightChanged: requestPaint()
@@ -46,6 +46,9 @@ Rectangle {
         y: root.originY + 510 * root.unit
         width: 1024 * 1.8164 * root.unit
         height: 735 * 1.8164 * root.unit
+        // Fond adouci (ADR 0064) : logo un peu plus petit et un peu moins opaque, centré au même endroit.
+        scale: 0.88
+        opacity: 0.85
         // Couleur précédente, qui s'efface au-dessus de la nouvelle.
         Icon { id: current; anchors.fill: parent; name: "vinx"; color: root.logoColor }
         Icon { id: previous; anchors.fill: parent; name: "vinx"; opacity: 0; visible: opacity > 0 }
