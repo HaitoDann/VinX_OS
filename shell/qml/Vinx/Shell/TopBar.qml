@@ -170,6 +170,14 @@ Rectangle {
             Accessible.name: qsTr("Centre de contrôle")
             // Barre minimale : un indicateur n'apparaît que s'il apporte une information
             // (Wi-Fi, réseau coupé, son coupé, Ne pas déranger, batterie).
+            // Musique en cours (ADR 0067) : petit indicateur discret.
+            Icon {
+                id: mediaIcon
+                visible: Media.playing
+                name: "music"
+                color: Theme.text
+                anchors.verticalCenter: parent.verticalCenter
+            }
             Icon {
                 id: netIcon
                 visible: Network.available && (!Network.connected || Network.wireless)

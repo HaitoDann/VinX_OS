@@ -26,6 +26,8 @@ Window {
     property string openWithOnStart: ""
     property string connectOnStart: ""
     property string previewOnStart: ""
+    property string toolOnStart: ""
+    property var toolFilesOnStart: []
     readonly property int rev: Preferences.revision
     // Mode d'affichage : changé directement au clic, puis enregistré (ne dépend pas de la relecture des préférences).
     property bool listView: Preferences.value("files/view", "grid") === "list"
@@ -79,6 +81,31 @@ Window {
     property int anchor: -1              // début d'une sélection avec Maj
     property string renaming: ""         // nom en cours de renommage
     property string pendingSelect: ""    // élément à sélectionner quand il apparaîtra
+    property var pendingMany: []         // plusieurs éléments à sélectionner (copies réduites, PDF, renommage)
+    function selectNames(names) {
+        const s = {}
+        let last = -1
+        for (const n of names) { const i = folder.indexOfName(n); if (i < 0) return false; s[n] = true; last = i }
+        selected = s; current = last; anchor = last
+        if (last >= 0) view.item.positionAt(last)
+        return true
+    }
+    function selectLater(names) { pendingMany = names; folder.refresh(); if (selectNames(names)) pendingMany = [] }
+    // Entrées sélectionnées : [{ name, url, isDir }]
+    function selectedEntries() {
+        const out = []
+        for (let i = 0; i < folder.count; ++i) { const e = folder.get(i); if (selected[e.name]) out.push(e) }
+        if (!out.length && current >= 0) out.push(folder.get(current))
+        return out
+    }
+    // Envoyer par e-mail (ADR 0067) : photos lourdes (plus de 8 Mo) → proposer d'abord des copies réduites.
+    function sendMail() {
+        const files = selectedEntries().filter(e => !e.isDir)
+        const imgs = files.filter(e => FileOps.isImage(e.name)).map(e => e.url)
+        const others = files.filter(e => !FileOps.isImage(e.name)).map(e => e.url)
+        if (imgs.length && FileOps.totalSize(imgs) > 8 * 1024 * 1024) reduceDialog.ask(imgs, true, others)
+        else FileOps.sendByEmail(selectedUrls())
+    }
 
     function go(url, keepForward) {
         if (!url || url.toString() === folder.url.toString()) return
@@ -137,7 +164,14 @@ Window {
         const sameLocal = dest.toString().startsWith("file:") && list.every(u => u.toString().startsWith("file:"))
         conflict.ask(list, dest, sameLocal && !copyRequested)
     }
-    function startRename() { if (current >= 0 && !inTrash) renaming = folder.get(current).name }
+    function startRename() {
+        if (inTrash || current < 0) return
+        // Plusieurs fichiers : renommage par lot (ADR 0067).
+        if (selectedCount > 1 && folder.url.toString().startsWith("file:")) {
+            const list = selectedEntries()
+            renameDialog.ask(list.map(e => e.url), list.map(e => e.name))
+        } else renaming = folder.get(current).name
+    }
     // Document vide puis renommage direct (texte, Writer, Calc, Impress).
     function newFile(name) {
         const created = FileOps.createFile(folder.url, name)
@@ -150,6 +184,7 @@ Window {
     Connections {
         target: folder
         function onCountChanged() {
+            if (win.pendingMany.length && win.selectNames(win.pendingMany)) win.pendingMany = []
             if (!win.pendingSelect) return
             const i = folder.indexOfName(win.pendingSelect)
             if (i < 0) return
@@ -161,6 +196,20 @@ Window {
     Connections { target: FileOps; function onFailed(message) { banner.show(message) } }
     // Archive extraite : on ouvre le dossier créé.
     Connections { target: FileOps; function onExtracted(dir) { win.go(dir) } }
+    Connections {
+        target: FileOps
+        function onCreated(names, kind) {
+            win.selectLater(names)
+            if (kind === "pdf") banner.info(names.length === 1 ? qsTr("PDF créé : « %1 »").arg(names[0]) : qsTr("%n PDF créé(s)", "", names.length),
+                                            names.length === 1 ? names[0] : "")
+            else if (reduceDialog.thenMail) {
+                const dir = folder.url.toString().replace(/\/+$/, "")
+                FileOps.sendByEmail(names.map(n => dir + "/" + encodeURIComponent(n)).concat(reduceDialog.otherUrls))
+                reduceDialog.thenMail = false
+            } else banner.info(qsTr("%n copie(s) réduite(s) créée(s)", "", names.length), "")
+        }
+        function onRenamed(names) { win.selectLater(names) }
+    }
     Connections { target: FileOps; function onMounted(dir) { win.go(dir) } }
     Connections { target: FileOps; function onEjected(name) { banner.show(name ? qsTr("« %1 » peut être retiré en toute sécurité.").arg(name) : qsTr("Déconnecté.")) } }
     Connections { target: FileOps; function onCredentialsNeeded(uri, message) { connectDialog.askFor(uri, message) } }
@@ -187,6 +236,7 @@ Window {
     Shortcut { sequence: "Ctrl+Tab"; onActivated: win.switchTab((win.tab + 1) % win.tabs.length) }
     Shortcut { sequence: "Ctrl+Shift+Tab"; onActivated: win.switchTab((win.tab + win.tabs.length - 1) % win.tabs.length) }
     Shortcut { sequence: "F2"; onActivated: win.startRename() }
+    Shortcut { sequences: [StandardKey.Undo]; enabled: !win.renaming && !filterField.activeFocus; onActivated: FileOps.undoRename() }
     Shortcut { sequences: [StandardKey.SelectAll]; enabled: !win.renaming && !filterField.activeFocus; onActivated: win.selectAll() }
     Shortcut { sequences: [StandardKey.Copy]; enabled: !win.renaming && !filterField.activeFocus; onActivated: FileOps.setClipboard(win.selectedUrls(), false) }
     Shortcut { sequences: [StandardKey.Cut]; enabled: !win.renaming && !filterField.activeFocus && !win.inTrash; onActivated: FileOps.setClipboard(win.selectedUrls(), true) }
@@ -395,13 +445,24 @@ Window {
         // Bandeau d'erreur
         Rectangle {
             id: banner
-            function show(msg) { bannerText.text = msg; visible = true; bannerTimer.restart() }
+            property string openName: ""
+            property bool isInfo: false
+            function show(msg) { isInfo = false; openName = ""; bannerText.text = msg; visible = true; bannerTimer.restart() }
+            // Succès (PDF créé, copies réduites) : bordure d'accent et bouton « Ouvrir ».
+            function info(msg, name) { show(msg); isInfo = true; openName = name }
             visible: false
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: Theme.space3 }
             height: 40; radius: Theme.radiusMd
             color: Theme.surfaceGlassStrong
-            border.width: 1; border.color: Theme.danger
-            Label { id: bannerText; anchors { left: parent.left; leftMargin: Theme.space3; right: closeBanner.left; verticalCenter: parent.verticalCenter } elide: Text.ElideRight }
+            border.width: 1; border.color: isInfo ? Theme.accent : Theme.danger
+            Label { id: bannerText; anchors { left: parent.left; leftMargin: Theme.space3; right: openBanner.visible ? openBanner.left : closeBanner.left; verticalCenter: parent.verticalCenter } elide: Text.ElideRight }
+            Button {
+                id: openBanner
+                visible: banner.openName !== ""
+                text: qsTr("Ouvrir"); variant: Button.Secondary
+                anchors { right: closeBanner.left; rightMargin: Theme.space1; verticalCenter: parent.verticalCenter }
+                onClicked: { FileOps.open(folder.url.toString().replace(/\/+$/, "") + "/" + encodeURIComponent(banner.openName)); banner.visible = false }
+            }
             IconButton { id: closeBanner; flat: true; iconName: "close"; anchors { right: parent.right; rightMargin: Theme.space1; verticalCenter: parent.verticalCenter } onClicked: banner.visible = false }
             Timer { id: bannerTimer; interval: 8000; onTriggered: banner.visible = false }
         }
@@ -436,6 +497,28 @@ Window {
     }
 
     // ---------- Menu contextuel ----------
+    // --tool : sélectionne les fichiers donnés (dossier chargé) puis lance l'outil.
+    property int startToolTries: 0
+    function runStartTool() {
+        if (!selectNames(toolFilesOnStart)) { if (++startToolTries < 40) startToolTimer.start(); return }
+        switch (toolOnStart) {
+        case "pdf": FileOps.convertToPdf(selectedUrls()); break
+        case "reduce": reduceDialog.ask(selectedUrls(), false); break
+        case "rename": startRename(); break
+        case "mail": sendMail(); break
+        }
+    }
+    Timer { id: startToolTimer; interval: 50; onTriggered: win.runStartTool() }
+    function toolEntries() {
+        const list = selectedEntries()
+        if (!list.length) return []
+        const files = list.filter(e => !e.isDir)
+        const out = []
+        if (files.length && files.every(e => FileOps.isOfficeDocument(e.name) || FileOps.isImage(e.name))) out.push({ text: qsTr("Convertir en PDF"), act: "pdf" })
+        if (files.length === list.length && files.every(e => FileOps.isImage(e.name))) out.push({ text: qsTr("Réduire ou convertir…"), act: "reduce" })
+        if (files.length === list.length) out.push({ text: qsTr("Envoyer par e-mail"), act: "mail" })
+        return out
+    }
     function showMenu(index, x, y, source) {
         if (index >= 0 && !isSelected(folder.get(index).name)) select(index, 0)
         if (index < 0) clearSelection()
@@ -466,13 +549,15 @@ Window {
                    // Archives (ADR 0052) : extraire une archive, compresser la sélection.
                    folder.url.toString().startsWith("file:") ? (win.selectedCount <= 1 && win.current >= 0 && FileOps.isArchive(folder.get(win.current).name)
                        ? [{ separator: true }, { text: qsTr("Extraire ici"), act: "extract" }]
-                       : [{ separator: true }, { text: qsTr("Compresser en .zip"), act: "zip" }]) : []).concat([
+                       : [{ separator: true }, { text: qsTr("Compresser en .zip"), act: "zip" }]) : []).concat(
+                   // Outils du quotidien (ADR 0067).
+                   folder.url.toString().startsWith("file:") ? win.toolEntries() : []).concat([
                    { separator: true },
                    { text: qsTr("Couper"), act: "cut", shortcut: "Ctrl+X" },
                    { text: qsTr("Copier"), act: "copy", shortcut: "Ctrl+C" },
                    { text: qsTr("Coller"), act: "paste", shortcut: "Ctrl+V", enabled: FileOps.canPaste },
                    { separator: true },
-                   { text: qsTr("Renommer…"), act: "rename", shortcut: "F2", enabled: win.selectedCount <= 1 },
+                   { text: qsTr("Renommer…"), act: "rename", shortcut: "F2" },
                    { text: qsTr("Mettre à la corbeille"), act: "trash", shortcut: qsTr("Suppr") },
                    { separator: true },
                    { text: qsTr("Propriétés"), act: "props", shortcut: "Alt+Entrée", enabled: win.selectedCount <= 1 }])
@@ -507,6 +592,9 @@ Window {
                 case "new": win.newFile(e.file); break
                 case "extract": FileOps.extract(folder.get(win.current).url); break
                 case "zip": { const z = FileOps.compress(win.selectedUrls(), folder.url); if (z !== "") { win.pendingSelect = z } break }
+                case "pdf": FileOps.convertToPdf(win.selectedUrls()); break
+                case "reduce": reduceDialog.ask(win.selectedUrls(), false); break
+                case "mail": win.sendMail(); break
                 case "hidden": win.setShowHidden(!win.showHiddenFiles); break
                 case "terminal": FileOps.openTerminal(folder.url); break
                 case "empty": FileOps.emptyTrash(); break
@@ -519,6 +607,8 @@ Window {
     }
 
     ConflictDialog { id: conflict }
+    ReduceDialog { id: reduceDialog }
+    RenameDialog { id: renameDialog }
     OpenWithDialog { id: openWith }
     ConnectDialog { id: connectDialog }
     QuickLook { id: quickLook; model: folder; onMoved: (i) => win.select(i, 0) }
@@ -530,6 +620,7 @@ Window {
         if (propertiesOnStart !== "") properties.show("file://" + propertiesOnStart)
         if (openWithOnStart !== "") openWith.ask(openWithOnStart)
         if (previewOnStart !== "") Qt.callLater(() => { for (let i = 0; i < folder.count; ++i) if (folder.get(i).path === previewOnStart) { win.select(i, 0); quickLook.show(i) } })
+        if (toolOnStart !== "") Qt.callLater(win.runStartTool)
         if (connectOnStart === "new") connectDialog.openNew()
         else if (connectOnStart !== "") connectDialog.askFor(connectOnStart, "")
     }

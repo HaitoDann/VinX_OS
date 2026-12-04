@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Morceau suivant
+Name[en]=Next track
+Exec=vinx-shellctl media next
+StartupNotify=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-Shortcuts=Media Next

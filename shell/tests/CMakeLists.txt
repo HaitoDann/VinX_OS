@@ -96,7 +96,7 @@ add_test(NAME shell-autostart-restart
 
 # Fichiers : moteur local (le moteur KIO n'est compilé que si KIO est présent).
 qt_add_executable(tst_files tst_files.cpp
-    ${PROJECT_SOURCE_DIR}/apps/files/foldermodel.cpp ${PROJECT_SOURCE_DIR}/apps/files/fileops.cpp)
+    ${PROJECT_SOURCE_DIR}/apps/files/foldermodel.cpp ${PROJECT_SOURCE_DIR}/apps/files/fileops.cpp ${PROJECT_SOURCE_DIR}/apps/files/fileops_tools.cpp)
 target_include_directories(tst_files PRIVATE "${PROJECT_SOURCE_DIR}/apps/files")
 find_package(Qt6 REQUIRED COMPONENTS Pdf Quick)
 target_link_libraries(tst_files PRIVATE Qt6::Test Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Pdf)
@@ -240,3 +240,9 @@ target_include_directories(tst_agenda PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/Sy
 target_link_libraries(tst_agenda PRIVATE Qt6::Test)
 add_test(NAME agenda COMMAND tst_agenda)
 set_tests_properties(agenda PROPERTIES ENVIRONMENT "TZ=Europe/Paris")
+
+# Stockage et lecteur de musique (ADR 0067).
+qt_add_executable(tst_storage tst_storage.cpp ${PROJECT_SOURCE_DIR}/qml/Vinx/System/media.cpp)
+target_include_directories(tst_storage PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/System")
+target_link_libraries(tst_storage PRIVATE Qt6::Test Qt6::DBus Qt6::Qml)
+add_test(NAME storage-media COMMAND tst_storage)

@@ -3,6 +3,7 @@
 # Usage : vinx-shellctl search|control|calendar|system|clipboard|emoji
 #         vinx-shellctl volume up|down|mute      (touches multimédia du clavier)
 #         vinx-shellctl brightness up|down        (touches de luminosité)
+#         vinx-shellctl media play|next|previous  (touches multimédia : lecteur MPRIS en cours, ADR 0067)
 osd() { busctl --user call org.kde.osdService /org/kde/osdService org.kde.osdService "$1" i "$2" >/dev/null 2>&1 || true; }
 case "${1:-}" in
 	search|control|calendar|system|clipboard|emoji)
@@ -35,5 +36,15 @@ case "${1:-}" in
 			if [ "$sign" = + ]; then brightnessctl -q set 5%+; else brightnessctl -q -n1 set 5%-; fi
 			osd brightnessChanged "$(brightnessctl -m | cut -d, -f4 | tr -d %)"
 		fi ;;
-	*) echo "usage : vinx-shellctl search|control|calendar|system|clipboard|emoji|volume|brightness" >&2; exit 2 ;;
+	media)
+		case "${2:-}" in play) m=PlayPause ;; next) m=Next ;; previous) m=Previous ;; *) echo "usage : vinx-shellctl media play|next|previous" >&2; exit 2 ;; esac
+		# Lecteur qui joue, sinon le premier lecteur trouvé (Spotify, VLC, Firefox…).
+		target=""
+		for p in $(busctl --user list --no-legend 2>/dev/null | awk '$1 ~ /^org\.mpris\.MediaPlayer2\./ {print $1}'); do
+			[ -n "$target" ] || target=$p
+			if busctl --user get-property "$p" /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player PlaybackStatus 2>/dev/null | grep -q Playing; then target=$p; break; fi
+		done
+		[ -n "$target" ] && busctl --user call "$target" /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player "$m" >/dev/null 2>&1
+		exit 0 ;;
+	*) echo "usage : vinx-shellctl search|control|calendar|system|clipboard|emoji|volume|brightness|media" >&2; exit 2 ;;
 esac

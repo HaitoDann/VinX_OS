@@ -80,6 +80,21 @@ public:
 
     static bool validName(const QString &name);
 
+    // Outils du quotidien (ADR 0067), dossiers locaux. Conversion en PDF (LibreOffice pour les
+    // documents, un seul PDF pour des photos), copies réduites d'images, renommage par lot (annulable
+    // avec Ctrl+Z), envoi par e-mail. Les fichiers créés sont signalés par created(noms).
+    Q_INVOKABLE static bool isOfficeDocument(const QString &name);
+    Q_INVOKABLE static bool isImage(const QString &name);
+    Q_INVOKABLE void convertToPdf(const QList<QUrl> &urls);
+    Q_INVOKABLE void reduceImages(const QList<QUrl> &urls, int maxSide, const QString &format);
+    Q_INVOKABLE qint64 totalSize(const QList<QUrl> &urls) const;
+    Q_INVOKABLE static QString formatSize(qint64 bytes);
+    // spec : { mode: number|replace|add, a, b, digits, useDate }
+    Q_INVOKABLE QStringList renamePreview(const QList<QUrl> &urls, const QVariantMap &spec) const;
+    Q_INVOKABLE bool renameMany(const QList<QUrl> &urls, const QStringList &names);
+    Q_INVOKABLE bool undoRename();
+    Q_INVOKABLE void sendByEmail(const QList<QUrl> &urls);
+
 Q_SIGNALS:
     void busyChanged();
     void progressChanged();
@@ -91,6 +106,8 @@ Q_SIGNALS:
     void folderSize(const QUrl &url, qint64 bytes, int items, bool done);
     void ejected(const QString &name);
     void credentialsNeeded(const QString &uri, const QString &message);
+    void created(const QStringList &names, const QString &kind);
+    void renamed(const QStringList &names);
 
 private:
     // Travail long hors du fil de l'interface : renvoie un message d'erreur, ou "" si tout va bien.
@@ -101,4 +118,5 @@ private:
     int m_jobs = 0;
     QString m_task;
     int m_progress = -1;
+    QList<QPair<QString, QString>> m_lastRename;   // (nouveau chemin, ancien chemin)
 };

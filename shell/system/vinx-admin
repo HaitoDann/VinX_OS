@@ -11,6 +11,7 @@
 #   auto-updates on|off       mises à jour de sécurité automatiques (unattended-upgrades, ADR 0059)
 #   cleanup [--check]         retire les applications KDE remplacées par VinX (liste fixe ci-dessous) ;
 #                             --check : affiche seulement celles qui sont installées
+#   clean-cache               vide le cache des paquets Debian et retire les runtimes Flatpak inutilisés (Stockage, ADR 0067)
 #   journal                   avertissements et erreurs du journal système (assistant de dépannage)
 set -eu
 # Seule exception sans droits : « cleanup --check » (simple lecture de la liste des paquets installés).
@@ -102,6 +103,12 @@ auto-updates)
 		"APT::Periodic::Update-Package-Lists \"$v\";" "APT::Periodic::Unattended-Upgrade \"$v\";" > "$f.tmp"
 	mv "$f.tmp" "$f"
 	;;
+clean-cache)
+	[ $# -eq 1 ] || { echo "Arguments invalides." >&2; exit 2; }
+	[ "${VINX_ADMIN_CHECK:-0}" = 1 ] && exit 0
+	apt-get clean
+	if command -v flatpak >/dev/null; then flatpak uninstall --system --unused -y --noninteractive >/dev/null 2>&1 || true; fi
+	;;
 cleanup)
 	# Applications KDE en double avec VinX ou inutiles ici (ADR 0061). Rien d'autre n'est retiré :
 	# tout le reste est d'abord marqué « installé manuellement » (pas de suppression en cascade).
@@ -123,7 +130,7 @@ journal)
 	journalctl -b -p 4 -n 4000 -o short --no-pager
 	;;
 *)
-	echo "usage : vinx-admin printer-add FILE URI | printer-remove FILE | install PAQUET… | charge-limit 80|100 | shell-rollback VERSION | upgrade | auto-updates on|off | cleanup [--check] | journal" >&2
+	echo "usage : vinx-admin printer-add FILE URI | printer-remove FILE | install PAQUET… | charge-limit 80|100 | shell-rollback VERSION | upgrade | auto-updates on|off | cleanup [--check] | clean-cache | journal" >&2
 	exit 2
 	;;
 esac

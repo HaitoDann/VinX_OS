@@ -42,6 +42,9 @@ int main(int argc, char *argv[])
     parser.addOption(connectTo);
     const QCommandLineOption preview(QStringLiteral("preview"), QStringLiteral("Affiche l'aperçu rapide d'un fichier."), QStringLiteral("fichier"));
     parser.addOption(preview);
+    // Outils du quotidien (ADR 0067) sur des fichiers donnés (menu du bureau) : pdf, reduce, rename, mail.
+    const QCommandLineOption tool(QStringLiteral("tool"), QStringLiteral("Lance un outil sur les fichiers donnés."), QStringLiteral("pdf|reduce|rename|mail"));
+    parser.addOption(tool);
     parser.addPositionalArgument(QStringLiteral("emplacement"), QStringLiteral("Dossier ou URL à ouvrir."));
     parser.process(app);
 
@@ -52,11 +55,16 @@ int main(int argc, char *argv[])
         start = QUrl::fromUserInput(arg, QDir::currentPath(), QUrl::AssumeLocalFile);
         // Un fichier passé en argument : on ouvre son dossier ; une archive y est extraite (ADR 0052).
         if (start.isLocalFile() && QFileInfo(start.toLocalFile()).isFile()) {
-            if (FileOps::isArchive(start.fileName()))
+            if (FileOps::isArchive(start.fileName()) && !parser.isSet(tool))
                 extractArchive = start;
             start = QUrl::fromLocalFile(QFileInfo(start.toLocalFile()).absolutePath());
         }
     }
+
+    QStringList toolFiles;
+    if (parser.isSet(tool))
+        for (const QString &a : parser.positionalArguments())
+            toolFiles << QFileInfo(a).fileName();
 
     QQmlApplicationEngine engine;
     engine.addImageProvider(QStringLiteral("theme"), new ThemeIconProvider);
@@ -69,7 +77,9 @@ int main(int argc, char *argv[])
                                  {QStringLiteral("propertiesOnStart"), abs(parser.value(props))},
                                  {QStringLiteral("openWithOnStart"), abs(parser.value(openWith))},
                                  {QStringLiteral("connectOnStart"), parser.value(connectTo)},
-                                 {QStringLiteral("previewOnStart"), abs(parser.value(preview))}});
+                                 {QStringLiteral("previewOnStart"), abs(parser.value(preview))},
+                                 {QStringLiteral("toolOnStart"), parser.value(tool)},
+                                 {QStringLiteral("toolFilesOnStart"), toolFiles}});
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.load(QUrl(QStringLiteral("qrc:/qt/qml/Vinx/Files/Main.qml")));
     vinxAttachShadows();   // ombre des fenêtres à en-tête intégré (ADR 0065)

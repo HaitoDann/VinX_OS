@@ -49,6 +49,63 @@ Column {
         }
     }
 
+    // Lecteur de musique (ADR 0067) : lecteur MPRIS en cours (Spotify, VLC, Firefox…).
+    Rectangle {
+        id: mediaCard
+        visible: Media.available && Media.title !== ""
+        width: parent.width
+        height: 96
+        radius: Theme.radiusLg
+        color: Theme.surfaceGroup
+        border.width: 1; border.color: Theme.border
+        Rectangle {
+            id: cover
+            x: 12; anchors.verticalCenter: parent.verticalCenter
+            width: 72; height: 72; radius: Theme.radiusMd
+            color: Theme.surfaceActive
+            clip: true
+            Icon { anchors.centerIn: parent; name: "music"; color: Theme.textSecondary; visible: art.status !== Image.Ready }
+            Image {
+                id: art
+                anchors.fill: parent
+                source: Media.artUrl
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
+                sourceSize: Qt.size(144, 144)
+            }
+            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { ShellState.close(); Media.raise() } }
+        }
+        Column {
+            anchors { left: cover.right; leftMargin: 12; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+            spacing: 4
+            Label { width: parent.width; text: Media.title; font.weight: Font.DemiBold; elide: Text.ElideRight }
+            Label { width: parent.width; text: Media.artist ? Media.artist + " · " + Media.player : Media.player; level: Label.Secondary; font.pixelSize: Theme.fsSm; elide: Text.ElideRight }
+            // Progression (cliquable pour se déplacer dans le morceau).
+            Rectangle {
+                visible: Media.length > 0
+                width: parent.width; height: 4; radius: 2
+                color: Theme.surfaceActive
+                Rectangle { width: parent.width * Math.min(1, Media.position / Math.max(1, Media.length)); height: parent.height; radius: 2; color: Theme.accent }
+                MouseArea { anchors { fill: parent; margins: -6 } onClicked: (m) => Media.seek(Media.length * m.x / width) }
+            }
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: Theme.space3
+                IconButton { flat: true; iconName: "skip-back"; enabled: Media.canGoPrevious; toolTip: qsTr("Précédent"); onClicked: Media.previous(); anchors.verticalCenter: parent.verticalCenter }
+                Rectangle {
+                    width: 32; height: 32; radius: 16
+                    color: Theme.text
+                    anchors.verticalCenter: parent.verticalCenter
+                    Icon { anchors.centerIn: parent; name: Media.playing ? "pause" : "play"; color: Theme.surfaceGroup; width: 16; height: 16 }
+                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Media.playPause() }
+                    Accessible.role: Accessible.Button
+                    Accessible.name: Media.playing ? qsTr("Pause") : qsTr("Lecture")
+                }
+                IconButton { flat: true; iconName: "skip-forward"; enabled: Media.canGoNext; toolTip: qsTr("Suivant"); onClicked: Media.next(); anchors.verticalCenter: parent.verticalCenter }
+            }
+        }
+    }
+
     Column {
         visible: Audio.available
         spacing: 6

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Lecture ou pause
+Name[en]=Play or pause
+Exec=vinx-shellctl media play
+StartupNotify=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-Shortcuts=Media Play,Media Pause

@@ -202,7 +202,13 @@ Item {
             { text: qsTr("Afficher dans Fichiers"), iconName: "folder", act: "show" }
         ].concat(archive ? [{ separator: true }, { text: qsTr("Extraire ici"), iconName: "archive", act: "extract" }]
                          : [{ separator: true }, { text: qsTr("Compresser en .zip"), iconName: "archive", act: "zip" }])
+         // Outils du quotidien (ADR 0067), exécutés par Fichiers sur l'élément.
+         .concat(item.isDir ? [] : [
+             /\.(docx?|odt|rtf|txt|xlsx?|ods|csv|pptx?|odp|odg|jpe?g|png|webp|bmp|gif|tiff?)$/i.test(String(item.name || "")) ? { text: qsTr("Convertir en PDF"), iconName: "doc", act: "pdf" } : null,
+             image ? { text: qsTr("Réduire ou convertir…"), iconName: "image", act: "reduce" } : null,
+             { text: qsTr("Envoyer par e-mail"), iconName: "mail", act: "mail" }].filter(x => x))
          .concat([{ separator: true }, { text: qsTr("Mettre à la corbeille"), iconName: "trash", act: "trash" }])
+        readonly property bool image: /\.(jpe?g|png|webp|bmp|gif|tiff?)$/i.test(String(item.name || ""))
         onTriggered: (i, e) => {
             ShellState.close()
             const it = desktopItemMenu.item
@@ -211,6 +217,7 @@ Item {
             case "show": Session.launch("vinx-files", [it.isDir ? it.path : Session.desktopPath()]); break
             // Fichiers extrait une archive passée en argument, à côté d'elle, puis montre le dossier.
             case "extract": Session.launch("vinx-files", [it.path]); break
+            case "pdf": case "reduce": case "mail": Session.launch("vinx-files", ["--tool", e.act, it.path]); break
             case "zip": Session.launch("bsdtar", ["-a", "-cf", Session.desktopPath() + "/" + it.name.replace(/\.[^./]*$/, "") + ".zip", "-C", Session.desktopPath(), it.name]); break
             case "trash": Session.launch("gio", ["trash", it.path]); break
             }

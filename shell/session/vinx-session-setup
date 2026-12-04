@@ -54,6 +54,14 @@ vinx_setup_start() {
 			brightness-up:"Monitor Brightness Up" brightness-down:"Monitor Brightness Down"; do
 			"$KWC" --file kglobalshortcutsrc --group services --group "org.vinx.shellctl.${p%%:*}.desktop" --key _launch "$(vinx_shortcut "${p%%:*}" "${p#*:}")"
 		done
+		# Touches multimédia (ADR 0067) : lecteur MPRIS piloté par vinx-shellctl ; le contrôleur de
+		# plasmashell (absent de la session VinX) ne doit plus les réserver.
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.shellctl.media-play.desktop --key _launch "$(printf 'Media Play\tMedia Pause')"
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.shellctl.media-next.desktop --key _launch "Media Next"
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.shellctl.media-previous.desktop --key _launch "Media Previous"
+		for a in "playpausemedia:Media Play" "pausemedia:Media Pause" "nextmedia:Media Next" "previousmedia:Media Previous"; do
+			"$KWC" --file kglobalshortcutsrc --group mediacontrol --key "${a%%:*}" "none,${a#*:},"
+		done
 		# Sélecteur d'émoticônes de KDE : il prenait Méta+. avant celui de VinX (ADR 0060).
 		"$KWC" --file kglobalshortcutsrc --group services --group org.kde.plasma.emojier.desktop --key _launch none
 		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.files.desktop --key _launch "$(vinx_shortcut files Meta+E)"
@@ -131,7 +139,7 @@ vinx_setup_stop() {
 		grep -q '^X-VinX=1' "$HOME/.config/autostart/org.kde.discover.notifier.desktop" 2>/dev/null && rm -f "$HOME/.config/autostart/org.kde.discover.notifier.desktop"
 		"$KWC" --file ksplashrc --group KSplash --key Engine --delete
 		"$KWC" --file ksplashrc --group KSplash --key Theme --delete
-		for n in search control calendar clipboard emoji volume-up volume-down volume-mute brightness-up brightness-down; do
+		for n in search control calendar clipboard emoji volume-up volume-down volume-mute brightness-up brightness-down media-play media-next media-previous; do
 			"$KWC" --file kglobalshortcutsrc --group services --group "org.vinx.shellctl.$n.desktop" --key _launch --delete
 		done
 		for n in 1 2 3 4 5 6 7 8 9; do

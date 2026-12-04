@@ -67,6 +67,23 @@ Item {
                                  + (s.rebootRequired ? " " + qsTr("Redémarrez quand cela vous arrange pour les appliquer.") : ""),
                                  ["vinx-updates", qsTr("Détails")], { "desktop-entry": "org.vinx.updates" })
     }
+    // Disque presque plein (moins de 10 % libre, ADR 0067) : une bulle par jour au plus.
+    Timer {
+        running: Session.environment("VINX_SESSION") === "1"
+        interval: 5 * 60 * 1000
+        repeat: true
+        onTriggered: {
+            interval = 30 * 60 * 1000
+            const d = Storage.disk
+            if (!d.total || d.free / d.total >= 0.1) return
+            const today = new Date().toISOString().slice(0, 10)
+            if (String(Preferences.value("storage/lowWarned", "")) === today) return
+            Preferences.setValue("storage/lowWarned", today)
+            Notifications.notifyFull(qsTr("Stockage"), qsTr("Espace disque presque plein"),
+                                     qsTr("Il reste %1 de libre. Faites de la place en quelques clics.").arg(Storage.formatSize(d.free)),
+                                     ["vinx-storage", qsTr("Faire de la place")], { "desktop-entry": "org.vinx.settings" })
+        }
+    }
     // Rappel 10 minutes avant un rendez-vous (agenda, ADR 0060), une seule fois par rendez-vous.
     property var reminded: ({})
     Timer {
@@ -104,7 +121,10 @@ Item {
     }
     Connections {
         target: Notifications
-        function onActionInvoked(id, key) { if (key === "vinx-updates") Session.launch("vinx-updates") }
+        function onActionInvoked(id, key) {
+            if (key === "vinx-updates") Session.launch("vinx-updates")
+            else if (key === "vinx-storage") Session.launch("vinx-settings", ["--page", "storage"])
+        }
     }
     Connections {
         target: Notifications

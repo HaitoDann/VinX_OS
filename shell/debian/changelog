@@ -1,3 +1,20 @@
+vinx-shell (0.48.0) trixie; urgency=medium
+
+  * Outils du quotidien (ADR 0067) :
+    - Fichiers et bureau : « Convertir en PDF » (documents avec LibreOffice, photos réunies dans
+      un seul PDF), « Réduire ou convertir… » (copies -réduite en 1920, 1280 ou 800 px, JPG, PNG
+      ou WebP), « Envoyer par e-mail » (Thunderbird avec les pièces jointes ; photos lourdes :
+      proposition de les réduire d'abord).
+    - Renommer plusieurs fichiers (F2 sur une sélection) : numéroter, remplacer, ajouter, date de
+      la photo ; aperçu avant/après ; Ctrl+Z annule.
+    - Paramètres → Stockage : occupation du disque par catégorie et suggestions (corbeille, vieux
+      téléchargements, doublons, gros fichiers, cache des paquets) ; bulle sous 10 % d'espace libre.
+    - Centre de contrôle : lecteur de musique (MPRIS : pochette, titre, précédent, lecture,
+      suivant, progression) ; indicateur ♪ dans la pilule ; touches multimédia du clavier.
+  * vinx-admin clean-cache (cache APT, runtimes Flatpak inutilisés).
+
+ -- VinX OS <vinx@localhost>  Fri, 04 Dec 2026 21:00:00 +0000
+
 vinx-shell (0.47.1) trixie; urgency=medium
 
   * Archives (zip, tar, 7z, rar) : Fichiers devient l'application par défaut (elles s'ouvraient avec

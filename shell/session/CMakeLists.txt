@@ -11,6 +11,7 @@ install(DIRECTORY data/applications DESTINATION "${CMAKE_INSTALL_DATADIR}/vinx/d
 install(PROGRAMS vinx-shellctl DESTINATION "${CMAKE_INSTALL_BINDIR}")
 install(FILES org.vinx.shellctl.search.desktop org.vinx.shellctl.control.desktop org.vinx.shellctl.calendar.desktop org.vinx.shellctl.clipboard.desktop org.vinx.shellctl.emoji.desktop
         org.vinx.shellctl.volume-up.desktop org.vinx.shellctl.volume-down.desktop org.vinx.shellctl.volume-mute.desktop org.vinx.shellctl.brightness-up.desktop org.vinx.shellctl.brightness-down.desktop
+        org.vinx.shellctl.media-play.desktop org.vinx.shellctl.media-next.desktop org.vinx.shellctl.media-previous.desktop
         DESTINATION "${CMAKE_INSTALL_DATADIR}/applications")
 # Lu par Firefox ESR au démarrage (préférences par défaut du dossier de l'application).
 install(FILES firefox/vinx-titlebar.js DESTINATION "lib/firefox-esr/defaults/pref")

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Morceau précédent
+Name[en]=Previous track
+Exec=vinx-shellctl media previous
+StartupNotify=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-Shortcuts=Media Previous

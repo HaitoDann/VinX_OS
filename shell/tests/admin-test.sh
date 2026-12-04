@@ -27,6 +27,8 @@ ok auto-updates off
 bad auto-updates maybe
 bad auto-updates on x
 ok cleanup
+ok clean-cache
+bad clean-cache x
 ok cleanup --check
 bad cleanup --all
 bad cleanup --check x

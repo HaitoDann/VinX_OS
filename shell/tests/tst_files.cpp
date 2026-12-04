@@ -4,6 +4,9 @@
 
 #include "fileops.h"
 #include "foldermodel.h"
+#include "fileops_tools.h"
+#include <QImage>
+#include <QImageReader>
 
 // Moteur local de Fichiers (le moteur KIO est vérifié par la CI Debian à la compilation).
 class TestFiles : public QObject
@@ -128,6 +131,70 @@ private Q_SLOTS:
     {
         QVERIFY(FolderModel::formatSize(512).contains("512"));
         QCOMPARE(FolderModel::formatSize(1536), QLocale().toString(1.5, 'f', 1) + " Ko");
+    }
+
+    // Outils du quotidien (ADR 0067).
+    void batchNames()
+    {
+        const QStringList in{"IMG_1.jpg", "IMG_2.JPG", "notes"};
+        filetools::RenameSpec s;
+        s.a = "Vacances";
+        QCOMPARE(filetools::batchNames(in, s), (QStringList{"Vacances 001.jpg", "Vacances 002.JPG", "Vacances 003"}));
+        s.digits = 0;
+        QCOMPARE(filetools::batchNames(in, s).first(), QString("Vacances 1.jpg"));
+        s = {}; s.mode = "replace"; s.a = "img_"; s.b = "Photo ";
+        QCOMPARE(filetools::batchNames(in, s), (QStringList{"Photo 1.jpg", "Photo 2.JPG", "notes"}));
+        s = {}; s.mode = "add"; s.a = "2026 - ";
+        QCOMPARE(filetools::batchNames({"a.txt"}, s).first(), QString("2026 - a.txt"));
+        // Doublons : numérotés.
+        s = {}; s.mode = "replace"; s.a = "1"; s.b = "2";
+        QCOMPARE(filetools::batchNames({"x1.txt", "x2.txt"}, s), (QStringList{"x2.txt", "x2 (2).txt"}));
+        // Date de la photo.
+        s = {}; s.a = "Été"; s.useDate = true;
+        QCOMPARE(filetools::batchNames({"a.jpg"}, s, {QDateTime(QDate(2026, 7, 14), QTime(10, 5, 3))}).first(), QString("Été 2026-07-14 10.05.03.jpg"));
+        QCOMPARE(filetools::exifDate(QByteArray("xxExif\0\0 2024:08:01 12:30:45\0", 30)).toString("yyyy-MM-dd HH:mm"), QString("2024-08-01 12:30"));
+        QVERIFY(!filetools::exifDate("rien").isValid());
+        QCOMPARE(filetools::reducedName("IMG.jpeg", "webp", "réduite"), QString("IMG-réduite.webp"));
+        QCOMPARE(filetools::reducedSize(QSize(4000, 3000), 1920), QSize(1920, 1440));
+        QCOMPARE(filetools::reducedSize(QSize(800, 600), 1920), QSize(800, 600));
+        QVERIFY(filetools::thunderbirdCompose({"/a/b,c.pdf"}).contains("file:///a/b%2Cc.pdf"));
+        QVERIFY(filetools::isOfficeDocument("R.DOCX") && !filetools::isOfficeDocument("a.jpg") && filetools::isImage("a.JPG"));
+    }
+
+    void renameManyAndUndo()
+    {
+        QTemporaryDir d;
+        for (const char *n : {"a.txt", "b.txt"}) { QFile f(d.filePath(n)); QVERIFY(f.open(QIODevice::WriteOnly)); }
+        FileOps ops;
+        const QList<QUrl> urls{QUrl::fromLocalFile(d.filePath("a.txt")), QUrl::fromLocalFile(d.filePath("b.txt"))};
+        // Permutation : a → b, b → a.
+        QVERIFY(ops.renameMany(urls, {"b.txt", "a.txt"}));
+        QVERIFY(QFile::exists(d.filePath("a.txt")) && QFile::exists(d.filePath("b.txt")));
+        QVERIFY(ops.renameMany({QUrl::fromLocalFile(d.filePath("a.txt"))}, {"c.txt"}));
+        QVERIFY(QFile::exists(d.filePath("c.txt")) && !QFile::exists(d.filePath("a.txt")));
+        QVERIFY(ops.undoRename());
+        QVERIFY(QFile::exists(d.filePath("a.txt")) && !QFile::exists(d.filePath("c.txt")));
+        QCOMPARE(ops.renamePreview(urls, {{"mode", "number"}, {"a", "Doc"}}), (QStringList{"Doc 001.txt", "Doc 002.txt"}));
+    }
+
+    void reduceAndPdf()
+    {
+        QTemporaryDir d;
+        QImage im(3000, 1500, QImage::Format_RGB32);
+        im.fill(Qt::red);
+        QVERIFY(im.save(d.filePath("p.jpg")));
+        QVERIFY(im.save(d.filePath("q.png")));
+        FileOps ops;
+        QSignalSpy created(&ops, &FileOps::created);
+        ops.reduceImages({QUrl::fromLocalFile(d.filePath("p.jpg")), QUrl::fromLocalFile(d.filePath("q.png"))}, 1280, "jpg");
+        QVERIFY(created.wait(10000));
+        QCOMPARE(created.first().first().toStringList().size(), 2);
+        QCOMPARE(QImageReader(d.filePath(QString("p-%1.jpg").arg(QObject::tr("réduite")))).size(), QSize(1280, 640));
+        created.clear();
+        ops.convertToPdf({QUrl::fromLocalFile(d.filePath("p.jpg")), QUrl::fromLocalFile(d.filePath("q.png"))});
+        QVERIFY(created.wait(10000));
+        QCOMPARE(created.first().first().toStringList(), QStringList{"Photos.pdf"});
+        QCOMPARE(ops.pdfPages(d.filePath("Photos.pdf")), 2);
     }
 };
 

@@ -8,7 +8,7 @@ qt_add_qml_module(vinx-files
     SOURCES
         folderentry.h
         foldermodel.h foldermodel.cpp
-        fileops.h fileops.cpp
+        fileops.h fileops.cpp fileops_tools.h fileops_tools.cpp
         quicklook.h
     QML_FILES
         Main.qml
@@ -21,6 +21,7 @@ qt_add_qml_module(vinx-files
         ConflictDialog.qml
         OpenWithDialog.qml ConnectDialog.qml QuickLook.qml
         PropertiesDialog.qml
+        ReduceDialog.qml RenameDialog.qml
 )
 target_include_directories(vinx-files PRIVATE "${PROJECT_SOURCE_DIR}/apps" "${CMAKE_CURRENT_SOURCE_DIR}")
 find_package(Qt6 REQUIRED COMPONENTS Pdf)
