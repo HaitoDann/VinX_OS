@@ -102,4 +102,10 @@ Préférences utilisateur : `~/.config/vinx/shell.ini` (QSettings, clés `sectio
 - **Design en attente de décision** : habillage des applications tierces (variantes A à F,
   maquette du 04/12/2026, recommandation B « gris VinX neutres ») ; icônes Céramique (ADR 0066) :
   Store, Images et Installeur de paquets à redessiner (aucune proposition retenue). Rien à coder avant le choix.
+- **Nouveau look (maquette du 04/12/2026, « Nouveau look VinX »)** : 7 propositions en attente de choix
+  (coins arrondis sans masque, ombre et filet, icônes 64 px, barre d'outils allégée, barre latérale douce,
+  barre du haut avec bureaux en chiffres, règles communes). Rien à coder avant le choix.
+- **Coins arrondis des fenêtres** désactivés depuis la 0.48.3 (le masque OpacityMask donnait un cadre noir
+  sur le X13 ; essai : `--corners`). À vérifier sur le portable : défilement naturel (ADR 0068), outils
+  du quotidien (ADR 0067 : LibreOffice, Thunderbird, touches multimédia, MPRIS, nettoyage des paquets).
 - Ensuite : version publique 1.0 (site, ISO signée, guide). Traduction anglaise faite (ADR 0034), y compris Store, accents et scripts.
