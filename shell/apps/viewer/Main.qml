@@ -101,6 +101,7 @@ Window {
     Rectangle {
         anchors { left: stage.left; right: stage.right; top: parent.top }
         height: 56
+        radius: chrome.radius   // coins de la fenêtre (ADR 0069) ; le bas du dégradé est transparent
         opacity: win.controlsShown && !win.slideshow ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: Theme.durNormal } }
         gradient: Gradient {
@@ -199,7 +200,8 @@ Window {
         anchors { left: stage.left; right: stage.right; bottom: parent.bottom }
         height: win.controlsShown && Viewer.files.length > 1 && !win.slideshow ? 66 : 0
         visible: height > 0
-        color: "#0B0C0C"
+        color: "transparent"
+        CornerFill { color: "#0B0C0C"; radius: chrome.radius; bottomLeft: true; bottomRight: info.width === 0 }
         Behavior on height { NumberAnimation { duration: Theme.durNormal; easing.type: Easing.OutCubic } }
         ListView {
             id: thumbs
@@ -243,6 +245,7 @@ Window {
     // ---------- Infos ----------
     InfoPanel {
         id: info
+        cornerRadius: chrome.radius
         anchors { top: parent.top; bottom: parent.bottom; right: parent.right }
         width: win.infoOpen && win.hasImage && !win.slideshow ? 290 : 0
         clip: true
@@ -305,5 +308,5 @@ Window {
 
     // Mouvements de la souris : barres visibles, puis masquées après 2,5 s d'immobilité.
     HoverHandler { onPointChanged: win.poke() }
-    WindowChrome { id: chrome; windowColor: "#0E0F0F"; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
+    WindowChrome { id: chrome; windowColor: "#0E0F0F"; roundContent: String(Preferences.value("windows/roundedCorners", true)) !== "false"; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

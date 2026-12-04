@@ -22,6 +22,11 @@ Rectangle {
     signal dropRequested(var urls, url dest, bool copy)
 
     width: 210
+    // Couleur de chaque emplacement personnel (mêmes teintes que les icônes de dossiers, ADR 0070).
+    readonly property var tint: ({
+        home: Theme.accentForeground, doc: "#4C8BE6", download: "#19C2B6",
+        image: "#F06A57", music: "#F0A22E", video: "#E2457F"
+    })
     // Coins de gauche arrondis comme la fenêtre (ADR 0069) : fond arrondi + pièce carrée à droite.
     property int cornerRadius: 0
     color: "transparent"
@@ -49,17 +54,24 @@ Rectangle {
             id: place
             required property var modelData
             readonly property bool active: modelData.url.toString() === root.currentUrl.toString()
-            width: ListView.view.width; height: 30
+            width: ListView.view.width; height: 32
             // Sélection en pilule verte douce (nouveau look, point 5).
             radius: height / 2
             color: active ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, Theme.dark ? 0.24 : 0.18) : mouse.containsMouse ? Theme.surfaceHover : "transparent"
             Accessible.role: Accessible.Button
             Accessible.name: modelData.name
             Row {
-                anchors { left: parent.left; leftMargin: Theme.space3; right: parent.right; verticalCenter: parent.verticalCenter }
+                anchors { left: parent.left; leftMargin: Theme.space2; right: parent.right; verticalCenter: parent.verticalCenter }
                 spacing: Theme.space2
-                Icon { name: place.modelData.icon; width: 16; height: 16; color: place.active ? Theme.accentForeground : Theme.textSecondary; anchors.verticalCenter: parent.verticalCenter }
-                Label { text: place.modelData.name; color: place.active ? Theme.accentForeground : Theme.text; font.weight: place.active ? Font.DemiBold : Font.Normal; elide: Text.ElideRight; width: parent.width - (place.modelData.ejectable ? 56 : 30) }
+                // Pastille de couleur aux couleurs des dossiers (ADR 0070, maquette 8) ; autres emplacements
+                // (corbeille, disques, réseau, favoris) : pastille grise.
+                Rectangle {
+                    width: 22; height: 22; radius: 6
+                    anchors.verticalCenter: parent.verticalCenter
+                    color: root.tint[place.modelData.icon] || (Theme.dark ? "#4A524E" : "#8A948F")
+                    Icon { anchors.centerIn: parent; name: place.modelData.icon; width: 14; height: 14; color: "#FFFFFF" }
+                }
+                Label { text: place.modelData.name; color: place.active ? Theme.accentForeground : Theme.text; font.weight: place.active ? Font.DemiBold : Font.Normal; elide: Text.ElideRight; width: parent.width - (place.modelData.ejectable ? 62 : 36); anchors.verticalCenter: parent.verticalCenter }
             }
             MouseArea {
                 id: mouse

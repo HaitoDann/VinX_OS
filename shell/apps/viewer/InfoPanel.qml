@@ -6,7 +6,10 @@ import Vinx.Viewer
 // Panneau Infos (touche I) : fichier, dimensions, date de prise de vue, appareil, dossier.
 Rectangle {
     id: panel
-    color: "#161817"
+    // Coins de droite arrondis comme la fenêtre (ADR 0069).
+    property real cornerRadius: 0
+    color: "transparent"
+    CornerFill { color: "#161817"; radius: panel.cornerRadius; topRight: true; bottomRight: true }
     signal closeRequested()
     signal wallpaper()
     function n(v, d) { return Number(v).toLocaleString(Qt.locale(), "f", d) }

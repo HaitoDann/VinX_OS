@@ -19,4 +19,5 @@ qu'il soit) ; le thème d'icônes VinX les fournit sous les noms freedesktop (`f
 ## Conséquences
 
 - Un dossier « Images » d'un projet reçoit aussi le repère Images (choix assumé : simple et prévisible).
-- Les icônes de la barre latérale de Fichiers (traits) ne changent pas.
+- Barre latérale de Fichiers (0.49.3, maquette 8) : pastilles de 22 px aux mêmes couleurs
+  (Dossier personnel à l'accent, autres emplacements en gris).

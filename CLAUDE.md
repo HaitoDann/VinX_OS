@@ -104,7 +104,8 @@ Préférences utilisateur : `~/.config/vinx/shell.ini` (QSettings, clés `sectio
   Store, Images et Installeur de paquets à redessiner (aucune proposition retenue). Rien à coder avant le choix.
 - **Nouveau look (ADR 0069, 0.49.0)** : points 1 à 5 faits (coins sans masque dans Fichiers, ombre et filet,
   icônes 64 px, barre d'outils allégée, barre latérale douce) ; coins étendus à toutes les applications VinX
-  sauf la visionneuse (0.49.2, CornerFill) ; à vérifier sur le X13. Point 6 (barre du haut, bureaux en chiffres) non retenu.
+  (0.49.2-0.49.3, CornerFill), barre latérale de Fichiers en couleur (0.49.3) ; applications tierces :
+  ombre et coins du bas dépendent de la décoration KWin (à étudier) ; à vérifier sur le X13. Point 6 (barre du haut, bureaux en chiffres) non retenu.
   Icônes de dossiers : variante C appliquée (ADR 0070, 0.49.1).
 - **Coins arrondis des fenêtres** : masque OpacityMask retiré, remplacé par l'ADR 0069 (Fichiers). À vérifier sur le portable : défilement naturel (ADR 0068), outils
   du quotidien (ADR 0067 : LibreOffice, Thunderbird, touches multimédia, MPRIS, nettoyage des paquets).
