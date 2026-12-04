@@ -110,7 +110,7 @@ Column {
                 wrapMode: TextEdit.WrapAnywhere
                 text: Diagnostics.details
                 color: Theme.textSecondary
-                font.family: "monospace"; font.pixelSize: 11
+                font.family: "monospace"; font.pixelSize: Theme.fsXs
             }
         }
     }

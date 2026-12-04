@@ -23,6 +23,39 @@ Item {
 
     function toggleMaximize() { if (!win) return; maximized ? win.showNormal() : win.showMaximized() }
 
+    // Coins arrondis (ADR 0065) : la fenêtre devient transparente, son fond est redessiné ici et tout
+    // le contenu est découpé en rectangle arrondi (OpacityMask de Qt5Compat). Module absent : coins
+    // carrés, fenêtre opaque (rien ne change).
+    property color windowColor: Theme.surfaceWindow
+    readonly property int cornerRadius: 12
+    property bool rounded: false
+    Rectangle {
+        id: background
+        parent: chrome.parent
+        z: -2
+        anchors.fill: parent
+        visible: chrome.rounded
+        color: chrome.windowColor
+    }
+    function setupCorners() {
+        if (!win || !chrome.visible || rounded || Qt.platform.pluginName === "offscreen") return
+        let effect = null
+        try {
+            effect = Qt.createQmlObject('import QtQuick; import Qt5Compat.GraphicalEffects\n'
+                + 'Component { OpacityMask { id: m; maskSource: r\n'
+                + '  Rectangle { id: r; width: m.width; height: m.height; radius: ' + cornerRadius + '; visible: false; layer.enabled: true } } }',
+                chrome, "vinx-window-corners")
+        } catch (e) {
+            console.info("vinx: coins carrés (Qt5Compat.GraphicalEffects indisponible)")
+            return
+        }
+        win.color = "transparent"
+        win.contentItem.layer.effect = effect
+        win.contentItem.layer.enabled = Qt.binding(() => !chrome.maximized)
+        rounded = true
+    }
+    Component.onCompleted: Qt.callLater(setupCorners)
+
     // Déplacement : bande du haut, placée sous le contenu (z négatif par rapport à la fenêtre).
     MouseArea {
         id: drag
@@ -35,9 +68,10 @@ Item {
         onDoubleClicked: chrome.toggleMaximize()
     }
 
-    // Contour fin (sauf fenêtre agrandie).
+    // Contour fin (sauf fenêtre agrandie), arrondi comme la fenêtre.
     Rectangle {
         anchors.fill: parent
+        radius: chrome.rounded ? chrome.cornerRadius : 0
         visible: !chrome.maximized
         color: "transparent"
         border.width: 1

@@ -1,3 +1,4 @@
+#include "windowshadow.h"
 #include <QCommandLineParser>
 #include <QDir>
 #include <QGuiApplication>
@@ -36,6 +37,7 @@ int main(int argc, char *argv[])
     engine.setInitialProperties({{QStringLiteral("startQuery"), parser.value(search)}});
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.load(QUrl(QStringLiteral("qrc:/qt/qml/Vinx/Monitor/Main.qml")));
+    vinxAttachShadows();   // ombre des fenêtres à en-tête intégré (ADR 0065)
 
     if (parser.isSet(shot) && !engine.rootObjects().isEmpty()) {
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());

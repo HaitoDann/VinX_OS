@@ -147,7 +147,7 @@ Window {
                     Label {
                         anchors.centerIn: parent
                         text: key.modelData
-                        font.pixelSize: 20; font.weight: Font.Medium
+                        font.pixelSize: Theme.fsXl; font.weight: Font.Medium
                         color: key.eq ? Theme.accentForeground : Theme.text
                     }
                     MouseArea { id: keyMouse; anchors.fill: parent; hoverEnabled: true; onClicked: win.press(key.modelData) }

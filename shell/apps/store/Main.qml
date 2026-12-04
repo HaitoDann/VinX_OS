@@ -189,7 +189,7 @@ Window {
                         anchors { left: heroLogo.right; leftMargin: Theme.space5; right: heroButton.left; rightMargin: Theme.space4; verticalCenter: parent.verticalCenter }
                         spacing: 2
                         Label { text: qsTr("Sélection VinX"); color: "#10DD8C"; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold }
-                        Label { text: hero.app ? hero.app.name : ""; color: "#FFFFFF"; font.pixelSize: 24; font.weight: Font.DemiBold }
+                        Label { text: hero.app ? hero.app.name : ""; color: "#FFFFFF"; font.pixelSize: Theme.fsXl; font.weight: Font.DemiBold }
                         Label { text: win.pick.tagline; color: "#CCFFFFFF"; width: parent.width; wrapMode: Text.WordWrap }
                     }
                     Button {

@@ -142,6 +142,25 @@ def app_svg(glyph, tint):
             f'stroke-linecap="round" stroke-linejoin="round" color="{ink}">{glyph_body(glyph)}</g></svg>')
 
 
+def place_svg(glyph, color, ctx):
+    """Emplacements et appareils (ADR 0065) : formes pleines comme les types de fichiers.
+    Dossiers : dossier bleu VinX, pictogramme blanc ; appareils et corbeille : tuile pleine grise."""
+    g = glyph_body(glyph) if glyph != "folder" else ""
+    if ctx == "places" and glyph not in ("trash", "home", "grid"):
+        body = ('<path d="M6 16a5 5 0 0 1 5-5h13l5 5h24a5 5 0 0 1 5 5v28a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z" fill="#2F6FD0"/>'
+                '<path d="M6 22a5 5 0 0 1 5-5h42a5 5 0 0 1 5 5v27a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z" fill="#5489D8"/>')
+        mark = (f'<g transform="translate(22 25) scale(0.83)" fill="none" stroke="#FFFFFF" stroke-width="2" '
+                f'stroke-linecap="round" stroke-linejoin="round" color="#FFFFFF">{g}</g>') if g else ""
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{body}{mark}</svg>'
+    fill = {"trash": "#6B7280", "home": "#10B981", "grid": "#4F86DB"}.get(glyph, color or "#6B7280")
+    if ctx == "devices":
+        fill = color or "#6B7280"
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+            f'<rect x="6" y="6" width="52" height="52" rx="14" fill="{fill}"/>'
+            f'<g transform="translate(17 17) scale(1.25)" fill="none" stroke="#FFFFFF" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" color="#FFFFFF">{g}</g></svg>')
+
+
 def icon_svg(glyph, dot):
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">',
@@ -194,8 +213,8 @@ Context=Devices
 FILETYPES = os.path.join(HERE, "..", "filetypes")
 # Dossiers et types de fichiers : icônes « Plat VinX » (ADR 0055, branding/filetypes).
 FILETYPE_ICONS = {
-    "places": {"folder": "folder", "inode-directory": "folder", "folder-documents": "folder", "folder-download": "folder",
-               "folder-pictures": "folder", "folder-music": "folder", "folder-videos": "folder", "user-desktop": "folder"},
+    # Dossiers spéciaux : dessinés par place_svg (dossier bleu et pictogramme blanc, ADR 0065).
+    "places": {"folder": "folder", "inode-directory": "folder"},
     "mimetypes": {
         "inode-directory": "folder", "text-plain": "text", "text-x-generic": "text", "text-markdown": "text",
         "application-vnd.oasis.opendocument.text": "writer", "x-office-document": "writer",
@@ -227,6 +246,8 @@ def main(out):
                 svg = f.read()
         elif ctx == "apps" and dot:
             svg = app_svg(glyph, dot)
+        elif ctx in ("places", "devices"):
+            svg = place_svg(glyph, dot, ctx)
         else:
             svg = icon_svg(glyph, dot)
         with open(os.path.join(out, "scalable", ctx, name + ".svg"), "w", encoding="utf-8") as f:

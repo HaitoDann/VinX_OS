@@ -129,7 +129,7 @@ Column {
             id: field
             anchors { left: lens.right; leftMargin: Theme.space3; right: parent.right; rightMargin: Theme.space3; verticalCenter: parent.verticalCenter }
             font.family: Theme.fontFamily
-            font.pixelSize: 18
+            font.pixelSize: Theme.fsXl
             color: Theme.text
             selectionColor: Theme.accent
             clip: true
@@ -160,7 +160,7 @@ Column {
                 anchors.verticalCenter: parent.verticalCenter
                 text: qsTr("Rechercher des applications, fichiers, réglages…")
                 level: Label.Tertiary
-                font.pixelSize: 18
+                font.pixelSize: Theme.fsXl
             }
         }
     }

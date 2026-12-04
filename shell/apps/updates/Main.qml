@@ -104,7 +104,7 @@ Window {
                         Label {
                             objectName: "versionTitle"
                             text: "VinX OS " + (win.versions.vinxOs || "")
-                            font.pixelSize: 24; font.weight: Font.DemiBold
+                            font.pixelSize: Theme.fsXl; font.weight: Font.DemiBold
                         }
                         Label {
                             width: parent.width
@@ -164,13 +164,12 @@ Window {
                     }
                 }
 
-                // Groupes : bureau VinX, système Debian, applications.
+                // Groupes : bureau VinX, système Debian, applications (liste groupée, ADR 0065).
                 Rectangle {
                     width: parent.width
                     height: groups.height
-                    radius: Theme.radiusMd
-                    color: "transparent"
-                    border.width: 1; border.color: Theme.border
+                    radius: Theme.radiusLg
+                    color: Theme.surfaceGroup
                     visible: Updates.count > 0
                     Column {
                         id: groups
@@ -417,36 +416,26 @@ Window {
                 visible: win.page === "settings"
                 width: parent.width
                 Label { text: qsTr("Réglages"); font.pixelSize: Theme.fsXl; font.weight: Font.DemiBold; bottomPadding: Theme.space3 }
+                // Liste groupée commune (ADR 0065).
                 // Mises à jour de sécurité automatiques (ADR 0059), réglage système (mot de passe administrateur).
-                Item {
+                ListRow {
                     id: sec
                     property var info: Updates.autoSecurity()
                     property bool busy: false
                     visible: info.available
-                    width: parent.width
-                    height: visible ? Math.max(56, secTexts.implicitHeight + Theme.space3 * 2) : 0
+                    title: qsTr("Installer les mises à jour de sécurité automatiquement")
+                    description: qsTr("Seulement les correctifs de sécurité de Debian, quand l'ordinateur est branché. Un instantané est pris avant ; jamais de redémarrage imposé.")
+                                 + (info.last && info.last.date ? "\n" + qsTr("Dernière installation : %1 (%n paquet(s))", "", info.last.packages.length).arg(info.last.date) : "")
                     Connections {
                         target: Updates
                         function onAutoSecurityFinished(ok) { sec.busy = false; sec.info = Updates.autoSecurity(); secSwitch.checked = sec.info.enabled }
                     }
-                    Column {
-                        id: secTexts
-                        anchors { left: parent.left; right: secSwitch.left; rightMargin: Theme.space4; verticalCenter: parent.verticalCenter }
-                        Label { text: qsTr("Installer les mises à jour de sécurité automatiquement"); width: parent.width }
-                        Label {
-                            text: qsTr("Seulement les correctifs de sécurité de Debian, quand l'ordinateur est branché. Un instantané est pris avant ; jamais de redémarrage imposé.")
-                                  + (sec.info.last && sec.info.last.date ? "\n" + qsTr("Dernière installation : %1 (%n paquet(s))", "", sec.info.last.packages.length).arg(sec.info.last.date) : "")
-                            level: Label.Secondary; font.pixelSize: Theme.fsSm; width: parent.width; wrapMode: Text.WordWrap
-                        }
-                    }
                     Switch {
                         id: secSwitch
-                        anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                         enabled: !sec.busy
                         checked: sec.info.enabled
                         onToggled: (c) => { sec.busy = true; Updates.setAutoSecurity(c) }
                     }
-                    Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.border }
                 }
                 Repeater {
                     model: [
@@ -455,23 +444,14 @@ Window {
                         { key: "updates/autoApps", def: false, title: qsTr("Mettre à jour les applications automatiquement"),
                           description: qsTr("Applications Flathub, en arrière-plan et sans mot de passe. Le système reste à votre initiative.") }
                     ]
-                    Item {
+                    ListRow {
                         required property var modelData
-                        width: parent.width
-                        height: Math.max(56, texts.implicitHeight + Theme.space3 * 2)
-                        Column {
-                            id: texts
-                            anchors { left: parent.left; right: sw.left; rightMargin: Theme.space4; verticalCenter: parent.verticalCenter }
-                            Label { text: modelData.title; width: parent.width }
-                            Label { text: modelData.description; level: Label.Secondary; font.pixelSize: Theme.fsSm; width: parent.width; wrapMode: Text.WordWrap }
-                        }
+                        title: modelData.title
+                        description: modelData.description
                         Switch {
-                            id: sw
-                            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                             checked: win.on(modelData.key, modelData.def)
                             onToggled: (c) => Preferences.setValue(modelData.key, c)
                         }
-                        Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.border }
                     }
                 }
             }

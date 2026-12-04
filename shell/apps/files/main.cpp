@@ -1,5 +1,6 @@
 #include <QApplication>
 #include "vinxi18n.h"
+#include "windowshadow.h"
 #include <QCommandLineParser>
 #include <QDir>
 #include <QIcon>
@@ -71,6 +72,7 @@ int main(int argc, char *argv[])
                                  {QStringLiteral("previewOnStart"), abs(parser.value(preview))}});
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.load(QUrl(QStringLiteral("qrc:/qt/qml/Vinx/Files/Main.qml")));
+    vinxAttachShadows();   // ombre des fenêtres à en-tête intégré (ADR 0065)
 
     if (parser.isSet(shot) && !engine.rootObjects().isEmpty()) {
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());

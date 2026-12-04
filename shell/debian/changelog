@@ -1,3 +1,13 @@
+vinx-shell (0.46.0) trixie; urgency=medium
+
+  * Finition du design (ADR 0065) :
+    - Fenêtres VinX à en-tête intégré : ombre douce et coins arrondis.
+    - Listes groupées partout (composant commun ListRow), dont les réglages de Mises à jour.
+    - Tailles de texte ramenées aux quatre tailles du thème.
+    - Icônes d'emplacements pleines (dossiers, dossier personnel, corbeille, disques).
+
+ -- VinX OS <vinx@localhost>  Fri, 04 Dec 2026 15:00:00 +0000
+
 vinx-shell (0.45.0) trixie; urgency=medium
 
   * VinX épuré (ADR 0064) :

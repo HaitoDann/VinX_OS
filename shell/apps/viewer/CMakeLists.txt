@@ -22,6 +22,7 @@ target_include_directories(vinx-images PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${
 # Lecteur PDF (ADR 0052) : module PDF de Qt (paquet Debian qt6-pdf-dev).
 find_package(Qt6 REQUIRED COMPONENTS Pdf)
 target_link_libraries(vinx-images PRIVATE Qt6::Gui Qt6::Quick Qt6::DBus Qt6::Pdf)
+vinx_window_shadow(vinx-images)
 target_compile_definitions(vinx-images PRIVATE VINX_BUILD_QML_DIR="${QT_QML_OUTPUT_DIRECTORY}" VINX_VERSION="${PROJECT_VERSION}")
 install(TARGETS vinx-images RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 install(FILES org.vinx.images.desktop org.vinx.pdf.desktop DESTINATION "${CMAKE_INSTALL_DATADIR}/applications")

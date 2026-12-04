@@ -11,6 +11,7 @@
 #include "pdfdoc.h"
 #include "viewer.h"
 #include "vinxi18n.h"
+#include "windowshadow.h"
 
 // Visionneur d'images VinX (ADR 0038) et lecteur PDF (ADR 0052) : vinx-images [--edit] image|document.pdf
 int main(int argc, char *argv[])
@@ -62,6 +63,7 @@ int main(int argc, char *argv[])
                                  {QStringLiteral("infoOpen"), parser.isSet(info)}});
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.load(QUrl(pdf ? QStringLiteral("qrc:/qt/qml/Vinx/Viewer/PdfMain.qml") : QStringLiteral("qrc:/qt/qml/Vinx/Viewer/Main.qml")));
+    vinxAttachShadows();   // ombre des fenêtres à en-tête intégré (ADR 0065)
 
     if (parser.isSet(shot) && !engine.rootObjects().isEmpty()) {
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());

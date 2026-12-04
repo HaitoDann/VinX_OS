@@ -37,7 +37,7 @@ Window {
             anchors.centerIn: parent
             spacing: Theme.space4
             Icon { name: "vinx"; width: 120; height: 86; color: Theme.logo; anchors.horizontalCenter: parent.horizontalCenter }
-            Label { text: qsTr("Bienvenue dans VinX OS"); font.pixelSize: 28; font.weight: Font.DemiBold; anchors.horizontalCenter: parent.horizontalCenter }
+            Label { text: qsTr("Bienvenue dans VinX OS"); font.pixelSize: Theme.fsXl; font.weight: Font.DemiBold; anchors.horizontalCenter: parent.horizontalCenter }
             Label {
                 width: 480; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
                 text: qsTr("Votre ordinateur est prêt : navigateur, bureautique et messagerie sont installés. Trois petits réglages pour commencer.")

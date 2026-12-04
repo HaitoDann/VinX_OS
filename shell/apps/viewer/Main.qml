@@ -305,5 +305,5 @@ Window {
 
     // Mouvements de la souris : barres visibles, puis masquées après 2,5 s d'immobilité.
     HoverHandler { onPointChanged: win.poke() }
-    WindowChrome { id: chrome; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
+    WindowChrome { id: chrome; windowColor: "#0E0F0F"; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

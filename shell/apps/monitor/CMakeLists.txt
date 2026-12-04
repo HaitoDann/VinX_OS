@@ -14,6 +14,7 @@ qt_add_qml_module(vinx-monitor
 )
 target_include_directories(vinx-monitor PRIVATE "${PROJECT_SOURCE_DIR}/apps" "${PROJECT_SOURCE_DIR}/qml/Vinx/System" "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(vinx-monitor PRIVATE Qt6::Gui Qt6::Quick)
+vinx_window_shadow(vinx-monitor)
 target_compile_definitions(vinx-monitor PRIVATE VINX_BUILD_QML_DIR="${QT_QML_OUTPUT_DIRECTORY}" VINX_VERSION="${PROJECT_VERSION}")
 install(TARGETS vinx-monitor RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 install(FILES org.vinx.monitor.desktop DESTINATION "${CMAKE_INSTALL_DATADIR}/applications")
