@@ -1,3 +1,15 @@
+vinx-shell (0.50.0) trixie; urgency=medium
+
+  * Mouvement (ADR 0071) : menus et panneaux en 150 ms (glissement de 8 px), ouverture des
+    fenêtres avec l'effet « scale » de KWin, icônes du dock qui montent au survol et rebondissent
+    au lancement ; « Réduire les animations » coupe tout.
+  * Typographie : titres de page 26 px, titres de groupe 17 px, réglages 14 px, descriptions 13 px
+    plus lisibles (Paramètres et toutes les listes de réglages).
+  * Bienvenue : une carte par étape sur fond à points, avec « Étape N sur 4 ».
+  * Menu de démarrage (ISO) : thème GRUB VinX sombre, entrée choisie en pilule verte.
+
+ -- VinX OS <vinx@localhost>  Sat, 05 Dec 2026 02:00:00 +0000
+
 vinx-shell (0.49.3) trixie; urgency=medium
 
   * Visionneuse d'images : coins arrondis sans masque (bandeau du titre, miniatures, infos) ;

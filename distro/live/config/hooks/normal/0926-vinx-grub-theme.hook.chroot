@@ -1,0 +1,20 @@
+#!/bin/sh
+# Menu de démarrage VinX (ADR 0071, maquette 14) : thème GRUB sombre, entrée choisie en pilule verte.
+# Les polices GRUB (.pf2) sont produites ici depuis IBM Plex Sans (installée par vinx-shell).
+# Sans grub-mkfont ou sans la police : le thème n'est pas activé (menu clair d'origine, vinx.cfg).
+set -e
+T=/usr/share/grub/themes/vinx
+FONT=$(find /usr/share/fonts -iname 'IBMPlexSans-Regular.*' 2>/dev/null | head -n 1)
+if [ -f "$T/theme.txt" ] && [ -n "$FONT" ] && command -v grub-mkfont >/dev/null; then
+	for s in 14 16 18; do
+		grub-mkfont -n VinX -s "$s" -o "$T/vinx-$s.pf2" "$FONT" 2>/dev/null
+	done
+	cat > /etc/default/grub.d/vinx-theme.cfg <<CFG
+# Thème GRUB VinX (crochet 0926) : remplace le fond clair et les couleurs de vinx.cfg.
+GRUB_THEME="$T/theme.txt"
+CFG
+	echo "Thème GRUB VinX activé ($FONT)"
+else
+	echo "Thème GRUB VinX non activé (police IBM Plex Sans ou grub-mkfont absents)" >&2
+fi
+exit 0

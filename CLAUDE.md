@@ -106,7 +106,8 @@ Préférences utilisateur : `~/.config/vinx/shell.ini` (QSettings, clés `sectio
   icônes 64 px, barre d'outils allégée, barre latérale douce) ; coins étendus à toutes les applications VinX
   (0.49.2-0.49.3, CornerFill), barre latérale de Fichiers en couleur (0.49.3) ; applications tierces :
   ombre et coins du bas dépendent de la décoration KWin (à étudier) ; à vérifier sur le X13. Point 6 (barre du haut, bureaux en chiffres) non retenu.
-  Icônes de dossiers : variante C appliquée (ADR 0070, 0.49.1).
+  Icônes de dossiers : variante C appliquée (ADR 0070, 0.49.1). Mouvement, typographie, Bienvenue et
+  thème GRUB (maquettes 12-14, ADR 0071, 0.50.0) ; maquettes 9 (dock), 10 (connexion), 11 (barre du haut) en attente.
 - **Coins arrondis des fenêtres** : masque OpacityMask retiré, remplacé par l'ADR 0069 (Fichiers). À vérifier sur le portable : défilement naturel (ADR 0068), outils
   du quotidien (ADR 0067 : LibreOffice, Thunderbird, touches multimédia, MPRIS, nettoyage des paquets).
 - Ensuite : version publique 1.0 (site, ISO signée, guide). Traduction anglaise faite (ADR 0034), y compris Store, accents et scripts.

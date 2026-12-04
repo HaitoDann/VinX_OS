@@ -24,6 +24,10 @@ AnimationSpeed=2
 # Espaces de travail glissés (ADR 0061) : effet « slide » de KWin.
 [Plugins]
 slideEnabled=true
+# Ouverture et fermeture des fenêtres (ADR 0071) : légère mise à l'échelle avec fondu (effet « scale »),
+# à la place du simple fondu ; AnimationSpeed=2 la garde vive (environ 180 ms).
+scaleEnabled=true
+fadeEnabled=false
 
 [Effect-slide]
 SlideBackground=false

@@ -51,6 +51,19 @@ Item {
         anchors { bottom: parent.bottom; horizontalCenter: parent.horizontalCenter }
         scale: mouse.pressed ? 0.94 : 1
         Behavior on scale { NumberAnimation { duration: Theme.durFast } }
+        // Mouvement (ADR 0071) : l'icône monte de 4 px au survol ; au lancement d'une application
+        // fermée, un rebond unique (aucun si « Réduire les animations »).
+        transform: Translate {
+            id: lift
+            property real bounce: 0
+            y: -(mouse.containsMouse && !Theme.reduceMotion ? 4 : 0) - bounce
+            Behavior on y { enabled: lift.bounce === 0; NumberAnimation { duration: Theme.durFast; easing.type: Easing.OutCubic } }
+        }
+        SequentialAnimation {
+            id: launchBounce
+            NumberAnimation { target: lift; property: "bounce"; to: 14; duration: 160; easing.type: Easing.OutQuad }
+            NumberAnimation { target: lift; property: "bounce"; to: 0; duration: 260; easing.type: Easing.OutBounce }
+        }
 
         AppIcon {
             anchors.fill: parent
@@ -106,7 +119,11 @@ Item {
         anchors.fill: parent
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         hoverEnabled: true
-        onClicked: (m) => m.button === Qt.RightButton ? item.contextRequested() : item.clicked()
+        onClicked: (m) => {
+            if (m.button === Qt.RightButton) { item.contextRequested(); return }
+            if (!item.running && !Theme.reduceMotion) launchBounce.restart()
+            item.clicked()
+        }
     }
     readonly property bool hovered: mouse.containsMouse
 }

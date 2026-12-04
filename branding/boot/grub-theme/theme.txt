@@ -1,0 +1,37 @@
+# Thème GRUB de VinX OS (ADR 0071, maquette 14) : fond encre, entrée choisie en pilule verte,
+# IBM Plex Sans (polices .pf2 produites à l'installation par grub-mkfont, nom « VinX »).
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#06130D"
+terminal-font: "VinX Regular 16"
+terminal-box: ""
+
++ boot_menu {
+	left = 50%-300
+	top = 38%
+	width = 600
+	height = 46%
+	item_font = "VinX Regular 18"
+	selected_item_font = "VinX Regular 18"
+	item_color = "#C9D3CE"
+	selected_item_color = "#06130D"
+	item_height = 44
+	item_padding = 22
+	item_spacing = 8
+	icon_width = 0
+	icon_height = 0
+	item_icon_space = 0
+	selected_item_pixmap_style = "select_*.png"
+	scrollbar = false
+}
+
++ label {
+	id = "__timeout__"
+	left = 0
+	top = 88%
+	width = 100%
+	align = "center"
+	color = "#8A948F"
+	font = "VinX Regular 14"
+	text = "Démarrage automatique dans %d s"
+}

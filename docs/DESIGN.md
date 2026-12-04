@@ -47,9 +47,13 @@ un **bord vert foncé**, et l'état se lit aussi par la position ou le texte (ja
 ## 3. Typographie
 
 - **IBM Plex Sans** pour toute l'interface (fournie avec `vinx-shell`, licence SIL OFL).
-- Hiérarchie par **taille et graisse**, pas par la couleur. Échelle : 11 / 12 / 13 (corps) / 15 / 20 / 56 px.
+- Hiérarchie par **taille et graisse**, pas par la couleur. Échelle (ADR 0071) : **26** titre de page
+  (`fsTitle`), **17** titre de groupe (`fsHeading`, demi-gras, couleur principale), **14** intitulé de
+  réglage (`fsRow`, medium), **13** corps et descriptions (`fsMd`, couleur secondaire, contraste AA),
+  **12** légendes ; 15 / 20 / 56 restent pour les cas particuliers (sous-titre, ancien titre, horloge).
+- Rangées de réglage : 14 px au-dessus et au-dessous, 3 px entre intitulé et description.
 - **Pas d'étiquettes en police technique** (pas de monospace décoratif, pas de petites capitales
-  à la machine à écrire). Les titres de section sont en petites capitales espacées, couleur secondaire.
+  à la machine à écrire).
 
 ## 4. Formes, espacements, mouvement
 
@@ -58,9 +62,11 @@ un **bord vert foncé**, et l'état se lit aussi par la position ou le texte (ja
 - Le **biseau** (angle coupé du logo) n'est plus une forme d'interface : il ne subsiste que comme
   option cachée (`appearance/shape = bevel`).
 - Grille de **4 px** (4, 8, 12, 16, 24, 32). Bordures fines plutôt qu'ombres marquées.
-- **Animation signature** : un panneau arrive en glissant le long de la diagonale depuis son coin
-  haut-droit, puis un **court trait vert** se dessine sur son bord haut, près du coin.
-- Animations courtes (120–320 ms), décélérées ; « Réduire les animations » les supprime.
+- **Mouvement (ADR 0071)** : une seule courbe de décélération (OutCubic), jamais plus de 200 ms pour
+  ce qui répond à un geste. Menus et panneaux : glissent de 8 px depuis leur point d'attache en
+  fondu, 150 ms. Fenêtres : effet « scale » de KWin (légère mise à l'échelle + fondu). Dock : l'icône
+  monte de 4 px au survol, un rebond unique au lancement d'une application fermée.
+- « Réduire les animations » supprime tout mouvement (durées à 0, pas de rebond).
 
 ## 5. Icônes
 

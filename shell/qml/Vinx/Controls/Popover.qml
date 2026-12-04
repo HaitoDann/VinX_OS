@@ -79,15 +79,14 @@ Item {
         onWidthChanged: root.reposition()
         onHeightChanged: root.reposition()
 
-        // Animation signature VinX : le panneau arrive le long de la diagonale du biseau
-        // (depuis le coin coupé), puis un trait d'accent dessine la coupe.
+        // Mouvement (ADR 0071) : le panneau glisse de 8 px depuis son point d'attache en fondu,
+        // 150 ms sur une courbe de décélération ; jamais plus de 200 ms.
         opacity: root.open ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.durFast } }
+        Behavior on opacity { NumberAnimation { duration: Theme.reduceMotion ? 0 : 150; easing.type: Easing.OutCubic } }
         transform: Translate {
-            x: root.open ? 0 : 10
-            y: root.open ? 0 : (root.edge === Popover.Above ? 10 : -10)
-            Behavior on x { NumberAnimation { duration: Theme.durNormal; easing.type: Easing.OutCubic } }
-            Behavior on y { NumberAnimation { duration: Theme.durNormal; easing.type: Easing.OutCubic } }
+            x: 0
+            y: root.open ? 0 : (root.edge === Popover.Above ? 8 : -8)
+            Behavior on y { NumberAnimation { duration: Theme.reduceMotion ? 0 : 150; easing.type: Easing.OutCubic } }
         }
         edgeProgress: root.open ? 1 : 0
         Behavior on edgeProgress { NumberAnimation { duration: Theme.durSlow; easing.type: Easing.OutCubic } }

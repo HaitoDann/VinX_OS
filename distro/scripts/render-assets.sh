@@ -48,4 +48,11 @@ r -w 1920 -h 1080 "$B/boot/splash-1920x1080.svg" -o "$BOOT/grub-splash.png"
 r -w 640 -h 480 "$B/boot/splash-640x480.svg" -o "$BOOT/isolinux-splash.png"
 cp "$B/boot/splash-640x480.svg" "$BOOT/isolinux-splash.svg"
 
+# Thème GRUB du système installé (ADR 0071) : polices .pf2 et activation par le crochet 0926.
+GT="$CHROOT/usr/share/grub/themes/vinx"
+mkdir -p "$GT"
+cp "$B/boot/grub-theme/theme.txt" "$GT/theme.txt"
+r -w 1920 -h 1080 "$B/boot/grub-theme/background.svg" -o "$GT/background.png"
+for p in w c e; do r "$B/boot/grub-theme/select_$p.svg" -o "$GT/select_$p.png"; done
+
 echo "Images générées."

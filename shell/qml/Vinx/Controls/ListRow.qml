@@ -30,7 +30,7 @@ Item {
     // Écart entre deux groupes ; l'espacement éventuel de la colonne est comblé à l'intérieur d'un groupe.
     readonly property real gap: last ? Theme.space3 : 0
     readonly property real parentSpacing: parent && parent.spacing !== undefined ? parent.spacing : 0
-    height: Math.max(48, texts.implicitHeight + Theme.space3 * 2) + gap
+    height: Math.max(52, texts.implicitHeight + 28) + gap   // 14 px au-dessus et au-dessous (ADR 0071)
 
     Rectangle {
         id: card
@@ -52,8 +52,10 @@ Item {
     Column {
         id: texts
         anchors { left: card.left; leftMargin: Theme.space4; verticalCenter: card.verticalCenter; verticalCenterOffset: row.first ? 0 : row.parentSpacing / 2; right: slot.left; rightMargin: Theme.space4 }
-        Label { text: row.title; width: parent.width }
-        Label { visible: row.description !== ""; text: row.description; level: Label.Secondary; font.pixelSize: Theme.fsSm; width: parent.width; wrapMode: Text.WordWrap }
+        spacing: 3
+        // Intitulé 14 medium, description 13 lisible (ADR 0071).
+        Label { text: row.title; font.pixelSize: Theme.fsRow; font.weight: Font.Medium; width: parent.width }
+        Label { visible: row.description !== ""; text: row.description; level: Label.Secondary; font.pixelSize: Theme.fsMd; lineHeight: 1.15; width: parent.width; wrapMode: Text.WordWrap }
     }
     Item {
         id: slot

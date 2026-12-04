@@ -68,6 +68,10 @@ sm = 12
 md = 13
 lg = 15
 xl = 20
+# Échelle du nouveau look (ADR 0071) : titre de page 26, titre de groupe 17, intitulé de réglage 14.
+title = 26
+heading = 17
+row = 14
 display = 56
 
 [space]

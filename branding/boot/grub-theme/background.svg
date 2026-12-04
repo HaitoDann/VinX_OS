@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <!-- Menu de démarrage VinX (ADR 0071) : fond encre, logo vert au-dessus du menu. -->
+  <rect width="1920" height="1080" fill="#06130D"/>
+  <g transform="translate(906 250) scale(0.105)" fill="#10DD8C">
+    <g transform="translate(-115 -268)">
+      <polygon points="125,278 253,278 618,645 263,993 263,493 349,578 349,795 491,653"/>
+      <polygon transform="translate(1254 0) scale(-1 1)" points="125,278 253,278 618,645 263,993 263,493 349,578 349,795 491,653"/>
+      <polygon points="627,283 707,383 627,488 547,383"/>
+      <polygon points="627,693 752,823 502,823"/>
+    </g>
+  </g>
+</svg>

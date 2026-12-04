@@ -893,4 +893,5 @@ T = {
 'Filtrer ce dossier (Ctrl+F)': 'Filter this folder (Ctrl+F)',
 'Vue en icônes (Ctrl+1)': 'Icon view (Ctrl+1)',
 'Vue en liste (Ctrl+2)': 'List view (Ctrl+2)',
+'Étape %1 sur %2': 'Step %1 of %2',
 }
