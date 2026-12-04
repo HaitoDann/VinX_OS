@@ -1,3 +1,11 @@
+vinx-shell (0.49.1) trixie; urgency=medium
+
+  * Icônes de dossiers (variante C, ADR 0070) : Documents bleu, Images corail, Musique ambre,
+    Téléchargements turquoise, Vidéos framboise, chacun avec son repère blanc ; dans Fichiers,
+    sur le bureau et dans le thème d'icônes VinX (applications tierces).
+
+ -- VinX OS <vinx@localhost>  Fri, 04 Dec 2026 23:59:30 +0000
+
 vinx-shell (0.49.0) trixie; urgency=medium
 
   * Nouveau look (points 1 à 5 validés le 04/12/2026, ADR 0069) :

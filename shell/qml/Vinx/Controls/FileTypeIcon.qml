@@ -52,8 +52,17 @@ Image {
         return dot > 0 ? (byExt[n.slice(dot + 1)] || "other") : "other"
     }
 
+    // Dossiers personnels (ADR 0070) : une couleur et un repère par dossier, d'après le nom
+    // (noms XDG français et anglais).
+    readonly property var folderByName: ({
+        "documents": "folder-documents",
+        "images": "folder-images", "pictures": "folder-images",
+        "musique": "folder-music", "music": "folder-music",
+        "téléchargements": "folder-downloads", "downloads": "folder-downloads",
+        "vidéos": "folder-videos", "videos": "folder-videos"
+    })
     function typeOf(name, isDir, mime) {
-        if (isDir) return "folder"
+        if (isDir) return folderByName[String(name || "").toLowerCase()] || "folder"
         return forMime(mime) || forName(name, false)
     }
 

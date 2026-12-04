@@ -4,6 +4,8 @@
 Une même feuille céramique pour tous les fichiers ; le bas de la feuille est teinté de la couleur du
 type (bandeau), avec le pictogramme en blanc, et le sigle (TXT, PDF, MP3…) au-dessus, en couleur.
 Le dossier (folder.svg, plein bleu) n'est pas régénéré : il est conservé tel quel.
+Les dossiers personnels (folder-documents, -images, -music, -downloads, -videos : une couleur et un
+repère blanc par dossier, ADR 0070) sont dessinés à la main et conservés tels quels.
 Utilisées par le bureau, Fichiers (Vinx.Controls/FileTypeIcon) et le thème d'icônes « VinX » (gen_icons.py).
 Usage : gen_filetypes.py [DOSSIER]   (défaut : ce dossier ; les SVG produits sont versionnés)
 """

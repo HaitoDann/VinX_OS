@@ -222,7 +222,11 @@ FILETYPES = os.path.join(HERE, "..", "filetypes")
 # Dossiers et types de fichiers : icônes « Plat VinX » (ADR 0055, branding/filetypes).
 FILETYPE_ICONS = {
     # Dossiers spéciaux : dessinés par place_svg (dossier bleu et pictogramme blanc, ADR 0065).
-    "places": {"folder": "folder", "inode-directory": "folder"},
+    # Dossiers personnels : une couleur et un repère blanc par dossier (ADR 0070).
+    "places": {"folder": "folder", "inode-directory": "folder",
+               "folder-documents": "folder-documents", "folder-download": "folder-downloads",
+               "folder-downloads": "folder-downloads", "folder-pictures": "folder-images",
+               "folder-images": "folder-images", "folder-music": "folder-music", "folder-videos": "folder-videos"},
     "mimetypes": {
         "inode-directory": "folder", "text-plain": "text", "text-x-generic": "text", "text-markdown": "text",
         "application-vnd.oasis.opendocument.text": "writer", "x-office-document": "writer",
