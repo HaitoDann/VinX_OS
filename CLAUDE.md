@@ -100,6 +100,6 @@ Préférences utilisateur : `~/.config/vinx/shell.ini` (QSettings, clés `sectio
 - **Se détacher de KDE au maximum** (ADR 0051) : étapes 1 (applications, faite : ADR 0052), 2 (session sans Plasma, en service : ADR 0053), 4 (Fichiers sans KIO : ADR 0054, réseau à faire), 3 (services : briques 1-3 faites, ADR 0058, 0062 ; ensuite Wi-Fi, énergie) puis 5 (compositeur), chacune validée avant.
 - Canaux (ADR 0049) : `main` = essai (`vinx-dev`), `stable` = publié par le dépôt APT (« passe en stable »).
 - **Design en attente de décision** : habillage des applications tierces (variantes A à F,
-  maquette du 04/12/2026, recommandation B « gris VinX neutres ») ; nouvelle identité d'icônes VinX
-  (planches de jeux d'icônes proposées). Rien à coder avant le choix de l'utilisateur.
+  maquette du 04/12/2026, recommandation B « gris VinX neutres ») ; icônes Céramique (ADR 0066) :
+  Store, Images et Installeur de paquets à redessiner (aucune proposition retenue). Rien à coder avant le choix.
 - Ensuite : version publique 1.0 (site, ISO signée, guide). Traduction anglaise faite (ADR 0034), y compris Store, accents et scripts.

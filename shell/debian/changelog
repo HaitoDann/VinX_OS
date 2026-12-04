@@ -1,3 +1,13 @@
+vinx-shell (0.47.0) trixie; urgency=medium
+
+  * Icônes « Céramique » (ADR 0066) :
+    - Applications VinX en objets sans tuile : Paramètres, Fichiers, Mises à jour, Terminal,
+      Calculatrice, Capture d'écran, Moniteur système, Bienvenue, Lecteur PDF.
+    - Types de fichiers au format bandeau, couleurs distinctes ; nouveaux types code et paquet
+      Debian (rouge Debian).
+
+ -- VinX OS <vinx@localhost>  Fri, 04 Dec 2026 18:00:00 +0000
+
 vinx-shell (0.46.0) trixie; urgency=medium
 
   * Finition du design (ADR 0065) :

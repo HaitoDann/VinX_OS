@@ -1,27 +1,34 @@
 #!/usr/bin/env python3
-"""Icônes des dossiers et types de fichiers VinX, style B « Plat VinX » (ADR 0055).
+"""Icônes des dossiers et types de fichiers VinX, format « bandeau » (édition Céramique, ADR 0066).
 
-Dossier et feuille pleins, un aplat de couleur par type, pictogramme blanc. Utilisées par le bureau,
-Fichiers (Vinx.Controls/FileTypeIcon) et le thème d'icônes « VinX » (gen_icons.py).
+Une même feuille céramique pour tous les fichiers ; le bas de la feuille est teinté de la couleur du
+type (bandeau), avec le pictogramme en blanc, et le sigle (TXT, PDF, MP3…) au-dessus, en couleur.
+Le dossier (folder.svg, plein bleu) n'est pas régénéré : il est conservé tel quel.
+Utilisées par le bureau, Fichiers (Vinx.Controls/FileTypeIcon) et le thème d'icônes « VinX » (gen_icons.py).
 Usage : gen_filetypes.py [DOSSIER]   (défaut : ce dossier ; les SVG produits sont versionnés)
 """
 import os
 import sys
 
-# type → (couleur, pictogramme)
+# type → (couleur, sigle, pictogramme au trait sur une grille de 24)
 TYPES = {
-    "folder": ("#2F6FD0", None),
-    "text": ("#6B6E76", "lines"),
-    "writer": ("#2B7BE4", "lines"),
-    "calc": ("#1E9E57", "grid"),
-    "impress": ("#E8590C", "slide"),
-    "pdf": ("#E5484D", "pdf"),
-    "image": ("#C2255C", "image"),
-    "archive": ("#C98A1B", "zip"),
-    "audio": ("#7048E8", "note"),
-    "video": ("#0B7285", "play"),
-    "other": ("#8A8983", None),
+    "text": ("#6B7280", "TXT", '<path d="M6 7h12M6 12h12M6 17h8"/>'),
+    "writer": ("#2B7BE4", "DOC", '<path d="M6 6h12M6 10.5h12M6 15h12M6 19.5h7"/>'),
+    "calc": ("#1E9E57", "XLS", '<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 10h16M4 14.5h16M10 5v14"/>'),
+    "impress": ("#F2711C", "PPT", '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M12 16v3M8 20h8"/>'),
+    "pdf": ("#E5484D", "PDF", '<path d="M7 5h7l4 4v10H7z"/><path d="M9.5 15.5c2-1 3.5-3.5 3.5-5.2 0-1.3-1.4-1.3-1.4 0 0 2.6 2.6 4.8 3.9 4.8s.4-1.3-6 .4"/>'),
+    "image": ("#E64980", "JPG", '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="9.5" r="1.4"/>'),
+    "audio": ("#7048E8", "MP3", '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'),
+    "video": ("#0B7285", "MP4", '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'),
+    "archive": ("#C99A2E", "ZIP", '<path d="M12 3v3M12 8v2M12 12v2"/><rect x="9.5" y="15" width="5" height="5" rx="1"/>'),
+    "code": ("#3B4A5C", "CODE", '<path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>'),
+    # Rouge du logo Debian.
+    "deb": ("#D70A53", "DEB", '<path d="M4 9l8-4 8 4-8 4z"/><path d="M4 9v7l8 4 8-4V9M12 13v7"/>'),
+    "other": ("#8A8983", "", '<circle cx="12" cy="12" r="1.2"/><circle cx="7" cy="12" r="1.2"/><circle cx="17" cy="12" r="1.2"/>'),
 }
+
+PAGE = "M17 5h21l13 13v37a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z"
+BAND = "M13 38h38v17a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z"   # bas de la feuille (sans clipPath : Qt SVG)
 
 
 def lighten(hexc, f):
@@ -29,55 +36,36 @@ def lighten(hexc, f):
     return "#%02X%02X%02X" % tuple(round(c + (255 - c) * f) for c in (r, g, b))
 
 
-def glyph(kind, cx, cy, s, col="#FFFFFF"):
-    h, sw = s / 2, max(1.6, s * 0.09)
-    if kind == "lines":
-        return "".join(f'<rect x="{cx-h:.1f}" y="{cy-h+i*s*0.27:.1f}" width="{s*0.6 if i == 3 else s:.1f}" height="{sw:.1f}" '
-                       f'rx="{sw/2:.1f}" fill="{col}"/>' for i in range(4))
-    if kind == "grid":
-        return (f'<rect x="{cx-h:.1f}" y="{cy-h:.1f}" width="{s:.1f}" height="{s:.1f}" rx="{s*0.12:.1f}" fill="none" stroke="{col}" stroke-width="{sw:.1f}"/>'
-                f'<path d="M{cx-h:.1f} {cy:.1f}H{cx+h:.1f}M{cx:.1f} {cy-h:.1f}V{cy+h:.1f}M{cx-h:.1f} {cy-h/2:.1f}H{cx+h:.1f}" stroke="{col}" stroke-width="{sw:.1f}"/>')
-    if kind == "slide":
-        return (f'<rect x="{cx-h:.1f}" y="{cy-h*0.8:.1f}" width="{s:.1f}" height="{s*0.7:.1f}" rx="{s*0.1:.1f}" fill="none" stroke="{col}" stroke-width="{sw:.1f}"/>'
-                f'<path d="M{cx:.1f} {cy+h*0.6:.1f}V{cy+h:.1f}M{cx-h*0.5:.1f} {cy+h:.1f}H{cx+h*0.5:.1f}" stroke="{col}" stroke-width="{sw:.1f}" stroke-linecap="round"/>'
-                f'<rect x="{cx-h*0.55:.1f}" y="{cy-h*0.3:.1f}" width="{s*0.25:.1f}" height="{s*0.25:.1f}" rx="2" fill="{col}"/>')
-    if kind == "pdf":
-        return (f'<text x="{cx:.1f}" y="{cy+s*0.17:.1f}" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" '
-                f'font-weight="700" font-size="{s*0.5:.1f}" fill="{col}">PDF</text>')
-    if kind == "image":
-        return (f'<rect x="{cx-h:.1f}" y="{cy-h*0.8:.1f}" width="{s:.1f}" height="{s*0.8:.1f}" rx="{s*0.12:.1f}" fill="none" stroke="{col}" stroke-width="{sw:.1f}"/>'
-                f'<path d="M{cx-h+2:.1f} {cy+h*0.7:.1f}L{cx-h*0.2:.1f} {cy-h*0.1:.1f}L{cx+h*0.2:.1f} {cy+h*0.35:.1f}L{cx+h*0.5:.1f} {cy+h*0.05:.1f}L{cx+h-2:.1f} {cy+h*0.7:.1f}Z" fill="{col}"/>'
-                f'<circle cx="{cx+h*0.45:.1f}" cy="{cy-h*0.4:.1f}" r="{s*0.09:.1f}" fill="{col}"/>')
-    if kind == "zip":
-        teeth = "".join(f'<rect x="{cx-s*0.12+(s*0.12 if i % 2 else 0):.1f}" y="{cy-h+i*s*0.22:.1f}" width="{s*0.12:.1f}" height="{s*0.12:.1f}" fill="{col}"/>' for i in range(4))
-        return teeth + f'<rect x="{cx-s*0.16:.1f}" y="{cy+h*0.4:.1f}" width="{s*0.32:.1f}" height="{s*0.28:.1f}" rx="3" fill="{col}"/>'
-    if kind == "note":
-        return (f'<path d="M{cx-h*0.2:.1f} {cy+h*0.55:.1f}V{cy-h:.1f}L{cx+h:.1f} {cy-h*1.25:.1f}V{cy+h*0.3:.1f}" fill="none" stroke="{col}" stroke-width="{sw:.1f}" stroke-linejoin="round"/>'
-                f'<ellipse cx="{cx-h*0.55:.1f}" cy="{cy+h*0.6:.1f}" rx="{s*0.2:.1f}" ry="{s*0.15:.1f}" fill="{col}"/>'
-                f'<ellipse cx="{cx+h*0.65:.1f}" cy="{cy+h*0.35:.1f}" rx="{s*0.2:.1f}" ry="{s*0.15:.1f}" fill="{col}"/>')
-    if kind == "play":
-        return f'<path d="M{cx-h*0.6:.1f} {cy-h*0.8:.1f}L{cx+h*0.8:.1f} {cy:.1f}L{cx-h*0.6:.1f} {cy+h*0.8:.1f}Z" fill="{col}" stroke="{col}" stroke-width="2" stroke-linejoin="round"/>'
-    return ""
-
-
 def svg(kind):
-    color, picto = TYPES[kind]
-    head = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-    if kind == "folder":
-        body = (f'<path d="M6 17a6 6 0 0 1 6-6h12l5 5h23a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="{color}"/>'
-                f'<path d="M6 24a6 6 0 0 1 6-6h40a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="{lighten(color, .18)}"/>')
-    else:
-        body = (f'<path d="M15 5h24l14 14v34a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6V11a6 6 0 0 1 6-6z" fill="{color}"/>'
-                f'<path d="M39 5v10a4 4 0 0 0 4 4h10z" fill="{lighten(color, .35)}"/>' + glyph(picto, 30, 38, 18))
-    return head + body + "</svg>\n"
+    color, label, glyph = TYPES[kind]
+    glyph = glyph.replace("<path", '<path stroke="#FFFFFF"').replace("<rect", '<rect stroke="#FFFFFF"').replace(
+        "<circle", '<circle stroke="#FFFFFF"')
+    text = (f'<text x="32" y="33" font-family="IBM Plex Sans, sans-serif" font-size="7" font-weight="700" '
+            f'fill="{color}" text-anchor="middle" letter-spacing=".6">{label}</text>') if label else ""
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+        '<defs>'
+        '<linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E7E1"/></linearGradient>'
+        f'<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{lighten(color, .25)}"/><stop offset="1" stop-color="{color}"/></linearGradient>'
+        '</defs>'
+        # ombre douce sous la feuille (sans filtre, rendu identique partout)
+        '<path d="M18 7h21l13 13v37a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4z" fill="#000000" opacity=".10"/>'
+        f'<path d="{PAGE}" fill="url(#p)"/>'
+        f'<path d="{PAGE}" fill="none" stroke="#D9D7D0" stroke-width=".8"/>'
+        '<path d="M38 5v9a4 4 0 0 0 4 4h9z" fill="#E2E0DA"/>'
+        f'<path d="{BAND}" fill="url(#b)"/>'
+        f'{text}'
+        '<g transform="translate(32 48.5) scale(.42) translate(-12 -12)" fill="none" stroke-linecap="round" '
+        f'stroke-linejoin="round" stroke-width="2.2">{glyph}</g>'
+        '</svg>'
+    )
 
 
 def main(out):
-    os.makedirs(out, exist_ok=True)
     for kind in TYPES:
         with open(os.path.join(out, kind + ".svg"), "w", encoding="utf-8") as f:
             f.write(svg(kind))
-    print(f"{len(TYPES)} icônes de types de fichiers dans {out}")
+    print(f"{len(TYPES)} icônes de fichiers générées dans {out} (dossier conservé)")
 
 
 if __name__ == "__main__":

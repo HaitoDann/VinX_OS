@@ -1,7 +1,7 @@
 import QtQuick
 import Vinx.Controls
 
-// Icône d'un dossier ou d'un type de fichier, style « Plat VinX » (ADR 0055) :
+// Icône d'un dossier ou d'un type de fichier, format « bandeau » (ADR 0066) :
 // branding/filetypes/*.svg (gen_filetypes.py).
 Image {
     id: root
@@ -11,9 +11,12 @@ Image {
     property string kind: typeOf(fileName, isDir, mimeType)
     property real size: 48
     // Type d'icône : « folder », « text », « writer », « calc », « impress », « pdf », « image »,
-    // « archive », « audio », « video » ou « other » ; d'après le type MIME, sinon l'extension.
+    // « archive », « audio », « video », « code », « deb » ou « other » ; d'après le type MIME, sinon l'extension.
     readonly property var byExt: ({
-        txt: "text", md: "text", log: "text", csv: "calc", json: "text", xml: "text", ini: "text", conf: "text", sh: "text",
+        txt: "text", md: "text", log: "text", csv: "calc", ini: "text", conf: "text",
+        sh: "code", py: "code", js: "code", ts: "code", json: "code", xml: "code", html: "code", css: "code", c: "code", h: "code",
+        cpp: "code", hpp: "code", rs: "code", go: "code", java: "code", qml: "code", rb: "code", php: "code", sql: "code", yaml: "code", yml: "code", toml: "code",
+        deb: "deb",
         odt: "writer", ott: "writer", doc: "writer", docx: "writer", rtf: "writer",
         ods: "calc", ots: "calc", xls: "calc", xlsx: "calc",
         odp: "impress", otp: "impress", ppt: "impress", pptx: "impress",
@@ -28,6 +31,8 @@ Image {
         const m = String(mime || "")
         if (m === "inode/directory") return "folder"
         if (m === "application/pdf") return "pdf"
+        if (m === "application/vnd.debian.binary-package" || m === "application/x-deb") return "deb"
+        if (/x-shellscript|x-python|javascript|typescript|x-csrc|x-chdr|x-c\+\+|x-rust|x-go|x-java|x-qml|\/json|\/xml|text\/html|text\/css|x-yaml|toml|sql/.test(m)) return "code"
         if (/opendocument\.text|wordprocessingml|msword|rtf/.test(m)) return "writer"
         if (/opendocument\.spreadsheet|spreadsheetml|ms-excel|text\/csv/.test(m)) return "calc"
         if (/opendocument\.presentation|presentationml|ms-powerpoint/.test(m)) return "impress"

@@ -29,6 +29,7 @@ ICONS = {
     "systemsettings": ("sliders", "#8A8983", "apps"),
     "preferences-system": ("sliders", "#8A8983", "apps"),
     "org.vinx.welcome": ("info", "#10DD8C", "apps"),
+    "vinx-logo": ("info", "#10DD8C", "apps"),
     "org.vinx.monitor": ("chip", "#0B7285", "apps"),
     "org.vinx.images": ("image", "#E8590C", "apps"),
     "org.vinx.pdf": ("doc", "#E5484D", "apps"),
@@ -119,7 +120,14 @@ def glyph_body(name):
 ART = os.path.join(HERE, "..", "appicons")
 # Dessins complets (ADR 0046) : Fichiers, Paramètres, Store.
 ART_FOR = {"org.vinx.files": "files", "system-file-manager": "files", "org.vinx.store": "store",
-           "org.vinx.settings": "settings", "systemsettings": "settings", "preferences-system": "settings"}
+           "org.vinx.settings": "settings", "systemsettings": "settings", "preferences-system": "settings",
+           # Édition Céramique (ADR 0066) : dessins complets, sans tuile.
+           "org.vinx.updates": "updates", "system-software-update": "updates",
+           "org.vinx.calculator": "calculator", "accessories-calculator": "calculator", "org.kde.kcalc": "calculator",
+           "org.vinx.screenshot": "screenshot", "org.vinx.monitor": "monitor", "org.vinx.pdf": "pdfviewer",
+           "okular": "pdfviewer", "org.kde.okular": "pdfviewer",
+           "utilities-terminal": "terminal", "org.kde.konsole": "terminal",
+           "org.vinx.welcome": "welcome", "vinx-logo": "welcome"}
 
 
 def _mix(hexc, f):
@@ -231,6 +239,11 @@ FILETYPE_ICONS = {
         "audio-x-generic": "audio", "audio-mpeg": "audio", "audio-x-vorbis+ogg": "audio", "audio-flac": "audio",
         "video-x-generic": "video", "video-mp4": "video", "video-x-matroska": "video", "video-webm": "video",
         "application-x-generic": "other", "unknown": "other", "application-octet-stream": "other",
+        "text-x-script": "code", "application-x-shellscript": "code", "text-x-python": "code", "text-x-python3": "code",
+        "application-javascript": "code", "text-javascript": "code", "application-json": "code", "application-xml": "code",
+        "text-html": "code", "text-css": "code", "text-x-csrc": "code", "text-x-c++src": "code", "text-x-chdr": "code",
+        "text-x-rust": "code", "text-x-go": "code", "text-x-java": "code", "text-x-qml": "code",
+        "application-vnd.debian.binary-package": "deb", "application-x-deb": "deb",
     },
 }
 

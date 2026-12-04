@@ -3,15 +3,20 @@
 // ADR 0046). Les applications tierces (Firefox, LibreOffice, Thunderbird…) gardent leur logo
 // officiel, affiché tel quel, sans tuile ni bordure.
 const known = {
-    "org.vinx.files":    { glyph: "folder",   tint: "#2F6FD0", art: "files" },
-    "org.vinx.settings": { glyph: "sliders",  tint: "#5F6270", art: "settings" },
-    "org.vinx.store":    { glyph: "bag",      tint: "#10DD8C", art: "store" },
-    "org.vinx.welcome":  { glyph: "info",     tint: "#10DD8C" },
-    "org.vinx.updates":  { glyph: "restart",  tint: "#10DD8C" },
-    "org.vinx.gallery":  { glyph: "grid",     tint: "#10DD8C" },
-    "systemsettings":    { glyph: "sliders",  tint: "#5F6270", art: "settings" },
-    "org.vinx.terminal": { glyph: "terminal", tint: "#141414" },
-    "org.kde.konsole":   { glyph: "terminal", tint: "#141414" }
+    // Dessins complets de l'édition Céramique (ADR 0066), branding/appicons/*.svg.
+    "org.vinx.files":      { glyph: "folder",     tint: "#2F6FD0", art: "files" },
+    "org.vinx.settings":   { glyph: "sliders",    tint: "#5F6270", art: "settings" },
+    "org.vinx.store":      { glyph: "bag",        tint: "#10DD8C", art: "store" },
+    "org.vinx.welcome":    { glyph: "info",       tint: "#10DD8C", art: "welcome" },
+    "org.vinx.updates":    { glyph: "restart",    tint: "#10DD8C", art: "updates" },
+    "org.vinx.calculator": { glyph: "calculator", tint: "#E8590C", art: "calculator" },
+    "org.vinx.screenshot": { glyph: "fullscreen", tint: "#C2255C", art: "screenshot" },
+    "org.vinx.monitor":    { glyph: "chip",       tint: "#0B7285", art: "monitor" },
+    "org.vinx.pdf":        { glyph: "doc",        tint: "#E5484D", art: "pdfviewer" },
+    "org.vinx.gallery":    { glyph: "grid",       tint: "#10DD8C" },
+    "systemsettings":      { glyph: "sliders",    tint: "#5F6270", art: "settings" },
+    "org.vinx.terminal":   { glyph: "terminal",   tint: "#141414", art: "terminal" },
+    "org.kde.konsole":     { glyph: "terminal",   tint: "#141414", art: "terminal" }
 };
 
 function forApp(appId) {
