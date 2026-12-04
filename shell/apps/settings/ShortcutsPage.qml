@@ -44,6 +44,25 @@ Column {
         }
     }
 
+    // Sens du défilement (ADR 0068) : appliqué tout de suite, puis par le shell à chaque branchement.
+    function setScroll(key, on) {
+        Preferences.setValue(key, on)
+        Pointer.apply(String(Preferences.value("input/naturalScroll", true)) !== "false",
+                      String(Preferences.value("input/naturalScrollMouse", false)) === "true")
+    }
+    Label { text: qsTr("Défilement"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 24; verticalAlignment: Text.AlignBottom }
+    Item { width: 1; height: Theme.space1 }
+    SettingsRow {
+        title: qsTr("Défilement naturel du pavé tactile")
+        description: qsTr("Le contenu suit les doigts, comme sur un téléphone : glisser vers le haut fait descendre la page.")
+        Switch { checked: String(Preferences.value("input/naturalScroll", true)) !== "false"; onToggled: (c) => page.setScroll("input/naturalScroll", c) }
+    }
+    SettingsRow {
+        title: qsTr("Défilement naturel de la souris")
+        description: qsTr("Inverse aussi le sens de la molette.")
+        Switch { checked: String(Preferences.value("input/naturalScrollMouse", false)) === "true"; onToggled: (c) => page.setScroll("input/naturalScrollMouse", c) }
+    }
+    Label { text: qsTr("Raccourcis"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 28; verticalAlignment: Text.AlignBottom }
     Item {
         width: parent.width; height: 44
         Label { text: qsTr("Cliquez sur un raccourci puis appuyez sur la nouvelle combinaison."); level: Label.Secondary; anchors.verticalCenter: parent.verticalCenter; width: parent.width - resetAll.width - Theme.space3; elide: Text.ElideRight }

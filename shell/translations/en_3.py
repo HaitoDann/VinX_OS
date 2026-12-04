@@ -882,4 +882,11 @@ T = {
 'ex. 2026 - ': 'e.g. 2026 - ',
 'ex. Vacances Bretagne': 'e.g. Brittany holiday',
 'réduite': 'reduced',
+# Sens du défilement (ADR 0068)
+'Défilement': 'Scrolling',
+'Défilement naturel de la souris': 'Natural scrolling for the mouse',
+'Défilement naturel du pavé tactile': 'Natural scrolling for the touchpad',
+'Inverse aussi le sens de la molette.': 'Also reverses the wheel direction.',
+'Le contenu suit les doigts, comme sur un téléphone : glisser vers le haut fait descendre la page.': 'Content follows your fingers, like on a phone: swiping up moves the page down.',
+'Raccourcis': 'Shortcuts',
 }

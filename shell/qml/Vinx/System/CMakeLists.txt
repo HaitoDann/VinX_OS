@@ -38,6 +38,7 @@ qt_add_qml_module(vinxsystem
         screenrecorder.h screenrecorder.cpp
         pkgfile.h localapps.h localapps.cpp
         media.h media.cpp
+        pointer.h pointer.cpp
         storage.h storage.cpp
 )
 find_package(Qt6 REQUIRED COMPONENTS Network)

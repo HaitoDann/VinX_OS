@@ -5359,236 +5359,236 @@
 <context>
     <name>Panels</name>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="58" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="67" />
         <source>À propos de cet ordinateur</source>
         <translation>About this computer</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="60" />
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="179" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="69" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="188" />
         <source>Paramètres…</source>
         <translation>Settings…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="61" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="70" />
         <source>Store…</source>
         <translation>Store…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="63" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="72" />
         <source>Verrouiller l'écran</source>
         <translation>Lock screen</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="64" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="73" />
         <source>Mettre en veille</source>
         <translation>Sleep</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="65" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="74" />
         <source>Fermer la session…</source>
         <translation>Log out…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="66" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="75" />
         <source>Redémarrer…</source>
         <translation>Restart…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="67" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="76" />
         <source>Éteindre…</source>
         <translation>Shut down…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="98" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="107" />
         <source>Réduite</source>
         <translation>Minimized</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="99" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="108" />
         <source>Toutes les fenêtres</source>
         <translation>All windows</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="118" />
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="126" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="127" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="135" />
         <source>Nouvelle fenêtre</source>
         <translation>New window</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="119" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="128" />
         <source>Retirer du dock</source>
         <translation>Remove from dock</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="119" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="128" />
         <source>Garder dans le dock</source>
         <translation>Keep in dock</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="120" />
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="127" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="129" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="136" />
         <source>Quitter</source>
         <translation>Quit</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="164" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="173" />
         <source>Nouveau</source>
         <translation>New</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="165" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="174" />
         <source>Dossier</source>
         <translation>Folder</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="166" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="175" />
         <source>Document texte</source>
         <translation>Text document</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="166" />
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="167" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="175" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="176" />
         <source>Nouveau document</source>
         <translation>New document</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="167" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="176" />
         <source>Document Writer</source>
         <translation>Writer document</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="168" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="177" />
         <source>Classeur Calc</source>
         <translation>Calc spreadsheet</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="168" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="177" />
         <source>Nouveau classeur</source>
         <translation>New spreadsheet</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="169" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="178" />
         <source>Présentation Impress</source>
         <translation>Impress presentation</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="169" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="178" />
         <source>Nouvelle présentation</source>
         <translation>New presentation</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="171" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="180" />
         <source>Ouvrir le Terminal ici</source>
         <translation>Open Terminal here</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="173" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="182" />
         <source>Widgets</source>
         <translation>Widgets</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="174" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="183" />
         <source>Horloge</source>
         <translation>Clock</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="175" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="184" />
         <source>Calendrier</source>
         <translation>Calendar</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="176" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="185" />
         <source>Note rapide</source>
         <translation>Quick note</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="178" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="187" />
         <source>Changer le fond d'écran…</source>
         <translation>Change wallpaper…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="184" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="193" />
         <source>Nouveau dossier</source>
         <translation>New folder</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="201" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="210" />
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="202" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="211" />
         <source>Afficher dans Fichiers</source>
         <translation>Show in Files</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="203" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="212" />
         <source>Extraire ici</source>
         <translation>Extract here</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="204" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="213" />
         <source>Compresser en .zip</source>
         <translation>Compress to .zip</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="207" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="216" />
         <source>Convertir en PDF</source>
         <translation>Convert to PDF</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="208" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="217" />
         <source>Réduire ou convertir…</source>
         <translation>Reduce or convert…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="209" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="218" />
         <source>Envoyer par e-mail</source>
         <translation>Send by email</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="210" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="219" />
         <source>Mettre à la corbeille</source>
         <translation>Move to trash</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="327" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="336" />
         <source>Éteindre l'ordinateur ?</source>
         <translation>Shut down the computer?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="327" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="336" />
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="328" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="337" />
         <source>Redémarrer l'ordinateur ?</source>
         <translation>Restart the computer?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="328" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="337" />
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="329" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="338" />
         <source>Fermer la session ?</source>
         <translation>Log out?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="329" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="338" />
         <source>Fermer la session</source>
         <translation>Log out</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="338" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="347" />
         <source>Les documents non enregistrés seront perdus.</source>
         <translation>Unsaved documents will be lost.</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="343" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="352" />
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
@@ -6785,12 +6785,12 @@
     </message>
     <message>
         <location filename="../apps/settings/ShortcutsPage.qml" line="20" />
-        <location filename="../apps/settings/ShortcutsPage.qml" line="167" />
-        <location filename="../apps/settings/ShortcutsPage.qml" line="168" />
-        <location filename="../apps/settings/ShortcutsPage.qml" line="169" />
-        <location filename="../apps/settings/ShortcutsPage.qml" line="170" />
-        <location filename="../apps/settings/ShortcutsPage.qml" line="171" />
-        <location filename="../apps/settings/ShortcutsPage.qml" line="172" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="186" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="187" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="188" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="189" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="190" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="191" />
         <source>Méta</source>
         <translation>Meta</translation>
     </message>
@@ -6801,7 +6801,7 @@
     </message>
     <message>
         <location filename="../apps/settings/ShortcutsPage.qml" line="20" />
-        <location filename="../apps/settings/ShortcutsPage.qml" line="173" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="192" />
         <source>Échap</source>
         <translation>Esc</translation>
     </message>
@@ -6812,7 +6812,7 @@
     </message>
     <message>
         <location filename="../apps/settings/ShortcutsPage.qml" line="21" />
-        <location filename="../apps/settings/ShortcutsPage.qml" line="167" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="186" />
         <source>Espace</source>
         <translation>Space</translation>
     </message>
@@ -6828,138 +6828,168 @@
     </message>
     <message>
         <location filename="../apps/settings/ShortcutsPage.qml" line="21" />
-        <location filename="../apps/settings/ShortcutsPage.qml" line="167" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="186" />
         <source>ou</source>
         <translation>or</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="49" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="53" />
+        <source>Défilement</source>
+        <translation>Scrolling</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/ShortcutsPage.qml" line="56" />
+        <source>Défilement naturel du pavé tactile</source>
+        <translation>Natural scrolling for the touchpad</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/ShortcutsPage.qml" line="57" />
+        <source>Le contenu suit les doigts, comme sur un téléphone : glisser vers le haut fait descendre la page.</source>
+        <translation>Content follows your fingers, like on a phone: swiping up moves the page down.</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/ShortcutsPage.qml" line="61" />
+        <source>Défilement naturel de la souris</source>
+        <translation>Natural scrolling for the mouse</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/ShortcutsPage.qml" line="62" />
+        <source>Inverse aussi le sens de la molette.</source>
+        <translation>Also reverses the wheel direction.</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/ShortcutsPage.qml" line="65" />
+        <source>Raccourcis</source>
+        <translation>Shortcuts</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/ShortcutsPage.qml" line="68" />
         <source>Cliquez sur un raccourci puis appuyez sur la nouvelle combinaison.</source>
         <translation>Click a shortcut, then press the new combination.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="50" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="69" />
         <source>Tout rétablir</source>
         <translation>Restore all</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="69" />
-        <location filename="../apps/settings/ShortcutsPage.qml" line="158" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="88" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="177" />
         <source>« %1 » est déjà utilisé par %2.</source>
         <translation>“%1” is already used by %2.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="70" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="89" />
         <source>Appuyez sur la combinaison… (Échap : annuler, Retour arrière : désactiver)</source>
         <translation>Press the combination… (Esc: cancel, Backspace: disable)</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="72" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="91" />
         <source>Par défaut : %1</source>
         <translation>Default: %1</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="77" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="96" />
         <source>Remplacer</source>
         <translation>Replace</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="82" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="101" />
         <source>Rétablir</source>
         <translation>Restore</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="87" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="106" />
         <source>Retirer</source>
         <translation>Remove</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="98" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="117" />
         <source>…</source>
         <translation>…</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="110" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="129" />
         <source>Ajouter un raccourci…</source>
         <translation>Add a shortcut…</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="115" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="134" />
         <source>Nouveau raccourci</source>
         <translation>New shortcut</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="164" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="183" />
         <source>Autres raccourcis</source>
         <translation>Other shortcuts</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="131" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="150" />
         <source>Nom (ex. Ouvrir Thunderbird)</source>
         <translation>Name (e.g. Open Thunderbird)</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="132" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="151" />
         <source>Commande (ex. thunderbird)</source>
         <translation>Command (e.g. thunderbird)</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="141" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="160" />
         <source>Appuyez…</source>
         <translation>Press…</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="141" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="160" />
         <source>Choisir les touches</source>
         <translation>Choose keys</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="146" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="165" />
         <source>Utiliser quand même</source>
         <translation>Use anyway</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="150" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="169" />
         <source>Ajouter</source>
         <translation>Add</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="154" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="173" />
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="167" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="186" />
         <source>Recherche</source>
         <translation>Search</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="168" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="187" />
         <source>Changer de fenêtre</source>
         <translation>Switch windows</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="169" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="188" />
         <source>Placer la fenêtre à gauche / à droite</source>
         <translation>Snap the window left / right</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="170" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="189" />
         <source>Agrandir la fenêtre</source>
         <translation>Maximize the window</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="171" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="190" />
         <source>Aller à l'espace de travail</source>
         <translation>Go to workspace</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="172" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="191" />
         <source>Bureau virtuel précédent / suivant</source>
         <translation>Previous / next virtual desktop</translation>
     </message>
     <message>
-        <location filename="../apps/settings/ShortcutsPage.qml" line="173" />
+        <location filename="../apps/settings/ShortcutsPage.qml" line="192" />
         <source>Fermer le panneau ou le menu ouvert</source>
         <translation>Close the open panel or menu</translation>
     </message>

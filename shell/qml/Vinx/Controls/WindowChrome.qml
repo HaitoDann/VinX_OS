@@ -41,11 +41,10 @@ Item {
         if (!win || !chrome.visible || rounded || Qt.platform.pluginName === "offscreen") return
         let effect = null
         try {
-            // Un QtObject porte le Component (un Component en racine est déconseillé par Qt).
             effect = Qt.createQmlObject('import QtQuick; import Qt5Compat.GraphicalEffects\n'
-                + 'QtObject { property Component mask: Component { OpacityMask { id: m; maskSource: r\n'
-                + '  Rectangle { id: r; width: m.width; height: m.height; radius: ' + cornerRadius + '; visible: false; layer.enabled: true } } } }',
-                chrome, "vinx-window-corners").mask
+                + 'Component { OpacityMask { id: m; maskSource: r\n'
+                + '  Rectangle { id: r; width: m.width; height: m.height; radius: ' + cornerRadius + '; visible: false; layer.enabled: true } } }',
+                chrome, "vinx-window-corners")
         } catch (e) {
             console.info("vinx: coins carrés (Qt5Compat.GraphicalEffects indisponible)")
             return

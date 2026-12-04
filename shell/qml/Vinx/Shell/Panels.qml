@@ -48,6 +48,15 @@ Item {
     Connections { target: ShellService; function onPinRequested(id) { if (Tasks.backend) Tasks.backend.pinApp(id) } }
     // Réglage modifié par Paramètres (fond d'écran, dock…) : relecture immédiate.
     Connections { target: ShellService; function onPreferencesReloadRequested() { Preferences.reload() } }
+    // Sens du défilement (ADR 0068) : pavé tactile « naturel » par défaut (comme un téléphone),
+    // souris inchangée ; réappliqué à chaque branchement et quand Paramètres change le réglage.
+    function applyScroll() {
+        Pointer.apply(String(Preferences.value("input/naturalScroll", true)) !== "false",
+                      String(Preferences.value("input/naturalScrollMouse", false)) === "true")
+    }
+    Connections { target: Pointer; function onDevicesChanged() { layer.applyScroll() } }
+    Connections { target: Preferences; function onChanged() { layer.applyScroll() } }
+    Timer { running: Session.environment("VINX_SESSION") === "1"; interval: 1500; onTriggered: layer.applyScroll() }
     // L'historique doit suivre le presse-papiers dès le démarrage, pas seulement à l'ouverture de Méta+V.
     Component.onCompleted: { sync(); Clipboard.items }
 

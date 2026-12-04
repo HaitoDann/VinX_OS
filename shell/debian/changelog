@@ -1,3 +1,12 @@
+vinx-shell (0.48.2) trixie; urgency=medium
+
+  * Fichiers : la fenêtre n'affichait plus qu'un cadre vide (régression de la 0.48.1 sur les coins
+    arrondis) ; retour au code de la 0.48.0.
+  * Défilement naturel (ADR 0068) : le pavé tactile défile désormais comme un téléphone (le contenu
+    suit les doigts) ; réglages dans Paramètres → Clavier (pavé tactile, souris).
+
+ -- VinX OS <vinx@localhost>  Fri, 04 Dec 2026 23:00:00 +0000
+
 vinx-shell (0.48.1) trixie; urgency=medium
 
   * Coins arrondis des fenêtres : plus d'avertissement « Using a Component as the root » au
