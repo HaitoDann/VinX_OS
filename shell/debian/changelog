@@ -1,3 +1,10 @@
+vinx-shell (0.48.1) trixie; urgency=medium
+
+  * Coins arrondis des fenêtres : plus d'avertissement « Using a Component as the root » au
+    lancement des applications VinX.
+
+ -- VinX OS <vinx@localhost>  Fri, 04 Dec 2026 22:00:00 +0000
+
 vinx-shell (0.48.0) trixie; urgency=medium
 
   * Outils du quotidien (ADR 0067) :
