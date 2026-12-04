@@ -17,8 +17,29 @@ application/x-deb=org.vinx.installer.desktop;
 application/vnd.appimage=org.vinx.installer.desktop;
 application/x-iso9660-appimage=org.vinx.installer.desktop;
 application/vnd.flatpak.ref=org.vinx.installer.desktop;
+# Archives : Fichiers les extrait à côté de l'archive (ADR 0052, 0067).
+application/zip=org.vinx.files.desktop;
+application/x-zip-compressed=org.vinx.files.desktop;
+application/x-tar=org.vinx.files.desktop;
+application/x-compressed-tar=org.vinx.files.desktop;
+application/x-xz-compressed-tar=org.vinx.files.desktop;
+application/x-bzip-compressed-tar=org.vinx.files.desktop;
+application/x-zstd-compressed-tar=org.vinx.files.desktop;
+application/x-7z-compressed=org.vinx.files.desktop;
+application/vnd.rar=org.vinx.files.desktop;
+application/x-rar=org.vinx.files.desktop;
 
 [Added Associations]
+application/zip=org.vinx.files.desktop;
+application/x-zip-compressed=org.vinx.files.desktop;
+application/x-tar=org.vinx.files.desktop;
+application/x-compressed-tar=org.vinx.files.desktop;
+application/x-xz-compressed-tar=org.vinx.files.desktop;
+application/x-bzip-compressed-tar=org.vinx.files.desktop;
+application/x-zstd-compressed-tar=org.vinx.files.desktop;
+application/x-7z-compressed=org.vinx.files.desktop;
+application/vnd.rar=org.vinx.files.desktop;
+application/x-rar=org.vinx.files.desktop;
 inode/directory=org.vinx.files.desktop;
 image/jpeg=org.vinx.images.desktop;
 image/png=org.vinx.images.desktop;

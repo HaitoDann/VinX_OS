@@ -4,7 +4,7 @@ import Vinx.Controls
 import Vinx.System
 
 // Icônes du bureau (ADR 0048) : contenu du dossier « Bureau », en colonnes depuis le coin haut droit.
-// Double-clic : ouvrir ; les autres actions (renommer, supprimer) se font dans Fichiers.
+// Double-clic : ouvrir ; clic droit : ouvrir, extraire ou compresser, corbeille (ADR 0067).
 Item {
     id: root
     property var entries: []
@@ -49,7 +49,15 @@ Item {
                     id: mouse
                     anchors.fill: parent
                     hoverEnabled: true
-                    onClicked: root.selected = tile.modelData.path
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    onClicked: (m) => {
+                        root.selected = tile.modelData.path
+                        if (m.button === Qt.RightButton) {
+                            const p = tile.mapToItem(null, m.x, m.y)
+                            ShellState.openDesktopItemMenu(Qt.rect(p.x, p.y, 1, 1), tile.modelData,
+                                                           Window.window && Window.window.screen ? Window.window.screen.name : "")
+                        }
+                    }
                     onDoubleClicked: { root.selected = ""; Session.launch("xdg-open", [tile.modelData.path]) }
                 }
                 Accessible.role: Accessible.Button

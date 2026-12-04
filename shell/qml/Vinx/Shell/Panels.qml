@@ -11,7 +11,7 @@ Item {
 
     function sync() {
         const name = ShellState.openPanel
-        const all = { system: systemMenu, control: control, calendar: calendar, confirm: confirm, dock: dockMenu, windows: windowMenu, power: powerDialog, search: searchPanel, clipboard: clipboardPanel, emoji: emojiPanel, desktop: desktopMenu, appmenu: appMenu, tray: trayMenu, spaces: spacesPanel, bluetooth: bluetoothDialog }
+        const all = { system: systemMenu, control: control, calendar: calendar, confirm: confirm, dock: dockMenu, windows: windowMenu, power: powerDialog, search: searchPanel, clipboard: clipboardPanel, emoji: emojiPanel, desktop: desktopMenu, desktopitem: desktopItemMenu, appmenu: appMenu, tray: trayMenu, spaces: spacesPanel, bluetooth: bluetoothDialog }
         if (name === "search" || name === "clipboard" || name === "emoji") ShellState.anchorRect = Qt.rect(layer.width / 2 - 1, layer.height * 0.12, 2, 1)
         if (name === "power" || name === "bluetooth") ShellState.anchorRect = Qt.rect(layer.width / 2 - 1, layer.height * 0.3, 2, 1)
         for (const k in all) {
@@ -187,6 +187,32 @@ Item {
             case "w": Preferences.setValue("widgets/" + e.key, !on(e.key, e.def)); break
             case "wallpaper": Session.launch("vinx-settings", ["--page", "wallpaper"]); break
             case "settings": Session.launch("vinx-settings"); break
+            }
+        }
+    }
+
+    // Clic droit sur une icône du bureau (ADR 0067) : ouvrir, extraire, compresser, corbeille.
+    Menu {
+        id: desktopItemMenu
+        onClosed: if (ShellState.openPanel === "desktopitem") ShellState.close()
+        readonly property var item: ShellState.desktopItem || ({})
+        readonly property bool archive: /\.(zip|tar|tgz|7z|rar|tar\.(gz|xz|bz2|zst))$/i.test(String(item.name || ""))
+        model: [
+            { text: qsTr("Ouvrir"), iconName: "folder", act: "open" },
+            { text: qsTr("Afficher dans Fichiers"), iconName: "folder", act: "show" }
+        ].concat(archive ? [{ separator: true }, { text: qsTr("Extraire ici"), iconName: "archive", act: "extract" }]
+                         : [{ separator: true }, { text: qsTr("Compresser en .zip"), iconName: "archive", act: "zip" }])
+         .concat([{ separator: true }, { text: qsTr("Mettre à la corbeille"), iconName: "trash", act: "trash" }])
+        onTriggered: (i, e) => {
+            ShellState.close()
+            const it = desktopItemMenu.item
+            switch (e.act) {
+            case "open": Session.launch("xdg-open", [it.path]); break
+            case "show": Session.launch("vinx-files", [it.isDir ? it.path : Session.desktopPath()]); break
+            // Fichiers extrait une archive passée en argument, à côté d'elle, puis montre le dossier.
+            case "extract": Session.launch("vinx-files", [it.path]); break
+            case "zip": Session.launch("bsdtar", ["-a", "-cf", Session.desktopPath() + "/" + it.name.replace(/\.[^./]*$/, "") + ".zip", "-C", Session.desktopPath(), it.name]); break
+            case "trash": Session.launch("gio", ["trash", it.path]); break
             }
         }
     }

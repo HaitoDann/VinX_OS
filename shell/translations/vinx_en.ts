@@ -4222,13 +4222,13 @@
     </message>
     <message>
         <location filename="../apps/settings/Main.qml" line="914" />
-        <location filename="../apps/updates/Main.qml" line="454" />
+        <location filename="../apps/updates/Main.qml" line="443" />
         <source>Toutes les 6 heures ; une notification signale les mises à jour disponibles.</source>
         <translation>Every 6 hours; a notification tells you about available updates.</translation>
     </message>
     <message>
         <location filename="../apps/settings/Main.qml" line="918" />
-        <location filename="../apps/updates/Main.qml" line="455" />
+        <location filename="../apps/updates/Main.qml" line="444" />
         <source>Mettre à jour les applications automatiquement</source>
         <translation>Update applications automatically</translation>
     </message>
@@ -4487,25 +4487,25 @@
     </message>
     <message>
         <location filename="../apps/updates/Main.qml" line="25" />
-        <location filename="../apps/updates/Main.qml" line="274" />
+        <location filename="../apps/updates/Main.qml" line="273" />
         <source>Historique</source>
         <translation>History</translation>
     </message>
     <message>
         <location filename="../apps/updates/Main.qml" line="26" />
-        <location filename="../apps/updates/Main.qml" line="322" />
+        <location filename="../apps/updates/Main.qml" line="321" />
         <source>Instantanés</source>
         <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../apps/updates/Main.qml" line="27" />
-        <location filename="../apps/updates/Main.qml" line="419" />
+        <location filename="../apps/updates/Main.qml" line="418" />
         <source>Réglages</source>
         <translation>Settings</translation>
     </message>
     <message>
         <location filename="../apps/updates/Main.qml" line="113" />
-        <location filename="../apps/updates/Main.qml" line="243" />
+        <location filename="../apps/updates/Main.qml" line="242" />
         <source>Bureau VinX %1</source>
         <translation>VinX desktop %1</translation>
     </message>
@@ -4555,234 +4555,234 @@
         <translation>Last check: %1</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="180" />
+        <location filename="../apps/updates/Main.qml" line="179" />
         <source>Bureau VinX</source>
         <translation>VinX desktop</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="181" />
+        <location filename="../apps/updates/Main.qml" line="180" />
         <source>Barre, dock, Paramètres et applications VinX</source>
         <translation>Top bar, dock, Settings and VinX apps</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="182" />
+        <location filename="../apps/updates/Main.qml" line="181" />
         <source>Système Debian</source>
         <translation>Debian system</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="183" />
+        <location filename="../apps/updates/Main.qml" line="182" />
         <source>paquet</source>
         <translation>package</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="183" />
+        <location filename="../apps/updates/Main.qml" line="182" />
         <source>paquets</source>
         <translation>packages</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="183" />
+        <location filename="../apps/updates/Main.qml" line="182" />
         <source> du système</source>
         <translation> (system)</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="184" />
+        <location filename="../apps/updates/Main.qml" line="183" />
         <source>Applications</source>
         <translation>Applications</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="210" />
+        <location filename="../apps/updates/Main.qml" line="209" />
         <source>mise à jour</source>
         <translation>update</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="210" />
+        <location filename="../apps/updates/Main.qml" line="209" />
         <source>mises à jour</source>
         <translation>updates</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="222" />
+        <location filename="../apps/updates/Main.qml" line="221" />
         <source>Tout est à jour : système Debian, bureau VinX et applications.</source>
         <translation>Everything is up to date: Debian system, VinX desktop and applications.</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="246" />
+        <location filename="../apps/updates/Main.qml" line="245" />
         <source>Retour demandé : fermez puis rouvrez la session une fois l'installation terminée.</source>
         <translation>Rollback requested: log out and back in once the installation is done.</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="247" />
+        <location filename="../apps/updates/Main.qml" line="246" />
         <source>Un problème depuis la dernière mise à jour ? Revenez à la version %1.</source>
         <translation>A problem since the last update? Go back to version %1.</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="248" />
+        <location filename="../apps/updates/Main.qml" line="247" />
         <source>Aucune version précédente gardée pour l'instant (elles le sont à chaque mise à jour).</source>
         <translation>No previous version kept yet (one is kept at each update).</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="256" />
+        <location filename="../apps/updates/Main.qml" line="255" />
         <source>Revenir à la version précédente</source>
         <translation>Go back to the previous version</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="265" />
+        <location filename="../apps/updates/Main.qml" line="264" />
         <source>PackageKit est absent : seules les applications Flathub peuvent être mises à jour ici.</source>
         <translation>PackageKit is missing: only Flathub applications can be updated here.</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="284" />
+        <location filename="../apps/updates/Main.qml" line="283" />
         <source>mis à jour</source>
         <translation>updated</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="285" />
+        <location filename="../apps/updates/Main.qml" line="284" />
         <source>installé</source>
         <translation>installed</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="285" />
+        <location filename="../apps/updates/Main.qml" line="284" />
         <source>installés</source>
         <translation>installed</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="286" />
+        <location filename="../apps/updates/Main.qml" line="285" />
         <source>supprimé</source>
         <translation>deleted</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="286" />
+        <location filename="../apps/updates/Main.qml" line="285" />
         <source>supprimés</source>
         <translation>deleted</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="294" />
+        <location filename="../apps/updates/Main.qml" line="293" />
         <source>Aucune opération enregistrée pour l'instant.</source>
         <translation>No operation recorded yet.</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="317" />
+        <location filename="../apps/updates/Main.qml" line="316" />
         <source>Instantané créé.</source>
         <translation>Snapshot created.</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="318" />
+        <location filename="../apps/updates/Main.qml" line="317" />
         <source>L'opération n'a pas abouti (mot de passe refusé ou erreur).</source>
         <translation>The operation did not complete (password refused or error).</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="328" />
+        <location filename="../apps/updates/Main.qml" line="327" />
         <source>Instantané avant chaque mise à jour</source>
         <translation>Snapshot before each update</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="330" />
+        <location filename="../apps/updates/Main.qml" line="329" />
         <source>Le système (pas vos documents) est enregistré juste avant d'installer, un par jour au plus. En cas de problème, vous revenez à l'état d'avant.</source>
         <translation>The system (not your documents) is saved just before installing, at most once a day. If something goes wrong, you go back to the previous state.</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="348" />
+        <location filename="../apps/updates/Main.qml" line="347" />
         <source>Le système a été remis dans l'état choisi. Redémarrez pour terminer.</source>
         <translation>The system has been restored to the chosen state. Restart to finish.</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="350" />
+        <location filename="../apps/updates/Main.qml" line="349" />
         <source>Redémarrer maintenant</source>
         <translation>Restart now</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="356" />
+        <location filename="../apps/updates/Main.qml" line="355" />
         <source>États enregistrés</source>
         <translation>Saved states</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="358" />
+        <location filename="../apps/updates/Main.qml" line="357" />
         <source>Création…</source>
         <translation>Creating…</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="358" />
+        <location filename="../apps/updates/Main.qml" line="357" />
         <source>Créer maintenant</source>
         <translation>Create now</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="359" />
+        <location filename="../apps/updates/Main.qml" line="358" />
         <source>Créé à la main</source>
         <translation>Created manually</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="364" />
+        <location filename="../apps/updates/Main.qml" line="363" />
         <source>Aucun instantané pour l'instant : le premier sera pris avant la prochaine mise à jour, ou tout de suite avec « Créer maintenant ».</source>
         <translation>No snapshot yet: the first one will be taken before the next update, or right away with "Create now".</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="380" />
+        <location filename="../apps/updates/Main.qml" line="379" />
         <source>Instantané quotidien</source>
         <translation>Daily snapshot</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="381" />
+        <location filename="../apps/updates/Main.qml" line="380" />
         <source>Instantané hebdomadaire</source>
         <translation>Weekly snapshot</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="381" />
+        <location filename="../apps/updates/Main.qml" line="380" />
         <source>Instantané</source>
         <translation>Snapshot</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="384" />
+        <location filename="../apps/updates/Main.qml" line="383" />
         <source>Revenir à cet état…</source>
         <translation>Go back to this state…</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="398" />
+        <location filename="../apps/updates/Main.qml" line="397" />
         <source>Revenir au %1 ?</source>
         <translation>Go back to %1?</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="400" />
+        <location filename="../apps/updates/Main.qml" line="399" />
         <source>Les programmes et réglages du système reviennent à cet état. Vos documents, photos et téléchargements ne sont pas touchés. L'ordinateur devra redémarrer.</source>
         <translation>System programs and settings go back to this state. Your documents, photos and downloads are not touched. The computer will need to restart.</translation>
     </message>
     <message>
         <location filename="../apps/installer/Main.qml" line="281" />
-        <location filename="../apps/updates/Main.qml" line="403" />
+        <location filename="../apps/updates/Main.qml" line="402" />
         <location filename="../apps/viewer/Main.qml" line="159" />
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="404" />
+        <location filename="../apps/updates/Main.qml" line="403" />
         <source>Retour en cours…</source>
         <translation>Restoring…</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="404" />
+        <location filename="../apps/updates/Main.qml" line="403" />
         <source>Revenir à cet état</source>
         <translation>Go back to this state</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="435" />
+        <location filename="../apps/updates/Main.qml" line="426" />
         <source>Installer les mises à jour de sécurité automatiquement</source>
         <translation>Install security updates automatically</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="437" />
+        <location filename="../apps/updates/Main.qml" line="427" />
         <source>Seulement les correctifs de sécurité de Debian, quand l'ordinateur est branché. Un instantané est pris avant ; jamais de redémarrage imposé.</source>
         <translation>Only Debian security fixes, when the computer is plugged in. A snapshot is taken first; never a forced restart.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../apps/updates/Main.qml" line="438" />
+        <location filename="../apps/updates/Main.qml" line="428" />
         <source>Dernière installation : %1 (%n paquet(s))</source>
         <translation><numerusform>Last installation: %1 (%n package)</numerusform><numerusform>Last installation: %1 (%n packages)</numerusform></translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="453" />
+        <location filename="../apps/updates/Main.qml" line="442" />
         <source>Rechercher automatiquement</source>
         <translation>Check automatically</translation>
     </message>
     <message>
-        <location filename="../apps/updates/Main.qml" line="456" />
+        <location filename="../apps/updates/Main.qml" line="445" />
         <source>Applications Flathub, en arrière-plan et sans mot de passe. Le système reste à votre initiative.</source>
         <translation>Flathub applications, in the background and without a password. System updates stay up to you.</translation>
     </message>
@@ -5389,42 +5389,67 @@
         <translation>New folder</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="294" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="201" />
+        <source>Ouvrir</source>
+        <translation>Open</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="202" />
+        <source>Afficher dans Fichiers</source>
+        <translation>Show in Files</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="203" />
+        <source>Extraire ici</source>
+        <translation>Extract here</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="204" />
+        <source>Compresser en .zip</source>
+        <translation>Compress to .zip</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="205" />
+        <source>Mettre à la corbeille</source>
+        <translation>Move to trash</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="320" />
         <source>Éteindre l'ordinateur ?</source>
         <translation>Shut down the computer?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="294" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="320" />
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="295" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="321" />
         <source>Redémarrer l'ordinateur ?</source>
         <translation>Restart the computer?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="295" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="321" />
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="296" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="322" />
         <source>Fermer la session ?</source>
         <translation>Log out?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="296" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="322" />
         <source>Fermer la session</source>
         <translation>Log out</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="305" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="331" />
         <source>Les documents non enregistrés seront perdus.</source>
         <translation>Unsaved documents will be lost.</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="310" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="336" />
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
@@ -5916,7 +5941,7 @@
         <translation>Could not copy "%1".</translation>
     </message>
     <message>
-        <location filename="../apps/files/main.cpp" line="24" />
+        <location filename="../apps/files/main.cpp" line="25" />
         <source>Fichiers</source>
         <translation>Files</translation>
     </message>
@@ -7367,17 +7392,17 @@
 <context>
     <name>WindowChrome</name>
     <message>
-        <location filename="../qml/Vinx/Controls/WindowChrome.qml" line="56" />
+        <location filename="../qml/Vinx/Controls/WindowChrome.qml" line="90" />
         <source>Réduire</source>
         <translation>Zoom out</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Controls/WindowChrome.qml" line="57" />
+        <location filename="../qml/Vinx/Controls/WindowChrome.qml" line="91" />
         <source>Agrandir</source>
         <translation>Zoom in</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Controls/WindowChrome.qml" line="58" />
+        <location filename="../qml/Vinx/Controls/WindowChrome.qml" line="92" />
         <source>Fermer</source>
         <translation>Close</translation>
     </message>

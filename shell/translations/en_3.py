@@ -810,4 +810,5 @@ T = {
 'Vos documents': 'Your documents',
 "En-tête intégré des fenêtres VinX": 'Integrated header for VinX windows',
 "Titre et boutons dans la barre d'outils des applications VinX. Désactivé : barre de titre classique (à la prochaine ouverture).": 'Title and buttons in the toolbar of VinX applications. Off: classic title bar (next time they open).',
+'Afficher dans Fichiers': 'Show in Files',
 }

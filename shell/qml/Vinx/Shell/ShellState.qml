@@ -60,6 +60,9 @@ QtObject {
     property string trayKey: ""
     function openTrayMenu(rect, key, screen) { anchorRect = rect; screenName = screen || ""; trayKey = key; openPanel = ""; openPanel = "tray" }
     function openDesktopMenu(rect, screen) { anchorRect = rect; screenName = screen || ""; openPanel = "desktop" }
+    // Clic droit sur une icône du bureau (ADR 0067) : { path, name, isDir }.
+    property var desktopItem: ({})
+    function openDesktopItemMenu(rect, item, screen) { desktopItem = item; anchorRect = rect; screenName = screen || ""; openPanel = ""; openPanel = "desktopitem" }
     // Thème de fenêtre VinX (ADR 0024) : régénéré seulement quand l'accent ou le thème change
     // (un seul appel même avec plusieurs écrans).
     property string _windowThemeKey: ""
