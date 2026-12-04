@@ -1,7 +1,16 @@
 #pragma once
 
+#include <QCommandLineParser>
 #include <QGuiApplication>
 #include <QWindow>
+
+// Options des coins de fenêtre (ADR 0069), lues par WindowChrome dans les arguments :
+// --square-corners (coins carrés), --corners (coins forcés, même en rendu hors écran).
+inline void vinxAddWindowOptions(QCommandLineParser &parser)
+{
+    parser.addOption(QCommandLineOption(QStringLiteral("corners"), QStringLiteral("Coins arrondis forcés (vérification).")));
+    parser.addOption(QCommandLineOption(QStringLiteral("square-corners"), QStringLiteral("Coins de fenêtre carrés.")));
+}
 
 // Ombre des fenêtres VinX sans décoration KWin (en-tête intégré, ADR 0064-0065) : KWin ne dessine
 // l'ombre que pour les fenêtres décorées ; l'application lui fournit donc la sienne (protocole

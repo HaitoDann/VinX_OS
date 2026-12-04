@@ -46,6 +46,7 @@ int main(int argc, char *argv[])
     const QCommandLineOption tool(QStringLiteral("tool"), QStringLiteral("Lance un outil sur les fichiers donnés."), QStringLiteral("pdf|reduce|rename|mail"));
     parser.addOption(tool);
     parser.addPositionalArgument(QStringLiteral("emplacement"), QStringLiteral("Dossier ou URL à ouvrir."));
+    vinxAddWindowOptions(parser);
     parser.process(app);
 
     QUrl start = QUrl::fromLocalFile(QDir::homePath());

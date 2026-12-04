@@ -28,11 +28,12 @@ Item {
     // dessiné ici, et chaque zone de l'application qui touche un coin (barre latérale, barre d'état…)
     // porte elle-même le rayon « radius » ci-dessous. Aucun calque, aucun effet graphique.
     // Seules les applications qui ont adapté leurs bords l'activent (roundContent: true) ;
-    // l'application lit la préférence windows/roundedCorners ; option --square-corners : coins carrés.
+    // l'application lit la préférence windows/roundedCorners ; option --square-corners : coins carrés ;
+    // --corners les force en rendu hors écran (captures de vérification).
     property color windowColor: Theme.surfaceWindow
     readonly property int cornerRadius: 12
     property bool roundContent: false
-    readonly property bool cornersAllowed: Qt.platform.pluginName !== "offscreen"
+    readonly property bool cornersAllowed: (Qt.platform.pluginName !== "offscreen" || Qt.application.arguments.indexOf("--corners") >= 0)
         && Qt.application.arguments.indexOf("--square-corners") < 0
     readonly property bool rounded: roundContent && cornersAllowed && chrome.visible && !maximized
     // Rayon à appliquer aux zones de l'application qui touchent un coin (0 si coins carrés).

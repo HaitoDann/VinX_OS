@@ -331,5 +331,5 @@ Window {
             font.pixelSize: Theme.fsSm
         }
     }
-    WindowChrome { id: chrome; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
+    WindowChrome { id: chrome; roundContent: String(Preferences.value("windows/roundedCorners", true)) !== "false"; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

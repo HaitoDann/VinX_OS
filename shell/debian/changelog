@@ -1,3 +1,12 @@
+vinx-shell (0.49.2) trixie; urgency=medium
+
+  * Coins arrondis sans masque étendus à Paramètres, Store, Mises à jour, Calculatrice,
+    Installeur de paquets, Moniteur, Bienvenue et lecteur PDF (composant CornerFill).
+    La visionneuse d'images reste en coins carrés (l'image remplit la fenêtre).
+  * Options --square-corners et --corners reconnues par toutes les applications VinX.
+
+ -- VinX OS <vinx@localhost>  Sat, 05 Dec 2026 00:30:00 +0000
+
 vinx-shell (0.49.1) trixie; urgency=medium
 
   * Icônes de dossiers (variante C, ADR 0070) : Documents bleu, Images corail, Musique ambre,

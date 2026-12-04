@@ -50,7 +50,8 @@ Window {
         id: bar
         anchors { left: parent.left; right: parent.right; top: parent.top }
         height: 52
-        color: Theme.surfaceWindow
+        color: "transparent"
+        CornerFill { color: Theme.surfaceWindow; radius: chrome.radius; topLeft: true; topRight: true }
         Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.border }
         Row {
             anchors { left: parent.left; leftMargin: Theme.space4; verticalCenter: parent.verticalCenter }
@@ -102,7 +103,8 @@ Window {
         id: side
         anchors { left: parent.left; top: bar.bottom; bottom: parent.bottom }
         width: 150
-        color: Theme.surfaceSunken
+        color: "transparent"
+        CornerFill { color: Theme.surfaceSunken; radius: chrome.radius; bottomLeft: true }
         Rectangle { anchors.right: parent.right; height: parent.height; width: 1; color: Theme.border }
         ListView {
             id: thumbs
@@ -189,5 +191,5 @@ Window {
         Label { id: noticeLabel; anchors.centerIn: parent; text: win.notice }
         Timer { running: parent.visible; interval: 3500; onTriggered: win.notice = "" }
     }
-    WindowChrome { id: chrome; visible: win.integratedTitle }
+    WindowChrome { id: chrome; visible: win.integratedTitle; roundContent: String(Preferences.value("windows/roundedCorners", true)) !== "false" }
 }

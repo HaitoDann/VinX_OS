@@ -36,6 +36,7 @@ inline int vinxAppMain(int argc, char *argv[], const char *appName, const char *
     parser.addOption(shot);
     for (const auto &o : extraOptions)
         parser.addOption(o);
+    vinxAddWindowOptions(parser);
     parser.process(app);
 
     QQmlApplicationEngine engine;

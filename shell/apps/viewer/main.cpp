@@ -31,6 +31,7 @@ int main(int argc, char *argv[])
     const QCommandLineOption shot(QStringLiteral("screenshot"), QStringLiteral("Enregistre une capture puis quitte."), QStringLiteral("fichier"));
     parser.addOptions({edit, info, shot});
     parser.addPositionalArgument(QStringLiteral("image"), QStringLiteral("Image à ouvrir."));
+    vinxAddWindowOptions(parser);
     parser.process(app);
 
     Viewer *viewer = Viewer::instance();

@@ -80,7 +80,8 @@ Window {
         id: sidebar
         width: 220
         anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
-        color: Theme.surfaceSunken
+        color: "transparent"
+        CornerFill { color: Theme.surfaceSunken; radius: chrome.radius; topLeft: true; bottomLeft: true }
         Rectangle { anchors { right: parent.right; top: parent.top; bottom: parent.bottom } width: 1; color: Theme.border }
         Label { id: sideTitle; text: qsTr("Paramètres"); font.pixelSize: Theme.fsXl; font.weight: Font.DemiBold; height: 40; x: Theme.space3 + Theme.space2; y: Theme.space4 }
         // Recherche : filtre les pages par nom (et mots-clés évidents).
@@ -1041,5 +1042,5 @@ Window {
             }
         }
     }
-    WindowChrome { id: chrome; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
+    WindowChrome { id: chrome; roundContent: String(Preferences.value("windows/roundedCorners", true)) !== "false"; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

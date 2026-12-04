@@ -27,6 +27,7 @@ int main(int argc, char *argv[])
     const QCommandLineOption search(QStringLiteral("search"), QStringLiteral("Recherche initiale."), QStringLiteral("texte"));
     parser.addOption(shot);
     parser.addOption(search);
+    vinxAddWindowOptions(parser);
     parser.process(app);
 
     QQmlApplicationEngine engine;

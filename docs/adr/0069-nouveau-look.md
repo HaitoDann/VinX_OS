@@ -29,3 +29,9 @@ Le point 6 (barre du haut : bureaux en chiffres) n'est pas retenu pour l'instant
 
 - Les autres applications gardent des coins carrés tant que leurs bords ne sont pas adaptés.
 - Non vérifié sur matériel réel : rendu des coins transparents et de l'ombre sous KWin (X13).
+
+## Suivi (0.49.2)
+
+Coins étendus à toutes les applications à en-tête intégré sauf la visionneuse d'images, grâce au
+composant `Vinx.Controls/CornerFill` (fond plein dont seuls les coins choisis sont arrondis).
+`--corners` force les coins en rendu hors écran pour les captures de vérification.
