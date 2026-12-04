@@ -49,7 +49,7 @@ vinx_setup_start() {
 		"$KWC" --file kglobalshortcutsrc --group plasmashell --key "activate application launcher" "none,Meta	Alt+F1,Activer le lanceur d'applications"
 		# Raccourcis modifiables (Paramètres → Clavier, ADR 0060) : choix de l'utilisateur dans shell.ini
 		# [shortcuts], sinon valeur par défaut (mêmes identifiants que shortcutdefs.h).
-		for p in control:Meta+A calendar:Meta+N clipboard:Meta+V emoji:Meta+. \
+		for p in control:Meta+A calendar:Meta+N clipboard:Meta+V emoji:Meta+. shortcuts:Meta+F1 \
 			volume-up:"Volume Up" volume-down:"Volume Down" volume-mute:"Volume Mute" \
 			brightness-up:"Monitor Brightness Up" brightness-down:"Monitor Brightness Down"; do
 			"$KWC" --file kglobalshortcutsrc --group services --group "org.vinx.shellctl.${p%%:*}.desktop" --key _launch "$(vinx_shortcut "${p%%:*}" "${p#*:}")"
@@ -114,9 +114,10 @@ vinx_setup_start() {
 		export XCURSOR_THEME=vinx-cursors
 		# Moniteur système VinX à la place de celui de KDE (ADR 0035).
 		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.monitor.desktop --key _launch "$(vinx_shortcut monitor Ctrl+Esc)"
-		# Capture d'écran VinX (ADR 0036) : Méta+Maj+S pour choisir, Impr. écran pour tout l'écran.
-		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key _launch "$(vinx_shortcut screenshot Meta+Shift+S)"
-		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key FullScreen "$(vinx_shortcut screenfull Print)"
+		# Capture d'écran VinX (ADR 0036, 0072) : Impr. écran ou Méta+Maj+S ouvrent la barre de capture
+		# (zone, fenêtre, écran, vidéo, minuterie) ; Maj+Impr. écran capture tout l'écran aussitôt.
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key _launch "$(vinx_shortcut screenshot "$(printf 'Print\tMeta+Shift+S')")"
+		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key FullScreen "$(vinx_shortcut screenfull Shift+Print)"
 		# Enregistrement de l'écran (ADR 0060).
 		"$KWC" --file kglobalshortcutsrc --group services --group org.vinx.screenshot.desktop --key Record "$(vinx_shortcut record Meta+Shift+R)"
 	fi
@@ -139,7 +140,7 @@ vinx_setup_stop() {
 		grep -q '^X-VinX=1' "$HOME/.config/autostart/org.kde.discover.notifier.desktop" 2>/dev/null && rm -f "$HOME/.config/autostart/org.kde.discover.notifier.desktop"
 		"$KWC" --file ksplashrc --group KSplash --key Engine --delete
 		"$KWC" --file ksplashrc --group KSplash --key Theme --delete
-		for n in search control calendar clipboard emoji volume-up volume-down volume-mute brightness-up brightness-down media-play media-next media-previous; do
+		for n in search control calendar clipboard emoji shortcuts volume-up volume-down volume-mute brightness-up brightness-down media-play media-next media-previous; do
 			"$KWC" --file kglobalshortcutsrc --group services --group "org.vinx.shellctl.$n.desktop" --key _launch --delete
 		done
 		for n in 1 2 3 4 5 6 7 8 9; do

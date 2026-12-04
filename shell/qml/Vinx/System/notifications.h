@@ -19,6 +19,8 @@ class Notifications : public QAbstractListModel
     Q_PROPERTY(int count READ count NOTIFY countChanged)
     Q_PROPERTY(bool doNotDisturb READ doNotDisturb WRITE setDoNotDisturb NOTIFY doNotDisturbChanged)
     // Incrémenté à chaque changement de l'historique (liaisons QML : groups()).
+    // Concentration (ADR 0072) : laisser passer les bulles urgentes (appels, alarmes) en Ne pas déranger.
+    Q_PROPERTY(bool allowUrgent MEMBER m_allowUrgent NOTIFY allowUrgentChanged)
     Q_PROPERTY(int revision READ revision NOTIFY changed)
 
 public:
@@ -66,6 +68,7 @@ public:
 Q_SIGNALS:
     void countChanged();
     void doNotDisturbChanged();
+    void allowUrgentChanged();
     // Nouvelle notification à afficher en bulle (non émis en mode Ne pas déranger, sauf urgence).
     // Détail : get(id).
     void popup(uint id);
@@ -96,6 +99,7 @@ private:
     QList<Item> m_items;   // plus récentes en premier
     uint m_nextId = 1;
     bool m_dnd = false;
+    bool m_allowUrgent = true;
     bool m_serving = false;
     int m_revision = 0;
 };

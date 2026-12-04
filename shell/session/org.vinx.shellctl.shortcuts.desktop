@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Aide-mémoire des raccourcis VinX
+Name[en]=VinX keyboard shortcuts
+Exec=vinx-shellctl shortcuts
+StartupNotify=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-Shortcuts=Meta+F1

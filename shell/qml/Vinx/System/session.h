@@ -54,9 +54,14 @@ public:
     // Variable d'environnement (ex. VINX_TASKS_BACKEND=preview pour les tests).
     Q_INVOKABLE QString environment(const QString &name) const { return qEnvironmentVariable(name.toLocal8Bit().constData()); }
 
+    // Mode Présentation (ADR 0072) : empêche la mise en veille et l'extinction de l'écran
+    // (org.freedesktop.ScreenSaver, servi par KDE) tant que c'est actif.
+    Q_INVOKABLE void inhibitIdle(bool on, const QString &reason = {});
+
 Q_SIGNALS:
     // Écran de verrouillage affiché (true) ou retiré (false) : org.freedesktop.ScreenSaver.ActiveChanged.
     void screenLockChanged(bool locked);
+
 
 private Q_SLOTS:
     void onScreenSaverActive(bool active) { Q_EMIT screenLockChanged(active); }
@@ -64,4 +69,5 @@ private Q_SLOTS:
 private:
     void callManager(const QString &method);
     void callSession(const QString &method);
+    uint m_inhibitCookie = 0;
 };

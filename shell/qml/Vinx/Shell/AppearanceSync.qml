@@ -33,7 +33,8 @@ QtObject {
             ShellState.syncGreeter(Theme.dark, globalAccent)
         if (windowTheme)
             ShellState.syncGtk(Theme.dark, globalAccent, String(g.fill), String(g.ink))
-        Notifications.doNotDisturb = truthy(Preferences.value("notifications/dnd"), false)
+        Notifications.doNotDisturb = truthy(Preferences.value("notifications/dnd"), false) || ShellState.focusing || (ShellState.presenting && ShellState._presentDnd)
+        Notifications.allowUrgent = truthy(Preferences.value("focus/allowUrgent"), true)
     }
     // Accent : identifiant du nuancier, « auto » (d'après le fond d'écran) ou vide/inconnu (défaut).
     property string _autoPath: ""

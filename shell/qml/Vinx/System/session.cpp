@@ -257,3 +257,20 @@ void Session::syncGtk(bool dark, const QString &accentId, const QString &fill, c
     for (const QStringList &kv : keys)
         QProcess::startDetached(QStringLiteral("gsettings"), {QStringLiteral("set"), iface, kv[0], kv[1]});
 }
+
+void Session::inhibitIdle(bool on, const QString &reason)
+{
+    const QString svc = QStringLiteral("org.freedesktop.ScreenSaver");
+    if (on && m_inhibitCookie == 0) {
+        QDBusMessage m = QDBusMessage::createMethodCall(svc, QStringLiteral("/ScreenSaver"), svc, QStringLiteral("Inhibit"));
+        m << QStringLiteral("vinx-shell") << (reason.isEmpty() ? QStringLiteral("Présentation") : reason);
+        const QDBusMessage r = QDBusConnection::sessionBus().call(m, QDBus::Block, 2000);
+        if (r.type() == QDBusMessage::ReplyMessage && !r.arguments().isEmpty())
+            m_inhibitCookie = r.arguments().constFirst().toUInt();
+    } else if (!on && m_inhibitCookie != 0) {
+        QDBusMessage m = QDBusMessage::createMethodCall(svc, QStringLiteral("/ScreenSaver"), svc, QStringLiteral("UnInhibit"));
+        m << m_inhibitCookie;
+        QDBusConnection::sessionBus().call(m, QDBus::NoBlock);
+        m_inhibitCookie = 0;
+    }
+}

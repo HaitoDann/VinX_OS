@@ -28,6 +28,8 @@ slideEnabled=true
 # à la place du simple fondu ; AnimationSpeed=2 la garde vive (environ 180 ms).
 scaleEnabled=true
 fadeEnabled=false
+# Dispositions de fenêtres VinX (ADR 0072) : moitiés, tiers, quarts (pastille verte, clic droit sur le titre).
+vinxlayoutsEnabled=true
 
 [Effect-slide]
 SlideBackground=false

@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Id": "vinxlayouts",
+        "Name": "VinX layouts",
+        "Name[fr]": "Dispositions VinX",
+        "Description": "Window placements (halves, thirds, quarters) for VinX OS",
+        "Description[fr]": "Dispositions de fenêtres (moitiés, tiers, quarts) de VinX OS",
+        "Authors": [ { "Name": "VinX OS" } ],
+        "License": "GPL-3.0-or-later",
+        "Version": "1.0",
+        "EnabledByDefault": true
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js",
+    "KPackageStructure": "KWin/Script"
+}

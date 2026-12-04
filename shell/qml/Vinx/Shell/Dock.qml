@@ -60,6 +60,11 @@ Item {
         return Qt.rect(p.x + screenOffset.x, p.y + screenOffset.y, it.width, it.height)
     }
 
+    // Concentration (ADR 0072) : dock atténué tant que le pointeur ne s'en approche pas.
+    opacity: ShellState.focusing && !dockHover.hovered ? 0.45 : 1
+    Behavior on opacity { NumberAnimation { duration: Theme.durNormal } }
+    HoverHandler { id: dockHover }
+
     Surface {
         id: plate
         kind: Surface.Glass

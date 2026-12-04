@@ -277,7 +277,7 @@ uint Notifications::dbusNotify(const QString &appName, uint replacesId, const QS
         Q_EMIT countChanged();
     }
     bump();
-    if (!m_dnd || item.urgency == 2)
+    if (!m_dnd || (item.urgency == 2 && m_allowUrgent))
         Q_EMIT popup(id);
     return id;
 }

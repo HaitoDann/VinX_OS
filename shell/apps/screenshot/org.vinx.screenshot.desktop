@@ -15,13 +15,13 @@ Keywords=capture;écran;screenshot;impr;annoter;image;
 Keywords[en]=screenshot;capture;screen;print;annotate;image;
 Actions=FullScreen;Record;
 X-KDE-DBUS-Restricted-Interfaces=org.kde.KWin.ScreenShot2
-X-KDE-Shortcuts=Meta+Shift+S
+X-KDE-Shortcuts=Print,Meta+Shift+S
 
 [Desktop Action FullScreen]
 Name=Capturer tout l'écran
 Name[en]=Capture the whole screen
 Exec=/usr/bin/vinx-screenshot --full
-X-KDE-Shortcuts=Print
+X-KDE-Shortcuts=Shift+Print
 
 [Desktop Action Record]
 Name=Enregistrer l'écran

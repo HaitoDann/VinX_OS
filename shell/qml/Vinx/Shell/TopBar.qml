@@ -133,6 +133,48 @@ Rectangle {
             }
         }
 
+        // Concentration en cours (ADR 0072) : pilule verte avec le temps restant ; un clic l'arrête.
+        Rectangle {
+            id: focusChip
+            objectName: "focusChip"
+            visible: ShellState.focusing
+            anchors.verticalCenter: parent.verticalCenter
+            width: focusRow.implicitWidth + Theme.space3 * 2; height: 24; radius: 12
+            color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, focusMouse.containsMouse ? 0.34 : 0.22)
+            Accessible.role: Accessible.Button
+            Accessible.name: qsTr("Arrêter la concentration")
+            Row {
+                id: focusRow
+                anchors.centerIn: parent
+                spacing: 6
+                Icon { name: "bell-off"; width: 14; height: 14; color: Theme.accentForeground; anchors.verticalCenter: parent.verticalCenter }
+                Label {
+                    text: focusMouse.containsMouse ? qsTr("Arrêter")
+                          : ShellState.focusUntil < 0 ? qsTr("Concentration") : qsTr("Concentration · %1").arg(ShellState.focusLabel())
+                    color: Theme.accentForeground; font.weight: Font.DemiBold; font.pixelSize: Theme.fsSm
+                }
+            }
+            MouseArea { id: focusMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.stopFocus() }
+        }
+
+        // Présentation en cours (ADR 0072) : un clic revient à la normale.
+        Rectangle {
+            visible: ShellState.presenting
+            anchors.verticalCenter: parent.verticalCenter
+            width: presRow.implicitWidth + Theme.space3 * 2; height: 24; radius: 12
+            color: presMouse.containsMouse ? Theme.surfaceActive : Theme.surfaceHover
+            Accessible.role: Accessible.Button
+            Accessible.name: qsTr("Arrêter la présentation")
+            Row {
+                id: presRow
+                anchors.centerIn: parent
+                spacing: 6
+                Icon { name: "monitor"; width: 14; height: 14; color: Theme.text; anchors.verticalCenter: parent.verticalCenter }
+                Label { text: presMouse.containsMouse ? qsTr("Arrêter la présentation") : qsTr("Présentation"); font.weight: Font.DemiBold; font.pixelSize: Theme.fsSm }
+            }
+            MouseArea { id: presMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.stopPresenting() }
+        }
+
         // Enregistrement de l'écran en cours (ADR 0060) : point rouge, durée ; un clic arrête.
         Rectangle {
             id: recChip

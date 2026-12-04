@@ -455,6 +455,27 @@ Window {
                     description: qsTr("Masque les bulles ; les notifications restent dans le calendrier.")
                     Switch { checked: win.on("notifications/dnd", false); onToggled: (c) => Preferences.setValue("notifications/dnd", c) }
                 }
+                // Concentration (ADR 0072) : lancée depuis le centre de contrôle, ou programmée ici.
+                SettingsRow {
+                    title: qsTr("Laisser passer appels et alarmes")
+                    description: qsTr("Pendant Ne pas déranger ou la concentration, les bulles urgentes s'affichent quand même.")
+                    Switch { checked: win.on("focus/allowUrgent", true); onToggled: (c) => Preferences.setValue("focus/allowUrgent", c) }
+                }
+                SettingsRow {
+                    title: qsTr("Concentration programmée")
+                    description: qsTr("Active la concentration chaque jour sur une plage horaire.")
+                    Switch { objectName: "focusSchedule"; checked: win.on("focus/schedule", false); onToggled: (c) => Preferences.setValue("focus/schedule", c) }
+                }
+                SettingsRow {
+                    visible: win.on("focus/schedule", false)
+                    title: qsTr("Plage horaire")
+                    SegmentedControl {
+                        readonly property var ranges: [["09:00", "12:00"], ["14:00", "17:00"], ["09:00", "17:00"], ["20:00", "08:00"]]
+                        model: [qsTr("9 h – 12 h"), qsTr("14 h – 17 h"), qsTr("9 h – 17 h"), qsTr("20 h – 8 h")]
+                        currentIndex: Math.max(0, ranges.findIndex(r => r[0] === String(win.pref("focus/from", "09:00")) && r[1] === String(win.pref("focus/to", "12:00"))))
+                        onActivated: (i) => { Preferences.setValue("focus/from", ranges[i][0]); Preferences.setValue("focus/to", ranges[i][1]) }
+                    }
+                }
             }
 
             // Écrans

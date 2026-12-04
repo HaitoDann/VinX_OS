@@ -21,7 +21,7 @@ qt_add_qml_module(vinxcontrols
     RESOURCE_PREFIX /qt/qml
     PLUGIN_TARGET vinxcontrols
     IMPORTS Vinx.Theme
-    SOURCES icon.h icon.cpp
+    SOURCES icon.h icon.cpp windowlayout.h
     QML_FILES
         Label.qml
         Surface.qml
@@ -45,7 +45,7 @@ qt_add_qml_module(vinxcontrols
         LogoWallpaper.qml
     RESOURCES ${ICON_FILES} ${APPICON_FILES} ${FILETYPE_FILES}
 )
-target_link_libraries(vinxcontrols PRIVATE Qt6::Quick Qt6::Svg)
+target_link_libraries(vinxcontrols PRIVATE Qt6::Quick Qt6::Svg Qt6::DBus)
 
 install(TARGETS vinxcontrols LIBRARY DESTINATION "${VINX_QML_INSTALL_DIR}/Vinx/Controls")
 install(FILES

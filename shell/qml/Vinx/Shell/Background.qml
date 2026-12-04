@@ -110,7 +110,7 @@ Rectangle {
     // Icônes du bureau (ADR 0048), sur le premier écran seulement ; désactivables dans Paramètres → Bureau.
     DesktopIcons {
         anchors.fill: parent
-        visible: bg.interactive && (Preferences.revision >= 0 && String(Preferences.value("desktop/icons", true)) !== "false")
+        visible: bg.interactive && !ShellState.presentHideIcons && (Preferences.revision >= 0 && String(Preferences.value("desktop/icons", true)) !== "false")
                  && (!Window.window || !Window.window.screen || Qt.application.screens.length === 0 || Window.window.screen.name === Qt.application.screens[0].name)
     }
     // Dock à gauche : les widgets se décalent pour ne pas passer dessous.

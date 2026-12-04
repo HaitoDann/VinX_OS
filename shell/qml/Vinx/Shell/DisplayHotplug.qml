@@ -5,6 +5,8 @@ import Vinx.System
 
 // Branchement d'un écran : « Dupliquer, étendre, ou seulement le nouvel écran ? »
 // Applique le choix avec kscreen-doctor (KDE). Affiché en tête des bulles de notification.
+// Mode Présentation (ADR 0072) : mêmes choix, plus masquer les notifications, empêcher la veille et
+// cacher les icônes du bureau ; tout revient à la normale au débranchement.
 Surface {
     id: root
     kind: Surface.Strong
@@ -39,11 +41,16 @@ Surface {
                 }
             } else if (n < root.knownCount) {
                 root.newOutput = ""
+                ShellState.stopPresenting()
             }
             root.knownCount = n
         }
     }
-    Timer { id: hide; interval: 30000; onTriggered: root.newOutput = "" }
+    Timer { id: hide; interval: 45000; onTriggered: root.newOutput = "" }
+    property string mode: "extend"
+    property bool hideNotifications: true
+    property bool noSleep: true
+    property bool hideIcons: true
 
     function apply(mode) {
         const main = outputs().find(o => o.name === root.mainOutput)
@@ -58,6 +65,13 @@ Surface {
             Session.run("kscreen-doctor", [n + ".enable", n + ".position.0,0", n + ".priority.1", m + ".disable"])
         root.newOutput = ""
     }
+    function present() {
+        const m = mode
+        ShellState.startPresenting(hideNotifications, noSleep, hideIcons)
+        apply(m)
+    }
+
+    HoverHandler { onHoveredChanged: if (hovered) hide.stop(); else hide.restart() }
 
     Column {
         id: col
@@ -69,14 +83,41 @@ Surface {
             Icon { name: "monitor"; color: Theme.text; anchors.verticalCenter: parent.verticalCenter }
             Column {
                 Label { text: qsTr("Nouvel écran détecté"); font.weight: Font.DemiBold }
-                Label { text: qsTr("Comment l'utiliser ?"); level: Label.Secondary; font.pixelSize: Theme.fsSm }
+                Label { text: qsTr("Écran ou projecteur : comment l'utiliser ?"); level: Label.Secondary; font.pixelSize: Theme.fsSm }
+            }
+        }
+        SegmentedControl {
+            objectName: "displayMode"
+            model: [qsTr("Recopier"), qsTr("Étendre"), qsTr("Projecteur seul")]
+            readonly property var modes: ["mirror", "extend", "only"]
+            currentIndex: modes.indexOf(root.mode)
+            onActivated: (i) => root.mode = modes[i]
+        }
+        Column {
+            width: parent.width
+            spacing: 2
+            Repeater {
+                model: [
+                    { key: "hideNotifications", text: qsTr("Masquer les notifications") },
+                    { key: "noSleep", text: qsTr("Empêcher la mise en veille") },
+                    { key: "hideIcons", text: qsTr("Cacher les icônes du bureau") }
+                ]
+                Item {
+                    required property var modelData
+                    width: parent.width; height: 30
+                    Label { text: modelData.text; font.pixelSize: Theme.fsSm; anchors.verticalCenter: parent.verticalCenter }
+                    Switch {
+                        anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                        checked: root[modelData.key]
+                        onToggled: (c) => root[modelData.key] = c
+                    }
+                }
             }
         }
         Row {
             spacing: Theme.space2
-            Button { text: qsTr("Étendre"); variant: Button.Primary; onClicked: root.apply("extend") }
-            Button { text: qsTr("Dupliquer"); onClicked: root.apply("mirror") }
-            Button { text: qsTr("Seulement lui"); onClicked: root.apply("only") }
+            Button { objectName: "presentButton"; text: qsTr("Présenter"); variant: Button.Primary; onClicked: root.present() }
+            Button { text: qsTr("Utiliser l'écran"); onClicked: root.apply(root.mode) }
         }
         Label {
             text: qsTr("Réglages détaillés : Paramètres → Écrans")

@@ -24,7 +24,7 @@ Item {
             else if (expanded) h += toasts.spacing + it.height
             else h = Math.max(h, it.height + 8 * Math.min(i, 2))
         }
-        return h
+        return h + (hotplug.visible ? hotplug.height + toasts.spacing : 0)
     }
     function offsetOf(i) {
         let y = 0
@@ -37,7 +37,9 @@ Item {
     ListModel { id: live }
 
     // Branchement d'un écran : choix Étendre / Dupliquer / Seulement lui.
-    DisplayHotplug { }
+    DisplayHotplug { id: hotplug }
+    // Aperçu (--open hotplug) : bulle d'un projecteur branché.
+    function demoHotplug() { hotplug.mainOutput = "eDP-1"; hotplug.newOutput = "HDMI-A-1" }
 
     // Vérification automatique des mises à jour (session VinX réelle uniquement) :
     // 3 min après l'ouverture de session, puis toutes les 6 h.
@@ -186,7 +188,8 @@ Item {
             z: -depth
             visible: expanded || depth < 3
             property bool expanded: toasts.expanded
-            y: expanded ? toasts.offsetOf(depth) : 8 * Math.min(depth, 2)
+            // Sous la bulle de branchement d'écran quand elle est affichée.
+            y: (hotplug.visible ? hotplug.height + toasts.spacing : 0) + (expanded ? toasts.offsetOf(depth) : 8 * Math.min(depth, 2))
             scale: expanded || depth === 0 ? 1 : 1 - 0.04 * Math.min(depth, 2)
             transformOrigin: Item.Bottom
             Behavior on y { NumberAnimation { duration: Theme.reduceMotion ? 0 : 260; easing.type: Easing.OutCubic } }

@@ -1,5 +1,6 @@
 import QtQuick
 import Vinx.Theme
+import Vinx.Controls
 
 // En-tête intégré des fenêtres VinX (ADR 0064) : la fenêtre est sans décoration KWin
 // (flags: Qt.Window | Qt.FramelessWindowHint) et ce composant, posé en remplissage au-dessus du
@@ -116,11 +117,74 @@ Item {
                 }
                 MouseArea {
                     anchors.fill: parent
+                    hoverEnabled: true
+                    // Pastille verte : survol prolongé = grille des dispositions (ADR 0072).
+                    onContainsMouseChanged: if (modelData.kind === "max") { if (containsMouse) layoutDelay.restart(); else layoutDelay.stop() }
+                    onPressAndHold: if (modelData.kind === "max") layoutPicker.visible = true
                     onClicked: {
                         if (!chrome.win) return
                         if (modelData.kind === "min") chrome.win.showMinimized()
                         else if (modelData.kind === "max") chrome.toggleMaximize()
                         else chrome.win.close()
+                    }
+                }
+            }
+        }
+    }
+
+    // Dispositions (ADR 0072) : six schémas ; chaque zone d'un schéma place la fenêtre à cet endroit
+    // (par le script KWin « vinxlayouts » ; sans KWin, rien ne se passe).
+    Timer { id: layoutDelay; interval: 550; onTriggered: layoutPicker.visible = true }
+    Rectangle {
+        id: layoutPicker
+        objectName: "layoutPicker"
+        visible: false
+        z: 1000
+        width: layoutGrid.width + 20; height: layoutGrid.height + layoutTitle.height + 26
+        anchors { right: controls.right; rightMargin: -6; top: controls.bottom; topMargin: 8 }
+        radius: 12
+        color: Theme.dark ? "#242A27" : "#FFFFFF"
+        border.width: 1; border.color: Theme.border
+        HoverHandler { id: pickerHover; onHoveredChanged: if (!hovered) pickerClose.restart(); else pickerClose.stop() }
+        Timer { id: pickerClose; interval: 400; onTriggered: if (!pickerHover.hovered) layoutPicker.visible = false }
+        onVisibleChanged: if (visible) pickerClose.restart()
+        Label { id: layoutTitle; x: 10; y: 8; text: qsTr("Disposer la fenêtre"); font.pixelSize: Theme.fsXs; level: Label.Secondary }
+        Grid {
+            id: layoutGrid
+            x: 10; y: layoutTitle.y + layoutTitle.height + 8
+            columns: 3; spacing: 8
+            Repeater {
+                model: [
+                    [{ id: "left-half", r: [0, 0, 1/2, 1] }, { id: "right-half", r: [1/2, 0, 1/2, 1] }],
+                    [{ id: "left-two", r: [0, 0, 2/3, 1] }, { id: "right-one", r: [2/3, 0, 1/3, 1] }],
+                    [{ id: "left-one", r: [0, 0, 1/3, 1] }, { id: "right-two", r: [1/3, 0, 2/3, 1] }],
+                    [{ id: "left-one", r: [0, 0, 1/3, 1] }, { id: "center-one", r: [1/3, 0, 1/3, 1] }, { id: "right-one", r: [2/3, 0, 1/3, 1] }],
+                    [{ id: "full", r: [0, 0, 1, 1] }],
+                    [{ id: "top-left", r: [0, 0, 1/2, 1/2] }, { id: "top-right", r: [1/2, 0, 1/2, 1/2] },
+                     { id: "bottom-left", r: [0, 1/2, 1/2, 1/2] }, { id: "bottom-right", r: [1/2, 1/2, 1/2, 1/2] }]
+                ]
+                Rectangle {
+                    id: scheme
+                    required property var modelData
+                    width: 58; height: 38; radius: 6
+                    color: Theme.dark ? "#1A1F1D" : "#ECEBE6"
+                    Repeater {
+                        model: scheme.modelData
+                        Rectangle {
+                            required property var modelData
+                            x: 3 + (scheme.width - 6) * modelData.r[0] + 1
+                            y: 3 + (scheme.height - 6) * modelData.r[1] + 1
+                            width: (scheme.width - 6) * modelData.r[2] - 2
+                            height: (scheme.height - 6) * modelData.r[3] - 2
+                            radius: 3
+                            color: zone.containsMouse ? Theme.accent : (Theme.dark ? "#3A403D" : "#D2D0C9")
+                            MouseArea {
+                                id: zone
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                onClicked: { layoutPicker.visible = false; WindowLayout.apply(parent.modelData.id) }
+                            }
+                        }
                     }
                 }
             }

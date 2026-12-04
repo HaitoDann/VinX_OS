@@ -39,6 +39,28 @@ Column {
     Timer { id: launcherDelay; interval: 380; onTriggered: search.openLauncher() }
 
     property var apps: []
+    // Reprendre où j'en étais (ADR 0072) : documents, dossiers et applications récents.
+    property var recentDocs: []
+    property var recentDirs: []
+    property var recentApps: []
+    function loadRecents() {
+        recentDocs = FileSearch.recentFiles(4)
+        recentDirs = FileSearch.recentFolders(4)
+        const ids = String(Preferences.value("search/recentApps", "")).split(",").filter(x => x !== "")
+        recentApps = ids.map(id => apps.find(a => a.id === id)).filter(a => !!a).slice(0, 6)
+    }
+    function rememberApp(id) {
+        const ids = [id].concat(String(Preferences.value("search/recentApps", "")).split(",").filter(x => x !== "" && x !== id)).slice(0, 8)
+        Preferences.setValue("search/recentApps", ids.join(","))
+    }
+    function ago(ms) {
+        const m = Math.max(0, Math.round((Date.now() - ms) / 60000))
+        if (m < 1) return qsTr("à l'instant")
+        if (m < 60) return qsTr("il y a %1 min").arg(m)
+        if (m < 24 * 60) return qsTr("il y a %1 h").arg(Math.floor(m / 60))
+        if (m < 48 * 60) return qsTr("hier")
+        return new Date(ms).toLocaleDateString(Qt.locale(), "d MMM")
+    }
     property var items: []          // résultats aplatis : { kind, title, subtitle, glyph, appId, run }
     property int selected: 0
     signal done()
@@ -48,6 +70,7 @@ Column {
         category = "all"
         field.text = ""
         apps = Applications.all()
+        loadRecents()
         refresh()
         field.forceActiveFocus()
         launcherDelay.restart()
@@ -70,14 +93,69 @@ Column {
             { title: qsTr("Fond d'écran"), glyph: "image", keys: "fond ecran wallpaper apparence", run: () => Session.launch("vinx-settings", ["--page", "wallpaper"]) },
             { title: qsTr("Paramètres"), glyph: "sliders", keys: "parametres reglages preferences", run: () => Session.launch("vinx-settings") },
             { title: qsTr("Store"), glyph: "bag", keys: "store applications installer logiciels packs", run: () => Session.launch("vinx-store") },
-            { title: qsTr("Verrouiller l'écran"), glyph: "lock", keys: "verrouiller ecran session", run: () => Session.lock() }
+            { title: qsTr("Verrouiller l'écran"), glyph: "lock", keys: "verrouiller ecran session", run: () => Session.lock() },
+            { title: qsTr("Afficher le mot de passe du Wi-Fi"), glyph: "wifi", keys: "wifi mot de passe cle partager reseau", available: Network.available,
+              run: () => Session.launch("vinx-settings", ["--page", "network"]) },
+            { title: qsTr("Se concentrer 25 minutes"), glyph: "bell-off", keys: "concentration focus pomodoro travail ne pas deranger",
+              run: () => ShellState.startFocus("25") },
+            { title: qsTr("Raccourcis clavier"), glyph: "keyboard", keys: "raccourcis clavier aide touches aide-memoire",
+              run: () => ShellState.toggle("shortcuts", Qt.rect(0, 0, 0, 0)) },
+            { title: qsTr("Capture d'écran"), glyph: "image", keys: "capture ecran screenshot impr video enregistrer", run: () => Session.launch("vinx-screenshot") }
         ]
     }
 
+    // Pages de Paramètres ouvertes directement (« paramètre wifi » → Réseau).
+    readonly property var settingsPages: [
+        { page: "network", title: qsTr("Réseau et Wi-Fi"), keys: "wifi wi-fi reseau internet ethernet vpn proxy mot de passe" },
+        { page: "bluetooth", title: qsTr("Bluetooth"), keys: "bluetooth casque souris clavier sans fil appairer" },
+        { page: "displays", title: qsTr("Écrans"), keys: "ecran ecrans moniteur resolution projecteur echelle luminosite" },
+        { page: "sound", title: qsTr("Son"), keys: "son audio volume micro haut-parleur casque" },
+        { page: "power", title: qsTr("Énergie"), keys: "energie batterie veille alimentation performances profil" },
+        { page: "printers", title: qsTr("Imprimantes"), keys: "imprimante imprimer scanner" },
+        { page: "notifications", title: qsTr("Notifications et concentration"), keys: "notifications bulles ne pas deranger concentration" },
+        { page: "keyboard", title: qsTr("Clavier et raccourcis"), keys: "clavier raccourcis touches disposition azerty" },
+        { page: "appearance", title: qsTr("Apparence"), keys: "apparence theme sombre clair couleur accent police" },
+        { page: "wallpaper", title: qsTr("Fond d'écran"), keys: "fond ecran wallpaper image" },
+        { page: "dock", title: qsTr("Dock"), keys: "dock barre applications epinglees" },
+        { page: "accessibility", title: qsTr("Accessibilité"), keys: "accessibilite texte taille animations contraste" },
+        { page: "users", title: qsTr("Utilisateurs"), keys: "utilisateurs compte mot de passe session" },
+        { page: "storage", title: qsTr("Stockage"), keys: "stockage disque espace nettoyer" },
+        { page: "updates", title: qsTr("Mises à jour"), keys: "mises a jour mise a jour logiciels paquets" },
+        { page: "datetime", title: qsTr("Date et heure"), keys: "date heure fuseau horloge" },
+        { page: "defaultapps", title: qsTr("Applications par défaut"), keys: "applications par defaut navigateur courriel ouvrir avec" },
+        { page: "backup", title: qsTr("Sauvegarde"), keys: "sauvegarde instantanes restaurer" },
+        { page: "about", title: qsTr("À propos"), keys: "a propos version systeme ordinateur" }
+    ]
+    // Groupe suivant (Tab) : premier résultat d'un autre groupe.
+    function nextGroup() {
+        const k = items[selected] ? items[selected].kind : ""
+        for (let i = 1; i <= items.length; ++i) {
+            const j = (selected + i) % items.length
+            if (items[j].kind !== k) { selected = j; return }
+        }
+    }
     function refresh() {
         const q = fold(field.text.trim())
         const out = []
-        if (q !== "") {
+        const raw = field.text.trim()
+        // Préfixes : « > » commande, « ? » aide (raccourcis et réglages). Le calcul est reconnu seul.
+        if (raw.startsWith(">")) {
+            const cmd = raw.slice(1).trim()
+            if (cmd !== "")
+                out.push({ kind: qsTr("Commande"), title: qsTr("Exécuter « %1 »").arg(cmd), subtitle: qsTr("Lancée sans terminal ; Entrée pour valider"), glyph: "terminal",
+                           run: () => Session.launch("sh", ["-c", cmd]) })
+            out.push({ kind: qsTr("Commande"), title: qsTr("Ouvrir dans le Terminal"), glyph: "terminal",
+                       run: () => Session.launch("vinx-terminal", cmd !== "" ? ["-e", cmd] : []) })
+        } else if (raw.startsWith("?")) {
+            const h = fold(raw.slice(1).trim())
+            for (const sc of Shortcuts.list())
+                if (sc.keys && (h === "" || fold(sc.label + " " + sc.section).includes(h)))
+                    out.push({ kind: qsTr("Raccourcis"), title: sc.label, subtitle: String(sc.keys).split("\t")[0].replace(/Meta/g, qsTr("Méta")), glyph: "keyboard",
+                               run: () => ShellState.toggle("shortcuts", Qt.rect(0, 0, 0, 0)) })
+            for (const pg of settingsPages)
+                if (h !== "" && (fold(pg.title).includes(h) || pg.keys.includes(h)))
+                    out.push({ kind: qsTr("Paramètres"), title: pg.title, glyph: "sliders", run: () => Session.launch("vinx-settings", ["--page", pg.page]) })
+        } else if (q !== "") {
             const v = Calc.evaluate(field.text)
             if (v !== null)
                 out.push({ kind: qsTr("Calcul"), title: "= " + Calc.format(v), subtitle: qsTr("Entrée pour copier le résultat"), glyph: "equals",
@@ -89,13 +167,27 @@ Column {
                 if (score) ranked.push({ a: a, score: score })
             }
             ranked.sort((x, y) => y.score - x.score)
-            for (const r of ranked.slice(0, 6))
-                out.push({ kind: qsTr("Applications"), title: r.a.name, subtitle: r.a.genericName, appId: r.a.id, run: () => Applications.launch(r.a.id) })
-            for (const act of actions())
-                if (act.available !== false && (fold(act.title).includes(q) || act.keys.includes(q)))
-                    out.push({ kind: qsTr("Réglages"), title: act.title, glyph: act.glyph, run: act.run })
+            // « paramètre wifi » : le mot « paramètre » est ignoré pour chercher la page.
+            const sq = q.replace(/^(parametres?|reglages?|options?)\s+/, "")
+            const pages = settingsPages.filter(pg => fold(pg.title).includes(sq) || pg.keys.includes(sq)).slice(0, 3)
+            const acts = actions().filter(act => act.available !== false && (fold(act.title).includes(q) || act.keys.includes(sq)))
+            // Meilleur résultat : application dont le nom commence par la saisie, sinon page de réglages.
+            const best = ranked.length && ranked[0].score === 3 ? "app" : pages.length && sq !== q ? "page" : ranked.length ? "app" : pages.length ? "page" : ""
+            if (best === "app") {
+                const a = ranked.shift().a
+                out.push({ kind: qsTr("Meilleur résultat"), title: a.name, subtitle: a.genericName, appId: a.id, run: () => { search.rememberApp(a.id); Applications.launch(a.id) } })
+            } else if (best === "page") {
+                const pg = pages.shift()
+                out.push({ kind: qsTr("Meilleur résultat"), title: pg.title, subtitle: qsTr("Paramètres"), glyph: "sliders", run: () => Session.launch("vinx-settings", ["--page", pg.page]) })
+            }
+            for (const act of acts)
+                out.push({ kind: qsTr("Actions"), title: act.title, glyph: act.glyph, run: act.run })
+            for (const pg of pages)
+                out.push({ kind: qsTr("Paramètres"), title: pg.title, glyph: "sliders", run: () => Session.launch("vinx-settings", ["--page", pg.page]) })
             for (const f of FileSearch.search(field.text, 6))
                 out.push({ kind: qsTr("Fichiers"), title: f.name, subtitle: f.folder, glyph: "doc", run: () => FileSearch.open(f.path) })
+            for (const r of ranked.slice(0, 5))
+                out.push({ kind: qsTr("Applications"), title: r.a.name, subtitle: r.a.genericName, appId: r.a.id, run: () => { search.rememberApp(r.a.id); Applications.launch(r.a.id) } })
             out.push({ kind: qsTr("Web"), title: qsTr("Rechercher « %1 » sur le web").arg(field.text.trim()), glyph: "globe",
                        run: () => FileSearch.openUrl("https://duckduckgo.com/?q=" + encodeURIComponent(field.text.trim())) })
         }
@@ -107,6 +199,7 @@ Column {
         const a = gridApps[i]
         if (!a) return
         done()
+        rememberApp(a.id)
         Applications.launch(a.id)
     }
 
@@ -127,6 +220,7 @@ Column {
         Icon { id: lens; name: "search"; width: 20; height: 20; color: Theme.textSecondary; anchors { left: parent.left; leftMargin: Theme.space3; verticalCenter: parent.verticalCenter } }
         TextInput {
             id: field
+            objectName: "searchField"
             anchors { left: lens.right; leftMargin: Theme.space3; right: parent.right; rightMargin: Theme.space3; verticalCenter: parent.verticalCenter }
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fsXl
@@ -147,7 +241,7 @@ Column {
             Keys.onLeftPressed: (e) => { if (search.launcher) search.gridIndex = Math.max(0, search.gridIndex - 1); else e.accepted = false }
             Keys.onRightPressed: (e) => { if (search.launcher) search.gridIndex = Math.min(search.gridApps.length - 1, search.gridIndex + 1); else e.accepted = false }
             Keys.onTabPressed: {
-                if (!search.launcher) return
+                if (!search.launcher) { search.nextGroup(); return }
                 const i = search.categories.findIndex(c => c.id === search.category)
                 search.category = search.categories[(i + 1) % search.categories.length].id
                 search.gridIndex = 0
@@ -158,9 +252,76 @@ Column {
             Label {
                 visible: field.text === ""
                 anchors.verticalCenter: parent.verticalCenter
-                text: qsTr("Rechercher des applications, fichiers, réglages…")
+                text: qsTr("Rechercher…  (> commande, ? aide)")
                 level: Label.Tertiary
                 font.pixelSize: Theme.fsXl
+            }
+        }
+    }
+
+    // ---------- Reprendre où j'en étais (ADR 0072) ----------
+    Column {
+        id: recents
+        objectName: "recents"
+        visible: field.text === "" && (search.recentDocs.length > 0 || search.recentDirs.length > 0 || search.recentApps.length > 0)
+        width: parent.width
+        spacing: Theme.space2
+        Label { text: qsTr("Reprendre"); font.weight: Font.DemiBold; font.pixelSize: Theme.fsSm; level: Label.Secondary; leftPadding: Theme.space1 }
+        // Documents récents : type et heure.
+        Grid {
+            visible: search.recentDocs.length > 0
+            columns: 2; columnSpacing: Theme.space2; rowSpacing: Theme.space2
+            Repeater {
+                model: search.recentDocs
+                Rectangle {
+                    id: docCard
+                    required property var modelData
+                    width: (recents.width - Theme.space2) / 2; height: 52
+                    radius: Theme.radiusMd
+                    color: docMouse.containsMouse ? Theme.surfaceActive : Theme.surfaceHover
+                    FileTypeIcon { id: docIcon; x: 10; anchors.verticalCenter: parent.verticalCenter; size: 32; width: 32; height: 32; fileName: docCard.modelData.name }
+                    Column {
+                        anchors { left: docIcon.right; leftMargin: 10; right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                        Label { width: parent.width; text: docCard.modelData.name; elide: Text.ElideMiddle; font.weight: Font.Medium }
+                        Label { width: parent.width; text: search.ago(docCard.modelData.time) + " · " + docCard.modelData.folder; elide: Text.ElideRight
+                                level: Label.Secondary; font.pixelSize: Theme.fsXs }
+                    }
+                    MouseArea { id: docMouse; anchors.fill: parent; hoverEnabled: true; onClicked: { search.done(); FileSearch.open(docCard.modelData.path) } }
+                }
+            }
+        }
+        // Dossiers récents (couleurs des dossiers) et applications récentes.
+        Row {
+            spacing: Theme.space2
+            Repeater {
+                model: search.recentDirs
+                Rectangle {
+                    id: dirChip
+                    required property var modelData
+                    height: 32; width: dirRow.implicitWidth + 20; radius: 16
+                    color: dirMouse.containsMouse ? Theme.surfaceActive : Theme.surfaceHover
+                    Row {
+                        id: dirRow
+                        anchors.centerIn: parent
+                        spacing: 6
+                        FileTypeIcon { size: 20; width: 20; height: 20; isDir: true; fileName: dirChip.modelData.name; anchors.verticalCenter: parent.verticalCenter }
+                        Label { text: dirChip.modelData.name; font.pixelSize: Theme.fsSm; anchors.verticalCenter: parent.verticalCenter }
+                    }
+                    MouseArea { id: dirMouse; anchors.fill: parent; hoverEnabled: true; onClicked: { search.done(); FileSearch.open(dirChip.modelData.path) } }
+                }
+            }
+            Item { width: Theme.space2; height: 1; visible: search.recentDirs.length > 0 && search.recentApps.length > 0 }
+            Repeater {
+                model: search.recentApps
+                Item {
+                    id: appChip
+                    required property var modelData
+                    readonly property var style: AppStyle.forApp(modelData.id)
+                    width: 32; height: 32
+                    AppIcon { anchors.fill: parent; size: 32; visible: appChip.style !== null; iconName: appChip.style ? appChip.style.glyph : ""; tint: appChip.style ? appChip.style.tint : "#5F6270"; art: appChip.style && appChip.style.art ? appChip.style.art : "" }
+                    Image { anchors.fill: parent; visible: appChip.style === null; source: appChip.style === null ? "image://theme/" + (appChip.modelData.icon || appChip.modelData.id) : ""; sourceSize: Qt.size(64, 64) }
+                    MouseArea { anchors.fill: parent; onClicked: { search.done(); search.rememberApp(appChip.modelData.id); Applications.launch(appChip.modelData.id) } }
+                }
             }
         }
     }

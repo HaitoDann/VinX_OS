@@ -1,3 +1,24 @@
+vinx-shell (0.51.0) trixie; urgency=medium
+
+  * Concentration (ADR 0072) : tuile du centre de contrôle avec durée (25 min, 1 h, jusqu'à demain,
+    sans fin), pilule « Concentration · temps restant » dans la barre (un clic arrête), dock atténué,
+    bulles retenues et résumé à la fin ; appels et alarmes laissés passer ; plage programmée dans
+    Paramètres → Notifications.
+  * Dispositions de fenêtres : grille de six schémas au survol de la pastille verte des applications
+    VinX ; menu « Disposition » au clic droit sur la barre de titre de toutes les fenêtres (script KWin
+    vinxlayouts) ; Méta+Alt+←/→ (deux tiers), Méta+Alt+C (centrer).
+  * Recherche : « Reprendre » (documents récents avec leur heure, dossiers récents, applications
+    récentes) ; résultats groupés avec meilleur résultat, actions et pages de Paramètres
+    (« paramètre wifi » → Réseau) ; préfixes « > » (commande) et « ? » (aide) ; Tab change de groupe.
+  * Capture : Impr. écran ouvre la barre de capture (zone, fenêtre, écran, vidéo, minuterie) ;
+    Maj+Impr. écran capture tout l'écran aussitôt.
+  * Aide-mémoire des raccourcis : Méta+F1 (ou « ? » dans la recherche), d'après Paramètres → Clavier.
+  * Présentation : la bulle de branchement d'un écran propose Recopier / Étendre / Projecteur seul,
+    masquer les notifications, empêcher la veille et cacher les icônes du bureau, puis « Présenter » ;
+    retour à la normale au débranchement.
+
+ -- VinX OS <vinx@localhost>  Sat, 05 Dec 2026 06:00:00 +0000
+
 vinx-shell (0.50.0) trixie; urgency=medium
 
   * Mouvement (ADR 0071) : menus et panneaux en 150 ms (glissement de 8 px), ouverture des

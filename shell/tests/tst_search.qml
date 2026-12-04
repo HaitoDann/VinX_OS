@@ -52,10 +52,34 @@ Item {
                 { id: "c", name: "Calculatrice", genericName: "", keywords: "", icon: "" }
             ]
             keyClick("c"); keyClick("a"); keyClick("l"); keyClick("c")
+            // Préfixe du nom : meilleur résultat (ADR 0072), puis les autres applications.
+            compare(search.items[0].kind, "Meilleur résultat")
+            compare(search.items[0].title, "Calculatrice")
             const apps = search.items.filter(i => i.kind === "Applications").map(i => i.title)
-            compare(apps[0], "Calculatrice")     // préfixe du nom avant le reste
-            verify(apps.indexOf("Tableur") > 0)   // correspond via le nom générique
+            verify(apps.indexOf("Tableur") >= 0)   // correspond via le nom générique
             verify(apps.indexOf("Calendrier") < 0)
+        }
+        function test_settings_page_and_prefixes() {
+            search.reset()
+            search.apps = []
+            for (const c of "parametre wifi") keyClick(c)
+            compare(search.items[0].kind, "Meilleur résultat")
+            compare(search.items[0].title, "Réseau et Wi-Fi")
+            search.reset()
+            for (const c of ">ls") keyClick(c)
+            compare(search.items[0].kind, "Commande")
+            search.reset()
+            for (const c of "?capture") keyClick(c)
+            verify(search.items.length > 0)
+            compare(search.items[0].kind, "Raccourcis")
+        }
+        function test_tab_moves_between_groups() {
+            search.reset()
+            search.apps = [{ id: "a", name: "Wifi Analyzer", genericName: "", keywords: "", icon: "" }]
+            for (const c of "wifi") keyClick(c)
+            const first = search.items[search.selected].kind
+            keyClick(Qt.Key_Tab)
+            verify(search.items[search.selected].kind !== first)
         }
         function test_keyboard_selection() {
             search.reset()

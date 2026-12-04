@@ -19,6 +19,103 @@ QtObject {
             else arrivalEnd.restart()
         }
     }
+    // ---------- Mode Concentration (ADR 0072) ----------
+    // Ne pas déranger pour une durée : 25 min, 1 h, jusqu'à demain ou sans fin. Les bulles sont
+    // retenues (elles restent dans le calendrier) et un résumé s'affiche à la fin. Le dock est atténué.
+    // focus/until : heure de fin en ms depuis 1970, -1 = sans fin, 0 = arrêté (gardé après un redémarrage).
+    property real focusUntil: 0
+    readonly property bool focusing: focusUntil !== 0
+    property real focusNow: Date.now()
+    property int _focusStartCount: 0
+    property bool _focusScheduled: false        // démarré par la plage programmée
+    readonly property int focusRemaining: focusUntil > 0 ? Math.max(0, Math.round((focusUntil - focusNow) / 1000)) : -1
+    function focusLabel() {
+        if (focusUntil < 0) return ""
+        const s = focusRemaining
+        if (s >= 3600) return Math.floor(s / 3600) + " h " + String(Math.floor(s % 3600 / 60)).padStart(2, "0")
+        return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0")
+    }
+    function startFocus(kind, scheduled) {
+        const now = new Date()
+        let until = -1
+        if (kind === "25") until = now.getTime() + 25 * 60000
+        else if (kind === "60") until = now.getTime() + 60 * 60000
+        else if (kind === "tomorrow") { const t = new Date(now); t.setDate(t.getDate() + 1); t.setHours(8, 0, 0, 0); until = t.getTime() }
+        else if (typeof kind === "number") until = kind
+        _focusStartCount = Notifications.count
+        _focusScheduled = !!scheduled
+        focusNow = Date.now()
+        focusUntil = until
+        Notifications.doNotDisturb = true
+        Preferences.setValue("focus/until", until)
+        Preferences.setValue("focus/startCount", _focusStartCount)
+    }
+    function stopFocus() {
+        if (!focusing) return
+        const held = Math.max(0, Notifications.count - _focusStartCount)
+        focusUntil = 0
+        _focusScheduled = false
+        Preferences.setValue("focus/until", 0)
+        Notifications.doNotDisturb = String(Preferences.value("notifications/dnd", false)) === "true" || (presenting && _presentDnd)
+        Notifications.notify("VinX", qsTr("Concentration terminée"),
+                             held > 0 ? qsTr("%n notification(s) reçue(s) pendant la concentration : voir le calendrier.", "", held)
+                                      : qsTr("Aucune notification pendant la concentration."), "bell")
+    }
+    function _minutes(hhmm) { const p = String(hhmm).split(":"); return Number(p[0]) * 60 + Number(p[1] || 0) }
+    // Plage programmée (Paramètres → Notifications) : vérifiée chaque minute.
+    function checkFocusSchedule() {
+        if (String(Preferences.value("focus/schedule", false)) !== "true") { if (_focusScheduled) stopFocus(); return }
+        const d = new Date(), m = d.getHours() * 60 + d.getMinutes()
+        const a = _minutes(Preferences.value("focus/from", "09:00")), b = _minutes(Preferences.value("focus/to", "12:00"))
+        const inside = a <= b ? (m >= a && m < b) : (m >= a || m < b)
+        if (inside && !focusing) {
+            const end = new Date(d); end.setHours(Math.floor(b / 60), b % 60, 0, 0)
+            if (end <= d) end.setDate(end.getDate() + 1)
+            startFocus(end.getTime(), true)
+        } else if (!inside && _focusScheduled) stopFocus()
+    }
+    property Timer focusTick: Timer {
+        running: focusing
+        interval: 1000; repeat: true
+        onTriggered: { focusNow = Date.now(); if (focusUntil > 0 && focusNow >= focusUntil) stopFocus() }
+    }
+    property Timer focusScheduleTick: Timer {
+        running: true; repeat: true; interval: 60000; triggeredOnStart: true
+        onTriggered: checkFocusSchedule()
+    }
+    property Timer focusRestore: Timer {
+        running: true; interval: 200
+        onTriggered: {
+            const u = Number(Preferences.value("focus/until", 0)) || 0
+            if (u === -1 || u > Date.now()) {
+                _focusStartCount = Number(Preferences.value("focus/startCount", 0)) || 0
+                focusUntil = u
+                Notifications.doNotDisturb = true
+            } else if (u !== 0) Preferences.setValue("focus/until", 0)
+        }
+    }
+
+    // ---------- Mode Présentation (ADR 0072) ----------
+    // Lancé depuis la bulle de branchement d'un écran ; s'arrête au débranchement.
+    property bool presenting: false
+    property bool presentHideIcons: false
+    property bool _presentDnd: false
+    function startPresenting(hideNotifications, noSleep, hideIcons) {
+        presenting = true
+        _presentDnd = hideNotifications
+        presentHideIcons = hideIcons
+        if (hideNotifications) Notifications.doNotDisturb = true
+        if (noSleep) Session.inhibitIdle(true, qsTr("Présentation en cours"))
+    }
+    function stopPresenting() {
+        if (!presenting) return
+        presenting = false
+        presentHideIcons = false
+        Session.inhibitIdle(false)
+        if (_presentDnd && !focusing) Notifications.doNotDisturb = String(Preferences.value("notifications/dnd", false)) === "true"
+        _presentDnd = false
+    }
+
     property rect anchorRect
     // Écran où s'ouvre le panneau (multi-écran) ; "" = écran principal.
     property string screenName: ""

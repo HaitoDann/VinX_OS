@@ -110,4 +110,7 @@ Préférences utilisateur : `~/.config/vinx/shell.ini` (QSettings, clés `sectio
   thème GRUB (maquettes 12-14, ADR 0071, 0.50.0) ; maquettes 9 (dock), 10 (connexion), 11 (barre du haut) en attente.
 - **Coins arrondis des fenêtres** : masque OpacityMask retiré, remplacé par l'ADR 0069 (Fichiers). À vérifier sur le portable : défilement naturel (ADR 0068), outils
   du quotidien (ADR 0067 : LibreOffice, Thunderbird, touches multimédia, MPRIS, nettoyage des paquets).
+- **Outils du quotidien (ADR 0072, 0.51.0)** : concentration, dispositions (script KWin vinxlayouts), « Reprendre » et recherche
+  enrichie, Impr. écran → barre de capture, aide-mémoire Méta+F1, mode Présentation. À vérifier sur le portable (KWin réel).
+  Maquettes gaming (idées 8-11) en attente de choix.
 - Ensuite : version publique 1.0 (site, ISO signée, guide). Traduction anglaise faite (ADR 0034), y compris Store, accents et scripts.

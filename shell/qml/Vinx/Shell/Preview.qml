@@ -36,7 +36,7 @@ Window {
     Background { anchors.fill: parent }
     TopBar { id: bar; anchors { left: parent.left; right: parent.right; top: parent.top } }
     Dock { id: dock; anchors { left: parent.left; right: parent.right; bottom: parent.bottom; top: vertical ? bar.bottom : undefined } height: vertical ? undefined : 160 }
-    Toasts { anchors { right: parent.right; top: bar.bottom; margins: Theme.space2 } }
+    Toasts { id: toasts; anchors { right: parent.right; top: bar.bottom; margins: Theme.space2 } }
     Panels { anchors.fill: parent }
     Osd { id: osd; anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 100 } }
 
@@ -45,6 +45,13 @@ Window {
         if (typeof item.addSpace === "function") return item
         const kids = item.children || []
         for (let i = 0; i < kids.length; ++i) { const r = findSpaces(kids[i]); if (r) return r }
+        return null
+    }
+    function findField(item) {
+        if (!item) return null
+        if (item.objectName === "searchField") return item
+        const kids = item.children || []
+        for (let i = 0; i < kids.length; ++i) { const r = findField(kids[i]); if (r) return r }
         return null
     }
     // Ouverture d'un panneau au démarrage (--open), après la mise en page.
@@ -75,6 +82,15 @@ Window {
                 return
             }
             if (win.startOpen === "search") { ShellState.toggle("search", Qt.rect(0, 0, 0, 0)); return }
+            // ADR 0072 : aide-mémoire, bulle de projecteur, recherche avec saisie (« search:texte »).
+            if (win.startOpen === "shortcuts") { ShellState.toggle("shortcuts", Qt.rect(0, 0, 0, 0)); return }
+            if (win.startOpen === "hotplug") { toasts.demoHotplug(); return }
+            if (win.startOpen.startsWith("search:")) {
+                ShellState.toggle("search", Qt.rect(0, 0, 0, 0))
+                const q = win.startOpen.slice(7)
+                Qt.callLater(() => { const f = findField(win.contentItem); if (f) f.text = q })
+                return
+            }
             if (win.startOpen === "recording") { ScreenRecorder.preview(true); return }
             if (win.startOpen === "emoji") { ShellState.toggle("emoji", Qt.rect(0, 0, 0, 0)); return }
             if (win.startOpen === "clipboard") {      // historique d'exemple

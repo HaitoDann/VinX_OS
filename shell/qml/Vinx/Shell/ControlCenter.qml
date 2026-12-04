@@ -31,13 +31,23 @@ Column {
             checked: Bluetooth.powered
             onClicked: Bluetooth.powered = !Bluetooth.powered
         }
+        // Concentration (ADR 0072) : Ne pas déranger pour une durée choisie.
         Tile {
+            id: focusTile
             width: 162
+            property bool choosing: false
             iconName: Notifications.doNotDisturb ? "bell-off" : "bell"
-            title: qsTr("Ne pas déranger")
-            subtitle: Notifications.doNotDisturb ? qsTr("Activé") : qsTr("Désactivé")
+            title: qsTr("Concentration")
+            subtitle: ShellState.focusing ? (ShellState.focusUntil < 0 ? qsTr("Sans fin")
+                                             : qsTr("Jusqu'à %1").arg(new Date(ShellState.focusUntil).toLocaleTimeString(Qt.locale(), "HH:mm")))
+                    : Notifications.doNotDisturb ? qsTr("Ne pas déranger") : qsTr("Désactivée")
             checked: Notifications.doNotDisturb
-            onClicked: Preferences.setValue("notifications/dnd", !Notifications.doNotDisturb)
+            onClicked: {
+                if (ShellState.focusing) ShellState.stopFocus()
+                else if (Notifications.doNotDisturb) Preferences.setValue("notifications/dnd", false)
+                else { choosing = !choosing; return }
+                choosing = false
+            }
         }
         Tile {
             width: 162
@@ -46,6 +56,35 @@ Column {
             subtitle: Theme.dark ? qsTr("Sombre") : qsTr("Claire")
             checked: Theme.dark
             onClicked: Preferences.setValue("appearance/dark", !Theme.dark)
+        }
+    }
+
+    // Durée de la concentration (ouverte par la tuile).
+    Column {
+        visible: focusTile.choosing && !ShellState.focusing
+        width: parent.width
+        spacing: Theme.space2
+        Label { text: qsTr("Se concentrer pendant…"); font.weight: Font.DemiBold; font.pixelSize: Theme.fsSm }
+        Row {
+            spacing: Theme.space1
+            Repeater {
+                model: [ { k: "25", t: qsTr("25 min") }, { k: "60", t: qsTr("1 h") }, { k: "tomorrow", t: qsTr("Jusqu'à demain") }, { k: "forever", t: qsTr("Sans fin") } ]
+                Rectangle {
+                    required property var modelData
+                    objectName: "focus-" + modelData.k
+                    height: 30; width: chip.implicitWidth + Theme.space3 * 2; radius: 15
+                    color: chipMouse.containsMouse ? Theme.surfaceActive : Theme.surfaceHover
+                    Label { id: chip; anchors.centerIn: parent; text: parent.modelData.t; font.pixelSize: Theme.fsSm }
+                    MouseArea { id: chipMouse; anchors.fill: parent; hoverEnabled: true
+                                onClicked: { focusTile.choosing = false; ShellState.startFocus(parent.modelData.k) } }
+                }
+            }
+        }
+        Label {
+            width: parent.width; wrapMode: Text.WordWrap
+            text: String(Preferences.value("focus/allowUrgent", true)) === "false" ? qsTr("Toutes les bulles sont retenues ; un résumé s'affiche à la fin.")
+                                                                                    : qsTr("Les bulles sont retenues (sauf appels et alarmes) ; un résumé s'affiche à la fin.")
+            level: Label.Tertiary; font.pixelSize: Theme.fsXs
         }
     }
 
