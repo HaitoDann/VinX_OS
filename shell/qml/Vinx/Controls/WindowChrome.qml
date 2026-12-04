@@ -29,6 +29,7 @@ Item {
     property color windowColor: Theme.surfaceWindow
     readonly property int cornerRadius: 12
     property bool rounded: false
+    property bool cornersEnabled: false
     Rectangle {
         id: background
         parent: chrome.parent
@@ -39,6 +40,9 @@ Item {
     }
     function setupCorners() {
         if (!win || !chrome.visible || rounded || Qt.platform.pluginName === "offscreen") return
+        // Désactivé par défaut (0.48.3) : sur le ThinkPad X13, le masque laissait des fenêtres vides
+        // (cadre noir). Réactivable pour essai : lancer l'application avec --corners.
+        if (Qt.application.arguments.indexOf("--corners") < 0 && !cornersEnabled) return
         let effect = null
         try {
             effect = Qt.createQmlObject('import QtQuick; import Qt5Compat.GraphicalEffects\n'
