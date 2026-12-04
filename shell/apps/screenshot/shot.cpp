@@ -278,7 +278,7 @@ void Shot::copy()
     const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
     const QString file = runtime + QStringLiteral("/vinx-capture.png");
     auto *bus = QDBusConnection::sessionBus().interface();
-    if (!runtime.isEmpty() && bus && bus->isServiceRegistered(QStringLiteral("org.vinx.Shell")) && m_rendered.save(file, "PNG")) {
+    if (!runtime.isEmpty() && bus && bus->isServiceRegistered(QStringLiteral("org.vinx.Shell")) && m_rendered.save(file, "PNG", 90)) {
         QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.vinx.Shell"), QStringLiteral("/Shell"),
                                                           QStringLiteral("org.vinx.Shell"), QStringLiteral("copyImageFile"));
         msg.setArguments({file});
@@ -297,7 +297,8 @@ QString Shot::save()
     QString path = m_savedPath;
     if (path.isEmpty() || !path.startsWith(dir))
         path = dir + QLatin1Char('/') + Capture::fileName(QDateTime::currentDateTime(), tr("Capture du %1 à %2"));
-    if (!m_rendered.save(path, "PNG"))
+    // Compression PNG légère (qualité 80) : plusieurs fois plus rapide que la compression maximale.
+    if (!m_rendered.save(path, "PNG", 80))
         return {};
     m_savedPath = path;
     Q_EMIT changed();

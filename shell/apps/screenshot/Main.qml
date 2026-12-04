@@ -4,7 +4,8 @@ import Vinx.Controls
 import Vinx.Screenshot
 
 // Capture d'écran VinX (ADR 0036). Trois façons d'arriver ici :
-// - Méta+Maj+S : écrans figés, sélection d'une zone, d'une fenêtre ou d'un écran, puis annotation ;
+// - Méta+Maj+S : écrans figés, sélection d'une zone, d'une fenêtre ou d'un écran, copiée et
+//   enregistrée aussitôt (bulle « Annoter » pour l'éditeur) ;
 // - Impr. écran (--full) : tout l'écran, copié et enregistré, bulle avec « Annoter » ;
 // - --edit fichier : annoter une image existante.
 // Toute capture est copiée aussitôt dans le presse-papiers.
@@ -54,9 +55,21 @@ QtObject {
         windowTimer.interval = Math.max(250, delay * 1000)
         windowTimer.start()
     }
+    // L'écran figé disparaît d'abord (réponse immédiate au clic), puis la capture est découpée,
+    // copiée et enregistrée.
+    property string runTarget: ""
     function run(target) {
-        if (target === "zone") Shot.takeArea(selection.screen, selection.x, selection.y, selection.width, selection.height)
-        else Shot.takeScreen(target.slice(7))
+        runTarget = target
+        hidden = true
+        runTimer.restart()
+    }
+    property Timer runTimer: Timer {
+        interval: 30
+        onTriggered: {
+            const target = root.runTarget
+            if (target === "zone") Shot.takeArea(root.selection.screen, root.selection.x, root.selection.y, root.selection.width, root.selection.height)
+            else Shot.takeScreen(target.slice(7))
+        }
     }
 
     property Timer delayTimer: Timer {
@@ -75,7 +88,9 @@ QtObject {
         function onCaptured() {
             root.selecting = false
             root.hidden = false
-            if (root.startMode === "full") {
+            // Comme sous Windows : la capture (zone, fenêtre ou écran) est copiée et enregistrée
+            // aussitôt, sans ouvrir l'éditeur ; la bulle propose « Annoter » pour l'ouvrir ensuite.
+            if (root.startMode === "full" || root.startMode === "select") {
                 if (Shot.save()) Shot.notifySaved()
                 root.quitTimer.start()
             } else root.editorOpen = true

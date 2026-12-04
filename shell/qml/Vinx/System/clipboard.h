@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QObject>
+#include <QTimer>
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
@@ -49,4 +50,5 @@ private:
     ClipHistory m_history;
     bool m_publishing = false;
     bool m_secret = false;   // dernier contenu copié = mot de passe : ne pas le restaurer
+    QTimer m_restore;   // restauration différée quand le presse-papiers se vide (application fermée)
 };

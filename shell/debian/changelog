@@ -1,3 +1,15 @@
+vinx-shell (0.44.1) trixie; urgency=medium
+
+  * Capture (Méta+Maj+S) comme sous Windows : la zone est copiée et enregistrée aussitôt, sans
+    ouvrir l'éditeur ; la bulle propose « Annoter ». L'écran figé disparaît dès le clic, PNG
+    compressés plus vite.
+  * Mode sombre : texte des boutons d'accent lisible (Capturer, taille de la zone, Images).
+  * Presse-papiers : une copie pouvait être écrasée par l'élément précédent de l'historique
+    (presse-papiers vu vide un instant pendant la copie sous Wayland) ; restauration différée
+    et seulement s'il est toujours vide.
+
+ -- VinX OS <vinx@localhost>  Fri, 04 Dec 2026 10:00:00 +0000
+
 vinx-shell (0.44.0) trixie; urgency=medium
 
   * Installer (ADR 0063, maquette A choisie le 02/12/2026) : nouvelle application vinx-installer,

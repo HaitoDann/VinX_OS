@@ -25,7 +25,7 @@ Rectangle {
         text: root.text
         font.pixelSize: Theme.fsMd
         font.weight: root.primary || root.checked ? Font.DemiBold : Font.Normal
-        color: root.primary ? Theme.accentForeground : root.checked ? Theme.text : Theme.textSecondary
+        color: root.primary ? Theme.accentText : root.checked ? Theme.text : Theme.textSecondary
     }
     MouseArea { id: mouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.clicked() }
 }

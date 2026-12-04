@@ -57,7 +57,7 @@ Window {
             Label {
                 id: size
                 anchors.centerIn: parent
-                color: Theme.accentForeground
+                color: Theme.accentText
                 font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold
                 text: win.sel ? Math.round(win.sel.width * win.pixelRatio) + " × " + Math.round(win.sel.height * win.pixelRatio) : ""
             }

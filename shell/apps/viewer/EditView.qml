@@ -355,7 +355,7 @@ Rectangle {
             text: pill.text
             font.pixelSize: Theme.fsSm
             font.weight: pill.checked ? Font.DemiBold : Font.Normal
-            color: pill.checked ? Theme.accentForeground : Theme.text
+            color: pill.checked ? Theme.accentText : Theme.text
         }
         MouseArea { id: pillMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: pill.clicked() }
         Accessible.role: Accessible.Button

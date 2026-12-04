@@ -48,6 +48,13 @@ Clipboard::Clipboard(QObject *parent)
     : QObject(parent)
 {
     loadPinned();
+    m_restore.setSingleShot(true);
+    m_restore.setInterval(1500);
+    connect(&m_restore, &QTimer::timeout, this, [this] {
+        const QMimeData *data = current();
+        if ((!data || data->formats().isEmpty()) && !m_secret && !m_history.items().isEmpty())
+            publish(m_history.items().constFirst());
+    });
 #ifdef VINX_HAVE_GUIADDONS
     connect(KSystemClipboard::instance(), &KSystemClipboard::changed, this, [this](QClipboard::Mode mode) {
         if (mode == QClipboard::Clipboard)
@@ -75,10 +82,14 @@ void Clipboard::onChanged()
     // L'application qui avait copié s'est fermée : on remet le dernier élément (comme Klipper),
     // sauf s'il s'agissait d'un mot de passe.
     if (!data || data->formats().isEmpty()) {
+        // Sous Wayland, le presse-papiers paraît vide un court instant pendant qu'une application
+        // copie (changement de propriétaire) : remettre l'ancien élément tout de suite écrasait la
+        // nouvelle copie. On attend, et on ne restaure que s'il est toujours vide.
         if (!m_secret && !m_history.items().isEmpty())
-            publish(m_history.items().constFirst());
+            m_restore.start();
         return;
     }
+    m_restore.stop();
     capture(data);
 }
 
