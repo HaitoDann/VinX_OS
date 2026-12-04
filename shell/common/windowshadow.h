@@ -13,11 +13,13 @@
 
 namespace vinxshadow {
 
-constexpr int kExtent = 26;   // portée de l'ombre autour de la fenêtre
+constexpr int kExtent = 40;   // portée de l'ombre autour de la fenêtre (nouveau look : plus profonde)
 constexpr int kRadius = 12;   // coins de la fenêtre
 
 // Image carrée : ombre floue d'un rectangle arrondi centré (flou par boîtes successives sur l'alpha).
-inline QImage image(bool dark)
+// Fenêtre active : ombre profonde et décalée vers le bas ; inactive : ombre courte et légère
+// (point 2 du nouveau look ; le filet d'un pixel est dessiné par WindowChrome).
+inline QImage image(bool dark, bool active)
 {
     const int core = 2 * kRadius + 1;
     const int size = core + 2 * kExtent;
@@ -27,11 +29,12 @@ inline QImage image(bool dark)
         QPainter p(&alpha);
         p.setRenderHint(QPainter::Antialiasing);
         QPainterPath path;
-        path.addRoundedRect(QRectF(kExtent, kExtent + 4, core, core - 4), kRadius, kRadius);   // légèrement décalée vers le bas
-        p.fillPath(path, QColor(0, 0, 0, dark ? 150 : 70));
+        const int dy = active ? 10 : 3;
+        path.addRoundedRect(QRectF(kExtent, kExtent + dy, core, core - dy), kRadius, kRadius);   // décalée vers le bas
+        p.fillPath(path, active ? QColor(6, 19, 13, dark ? 170 : 96) : QColor(6, 19, 13, dark ? 110 : 44));
     }
     // Flou : trois passes de boîte horizontale + verticale (approche une gaussienne).
-    const int r = kExtent / 3;
+    const int r = active ? kExtent / 3 : kExtent / 6;
     for (int pass = 0; pass < 3; ++pass) {
         for (int dir = 0; dir < 2; ++dir) {
             QImage out(size, size, QImage::Format_Alpha8);
@@ -74,7 +77,10 @@ inline void attach(QWindow *window)
     auto *shadow = new KWindowShadow(window);
     const auto build = [shadow, window] {
         const bool dark = window->property("vinxDarkShadow").toBool();
-        const QImage img = image(dark);
+        static QImage cache[2][2];
+        QImage &img = cache[dark][window->isActive()];
+        if (img.isNull())
+            img = image(dark, window->isActive());
         const int c = kExtent + kRadius;   // taille des coins
         const int s = img.width();
         shadow->setTopLeftTile(tile(img, QRect(0, 0, c, c)));
@@ -95,6 +101,11 @@ inline void attach(QWindow *window)
         else if (!wanted && shadow->isCreated()) shadow->destroy();
     };
     QObject::connect(window, &QWindow::visibleChanged, window, sync);
+    // Fenêtre activée ou désactivée : ombre profonde ou courte (les tuiles sont refaites).
+    QObject::connect(window, &QWindow::activeChanged, window, [shadow, sync] {
+        if (shadow->isCreated()) shadow->destroy();
+        sync();
+    });
     QObject::connect(window, &QWindow::windowStateChanged, window, sync);
     sync();
 }

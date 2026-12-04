@@ -63,6 +63,8 @@ public:
     Q_INVOKABLE static QString formatSize(qint64 bytes);
     // Espace libre du disque du dossier personnel : « 42 Go libres sur 237 Go ».
     Q_INVOKABLE static QString homeDiskSummary();
+    // Part occupée du disque personnel (0 à 1), -1 si inconnue.
+    Q_INVOKABLE static double homeDiskUsage();
     Q_INVOKABLE static bool kioAvailable();
 
 Q_SIGNALS:

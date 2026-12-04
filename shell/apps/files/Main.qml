@@ -44,6 +44,12 @@ Window {
     function saveFavorites(list) { favorites = list; Preferences.setValue("files/favorites", JSON.stringify(list)) }
     function addFavorite(u, name) { if (!isFavorite(u)) saveFavorites(favorites.concat([{ name: name, url: u.toString() }])) }
     function removeFavorite(u) { saveFavorites(favorites.filter(f => f.url !== u.toString())) }
+    // Champ de filtre ouvert (loupe ou Ctrl+F) ; il se referme quand il perd le focus en restant vide.
+    property bool filterOpen: false
+    function openFilter() { filterOpen = true; Qt.callLater(() => filterField.forceActiveFocus()) }
+    // Taille des icônes (nouveau look, point 3) : 48 à 128 px, 64 par défaut, réglée dans la barre d'état.
+    property int iconSize: Math.max(48, Math.min(128, Number(Preferences.value("files/iconSize", 64)) || 64))
+    function setIconSize(v) { iconSize = v; Preferences.setValue("files/iconSize", v) }
     property bool showHiddenFiles: String(Preferences.value("files/showHidden", false)) === "true"
     function setShowHidden(on) { showHiddenFiles = on; Preferences.setValue("files/showHidden", on) }
 
@@ -52,7 +58,7 @@ Window {
         id: folder
         url: win.startUrl
         showHidden: win.showHiddenFiles
-        onUrlChanged: { win.clearSelection(); filterField.text = "" }
+        onUrlChanged: { win.clearSelection(); filterField.text = ""; win.filterOpen = filterField.activeFocus }
         onCountChanged: if (win.current >= count) win.current = count - 1
     }
     // Onglets : [{ url, back, forward }] ; la barre n'apparaît qu'à partir de deux onglets.
@@ -220,7 +226,7 @@ Window {
     Shortcut { sequence: "Alt+Up"; onActivated: win.goUp() }
     Shortcut { sequence: "Alt+Home"; onActivated: win.go(folder.urlFromText("~")) }
     Shortcut { sequence: "Ctrl+L"; onActivated: pathBar.edit() }
-    Shortcut { sequences: [StandardKey.Find]; onActivated: filterField.forceActiveFocus() }
+    Shortcut { sequences: [StandardKey.Find]; onActivated: win.openFilter() }
     // Aperçu rapide (ADR 0060).
     Shortcut {
         sequence: "Space"
@@ -249,6 +255,7 @@ Window {
     Sidebar {
         id: sidebar
         anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
+        cornerRadius: chrome.radius
         currentUrl: folder.url
         source: folder
         // Appareil pas encore monté (ADR 0054) : monté, puis ouvert (signal FileOps.mounted).
@@ -286,10 +293,15 @@ Window {
         }
         Row {
             id: tools
-            anchors { right: parent.right; rightMargin: Theme.space3 + (chrome.visible ? chrome.controlsWidth : 0); verticalCenter: parent.verticalCenter }
+            anchors { right: parent.right; rightMargin: (chrome.visible ? chrome.controlsWidth : Theme.space3); verticalCenter: parent.verticalCenter }
             spacing: Theme.space2
+            // Barre allégée (nouveau look, point 4) : le champ de filtre ne s'ouvre qu'à la demande
+            // (loupe, Ctrl+F) et se referme vide ; vues en deux icônes ; séparateur avant les pastilles.
             Rectangle {
-                width: 200; height: 30; radius: Theme.radiusSm
+                id: filterBox
+                readonly property bool shown: win.filterOpen || filterField.text !== ""
+                visible: shown
+                width: shown ? 200 : 0; height: 30; radius: Theme.radiusSm
                 color: Theme.surfaceSunken
                 border.width: filterField.activeFocus ? 2 : 1
                 border.color: filterField.activeFocus ? Theme.accentForeground : Theme.border
@@ -302,18 +314,32 @@ Window {
                     selectByMouse: true
                     Accessible.name: qsTr("Filtrer ce dossier")
                     onTextChanged: folder.filter = text
-                    Keys.onEscapePressed: { text = ""; view.forceActiveFocus() }
+                    onActiveFocusChanged: if (!activeFocus && text === "") win.filterOpen = false
+                    Keys.onEscapePressed: { text = ""; win.filterOpen = false; view.forceActiveFocus() }
                     Keys.onDownPressed: { view.forceActiveFocus(); if (folder.count) win.select(0, 0) }
                     Label { visible: !filterField.text; text: qsTr("Filtrer"); level: Label.Tertiary; anchors.verticalCenter: parent.verticalCenter }
                 }
             }
-            SegmentedControl {
-                anchors.verticalCenter: parent.verticalCenter
-                model: [qsTr("Icônes"), qsTr("Liste")]
-                currentIndex: win.listView ? 1 : 0
-                onActivated: (i) => win.setListView(i === 1)
+            IconButton {
+                visible: !filterBox.shown
+                flat: true; iconName: "search"; toolTip: qsTr("Filtrer ce dossier (Ctrl+F)")
+                width: 30; height: 30; anchors.verticalCenter: parent.verticalCenter
+                onClicked: win.openFilter()
             }
-            IconButton { flat: true; iconName: "folder-plus"; toolTip: qsTr("Nouveau dossier (Ctrl+Maj+N)"); enabled: !win.inTrash; onClicked: win.newFolder(); anchors.verticalCenter: parent.verticalCenter }
+            IconButton {
+                flat: true; iconName: "grid"; toolTip: qsTr("Vue en icônes (Ctrl+1)")
+                width: 30; height: 30; anchors.verticalCenter: parent.verticalCenter
+                highlighted: !win.listView
+                onClicked: win.setListView(false)
+            }
+            IconButton {
+                flat: true; iconName: "list"; toolTip: qsTr("Vue en liste (Ctrl+2)")
+                width: 30; height: 30; anchors.verticalCenter: parent.verticalCenter
+                highlighted: win.listView
+                onClicked: win.setListView(true)
+            }
+            IconButton { flat: true; iconName: "folder-plus"; toolTip: qsTr("Nouveau dossier (Ctrl+Maj+N)"); enabled: !win.inTrash; width: 30; height: 30; onClicked: win.newFolder(); anchors.verticalCenter: parent.verticalCenter }
+            Rectangle { visible: chrome.visible; width: 1; height: 20; color: Theme.border; anchors.verticalCenter: parent.verticalCenter }
         }
         Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: Theme.border }
     }
@@ -483,6 +509,20 @@ Window {
                 return win.selectedCount > 1 ? n + " · " + qsTr("%n sélectionné(s)", "", win.selectedCount) : n
             }
         }
+        // Curseur « Taille » des icônes (vue en icônes, caché pendant une opération).
+        Row {
+            visible: !FileOps.busy && !win.listView
+            anchors { right: parent.right; rightMargin: Theme.space4; verticalCenter: parent.verticalCenter }
+            spacing: Theme.space2
+            Label { text: qsTr("Taille"); level: Label.Secondary; font.pixelSize: Theme.fsSm; anchors.verticalCenter: parent.verticalCenter }
+            Slider {
+                width: 120; height: 14; anchors.verticalCenter: parent.verticalCenter
+                from: 48; to: 128; stepSize: 8; snap: true
+                value: win.iconSize
+                Accessible.name: qsTr("Taille des icônes")
+                onMoved: (v) => win.setIconSize(v)
+            }
+        }
         Row {
             visible: FileOps.busy
             anchors { right: parent.right; rightMargin: Theme.space4; verticalCenter: parent.verticalCenter }
@@ -624,5 +664,10 @@ Window {
         if (connectOnStart === "new") connectDialog.openNew()
         else if (connectOnStart !== "") connectDialog.askFor(connectOnStart, "")
     }
-    WindowChrome { id: chrome; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
+    WindowChrome {
+        id: chrome
+        visible: parent.Window.window ? parent.Window.window.integratedTitle : true
+        // Coins arrondis sans masque (ADR 0069) : la barre latérale porte les coins de gauche.
+        roundContent: String(Preferences.value("windows/roundedCorners", true)) !== "false"
+    }
 }

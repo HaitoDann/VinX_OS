@@ -1,3 +1,15 @@
+vinx-shell (0.49.0) trixie; urgency=medium
+
+  * Nouveau look (points 1 à 5 validés le 04/12/2026, ADR 0069) :
+    - coins arrondis sans masque : fond arrondi et bords du contenu sur la même courbe
+      (Fichiers d'abord ; préférence windows/roundedCorners, option --square-corners) ;
+    - ombre plus profonde pour la fenêtre active, courte pour les inactives, filet d'un pixel ;
+    - Fichiers : icônes à 64 px, noms sur deux lignes, curseur « Taille » (48 à 128 px) ;
+    - Fichiers : loupe à la place du champ de filtre, vues en deux icônes, séparateur ;
+    - Fichiers : sélection en pilule verte, espace disque en barre de progression.
+
+ -- VinX OS <vinx@localhost>  Fri, 04 Dec 2026 23:59:00 +0000
+
 vinx-shell (0.48.3) trixie; urgency=medium
 
   * Fenêtres VinX à en-tête intégré (Fichiers, Paramètres…) : plus de cadre noir vide. Le masque

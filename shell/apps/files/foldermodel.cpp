@@ -449,6 +449,14 @@ QString FolderModel::homeDiskSummary()
     return tr("%1 libres sur %2").arg(formatSize(info.bytesAvailable()), formatSize(info.bytesTotal()));
 }
 
+double FolderModel::homeDiskUsage()
+{
+    const QStorageInfo info(QDir::homePath());
+    if (!info.isValid() || info.bytesTotal() <= 0)
+        return -1;
+    return 1.0 - double(info.bytesAvailable()) / double(info.bytesTotal());
+}
+
 QString FolderModel::formatSize(qint64 bytes)
 {
     // Unités françaises : octets, Ko, Mo, Go, To (base 1024, comme la plupart des systèmes).

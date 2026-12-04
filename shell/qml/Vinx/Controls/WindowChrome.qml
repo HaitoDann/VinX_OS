@@ -23,42 +23,37 @@ Item {
 
     function toggleMaximize() { if (!win) return; maximized ? win.showNormal() : win.showMaximized() }
 
-    // Coins arrondis (ADR 0065) : la fenêtre devient transparente, son fond est redessiné ici et tout
-    // le contenu est découpé en rectangle arrondi (OpacityMask de Qt5Compat). Module absent : coins
-    // carrés, fenêtre opaque (rien ne change).
+    // Coins arrondis sans masque (ADR 0069, remplace l'OpacityMask de l'ADR 0065 qui donnait un cadre
+    // noir sur le ThinkPad X13) : la fenêtre devient transparente, son fond est un rectangle arrondi
+    // dessiné ici, et chaque zone de l'application qui touche un coin (barre latérale, barre d'état…)
+    // porte elle-même le rayon « radius » ci-dessous. Aucun calque, aucun effet graphique.
+    // Seules les applications qui ont adapté leurs bords l'activent (roundContent: true) ;
+    // l'application lit la préférence windows/roundedCorners ; option --square-corners : coins carrés.
     property color windowColor: Theme.surfaceWindow
     readonly property int cornerRadius: 12
-    property bool rounded: false
-    property bool cornersEnabled: false
+    property bool roundContent: false
+    readonly property bool cornersAllowed: Qt.platform.pluginName !== "offscreen"
+        && Qt.application.arguments.indexOf("--square-corners") < 0
+    readonly property bool rounded: roundContent && cornersAllowed && chrome.visible && !maximized
+    // Rayon à appliquer aux zones de l'application qui touchent un coin (0 si coins carrés).
+    readonly property int radius: rounded ? cornerRadius : 0
+    property color _savedColor
+    onRoundedChanged: applyCorners()
+    function applyCorners() {
+        if (!win) return
+        if (rounded) { if (win.color.a > 0) _savedColor = win.color; win.color = "transparent" }
+        else if (win.color.a === 0) win.color = _savedColor.a > 0 ? _savedColor : windowColor
+    }
+    Component.onCompleted: Qt.callLater(applyCorners)
     Rectangle {
         id: background
         parent: chrome.parent
         z: -2
         anchors.fill: parent
         visible: chrome.rounded
+        radius: chrome.cornerRadius
         color: chrome.windowColor
     }
-    function setupCorners() {
-        if (!win || !chrome.visible || rounded || Qt.platform.pluginName === "offscreen") return
-        // Désactivé par défaut (0.48.3) : sur le ThinkPad X13, le masque laissait des fenêtres vides
-        // (cadre noir). Réactivable pour essai : lancer l'application avec --corners.
-        if (Qt.application.arguments.indexOf("--corners") < 0 && !cornersEnabled) return
-        let effect = null
-        try {
-            effect = Qt.createQmlObject('import QtQuick; import Qt5Compat.GraphicalEffects\n'
-                + 'Component { OpacityMask { id: m; maskSource: r\n'
-                + '  Rectangle { id: r; width: m.width; height: m.height; radius: ' + cornerRadius + '; visible: false; layer.enabled: true } } }',
-                chrome, "vinx-window-corners")
-        } catch (e) {
-            console.info("vinx: coins carrés (Qt5Compat.GraphicalEffects indisponible)")
-            return
-        }
-        win.color = "transparent"
-        win.contentItem.layer.effect = effect
-        win.contentItem.layer.enabled = Qt.binding(() => !chrome.maximized)
-        rounded = true
-    }
-    Component.onCompleted: Qt.callLater(setupCorners)
 
     // Déplacement : bande du haut, placée sous le contenu (z négatif par rapport à la fenêtre).
     MouseArea {
@@ -79,7 +74,8 @@ Item {
         visible: !chrome.maximized
         color: "transparent"
         border.width: 1
-        border.color: Theme.dark ? "#FFFFFF1F" : "#00000024"
+        // Filet d'un pixel (point 2 du nouveau look) : détache la fenêtre d'un fond clair.
+        border.color: Theme.dark ? "#FFFFFF24" : (chrome.active ? "#06130D24" : "#06130D1A")
     }
 
     // Pastilles : réduire, agrandir, fermer (comme la décoration VinX, ADR 0024).

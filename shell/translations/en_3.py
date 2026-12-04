@@ -889,4 +889,8 @@ T = {
 'Inverse aussi le sens de la molette.': 'Also reverses the wheel direction.',
 'Le contenu suit les doigts, comme sur un téléphone : glisser vers le haut fait descendre la page.': 'Content follows your fingers, like on a phone: swiping up moves the page down.',
 'Raccourcis': 'Shortcuts',
+'Espace disque utilisé': 'Disk space used',
+'Filtrer ce dossier (Ctrl+F)': 'Filter this folder (Ctrl+F)',
+'Vue en icônes (Ctrl+1)': 'Icon view (Ctrl+1)',
+'Vue en liste (Ctrl+2)': 'List view (Ctrl+2)',
 }

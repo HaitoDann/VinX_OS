@@ -22,7 +22,11 @@ Rectangle {
     signal dropRequested(var urls, url dest, bool copy)
 
     width: 210
-    color: Theme.surfaceSunken
+    // Coins de gauche arrondis comme la fenêtre (ADR 0069) : fond arrondi + pièce carrée à droite.
+    property int cornerRadius: 0
+    color: "transparent"
+    Rectangle { anchors.fill: parent; radius: root.cornerRadius; color: Theme.surfaceSunken }
+    Rectangle { anchors { top: parent.top; bottom: parent.bottom; right: parent.right } width: parent.width - root.cornerRadius; color: Theme.surfaceSunken }
     property var places: source ? source.places() : []
     // Rafraîchit la liste des disques (branchement d'une clé USB).
     Timer { interval: 4000; running: true; repeat: true; onTriggered: { const p = root.source.places(); if (JSON.stringify(p) !== JSON.stringify(root.places)) root.places = p } }
@@ -46,15 +50,16 @@ Rectangle {
             required property var modelData
             readonly property bool active: modelData.url.toString() === root.currentUrl.toString()
             width: ListView.view.width; height: 30
-            radius: Theme.radiusSm
-            color: active ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2) : mouse.containsMouse ? Theme.surfaceHover : "transparent"
+            // Sélection en pilule verte douce (nouveau look, point 5).
+            radius: height / 2
+            color: active ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, Theme.dark ? 0.24 : 0.18) : mouse.containsMouse ? Theme.surfaceHover : "transparent"
             Accessible.role: Accessible.Button
             Accessible.name: modelData.name
             Row {
-                anchors { left: parent.left; leftMargin: Theme.space2; right: parent.right; verticalCenter: parent.verticalCenter }
+                anchors { left: parent.left; leftMargin: Theme.space3; right: parent.right; verticalCenter: parent.verticalCenter }
                 spacing: Theme.space2
-                Icon { name: place.modelData.icon; width: 16; height: 16; color: place.active ? Theme.accentText : Theme.textSecondary; anchors.verticalCenter: parent.verticalCenter }
-                Label { text: place.modelData.name; color: place.active ? Theme.accentText : Theme.text; font.weight: place.active ? Font.DemiBold : Font.Normal; elide: Text.ElideRight; width: parent.width - (place.modelData.ejectable ? 56 : 30) }
+                Icon { name: place.modelData.icon; width: 16; height: 16; color: place.active ? Theme.accentForeground : Theme.textSecondary; anchors.verticalCenter: parent.verticalCenter }
+                Label { text: place.modelData.name; color: place.active ? Theme.accentForeground : Theme.text; font.weight: place.active ? Font.DemiBold : Font.Normal; elide: Text.ElideRight; width: parent.width - (place.modelData.ejectable ? 56 : 30) }
             }
             MouseArea {
                 id: mouse
@@ -90,10 +95,23 @@ Rectangle {
     Column {
         id: diskInfo
         property string summary: root.source ? (root.places, root.source.homeDiskSummary()) : ""
+        // Part occupée (0 à 1) : barre de progression, rouge au-delà de 90 % (nouveau look, point 5).
+        property real used: root.source ? (root.places, root.source.homeDiskUsage()) : -1
         visible: summary !== ""
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: Theme.space3 }
-        spacing: 2
+        spacing: 4
         Label { text: qsTr("Disque"); level: Label.Tertiary; font.pixelSize: Theme.fsXs }
+        Rectangle {
+            visible: diskInfo.used >= 0
+            width: parent.width; height: 6; radius: 3
+            color: Theme.surfaceActive
+            Accessible.role: Accessible.ProgressBar
+            Accessible.name: qsTr("Espace disque utilisé")
+            Rectangle {
+                width: Math.max(height, parent.width * Math.min(1, diskInfo.used)); height: parent.height; radius: 3
+                color: diskInfo.used > 0.9 ? Theme.danger : Theme.accent
+            }
+        }
         Label { text: diskInfo.summary; level: Label.Secondary; font.pixelSize: Theme.fsSm; width: parent.width; elide: Text.ElideRight }
     }
 

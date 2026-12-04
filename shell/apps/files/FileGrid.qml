@@ -13,7 +13,9 @@ GridView {
 
     clip: true
     leftMargin: Theme.space3; rightMargin: Theme.space3; topMargin: Theme.space3; bottomMargin: Theme.space3
-    cellWidth: 112; cellHeight: 112
+    // Taille des icônes réglable (nouveau look, point 3) : 64 px par défaut, nom sur deux lignes au plus.
+    readonly property int iconSize: host && host.iconSize ? host.iconSize : 64
+    cellWidth: Math.max(112, iconSize + 48); cellHeight: iconSize + 60
     boundsBehavior: Flickable.StopAtBounds
     keyNavigationEnabled: false
     interactive: true
@@ -47,7 +49,7 @@ GridView {
         FileIcon {
             id: icon
             anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 10 }
-            size: 52
+            size: grid.iconSize
             iconName: cell.iconName; url: cell.url; isDir: cell.isDir; isImage: cell.isImage; name: cell.name; mimeType: cell.mimeType
         }
         Label {
@@ -56,7 +58,8 @@ GridView {
             text: cell.name
             horizontalAlignment: Text.AlignHCenter
             font.pixelSize: Theme.fsSm
-            wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideMiddle
+            lineHeight: 1.1
+            wrapMode: Text.WrapAtWordBoundaryOrAnywhere; maximumLineCount: 2; elide: Text.ElideRight
         }
         Loader {
             active: grid.host.renaming === cell.name
