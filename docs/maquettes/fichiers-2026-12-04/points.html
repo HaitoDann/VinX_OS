@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>VinX — Fichiers, 6 points avant/après</title><style>
+@font-face{font-family:Plex;src:url(file:///home/user/VinX_OS/branding/fonts/ibm-plex-sans/IBMPlexSans-Regular.otf)}
+@font-face{font-family:Plex;font-weight:600;src:url(file:///home/user/VinX_OS/branding/fonts/ibm-plex-sans/IBMPlexSans-SemiBold.otf)}
+*{box-sizing:border-box;margin:0}body{font-family:Plex,sans-serif;font-size:13px;color:#1b2420;background:#f6f8f7;padding:32px;max-width:1100px;margin:auto}
+h1{font-size:24px;margin-bottom:6px}.lead{color:#55635c;margin-bottom:28px}
+section{background:#fff;border-radius:14px;padding:22px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+h2{font-size:17px;display:flex;gap:10px;align-items:center}h2 b{width:26px;height:26px;border-radius:50%;background:#06130D;color:#10DD8C;display:grid;place-items:center;font-size:13px}
+section>p{color:#55635c;margin:6px 0 16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lab{font-size:12px;font-weight:600;margin-bottom:6px;color:#7c8982}.lab.a{color:#0A7A4E}
+.stage{height:230px;border-radius:10px;position:relative;overflow:hidden;display:grid;place-items:center;
+background:#eef2f0;background-image:radial-gradient(#c9d6cf 1.2px,transparent 1.3px);background-size:18px 18px}
+.dark{background:#1d2421}.split{background:linear-gradient(90deg,#1d2421 50%,#fff 50%)}
+.win{width:300px;height:170px;background:#fbfcfb;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.tb{height:38px;background:#eaf0ec;border-bottom:1px solid #e3e9e5;display:flex;align-items:center;gap:6px;padding:0 10px;font-weight:600}
+.cb{flex:1;display:flex}.cb i{width:80px;background:#f4f7f5;border-right:1px solid #e3e9e5}
+.mask{box-shadow:0 0 0 2px #000,0 3px 8px rgba(0,0,0,.18)}.mask .tb{border-radius:4px 4px 0 0;margin:0 0 0 0}
+.mask .cb i{border-bottom-left-radius:2px}
+.flat{box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.deep{box-shadow:0 0 0 1px rgba(6,19,13,.14),0 24px 60px rgba(6,19,13,.28),0 6px 16px rgba(6,19,13,.14)}
+.dark .deep,.split .deep{box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 0 2px rgba(6,19,13,.25),0 24px 60px rgba(0,0,0,.45)}
+.grid{display:grid;gap:8px;padding:14px;background:#fbfcfb;border-radius:10px;width:100%;height:100%;align-content:start}
+.it{text-align:center}.f{margin:0 auto 5px;border-radius:7px;display:grid;place-items:center;font-weight:600;color:#fff}
+.s .f{width:38px;height:42px;font-size:7px}.l .f{width:64px;height:64px;font-size:15px;border-radius:12px}
+.s .n{font-size:12.5px;word-break:break-all}.l .n{font-size:11.5px;line-height:1.3;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mp3{background:#e0548a}.zip{background:#d79a1c}.deb{background:#c4295a}.st{position:absolute;bottom:0;left:0;right:0;height:30px;background:#f4f7f5;border-top:1px solid #e3e9e5;display:flex;align-items:center;padding:0 12px;font-size:12px;color:#55635c}
+.sl{width:90px;height:4px;border-radius:2px;background:#d6ded9;position:relative;margin-left:8px}.sl::before{content:"";position:absolute;width:55%;height:100%;background:#10DD8C}.sl::after{content:"";position:absolute;left:55%;top:-6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.bar{width:100%;height:46px;background:#f4f7f5;border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #e3e9e5}
+.filter{margin-left:auto;width:150px;height:28px;border-radius:8px;background:#fff;border:1px solid #d6ded9;color:#8a968f;padding:5px 9px}
+.seg{display:flex;border:1px solid #d6ded9;border-radius:8px;overflow:hidden}.seg span{padding:5px 8px;font-size:12px}.seg .on{background:#10DD8C;color:#06130D}
+.ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#55635c;font-size:15px}.ico.on{background:#dff8ec;color:#0A7A4E}
+.sep{width:1px;height:20px;background:#d6ded9;margin:0 2px}.pills{display:flex;gap:6px}.pills i{width:12px;height:12px;border-radius:50%;background:#d4dbd7}.pills i:last-child{background:#ff6b5e}
+.side{width:230px;background:#f4f7f5;border-radius:10px;padding:10px 8px;border:1px solid #e3e9e5}.side p{padding:6px 10px;display:flex;gap:8px;align-items:center;border-radius:6px}
+.side p b{width:14px;height:14px;border-radius:4px;background:#c4cfc9}.side h6{font-size:11px;color:#7c8982;font-weight:400;margin:8px 8px 3px}
+.selB{background:#dfe6e2;border-left:3px solid #0A7A4E;border-radius:0!important}.selA{background:#10DD8C;color:#06130D;border-radius:999px!important;font-weight:600}.selA b{background:#06130D!important}
+.disk{font-size:11px;color:#7c8982;padding:3px 10px}.pg{height:6px;border-radius:3px;background:#e1e8e4;margin:5px 10px 2px;overflow:hidden}.pg i{display:block;height:100%;width:62%;background:#10DD8C}
+.top{width:100%;height:34px;background:#fff;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 12px;font-weight:600;border:1px solid #dde4e0}
+.logo{width:18px;height:18px;border-radius:5px;background:#10DD8C}.ai{width:18px;height:18px;border-radius:5px;background:#e8f5ee;border:1px solid #bfe6d2;display:grid;place-items:center}.ai::after{content:"";width:10px;height:7px;border:2px solid #0A7A4E;border-radius:2px}
+.dots{display:flex;gap:5px}.dots span{width:7px;height:7px;border-radius:50%;background:#b8c3bd}.dots .on{background:#1b2420}
+.ws{display:flex;gap:4px}.ws span{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:11px;color:#55635c;background:#e6ece9}.ws .on{background:#10DD8C;color:#06130D}
+.r{margin-left:auto;font-weight:400;color:#3a4741}
+</style></head><body>
+<h1>Fichiers et barre du haut : 6 points, avant / après</h1><p class="lead">Maquettes du 04/12/2026, identité ADR 0018 (accent #10DD8C, IBM Plex Sans). Rien n'est codé.</p>
+
+<section><h2><b>1</b>Coins arrondis fiables</h2><p>Le fond et chaque bord du contenu suivent la même courbe de 12 px, sans masque qui laisse le cadre noir.</p>
+<div class="pair"><div><div class="lab">AVANT</div><div class="stage"><div class="win mask"><div class="tb">Fichiers</div><div class="cb"><i></i></div></div></div></div>
+<div><div class="lab a">APRÈS</div><div class="stage"><div class="win deep"><div class="tb">Fichiers</div><div class="cb"><i></i></div></div></div></div></div></section>
+
+<section><h2><b>2</b>Ombre et filet</h2><p>Ombre plus profonde et filet d'un pixel : la fenêtre se détache du bureau, du blanc de Firefox et du noir du terminal.</p>
+<div class="pair"><div><div class="lab">AVANT</div><div class="stage split"><div class="win flat"><div class="tb">Fichiers</div><div class="cb"><i></i></div></div></div></div>
+<div><div class="lab a">APRÈS</div><div class="stage split"><div class="win deep"><div class="tb">Fichiers</div><div class="cb"><i></i></div></div></div></div></div></section>
+
+<section><h2><b>3</b>Icônes à 64 px et curseur « Taille »</h2><p>Sigles lisibles, noms en 11,5 px sur deux lignes au plus, curseur dans la barre d'état.</p>
+<div class="pair"><div><div class="lab">AVANT</div><div class="stage"><div class="grid s" style="grid-template-columns:repeat(4,1fr)">
+<div class="it"><div class="f mp3">MP3</div><div class="n">podcast-episode-12-entretien.mp3</div></div><div class="it"><div class="f zip">ZIP</div><div class="n">sauvegarde-documents.zip</div></div><div class="it"><div class="f deb">DEB</div><div class="n">vinx-shell_0.94.0_amd64.deb</div></div></div></div></div>
+<div><div class="lab a">APRÈS</div><div class="stage"><div class="grid l" style="grid-template-columns:repeat(3,1fr)">
+<div class="it"><div class="f mp3">MP3</div><div class="n">podcast-episode-12-entretien.mp3</div></div><div class="it"><div class="f zip">ZIP</div><div class="n">sauvegarde-documents.zip</div></div><div class="it"><div class="f deb">DEB</div><div class="n">vinx-shell_0.94.0_amd64.deb</div></div></div>
+<div class="st">3 éléments<span style="margin-left:auto">Taille</span><span class="sl"></span></div></div></div></div></section>
+
+<section><h2><b>4</b>Barre d'outils allégée</h2><p>Une loupe à la place du champ de filtre (le champ s'ouvre au clic ou en tapant), deux icônes Grille / Liste, un séparateur avant les pastilles.</p>
+<div class="pair"><div><div class="lab">AVANT</div><div class="stage"><div class="bar"><span class="ico">‹</span><span class="ico">›</span><b>Téléchargements</b><span class="filter">Filtrer…</span><span class="seg"><span class="on">Icônes</span><span>Liste</span></span><span class="pills"><i></i><i></i><i></i></span></div></div></div>
+<div><div class="lab a">APRÈS</div><div class="stage"><div class="bar"><span class="ico">‹</span><span class="ico">›</span><b>Téléchargements</b><span class="ico" style="margin-left:auto">⌕</span><span class="ico on">▦</span><span class="ico">☰</span><span class="sep"></span><span class="pills"><i></i><i></i><i></i></span></div></div></div></div></section>
+
+<section><h2><b>5</b>Barre latérale plus douce</h2><p>Sélection en pilule verte, place du disque en barre de progression.</p>
+<div class="pair"><div><div class="lab">AVANT</div><div class="stage"><div class="side"><p><b></b>Documents</p><p class="selB"><b></b>Téléchargements</p><p><b></b>Images</p><h6>Appareils</h6><p><b></b>Disque système</p><div class="disk">142 Go libres sur 237 Go</div></div></div></div>
+<div><div class="lab a">APRÈS</div><div class="stage"><div class="side"><p><b></b>Documents</p><p class="selA"><b></b>Téléchargements</p><p><b></b>Images</p><h6>Appareils</h6><p><b></b>Disque système</p><div class="pg"><i></i></div><div class="disk">142 Go libres sur 237 Go</div></div></div></div></div></section>
+
+<section><h2><b>6</b>Barre du haut</h2><p>Icône de l'application à côté de son nom ; bureaux virtuels numérotés, l'actif en vert.</p>
+<div class="pair"><div><div class="lab">AVANT</div><div class="stage"><div class="top"><span class="logo"></span>Fichiers<span class="dots"><span></span><span class="on"></span><span></span></span><span class="r">14:32</span></div></div></div>
+<div><div class="lab a">APRÈS</div><div class="stage"><div class="top"><span class="logo"></span><span class="ai"></span>Fichiers<span class="ws"><span>1</span><span class="on">2</span><span>3</span></span><span class="r">14:32</span></div></div></div></div></section>
+</body></html>
