@@ -53,6 +53,7 @@ Window {
         { id: "bluetooth", title: qsTr("Bluetooth"), icon: "bluetooth", section: qsTr("Matériel") },
         { id: "printers", title: qsTr("Imprimantes"), icon: "printer", section: qsTr("Matériel") },
         { id: "drivers", title: qsTr("Pilotes"), icon: "chip", section: qsTr("Matériel") },
+        { id: "games", title: qsTr("Jeux"), icon: "gamepad", section: qsTr("Matériel") },
         { id: "accessibility", title: qsTr("Accessibilité"), icon: "eye", section: qsTr("Système") },
         { id: "keyboard", title: qsTr("Clavier"), icon: "keyboard", section: qsTr("Système") },
         { id: "defaultapps", title: qsTr("Applications par défaut"), icon: "grid", section: qsTr("Système") },
@@ -606,6 +607,7 @@ Window {
 
             // Pilotes
             DriversPage { visible: win.page === "drivers"; width: parent.width }
+            GamesPage { visible: win.page === "games"; width: parent.width }
 
             // Dépannage
             TroubleshootPage { visible: win.page === "troubleshoot"; width: parent.width; onOpenPage: (id) => win.page = id }

@@ -124,6 +124,7 @@ Column {
         { page: "datetime", title: qsTr("Date et heure"), keys: "date heure fuseau horloge" },
         { page: "defaultapps", title: qsTr("Applications par défaut"), keys: "applications par defaut navigateur courriel ouvrir avec" },
         { page: "backup", title: qsTr("Sauvegarde"), keys: "sauvegarde instantanes restaurer" },
+        { page: "games", title: qsTr("Jeux et manettes"), keys: "jeux jeu manette gamepad steam performances" },
         { page: "about", title: qsTr("À propos"), keys: "a propos version systeme ordinateur" }
     ]
     // Groupe suivant (Tab) : premier résultat d'un autre groupe.
@@ -354,8 +355,10 @@ Column {
             readonly property int columns: 6
             width: parent.width
             cellWidth: width / columns
-            cellHeight: 96
-            height: Math.min(Math.ceil(count / columns), 4) * cellHeight
+            // Bibliothèque de jeux (ADR 0073) : jaquettes dans la catégorie Jeux.
+            readonly property bool shelf: search.category === "games"
+            cellHeight: shelf ? 196 : 96
+            height: Math.min(Math.ceil(count / columns), shelf ? 2 : 4) * cellHeight
             Behavior on height { NumberAnimation { duration: Theme.reduceMotion ? 0 : 260; easing.type: Easing.OutCubic } }
             clip: true
             model: search.gridApps
@@ -376,7 +379,29 @@ Column {
                     radius: Theme.radiusMd
                     color: cell.index === search.gridIndex ? Theme.surfaceActive : cellMouse.containsMouse ? Theme.surfaceHover : "transparent"
                 }
+                // Jaquette : image du cache Steam, sinon carte sombre avec l'icône du jeu.
+                Rectangle {
+                    visible: grid.shelf
+                    anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 8 }
+                    width: 100; height: 150; radius: Theme.radiusMd
+                    clip: true
+                    color: "#1B2A3A"
+                    readonly property string coverUrl: grid.shelf ? Gaming.cover(cell.modelData.exec || "") : ""
+                    Image { id: coverImg; anchors.fill: parent; source: parent.coverUrl; fillMode: Image.PreserveAspectCrop; asynchronous: true; sourceSize: Qt.size(200, 300) }
+                    Image {
+                        visible: coverImg.status !== Image.Ready
+                        anchors.centerIn: parent; width: 48; height: 48
+                        source: "image://theme/" + (cell.modelData.icon || cell.modelData.id); sourceSize: Qt.size(96, 96)
+                    }
+                }
+                Label {
+                    visible: grid.shelf
+                    anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 10 }
+                    width: grid.cellWidth - 8; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
+                    text: cell.modelData.name; font.pixelSize: Theme.fsSm
+                }
                 Column {
+                    visible: !grid.shelf
                     anchors.centerIn: parent
                     spacing: Theme.space1
                     Item {
@@ -397,6 +422,13 @@ Column {
                 MouseArea { id: cellMouse; anchors.fill: parent; hoverEnabled: true; onEntered: search.gridIndex = cell.index; onClicked: search.launchGrid(cell.index) }
             }
         }
+    }
+
+    Label {
+        visible: search.launcher && search.category === "games"
+        text: grid.count === 0 ? qsTr("Aucun jeu installé. Trouver des jeux dans le Store →") : qsTr("Trouver d'autres jeux dans le Store →")
+        color: Theme.accentForeground; font.weight: Font.DemiBold; font.pixelSize: Theme.fsSm
+        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { search.done(); Session.launch("vinx-store", ["--search", "jeux"]) } }
     }
 
     // ---------- Résultats ----------

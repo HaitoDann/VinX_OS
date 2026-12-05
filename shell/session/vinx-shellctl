@@ -1,12 +1,12 @@
 #!/bin/sh
 # Pilote le shell VinX par D-Bus (raccourcis globaux, scripts).
-# Usage : vinx-shellctl search|control|calendar|system|clipboard|emoji|shortcuts
+# Usage : vinx-shellctl search|control|calendar|system|clipboard|emoji|shortcuts|game
 #         vinx-shellctl volume up|down|mute      (touches multimédia du clavier)
 #         vinx-shellctl brightness up|down        (touches de luminosité)
 #         vinx-shellctl media play|next|previous  (touches multimédia : lecteur MPRIS en cours, ADR 0067)
 osd() { busctl --user call org.kde.osdService /org/kde/osdService org.kde.osdService "$1" i "$2" >/dev/null 2>&1 || true; }
 case "${1:-}" in
-	search|control|calendar|system|clipboard|emoji|shortcuts)
+	search|control|calendar|system|clipboard|emoji|shortcuts|game)
 		exec busctl --user call org.vinx.Shell /Shell org.vinx.Shell togglePanel s "$1" ;;
 	volume)
 		sink=@DEFAULT_AUDIO_SINK@

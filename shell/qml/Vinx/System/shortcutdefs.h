@@ -28,6 +28,7 @@ inline const QList<Def> &defs()
         {"clipboard", QT_TRANSLATE_NOOP("Shortcuts", "Bureau"), QT_TRANSLATE_NOOP("Shortcuts", "Presse-papiers"), "org.vinx.shellctl.clipboard.desktop", "_launch", "Meta+V"},
         {"emoji", QT_TRANSLATE_NOOP("Shortcuts", "Bureau"), QT_TRANSLATE_NOOP("Shortcuts", "Sélecteur d'emoji"), "org.vinx.shellctl.emoji.desktop", "_launch", "Meta+."},
         {"shortcuts", QT_TRANSLATE_NOOP("Shortcuts", "Bureau"), QT_TRANSLATE_NOOP("Shortcuts", "Aide-mémoire des raccourcis"), "org.vinx.shellctl.shortcuts.desktop", "_launch", "Meta+F1"},
+        {"game", QT_TRANSLATE_NOOP("Shortcuts", "Bureau"), QT_TRANSLATE_NOOP("Shortcuts", "Superposition de jeu"), "org.vinx.shellctl.game.desktop", "_launch", "Meta+G"},
         {"lock", QT_TRANSLATE_NOOP("Shortcuts", "Bureau"), QT_TRANSLATE_NOOP("Shortcuts", "Verrouiller la session"), "ksmserver", "Lock Session", "Meta+L"},
         {"screenshot", QT_TRANSLATE_NOOP("Shortcuts", "Capture"), QT_TRANSLATE_NOOP("Shortcuts", "Capture d'écran"), "org.vinx.screenshot.desktop", "_launch", "Print\tMeta+Shift+S"},
         {"screenfull", QT_TRANSLATE_NOOP("Shortcuts", "Capture"), QT_TRANSLATE_NOOP("Shortcuts", "Capture de tout l'écran"), "org.vinx.screenshot.desktop", "FullScreen", "Shift+Print"},

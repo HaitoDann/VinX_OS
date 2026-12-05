@@ -11,6 +11,8 @@ QtObject {
     property var pinned: AppStyle.asList(Preferences.value("dock/pinned"), AppStyle.defaultPinned)
     readonly property int pinnedCount: pinned.length
     property string activeAppName: ""
+    property string activeAppId: ""
+    property bool activeFullScreen: false
     // Bureaux virtuels simulés.
     property int desktopCount: 3
     property int currentDesktopIndex: 0

@@ -10,6 +10,7 @@ qt_add_qml_module(vinxshell
     QML_FILES
         ShellState.qml
         ShortcutsPanel.qml
+        GamePanel.qml
         WifiNetworks.qml
         DisplayHotplug.qml
         TopBar.qml

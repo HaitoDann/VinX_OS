@@ -84,6 +84,7 @@ Window {
             if (win.startOpen === "search") { ShellState.toggle("search", Qt.rect(0, 0, 0, 0)); return }
             // ADR 0072 : aide-mémoire, bulle de projecteur, recherche avec saisie (« search:texte »).
             if (win.startOpen === "shortcuts") { ShellState.toggle("shortcuts", Qt.rect(0, 0, 0, 0)); return }
+            if (win.startOpen === "game") { ShellState.toggle("game", Qt.rect(0, 0, 0, 0)); return }
             if (win.startOpen === "hotplug") { toasts.demoHotplug(); return }
             if (win.startOpen.startsWith("search:")) {
                 ShellState.toggle("search", Qt.rect(0, 0, 0, 0))

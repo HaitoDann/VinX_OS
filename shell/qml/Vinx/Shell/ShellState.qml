@@ -56,7 +56,7 @@ QtObject {
         focusUntil = 0
         _focusScheduled = false
         Preferences.setValue("focus/until", 0)
-        Notifications.doNotDisturb = String(Preferences.value("notifications/dnd", false)) === "true" || (presenting && _presentDnd)
+        Notifications.doNotDisturb = String(Preferences.value("notifications/dnd", false)) === "true" || (presenting && _presentDnd) || gaming
         Notifications.notify("VinX", qsTr("Concentration terminée"),
                              held > 0 ? qsTr("%n notification(s) reçue(s) pendant la concentration : voir le calendrier.", "", held)
                                       : qsTr("Aucune notification pendant la concentration."), "bell")
@@ -95,6 +95,33 @@ QtObject {
         }
     }
 
+    // ---------- Mode Jeu automatique (ADR 0073) ----------
+    // Un jeu (catégorie Game, ou lancé par Steam) en plein écran et actif : bulles coupées, touche Méta
+    // seule ignorée, profil d'énergie Performances. Tout revient quand il quitte le plein écran ou
+    // n'est plus la fenêtre active. Réglage : gaming/auto (Paramètres → Jeux).
+    function isGame(appId) {
+        if (!appId) return false
+        if (/^steam_app_|^steam$|^com\.valvesoftware\.Steam$/i.test(appId)) return /^steam_app_/i.test(appId)
+        const info = Applications.info(appId)
+        return (info.categories || []).indexOf("Game") >= 0
+    }
+    readonly property bool gameDetected: Tasks.backend !== null && !!Tasks.backend.activeFullScreen && isGame(Tasks.backend.activeAppId)
+    readonly property bool gaming: gameDetected && Preferences.revision >= 0 && String(Preferences.value("gaming/auto", true)) !== "false"
+    property string _profileBefore: ""
+    onGamingChanged: {
+        if (gaming) {
+            Notifications.doNotDisturb = true
+            if (String(Preferences.value("gaming/performance", true)) !== "false") {
+                _profileBefore = Session.capture("powerprofilesctl", ["get"]).trim()
+                if (_profileBefore !== "" && _profileBefore !== "performance") Session.run("powerprofilesctl", ["set", "performance"])
+            }
+        } else {
+            Notifications.doNotDisturb = String(Preferences.value("notifications/dnd", false)) === "true" || focusing || (presenting && _presentDnd)
+            if (_profileBefore !== "" && _profileBefore !== "performance") Session.run("powerprofilesctl", ["set", _profileBefore])
+            _profileBefore = ""
+        }
+    }
+
     // ---------- Mode Présentation (ADR 0072) ----------
     // Lancé depuis la bulle de branchement d'un écran ; s'arrête au débranchement.
     property bool presenting: false
@@ -112,7 +139,7 @@ QtObject {
         presenting = false
         presentHideIcons = false
         Session.inhibitIdle(false)
-        if (_presentDnd && !focusing) Notifications.doNotDisturb = String(Preferences.value("notifications/dnd", false)) === "true"
+        if (_presentDnd && !focusing && !gaming) Notifications.doNotDisturb = String(Preferences.value("notifications/dnd", false)) === "true"
         _presentDnd = false
     }
 

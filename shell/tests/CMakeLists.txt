@@ -32,6 +32,11 @@ target_include_directories(tst_recent PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/Sy
 target_link_libraries(tst_recent PRIVATE Qt6::Test Qt6::Gui Qt6::Qml)
 add_test(NAME recent-files COMMAND tst_recent)
 
+qt_add_executable(tst_gaming tst_gaming.cpp)
+target_include_directories(tst_gaming PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/System")
+target_link_libraries(tst_gaming PRIVATE Qt6::Test)
+add_test(NAME gaming-parsing COMMAND tst_gaming)
+
 qt_add_executable(tst_launch tst_launch.cpp "${PROJECT_SOURCE_DIR}/qml/Vinx/System/launchutil.cpp")
 target_include_directories(tst_launch PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/System")
 target_link_libraries(tst_launch PRIVATE Qt6::Test Qt6::DBus)

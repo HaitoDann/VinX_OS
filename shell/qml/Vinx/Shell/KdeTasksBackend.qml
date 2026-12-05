@@ -13,6 +13,11 @@ Item {
     readonly property int pinnedCount: tasks.launcherList.length
     readonly property string activeAppName: tasks.activeTask.valid
         ? (tasks.data(tasks.activeTask, TaskManager.AbstractTasksModel.AppName) || "") : ""
+    // Mode Jeu (ADR 0073) : application active et plein écran.
+    readonly property string activeAppId: revision >= 0 && tasks.activeTask.valid
+        ? AppStyle.normalizeId(tasks.data(tasks.activeTask, TaskManager.AbstractTasksModel.AppId) || "", String(tasks.data(tasks.activeTask, TaskManager.AbstractTasksModel.LauncherUrlWithoutIcon) || "")) : ""
+    readonly property bool activeFullScreen: revision >= 0 && tasks.activeTask.valid
+        && !!tasks.data(tasks.activeTask, TaskManager.AbstractTasksModel.IsFullScreen)
 
     // Bureaux virtuels de KWin.
     readonly property int desktopCount: desktops.numberOfDesktops

@@ -13,6 +13,7 @@ qt_add_qml_module(vinxsystem
         defaultapps.h defaultapps.cpp mimeapps.h
         audio.h audio.cpp
         session.h session.cpp
+        gaming.h gaming.cpp gamingparse.h
         desktopentry.h
         applications.h applications.cpp
         preferences.h preferences.cpp

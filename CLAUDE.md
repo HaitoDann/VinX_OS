@@ -112,5 +112,6 @@ Préférences utilisateur : `~/.config/vinx/shell.ini` (QSettings, clés `sectio
   du quotidien (ADR 0067 : LibreOffice, Thunderbird, touches multimédia, MPRIS, nettoyage des paquets).
 - **Outils du quotidien (ADR 0072, 0.51.0)** : concentration, dispositions (script KWin vinxlayouts), « Reprendre » et recherche
   enrichie, Impr. écran → barre de capture, aide-mémoire Méta+F1, mode Présentation. À vérifier sur le portable (KWin réel).
-  Maquettes gaming (idées 8-11) en attente de choix.
+- **Jeux (ADR 0073, 0.52.0)** : Mode Jeu automatique, superposition Méta+G, Paramètres → Jeux (manettes via pilotes du noyau,
+  test des boutons), jaquettes Steam dans le lanceur. À vérifier sur le portable avec une vraie manette et un jeu.
 - Ensuite : version publique 1.0 (site, ISO signée, guide). Traduction anglaise faite (ADR 0034), y compris Store, accents et scripts.

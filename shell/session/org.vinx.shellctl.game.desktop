@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Superposition de jeu VinX
+Name[en]=VinX game overlay
+Exec=vinx-shellctl game
+StartupNotify=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-Shortcuts=Meta+G
