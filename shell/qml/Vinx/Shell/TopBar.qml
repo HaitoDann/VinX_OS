@@ -14,7 +14,10 @@ Rectangle {
 
     // Bouton associé à un panneau (ouverture au démarrage, tests).
     function findButton(panel) { return ({ system: systemButton, search: searchButton, control: statusButton, calendar: clockButton, spaces: spacesButton })[panel] }
-    color: Theme.surfaceGlass
+    // Barre façon macOS (ADR 0074) : fine (30 px), très translucide et floutée par KWin ; le fond
+    // d'écran transparaît. Sans effet verre : surface pleine.
+    color: Theme.glass && !Theme.highContrast ? Qt.rgba(Theme.surfaceGlass.r, Theme.surfaceGlass.g, Theme.surfaceGlass.b, Theme.dark ? 0.42 : 0.46)
+                                             : Theme.surfaceGlass
     Behavior on color { ColorAnimation { duration: Theme.durNormal } }
 
     // Barre épurée (ADR 0064) : plus de filet inférieur ; à droite, les espaces, la pilule d'état et l'heure.
@@ -207,7 +210,7 @@ Rectangle {
         TopBarButton {
             id: statusButton
             panel: "control"
-            pill: true
+            pill: false     // icônes d'état posées sur la barre, sans pilule (ADR 0074)
             spacing: Theme.space2
             Accessible.name: qsTr("Centre de contrôle")
             // Barre minimale : un indicateur n'apparaît que s'il apporte une information

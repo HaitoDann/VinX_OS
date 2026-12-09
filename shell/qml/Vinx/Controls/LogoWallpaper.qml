@@ -14,13 +14,38 @@ Rectangle {
     readonly property real originX: (width - 3840 * unit) / 2
     readonly property real originY: (height - 2160 * unit) / 2
 
-    color: dark ? "#121413" : "#ECEBE6"
+    color: dark ? "#121413" : "#EEF2F0"
     Behavior on color { ColorAnimation { duration: Theme.durSlow } }
+
+    // Halo (ADR 0074) : lumière douce à la couleur d'accent derrière le logo, et un reflet froid en haut à
+    // gauche ; donne de la profondeur au fond sans le charger.
+    Canvas {
+        id: halo
+        anchors.fill: parent
+        readonly property color tint: root.logoColor
+        onTintChanged: requestPaint()
+        onWidthChanged: requestPaint()
+        onHeightChanged: requestPaint()
+        onPaint: {
+            const ctx = getContext("2d")
+            ctx.reset()
+            const glow = (cx, cy, r, color, a) => {
+                const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r)
+                g.addColorStop(0, Qt.rgba(color.r, color.g, color.b, a))
+                g.addColorStop(1, Qt.rgba(color.r, color.g, color.b, 0))
+                ctx.fillStyle = g
+                ctx.fillRect(0, 0, width, height)
+            }
+            const u = root.unit
+            glow(root.originX + 2590 * u, root.originY + 1180 * u, 1500 * u, tint, root.dark ? 0.16 : 0.26)
+            glow(root.originX + 500 * u, root.originY + 150 * u, 1300 * u, Qt.rgba(0.298, 0.545, 0.902, 1), root.dark ? 0.08 : 0.12)
+        }
+    }
 
     Canvas {
         id: dots
         anchors.fill: parent
-        readonly property color dotColor: root.dark ? "#262A28" : "#DAD8D1"   // points plus légers (ADR 0064)
+        readonly property color dotColor: root.dark ? "#262A28" : "#D3DCD8"   // points plus légers (ADR 0064)
         onDotColorChanged: requestPaint()
         onWidthChanged: requestPaint()
         onHeightChanged: requestPaint()

@@ -988,4 +988,5 @@ T = {
 'carte graphique': 'graphics card',
 'filaire': 'wired',
 'processeur': 'processor',
+'Barre, dock, menus et bulles translucides et floutés. Désactivé : surfaces pleines (un peu moins gourmand sur batterie).': 'Bar, dock, menus and bubbles are translucent and blurred. Off: solid surfaces (slightly easier on the battery).',
 }

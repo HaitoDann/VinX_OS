@@ -3782,11 +3782,6 @@
         <translation>Glass effect</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="195" />
-        <source>Barre, dock, menus et bulles translucides et floutés. Un peu plus gourmand sur batterie.</source>
-        <translation>Bar, dock, menus and bubbles translucent and blurred. Uses a little more battery.</translation>
-    </message>
-    <message>
         <location filename="../apps/settings/Main.qml" line="272" />
         <source>Vos espaces de travail ont leur propre couleur</source>
         <translation>Your workspaces have their own colour</translation>
@@ -4201,6 +4196,11 @@
         <location filename="../apps/settings/Main.qml" line="60" />
         <source>Stockage</source>
         <translation>Storage</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/Main.qml" line="195" />
+        <source>Barre, dock, menus et bulles translucides et floutés. Désactivé : surfaces pleines (un peu moins gourmand sur batterie).</source>
+        <translation>Bar, dock, menus and bubbles are translucent and blurred. Off: solid surfaces (slightly easier on the battery).</translation>
     </message>
     <message>
         <location filename="../apps/settings/Main.qml" line="646" />
@@ -8223,69 +8223,69 @@
         <translation>Desktop</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="36" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="39" />
         <source>Menu système</source>
         <translation>System menu</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="66" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="69" />
         <source>Toutes les fenêtres</source>
         <translation>All windows</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="79" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="82" />
         <source>Mises à jour en cours : %1 %</source>
         <translation>Updates in progress: %1 %</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="95" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="98" />
         <source>Rechercher</source>
         <translation>Search</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="145" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="148" />
         <source>Arrêter la concentration</source>
         <translation>Stop focus</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="153" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="156" />
         <source>Concentration</source>
         <translation>Focus</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="153" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="156" />
         <source>Concentration · %1</source>
         <translation>Focus · %1</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="167" />
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="173" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="170" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="176" />
         <source>Arrêter la présentation</source>
         <translation>Stop presenting</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="173" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="176" />
         <source>Présentation</source>
         <translation>Presenting</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="190" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="193" />
         <source>Arrêter l'enregistrement de l'écran</source>
         <translation>Stop screen recording</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="152" />
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="200" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="155" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="203" />
         <source>Arrêter</source>
         <translation>Stop</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="212" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="215" />
         <source>Centre de contrôle</source>
         <translation>Control centre</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="268" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="271" />
         <source>Calendrier et notifications</source>
         <translation>Calendar and notifications</translation>
     </message>

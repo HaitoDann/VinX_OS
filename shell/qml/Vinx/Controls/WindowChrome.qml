@@ -96,7 +96,7 @@ Item {
             Rectangle {
                 required property var modelData
                 width: 14; height: 14; radius: 7
-                color: chrome.active || controls.hovered ? modelData.color : (Theme.dark ? "#3A3E3C" : "#D2D0C9")
+                color: chrome.active || controls.hovered ? modelData.color : (Theme.dark ? "#3A3E3C" : "#CDD4D1")
                 Accessible.role: Accessible.Button
                 Accessible.name: modelData.tip
                 // Pictogramme au survol.
@@ -167,7 +167,7 @@ Item {
                     id: scheme
                     required property var modelData
                     width: 58; height: 38; radius: 6
-                    color: Theme.dark ? "#1A1F1D" : "#ECEBE6"
+                    color: Theme.dark ? "#1A1F1D" : "#EEF2F0"
                     Repeater {
                         model: scheme.modelData
                         Rectangle {
@@ -177,7 +177,7 @@ Item {
                             width: (scheme.width - 6) * modelData.r[2] - 2
                             height: (scheme.height - 6) * modelData.r[3] - 2
                             radius: 3
-                            color: zone.containsMouse ? Theme.accent : (Theme.dark ? "#3A403D" : "#D2D0C9")
+                            color: zone.containsMouse ? Theme.accent : (Theme.dark ? "#3A403D" : "#CDD4D1")
                             MouseArea {
                                 id: zone
                                 anchors.fill: parent

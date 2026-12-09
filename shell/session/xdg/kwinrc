@@ -30,6 +30,14 @@ scaleEnabled=true
 fadeEnabled=false
 # Dispositions de fenêtres VinX (ADR 0072) : moitiés, tiers, quarts (pastille verte, clic droit sur le titre).
 vinxlayoutsEnabled=true
+# Profondeur (ADR 0074) : fenêtres inactives légèrement atténuées, la fenêtre active ressort.
+diminactiveEnabled=true
+
+[Effect-diminactive]
+Strength=8
+DimPanels=false
+DimDesktop=false
+DimKeepAbove=false
 
 [Effect-slide]
 SlideBackground=false

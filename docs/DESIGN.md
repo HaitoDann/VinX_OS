@@ -127,3 +127,8 @@ Gris foncé + violet (abandonné : générique) → biseau partout (abandonné :
   pas par des bordures.
 - **Barre du haut** : logo et application à gauche ; espaces, pilule d'état et heure à droite.
 - **Fenêtres VinX** : en-tête intégré (`WindowChrome`), pastilles à droite dans la barre d'outils.
+
+## Look premium (ADR 0074, 0.53.0)
+- Effet verre activé par défaut : barre du haut 30 px translucide (style macOS), panneaux et dock floutés.
+- Palette claire fraîche (fond `#EEF2F0`, surfaces `#FBFCFC`) ; halo d'accent sur le fond « VinX Logo ».
+- Grande ombre douce sur la fenêtre active ; fenêtres inactives légèrement assombries (diminactive).

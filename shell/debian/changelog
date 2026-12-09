@@ -1,3 +1,14 @@
+vinx-shell (0.53.0) trixie; urgency=medium
+
+  * Look premium (ADR 0074) : barre du haut fine (30 px) et translucide inspirée de macOS, icônes
+    d'état sans pastille ; effet verre (flou et transparence) activé par défaut.
+  * Palette claire plus fraîche et lumineuse ; fond « VinX Logo » enrichi d'un halo d'accent.
+  * Profondeur : grande ombre douce sur la fenêtre active, fenêtres inactives légèrement assombries
+    (effet KWin diminactive).
+  * Firefox : onglets dans la barre de titre (plus de double barre).
+
+ -- VinX OS <vinx@localhost>  Wed, 09 Dec 2026 20:00:00 +0000
+
 vinx-shell (0.52.0) trixie; urgency=medium
 
   * Jeux (ADR 0073) : Mode Jeu automatique (un jeu en plein écran coupe les bulles et la touche Méta

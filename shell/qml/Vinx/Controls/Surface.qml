@@ -18,7 +18,7 @@ Item {
          : kind === Surface.Sunken ? Theme.surfaceSunken : Theme.surfaceGlass
     // Effet verre (ADR 0061) : barre, dock, menus et bulles laissent deviner ce qui est derrière.
     readonly property bool glassy: Theme.glass && (kind === Surface.Glass || kind === Surface.Strong)
-    readonly property color color: glassy ? Qt.rgba(baseColor.r, baseColor.g, baseColor.b, Theme.highContrast ? 0.9 : (Theme.dark ? 0.55 : 0.6)) : baseColor
+    readonly property color color: glassy ? Qt.rgba(baseColor.r, baseColor.g, baseColor.b, Theme.highContrast ? 0.9 : kind === Surface.Strong ? (Theme.dark ? 0.74 : 0.78) : (Theme.dark ? 0.5 : 0.55)) : baseColor
 
     Elevation { anchors.fill: parent; radius: Theme.radiusXs; level: root.elevation }
     Bevel {

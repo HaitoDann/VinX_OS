@@ -192,8 +192,8 @@ Window {
                 // Effet verre (ADR 0061).
                 SettingsRow {
                     title: qsTr("Effet verre")
-                    description: qsTr("Barre, dock, menus et bulles translucides et floutés. Un peu plus gourmand sur batterie.")
-                    Switch { checked: win.on("appearance/glass", false); onToggled: (c) => Preferences.setValue("appearance/glass", c) }
+                    description: qsTr("Barre, dock, menus et bulles translucides et floutés. Désactivé : surfaces pleines (un peu moins gourmand sur batterie).")
+                    Switch { checked: win.on("appearance/glass", true); onToggled: (c) => Preferences.setValue("appearance/glass", c) }
                 }
                 SettingsRow {
                     title: qsTr("Couleur d'accent")

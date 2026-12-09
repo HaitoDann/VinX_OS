@@ -119,7 +119,7 @@ Window {
                             border.color: Theme.dark === themeCard.modelData.dark ? Theme.accentForeground : Theme.border
                             clip: true
                             LogoWallpaper { anchors { fill: parent; margins: 2 } dark: themeCard.modelData.dark }
-                            Rectangle { x: 2; y: 2; width: parent.width - 4; height: 12; color: themeCard.modelData.dark ? "#1A1C1B" : "#F8F7F4"; opacity: 0.95 }
+                            Rectangle { x: 2; y: 2; width: parent.width - 4; height: 12; color: themeCard.modelData.dark ? "#1A1C1B" : "#FBFCFC"; opacity: 0.95 }
                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Preferences.setValue("appearance/dark", themeCard.modelData.dark) }
                         }
                         Label { text: themeCard.modelData.label; anchors.horizontalCenter: parent.horizontalCenter }

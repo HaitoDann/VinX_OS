@@ -22,7 +22,7 @@ inline void vinxAddWindowOptions(QCommandLineParser &parser)
 
 namespace vinxshadow {
 
-constexpr int kExtent = 40;   // portée de l'ombre autour de la fenêtre (nouveau look : plus profonde)
+constexpr int kExtent = 56;   // portée de l'ombre (ADR 0074 : grande ombre douce de la fenêtre active)
 constexpr int kRadius = 12;   // coins de la fenêtre
 
 // Image carrée : ombre floue d'un rectangle arrondi centré (flou par boîtes successives sur l'alpha).
@@ -38,12 +38,12 @@ inline QImage image(bool dark, bool active)
         QPainter p(&alpha);
         p.setRenderHint(QPainter::Antialiasing);
         QPainterPath path;
-        const int dy = active ? 10 : 3;
+        const int dy = active ? 16 : 3;
         path.addRoundedRect(QRectF(kExtent, kExtent + dy, core, core - dy), kRadius, kRadius);   // décalée vers le bas
-        p.fillPath(path, active ? QColor(6, 19, 13, dark ? 170 : 96) : QColor(6, 19, 13, dark ? 110 : 44));
+        p.fillPath(path, active ? QColor(6, 19, 13, dark ? 190 : 120) : QColor(6, 19, 13, dark ? 100 : 36));
     }
     // Flou : trois passes de boîte horizontale + verticale (approche une gaussienne).
-    const int r = active ? kExtent / 3 : kExtent / 6;
+    const int r = active ? kExtent * 2 / 5 : kExtent / 7;
     for (int pass = 0; pass < 3; ++pass) {
         for (int dir = 0; dir < 2; ++dir) {
             QImage out(size, size, QImage::Format_Alpha8);
