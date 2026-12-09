@@ -39,6 +39,8 @@ public:
     Q_INVOKABLE void invokeKWinShortcut(const QString &name);
     // Fonds d'écran installés : [{ name, path, preview }] (paquets /usr/share/wallpapers/*).
     Q_INVOKABLE QVariantList wallpapers() const;
+    // Copie une image choisie par l'utilisateur dans ~/.local/share/wallpapers ; renvoie son chemin (vide si échec).
+    Q_INVOKABLE QString addWallpaper(const QUrl &image) const;
     // Accent le plus proche de la teinte dominante d'une image ({id, fill} de Theme.accents ; ADR 0021).
     Q_INVOKABLE QString pickAccent(const QString &imagePath, const QVariantList &accents, const QString &neutral) const;
     Q_INVOKABLE QString kernelVersion() const;

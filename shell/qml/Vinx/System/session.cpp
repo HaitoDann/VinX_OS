@@ -10,7 +10,8 @@
 #include <QDBusInterface>
 #include <QDir>
 #include <QFile>
-#include <QStandardPaths>
+#include <QUrl>
+#include <algorithm>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QSysInfo>
@@ -142,7 +143,35 @@ QVariantList Session::wallpapers() const
         out.append(QVariantMap{{QStringLiteral("name"), name}, {QStringLiteral("path"), images.filePath(files.first())},
                                {QStringLiteral("preview"), QFile::exists(preview) ? preview : images.filePath(files.last())}});
     }
+    // « VinX Logo » est dessiné en direct par le shell : toujours proposé, même sans les images de l'ISO.
+    for (const auto &[pkg, label] : {std::pair{QStringLiteral("VinX-Logo-Sombre"), QStringLiteral("VinX Logo sombre")},
+                                     std::pair{QStringLiteral("VinX-Logo"), QStringLiteral("VinX Logo")}}) {
+        const QString path = QStringLiteral("/usr/share/wallpapers/%1/contents/images/3840x2160.png").arg(pkg);
+        const bool present = std::any_of(out.cbegin(), out.cend(), [&](const QVariant &v) { return v.toMap().value(QStringLiteral("path")).toString() == path; });
+        if (!present)
+            out.prepend(QVariantMap{{QStringLiteral("name"), label}, {QStringLiteral("path"), path}, {QStringLiteral("preview"), QString()}});
+    }
+    // Images ajoutées par l'utilisateur (« Ajouter une image… »).
+    const QDir mine(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wallpapers"));
+    for (const QFileInfo &fi : mine.entryInfoList({QStringLiteral("*.png"), QStringLiteral("*.jpg"), QStringLiteral("*.jpeg"), QStringLiteral("*.webp")},
+                                                  QDir::Files, QDir::Name))
+        out.append(QVariantMap{{QStringLiteral("name"), fi.completeBaseName()}, {QStringLiteral("path"), fi.absoluteFilePath()},
+                               {QStringLiteral("preview"), fi.absoluteFilePath()}});
     return out;
+}
+
+QString Session::addWallpaper(const QUrl &image) const
+{
+    const QString src = image.isLocalFile() ? image.toLocalFile() : image.toString();
+    if (!QFileInfo(src).isFile())
+        return {};
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wallpapers");
+    QDir().mkpath(dir);
+    const QString dst = dir + QLatin1Char('/') + QFileInfo(src).fileName();
+    if (QFileInfo(src).absoluteFilePath() == QFileInfo(dst).absoluteFilePath())
+        return dst;
+    QFile::remove(dst);
+    return QFile::copy(src, dst) ? dst : QString();
 }
 
 QString Session::pickAccent(const QString &imagePath, const QVariantList &accents, const QString &neutral) const

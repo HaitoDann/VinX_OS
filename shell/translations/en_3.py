@@ -989,4 +989,7 @@ T = {
 'filaire': 'wired',
 'processeur': 'processor',
 'Barre, dock, menus et bulles translucides et floutés. Désactivé : surfaces pleines (un peu moins gourmand sur batterie).': 'Bar, dock, menus and bubbles are translucent and blurred. Off: solid surfaces (slightly easier on the battery).',
+'Ajouter une image…': 'Add an image…',
+'Choisir un fond d\'écran': 'Choose a wallpaper',
+'Images (*.png *.jpg *.jpeg *.webp)': 'Images (*.png *.jpg *.jpeg *.webp)',
 }

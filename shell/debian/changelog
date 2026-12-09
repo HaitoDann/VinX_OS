@@ -1,3 +1,11 @@
+vinx-shell (0.53.1) trixie; urgency=medium
+
+  * Fond d'écran : « Ajouter une image… » dans Paramètres (copiée dans ~/.local/share/wallpapers) ;
+    « VinX Logo » clair et sombre toujours proposés, même sans les images de l'ISO.
+  * Sphères de lumière plus visibles sur le fond « VinX Logo » (accent, bleu, et une troisième en bas).
+
+ -- VinX OS <vinx@localhost>  Wed, 09 Dec 2026 22:00:00 +0000
+
 vinx-shell (0.53.0) trixie; urgency=medium
 
   * Look premium (ADR 0074) : barre du haut fine (30 px) et translucide inspirée de macOS, icônes

@@ -319,8 +319,10 @@ Window {
                 visible: win.page === "wallpaper"
                 width: parent.width
                 spacing: Theme.space4
+                id: wallFlow
+                property int added: 0
                 Repeater {
-                    model: Session.wallpapers()
+                    model: { wallFlow.added; return Session.wallpapers() }
                     Column {
                         required property var modelData
                         readonly property bool current: String(win.pref("desktop/wallpaper", "/usr/share/wallpapers/VinX-Logo/contents/images/3840x2160.png")) === modelData.path
@@ -350,7 +352,27 @@ Window {
                         Label { text: modelData.name; level: parent.current ? Label.Primary : Label.Secondary; font.pixelSize: Theme.fsSm; width: 200 }
                     }
                 }
-                Label { visible: Session.wallpapers().length === 0; text: qsTr("Aucun fond d'écran installé."); level: Label.Secondary }
+                // Image personnelle : copiée dans ~/.local/share/wallpapers puis choisie.
+                Column {
+                    spacing: Theme.space2
+                    Rectangle {
+                        width: 200; height: 112; radius: Theme.radiusMd
+                        color: addArea.containsMouse ? Theme.surfaceSunken : "transparent"
+                        border.width: 1; border.color: Theme.borderStrong
+                        Label { anchors.centerIn: parent; text: "+"; font.pixelSize: 32; level: Label.Secondary }
+                        MouseArea { id: addArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: wallDialog.open() }
+                    }
+                    Label { text: qsTr("Ajouter une image…"); level: Label.Secondary; font.pixelSize: Theme.fsSm; width: 200 }
+                }
+                FileDialog {
+                    id: wallDialog
+                    title: qsTr("Choisir un fond d'écran")
+                    nameFilters: [qsTr("Images (*.png *.jpg *.jpeg *.webp)")]
+                    onAccepted: {
+                        const path = Session.addWallpaper(selectedFile)
+                        if (path !== "") { Preferences.setValue("desktop/wallpaper", path); wallFlow.added++ }
+                    }
+                }
             }
 
             // Bureau
