@@ -1,3 +1,12 @@
+vinx-shell (0.54.0) trixie; urgency=medium
+
+  * Centre de contrôle (ADR 0075) : nouvelle icône fusionnée (arc du son, Wi-Fi, quatre points) ;
+    à l'ouverture le panneau se déplie depuis l'icône et chaque tuile s'envole vers sa place,
+    l'arc se déroule en curseur du son. Simple fondu avec « Réduire les animations ».
+  * Barre du haut beaucoup plus transparente (18 % en clair, 24 % en sombre) avec le flou KWin.
+
+ -- VinX OS <vinx@localhost>  Wed, 09 Dec 2026 23:00:00 +0000
+
 vinx-shell (0.53.1) trixie; urgency=medium
 
   * Fond d'écran : « Ajouter une image… » dans Paramètres (copiée dans ~/.local/share/wallpapers) ;

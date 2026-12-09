@@ -17,6 +17,10 @@ Item {
     property int align: Popover.Start
     property int padding: Theme.space1
     property bool closeOnOutsideClick: true
+    // Dépliage depuis le point d'attache (centre de contrôle, ADR 0075) : le panneau grandit depuis
+    // l'icône avec un léger rebond au lieu de glisser.
+    property bool unfold: false
+    property real anchorCenterX: 0
     default property alias content: body.data
     signal closed()
 
@@ -54,6 +58,7 @@ Item {
               : align === Popover.Center ? a.x + (a.width - panel.width) / 2 : a.x
         panel.x = Math.max(8, Math.min(x, width - panel.width - 8))
         panel.y = edge === Popover.Above ? a.y - panel.height - 6 : a.y + a.height + 6
+        anchorCenterX = a.x + a.width / 2 - panel.x
         publishBlur()
     }
 
@@ -82,12 +87,23 @@ Item {
         // Mouvement (ADR 0071) : le panneau glisse de 8 px depuis son point d'attache en fondu,
         // 150 ms sur une courbe de décélération ; jamais plus de 200 ms.
         opacity: root.open ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.reduceMotion ? 0 : 150; easing.type: Easing.OutCubic } }
-        transform: Translate {
-            x: 0
-            y: root.open ? 0 : (root.edge === Popover.Above ? 8 : -8)
-            Behavior on y { NumberAnimation { duration: Theme.reduceMotion ? 0 : 150; easing.type: Easing.OutCubic } }
-        }
+        Behavior on opacity { NumberAnimation { duration: Theme.reduceMotion ? 0 : (root.unfold && !root.open ? 260 : 150); easing.type: Easing.OutCubic } }
+        transform: [
+            Translate {
+                x: 0
+                y: root.unfold || root.open ? 0 : (root.edge === Popover.Above ? 8 : -8)
+                Behavior on y { NumberAnimation { duration: Theme.reduceMotion ? 0 : 150; easing.type: Easing.OutCubic } }
+            },
+            Scale {
+                origin.x: root.anchorCenterX; origin.y: -14
+                xScale: root.unfold && !root.open && !Theme.reduceMotion ? 0.06 : 1
+                yScale: xScale
+                Behavior on xScale {
+                    NumberAnimation { duration: Theme.reduceMotion ? 0 : (root.open ? 460 : 260)
+                                      easing.type: root.open ? Easing.OutBack : Easing.InCubic; easing.overshoot: 1.1 }
+                }
+            }
+        ]
         edgeProgress: root.open ? 1 : 0
         Behavior on edgeProgress { NumberAnimation { duration: Theme.durSlow; easing.type: Easing.OutCubic } }
 

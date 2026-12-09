@@ -1176,176 +1176,176 @@
 <context>
     <name>ControlCenter</name>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="18" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="48" />
         <source>Wi-Fi</source>
         <translation>Wi-Fi</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="19" />
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="30" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="49" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="65" />
         <source>Indisponible</source>
         <translation>Unavailable</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="20" />
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="30" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="50" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="65" />
         <source>Désactivé</source>
         <translation>Disabled</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="21" />
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="30" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="51" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="65" />
         <source>Activé</source>
         <translation>On</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="29" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="64" />
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="40" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="79" />
         <source>Concentration</source>
         <translation>Focus</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="41" />
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="71" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="80" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="115" />
         <source>Sans fin</source>
         <translation>Indefinitely</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="42" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="81" />
         <source>Jusqu'à %1</source>
         <translation>Until %1</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="43" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="82" />
         <source>Ne pas déranger</source>
         <translation>Do Not Disturb</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="43" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="82" />
         <source>Désactivée</source>
         <translation>Off</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="55" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="99" />
         <source>Apparence</source>
         <translation>Appearance</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="56" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="100" />
         <source>Sombre</source>
         <translation>Dark</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="56" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="100" />
         <source>Claire</source>
         <translation>Light</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="67" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="111" />
         <source>Se concentrer pendant…</source>
         <translation>Focus for…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="71" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="115" />
         <source>25 min</source>
         <translation>25 min</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="71" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="115" />
         <source>1 h</source>
         <translation>1 h</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="71" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="115" />
         <source>Jusqu'à demain</source>
         <translation>Until tomorrow</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="85" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="129" />
         <source>Toutes les bulles sont retenues ; un résumé s'affiche à la fin.</source>
         <translation>All banners are held back; a summary appears at the end.</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="86" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="130" />
         <source>Les bulles sont retenues (sauf appels et alarmes) ; un résumé s'affiche à la fin.</source>
         <translation>Banners are held back (except calls and alarms); a summary appears at the end.</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="133" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="177" />
         <source>Précédent</source>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="141" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="185" />
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="141" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="185" />
         <source>Lecture</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="143" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="187" />
         <source>Suivant</source>
         <translation>Next</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="152" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="199" />
         <source>Son</source>
         <translation>Sound</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="159" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="206" />
         <source>Réactiver le son</source>
         <translation>Unmute</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="159" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="206" />
         <source>Couper le son</source>
         <translation>Mute</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="180" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="227" />
         <source>Sortie : %1</source>
         <translation>Output: %1</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="207" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="254" />
         <source>Masquer les réseaux Wi-Fi</source>
         <translation>Hide Wi-Fi networks</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="207" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="254" />
         <source>Réseaux Wi-Fi…</source>
         <translation>Wi-Fi networks…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="221" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="268" />
         <source>Appareils Bluetooth…</source>
         <translation>Bluetooth devices…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="238" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="285" />
         <source>Batterie %1 % · en charge</source>
         <translation>Battery %1 % · charging</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="238" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="285" />
         <source>Batterie %1 %</source>
         <translation>Battery %1 %</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="246" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="293" />
         <source>Paramètres</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="251" />
+        <location filename="../qml/Vinx/Shell/ControlCenter.qml" line="298" />
         <source>Éteindre…</source>
         <translation>Shut down…</translation>
     </message>
@@ -5916,42 +5916,42 @@
         <translation>Move to trash</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="356" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="358" />
         <source>Éteindre l'ordinateur ?</source>
         <translation>Shut down the computer?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="356" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="358" />
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="357" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="359" />
         <source>Redémarrer l'ordinateur ?</source>
         <translation>Restart the computer?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="357" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="359" />
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="358" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="360" />
         <source>Fermer la session ?</source>
         <translation>Log out?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="358" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="360" />
         <source>Fermer la session</source>
         <translation>Log out</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="367" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="369" />
         <source>Les documents non enregistrés seront perdus.</source>
         <translation>Unsaved documents will be lost.</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="372" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="374" />
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
@@ -8295,7 +8295,7 @@
         <translation>Control centre</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/TopBar.qml" line="271" />
+        <location filename="../qml/Vinx/Shell/TopBar.qml" line="268" />
         <source>Calendrier et notifications</source>
         <translation>Calendar and notifications</translation>
     </message>

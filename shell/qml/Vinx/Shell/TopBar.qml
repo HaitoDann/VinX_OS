@@ -16,7 +16,7 @@ Rectangle {
     function findButton(panel) { return ({ system: systemButton, search: searchButton, control: statusButton, calendar: clockButton, spaces: spacesButton })[panel] }
     // Barre façon macOS (ADR 0074) : fine (30 px), très translucide et floutée par KWin ; le fond
     // d'écran transparaît. Sans effet verre : surface pleine.
-    color: Theme.glass && !Theme.highContrast ? Qt.rgba(Theme.surfaceGlass.r, Theme.surfaceGlass.g, Theme.surfaceGlass.b, Theme.dark ? 0.42 : 0.46)
+    color: Theme.glass && !Theme.highContrast ? Qt.rgba(Theme.surfaceGlass.r, Theme.surfaceGlass.g, Theme.surfaceGlass.b, Theme.dark ? 0.24 : 0.18)
                                              : Theme.surfaceGlass
     Behavior on color { ColorAnimation { duration: Theme.durNormal } }
 
@@ -224,13 +224,6 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
             }
             Icon {
-                id: netIcon
-                visible: Network.available && (!Network.connected || Network.wireless)
-                name: Network.connected ? "wifi" : "wifi-off"
-                color: Theme.text
-                anchors.verticalCenter: parent.verticalCenter
-            }
-            Icon {
                 id: muteIcon
                 visible: Audio.available && (Audio.muted || Audio.volume === 0)
                 name: "volume-off"
@@ -256,11 +249,15 @@ Rectangle {
                     text: Battery.percentage + " %"; level: Label.Secondary; font.pixelSize: Theme.fsSm
                 }
             }
-            // Rien à signaler : une icône discrète donne accès au centre de contrôle.
-            Icon {
-                visible: !netIcon.visible && !muteIcon.visible && !dndIcon.visible && !batteryRow.visible
-                name: "sliders"
+            // Icône fusionnée du centre de contrôle (ADR 0075) : le Wi-Fi s'estompe quand on est déconnecté.
+            ControlGlyph {
+                id: controlGlyph
+                objectName: "controlGlyph"
+                width: 20; height: 20
                 color: Theme.text
+                wifiOn: !Network.available || Network.connected
+                opacity: ShellState.openPanel === "control" ? 0.35 : 1
+                Behavior on opacity { NumberAnimation { duration: Theme.reduceMotion ? 0 : 200 } }
                 anchors.verticalCenter: parent.verticalCenter
             }
         }

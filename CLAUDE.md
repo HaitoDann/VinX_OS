@@ -115,4 +115,5 @@ Préférences utilisateur : `~/.config/vinx/shell.ini` (QSettings, clés `sectio
 - **Jeux (ADR 0073, 0.52.0)** : Mode Jeu automatique, superposition Méta+G, Paramètres → Jeux (manettes via pilotes du noyau,
   test des boutons), jaquettes Steam dans le lanceur. À vérifier sur le portable avec une vraie manette et un jeu.
 - **Look premium (ADR 0074, 0.53.0)** : points 1 à 4 (Firefox sans double barre, verre par défaut et barre du haut style macOS, palette fraîche et halo, profondeur). À vérifier sur le portable ; point 5 (icônes) en attente.
+- **Centre de contrôle animé (ADR 0075, 0.54.0)** : icône fusionnée, dépliage animé, barre du haut à 18 %. À vérifier sur le portable. Points 6-8 et 10 des maquettes en attente.
 - Ensuite : version publique 1.0 (site, ISO signée, guide). Traduction anglaise faite (ADR 0034), y compris Store, accents et scripts.
