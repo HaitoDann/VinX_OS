@@ -249,15 +249,18 @@ Rectangle {
                     text: Battery.percentage + " %"; level: Label.Secondary; font.pixelSize: Theme.fsSm
                 }
             }
-            // Icône fusionnée du centre de contrôle (ADR 0075) : le Wi-Fi s'estompe quand on est déconnecté.
-            ControlGlyph {
-                id: controlGlyph
-                objectName: "controlGlyph"
-                width: 20; height: 20
+            Icon {
+                id: netIcon
+                visible: Network.available && (!Network.connected || Network.wireless)
+                name: Network.connected ? "wifi" : "wifi-off"
                 color: Theme.text
-                wifiOn: !Network.available || Network.connected
-                opacity: ShellState.openPanel === "control" ? 0.35 : 1
-                Behavior on opacity { NumberAnimation { duration: Theme.reduceMotion ? 0 : 200 } }
+                anchors.verticalCenter: parent.verticalCenter
+            }
+            // Accès au centre de contrôle (ADR 0075) : deux interrupteurs, toujours présents.
+            Icon {
+                name: "controls"
+                width: 17; height: 17
+                color: Theme.text
                 anchors.verticalCenter: parent.verticalCenter
             }
         }

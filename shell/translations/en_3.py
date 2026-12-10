@@ -992,4 +992,5 @@ T = {
 'Ajouter une image…': 'Add an image…',
 'Choisir un fond d\'écran': 'Choose a wallpaper',
 'Images (*.png *.jpg *.jpeg *.webp)': 'Images (*.png *.jpg *.jpeg *.webp)',
+'Mode avion': 'Airplane mode',
 }

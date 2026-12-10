@@ -43,7 +43,6 @@ qt_add_qml_module(vinxcontrols
         Menu.qml
         MenuItem.qml
         LogoWallpaper.qml
-        ControlGlyph.qml
     RESOURCES ${ICON_FILES} ${APPICON_FILES} ${FILETYPE_FILES}
 )
 target_link_libraries(vinxcontrols PRIVATE Qt6::Quick Qt6::Svg Qt6::DBus)

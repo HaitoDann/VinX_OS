@@ -1,3 +1,12 @@
+vinx-shell (0.55.0) trixie; urgency=medium
+
+  * Centre de contrôle en modules (ADR 0075 révisé) : bloc Connexions (Wi-Fi, Bluetooth, mode avion),
+    Concentration et Apparence à droite, module Son pleine largeur, pastilles rondes.
+  * Icône fusionnée et animation de dépliage abandonnées : icône simple « deux interrupteurs »,
+    Wi-Fi de nouveau à part, ouverture sobre (200 ms, léger rebond depuis l'icône).
+
+ -- VinX OS <vinx@localhost>  Thu, 10 Dec 2026 07:00:00 +0000
+
 vinx-shell (0.54.0) trixie; urgency=medium
 
   * Centre de contrôle (ADR 0075) : nouvelle icône fusionnée (arc du son, Wi-Fi, quatre points) ;

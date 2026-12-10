@@ -17,8 +17,8 @@ Item {
     property int align: Popover.Start
     property int padding: Theme.space1
     property bool closeOnOutsideClick: true
-    // Dépliage depuis le point d'attache (centre de contrôle, ADR 0075) : le panneau grandit depuis
-    // l'icône avec un léger rebond au lieu de glisser.
+    // Ouverture depuis le point d'attache (centre de contrôle, ADR 0075) : le panneau grandit
+    // légèrement depuis l'icône (200 ms, petit rebond) au lieu de glisser.
     property bool unfold: false
     property real anchorCenterX: 0
     default property alias content: body.data
@@ -87,7 +87,7 @@ Item {
         // Mouvement (ADR 0071) : le panneau glisse de 8 px depuis son point d'attache en fondu,
         // 150 ms sur une courbe de décélération ; jamais plus de 200 ms.
         opacity: root.open ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: Theme.reduceMotion ? 0 : (root.unfold && !root.open ? 260 : 150); easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: Theme.reduceMotion ? 0 : (root.unfold && !root.open ? 140 : 150); easing.type: Easing.OutCubic } }
         transform: [
             Translate {
                 x: 0
@@ -96,11 +96,11 @@ Item {
             },
             Scale {
                 origin.x: root.anchorCenterX; origin.y: -14
-                xScale: root.unfold && !root.open && !Theme.reduceMotion ? 0.06 : 1
+                xScale: root.unfold && !root.open && !Theme.reduceMotion ? 0.92 : 1
                 yScale: xScale
                 Behavior on xScale {
-                    NumberAnimation { duration: Theme.reduceMotion ? 0 : (root.open ? 460 : 260)
-                                      easing.type: root.open ? Easing.OutBack : Easing.InCubic; easing.overshoot: 1.1 }
+                    NumberAnimation { duration: Theme.reduceMotion ? 0 : (root.open ? 200 : 140)
+                                      easing.type: root.open ? Easing.OutBack : Easing.InCubic; easing.overshoot: 1.4 }
                 }
             }
         ]

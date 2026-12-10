@@ -20,3 +20,13 @@ inspirée de macOS.
 ## Conséquences
 Lisibilité de la barre dépendante du flou KWin (sans flou, le fond se voit davantage). Non vérifié
 ici : fluidité réelle sur le portable, flou KWin.
+
+## Révision (0.55.0, 10/12/2026)
+Essai sur le portable : icône fusionnée illisible à 20 px, animation des tuiles confuse et trop longue
+pour un menu ouvert des dizaines de fois par jour. **Abandonnées.** À la place :
+- icône `controls` (deux interrupteurs), Wi-Fi de nouveau en icône séparée ;
+- `Popover.unfold` : le panneau grandit de 92 % à 100 % depuis l'icône en 200 ms (OutBack), se
+  referme en 140 ms ;
+- disposition en modules de la maquette 9 : Connexions (Wi-Fi, Bluetooth, mode avion), Concentration,
+  Apparence, Son pleine largeur, pastilles rondes (`ModuleRow`, `Module` dans ControlCenter.qml).
+La barre du haut à 18 % est conservée.

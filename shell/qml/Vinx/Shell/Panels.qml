@@ -336,7 +336,6 @@ Item {
         align: Popover.End
         unfold: true
         onClosed: if (ShellState.openPanel === "control") ShellState.close()
-        onOpenChanged: if (open) controlContent.play(anchorCenterX - padding)
         ControlCenter { id: controlContent }
     }
 
