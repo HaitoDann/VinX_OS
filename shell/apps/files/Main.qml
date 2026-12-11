@@ -667,7 +667,6 @@ Window {
     WindowChrome {
         id: chrome
         visible: parent.Window.window ? parent.Window.window.integratedTitle : true
-        controlsLeft: true
         // Coins arrondis sans masque (ADR 0069) : la barre latérale porte les coins de gauche.
         roundContent: String(Preferences.value("windows/roundedCorners", true)) !== "false"
     }

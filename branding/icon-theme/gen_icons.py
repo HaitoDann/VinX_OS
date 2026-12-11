@@ -186,7 +186,7 @@ INDEX = """[Icon Theme]
 Name=VinX
 Comment=Icônes de VinX OS : tuile neutre, pictogramme au trait, point de couleur
 Inherits=breeze,hicolor
-Directories=scalable/apps,scalable/places,scalable/mimetypes,scalable/devices
+Directories=scalable/apps,scalable/places,scalable/mimetypes,scalable/devices,symbolic/actions,symbolic/status
 
 [scalable/apps]
 Size=64
@@ -215,7 +215,62 @@ MinSize=16
 MaxSize=512
 Type=Scalable
 Context=Devices
+
+[symbolic/actions]
+Size=24
+MinSize=16
+MaxSize=32
+Type=Scalable
+Context=Actions
+
+[symbolic/status]
+Size=24
+MinSize=16
+MaxSize=32
+Type=Scalable
+Context=Status
 """
+
+# Symboles système « VinX Trait » (ADR 0077, variante B) : les pictogrammes de branding/icons
+# (trait 1,8 px, extrémités rondes) sous les noms freedesktop, pour les applications Qt/KDE,
+# la zone de notification et les dialogues. Couleur du schéma (ColorScheme-Text) : suit clair/sombre.
+# Limités à 16-32 px ; au-delà, et pour les noms « -symbolic » de GTK, Breeze reste en relais.
+SYMBOLS = {
+    "actions": {
+        "edit-find": "search", "system-search": "search", "edit-delete": "trash", "list-add": "plus",
+        "list-remove": "minus", "window-close": "close", "dialog-close": "close", "dialog-ok": "check",
+        "dialog-ok-apply": "check", "configure": "sliders", "go-home": "home", "go-previous": "chevron-l",
+        "go-next": "chevron-r", "go-up": "arrow-up", "download": "download", "view-refresh": "restart",
+        "system-lock-screen": "lock", "system-log-out": "logout", "system-shutdown": "power",
+        "system-reboot": "restart", "document-print": "printer", "folder-new": "folder-plus",
+        "view-visible": "eye", "view-list-details": "list", "view-list-icons": "grid", "view-grid": "grid",
+        "media-playback-start": "play", "media-playback-pause": "pause", "media-skip-backward": "skip-back",
+        "media-skip-forward": "skip-forward", "view-fullscreen": "fullscreen", "document-open-recent": "history",
+        "mail-message": "mail", "help-about": "info", "edit-clear-history": "history", "document-new": "doc",
+        "document-open": "folder", "view-calendar": "calendar", "zoom-fit-best": "expand",
+    },
+    "status": {
+        "audio-volume-high": "volume", "audio-volume-medium": "volume", "audio-volume-low": "volume",
+        "audio-volume-muted": "volume-off", "network-wireless": "wifi", "network-wireless-signal-excellent": "wifi",
+        "network-wireless-signal-good": "wifi-3", "network-wireless-signal-ok": "wifi-2",
+        "network-wireless-signal-weak": "wifi-1", "network-wireless-signal-none": "wifi-1",
+        "network-wireless-disconnected": "wifi-off", "network-wireless-offline": "wifi-off",
+        "bluetooth-active": "bluetooth", "bluetooth-online": "bluetooth", "battery-good": "battery",
+        "battery-full": "battery", "battery-100": "battery", "notifications": "bell",
+        "notifications-disabled": "bell-off", "dialog-information": "info", "security-high": "shield",
+        "airplane-mode": "plane", "display-brightness": "brightness", "weather-clear-night": "moon",
+        "weather-clear": "sun", "update-none": "update", "user-identity": "user",
+    },
+}
+
+
+def symbol_svg(glyph):
+    body = glyph_body(glyph).replace("currentColor", "#141414")
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'
+            '<style id="current-color-scheme">.ColorScheme-Text{color:#141414}</style>'
+            '<g class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-width="1.8" '
+            'stroke-linecap="round" stroke-linejoin="round">'
+            + body.replace("#141414", "currentColor") + "</g></svg>")
 
 
 FILETYPES = os.path.join(HERE, "..", "filetypes")
@@ -276,6 +331,12 @@ def main(out):
                 svg = f.read()
             with open(os.path.join(out, "scalable", ctx, name + ".svg"), "w", encoding="utf-8") as f:
                 f.write(svg)
+            n += 1
+    for ctx, names in SYMBOLS.items():
+        os.makedirs(os.path.join(out, "symbolic", ctx), exist_ok=True)
+        for name, glyph in names.items():
+            with open(os.path.join(out, "symbolic", ctx, name + ".svg"), "w", encoding="utf-8") as f:
+                f.write(symbol_svg(glyph))
             n += 1
     print(f"{len(ICONS) + n} icônes générées dans {out}")
 

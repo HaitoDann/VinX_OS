@@ -1,9 +1,9 @@
-# Boutons de fenêtre à gauche (fermer, réduire, agrandir), comme dans la maquette.
+# Boutons de fenêtre à droite (réduire, agrandir, fermer), une seule règle partout (ADR 0077).
 [org.kde.kdecoration2]
 library=org.kde.breeze
 theme=Breeze
-ButtonsOnLeft=XIA
-ButtonsOnRight=
+ButtonsOnLeft=
+ButtonsOnRight=IAX
 
 [Desktops]
 Number=3

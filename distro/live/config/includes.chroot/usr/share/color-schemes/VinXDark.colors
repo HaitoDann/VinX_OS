@@ -1,3 +1,4 @@
+# Généré par shell/tools/gen_colorschemes.py depuis branding/tokens.toml : ne pas modifier.
 [General]
 ColorScheme=VinXDark
 Name=VinX sombre
@@ -7,86 +8,86 @@ shadeSortColumn=true
 contrast=4
 
 [Colors:Window]
-BackgroundNormal=26,28,27
-BackgroundAlternate=21,23,22
+BackgroundNormal=26,31,29
+BackgroundAlternate=20,24,22
 ForegroundNormal=236,236,234
 ForegroundInactive=163,166,163
 ForegroundActive=16,221,140
 ForegroundLink=16,221,140
 ForegroundVisited=16,221,140
-ForegroundNegative=205,55,60
-ForegroundNeutral=175,125,25
-ForegroundPositive=63,166,107
+ForegroundNegative=235,90,95
+ForegroundNeutral=230,170,60
+ForegroundPositive=16,221,140
 DecorationFocus=16,221,140
 DecorationHover=16,221,140
 
 [Colors:View]
-BackgroundNormal=30,33,32
-BackgroundAlternate=26,28,27
+BackgroundNormal=36,42,39
+BackgroundAlternate=20,24,22
 ForegroundNormal=236,236,234
 ForegroundInactive=163,166,163
 ForegroundActive=16,221,140
 ForegroundLink=16,221,140
 ForegroundVisited=16,221,140
-ForegroundNegative=205,55,60
-ForegroundNeutral=175,125,25
-ForegroundPositive=63,166,107
+ForegroundNegative=235,90,95
+ForegroundNeutral=230,170,60
+ForegroundPositive=16,221,140
 DecorationFocus=16,221,140
 DecorationHover=16,221,140
 
 [Colors:Button]
-BackgroundNormal=42,45,43
-BackgroundAlternate=21,23,22
+BackgroundNormal=44,51,47
+BackgroundAlternate=20,24,22
 ForegroundNormal=236,236,234
 ForegroundInactive=163,166,163
 ForegroundActive=16,221,140
 ForegroundLink=16,221,140
 ForegroundVisited=16,221,140
-ForegroundNegative=205,55,60
-ForegroundNeutral=175,125,25
-ForegroundPositive=63,166,107
+ForegroundNegative=235,90,95
+ForegroundNeutral=230,170,60
+ForegroundPositive=16,221,140
 DecorationFocus=16,221,140
 DecorationHover=16,221,140
 
 [Colors:Tooltip]
-BackgroundNormal=30,33,32
-BackgroundAlternate=26,28,27
+BackgroundNormal=36,42,39
+BackgroundAlternate=26,31,29
 ForegroundNormal=236,236,234
 ForegroundInactive=163,166,163
 ForegroundActive=16,221,140
 ForegroundLink=16,221,140
 ForegroundVisited=16,221,140
-ForegroundNegative=205,55,60
-ForegroundNeutral=175,125,25
-ForegroundPositive=63,166,107
+ForegroundNegative=235,90,95
+ForegroundNeutral=230,170,60
+ForegroundPositive=16,221,140
 DecorationFocus=16,221,140
 DecorationHover=16,221,140
 
 [Colors:Header]
-BackgroundNormal=26,28,27
-BackgroundAlternate=21,23,22
+BackgroundNormal=26,31,29
+BackgroundAlternate=20,24,22
 ForegroundNormal=236,236,234
 ForegroundInactive=163,166,163
 ForegroundActive=16,221,140
 ForegroundLink=16,221,140
 ForegroundVisited=16,221,140
-ForegroundNegative=205,55,60
-ForegroundNeutral=175,125,25
-ForegroundPositive=63,166,107
+ForegroundNegative=235,90,95
+ForegroundNeutral=230,170,60
+ForegroundPositive=16,221,140
 DecorationFocus=16,221,140
 DecorationHover=16,221,140
 
 [Colors:Complementary]
-BackgroundNormal=26,28,27
-BackgroundAlternate=21,23,22
+BackgroundNormal=26,31,29
+BackgroundAlternate=20,24,22
 ForegroundNormal=236,236,234
 ForegroundInactive=163,166,163
 ForegroundActive=16,221,140
 ForegroundLink=16,221,140
 ForegroundVisited=16,221,140
-ForegroundNegative=205,55,60
-ForegroundNeutral=175,125,25
-ForegroundPositive=63,166,107
+ForegroundNegative=235,90,95
+ForegroundNeutral=230,170,60
+ForegroundPositive=16,221,140
 DecorationFocus=16,221,140
 DecorationHover=16,221,140
 
@@ -105,9 +106,9 @@ DecorationFocus=16,221,140
 DecorationHover=16,221,140
 
 [WM]
-activeBackground=26,28,27
-activeBlend=26,28,27
+activeBackground=26,31,29
+activeBlend=26,31,29
 activeForeground=236,236,234
-inactiveBackground=26,28,27
-inactiveBlend=26,28,27
+inactiveBackground=26,31,29
+inactiveBlend=26,31,29
 inactiveForeground=163,166,163

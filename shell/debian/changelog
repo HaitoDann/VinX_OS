@@ -1,3 +1,14 @@
+vinx-shell (0.57.0) trixie; urgency=medium
+
+  * Décisions design pour la 1.0 (ADR 0077) :
+    - boutons de Firefox et des applications GTK redessinés en billes VinX dans leur propre barre,
+      sans barre supplémentaire (gtk.css généré par VinX) ;
+    - une seule règle : réduire, agrandir, fermer à droite, partout (KWin, GTK, applications VinX) ;
+    - applications tierces en gris VinX neutres (schémas Qt régénérés depuis tokens.toml, gtk.css) ;
+    - symboles système « VinX Trait » dans le thème d'icônes (actions et états, 16 à 32 px).
+
+ -- VinX OS <vinx@localhost>  Fri, 11 Dec 2026 14:00:00 +0000
+
 vinx-shell (0.56.0) trixie; urgency=medium
 
   * Centre de contrôle : curseur Luminosité de l'écran intégré (lu dans /sys/class/backlight,

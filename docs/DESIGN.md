@@ -94,7 +94,7 @@ un **bord vert foncé**, et l'état se lit aussi par la position ou le texte (ja
 
 ## 6 bis. Fenêtres
 
-- **Boutons « pastilles » en haut à droite**, dans l'ordre réduire, agrandir, fermer (comme sous
+- **Boutons « pastilles » en haut à droite, partout** (ADR 0077 : applications VinX, KWin, GTK et Firefox via gtk.css), dans l'ordre réduire, agrandir, fermer (comme sous
   Windows). Pastilles de 14 px **toujours en couleur** sur la fenêtre active : réduire orange
   `#FEBC2E`, agrandir vert `#28C840`, fermer rouge `#FF5F57`. Pictogrammes (–, +, ×) au survol.
   Fenêtre inactive : pastilles grises et titre atténué.

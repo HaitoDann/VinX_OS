@@ -272,7 +272,7 @@ void Session::syncGtk(bool dark, const QString &accentId, const QString &fill, c
             continue;
         css.close();
         if (css.open(QIODevice::WriteOnly | QIODevice::Truncate))
-            css.write(gtksync::css(fill, ink).toUtf8());
+            css.write(gtksync::css(fill, ink, dark).toUtf8());
     }
     // libadwaita et portail : thème sombre, accent, police, curseurs (gsettings, si présent).
     const QString iface = QStringLiteral("org.gnome.desktop.interface");

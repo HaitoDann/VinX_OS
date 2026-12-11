@@ -117,4 +117,7 @@ Préférences utilisateur : `~/.config/vinx/shell.ini` (QSettings, clés `sectio
 - **Look premium (ADR 0074, 0.53.0)** : points 1 à 4 (Firefox sans double barre, verre par défaut et barre du haut style macOS, palette fraîche et halo, profondeur). À vérifier sur le portable ; point 5 (icônes) en attente.
 - **Centre de contrôle en modules (ADR 0075, 0.55.0)** : icône fusionnée et animation abandonnées (ne pas réintroduire) ; icône « deux interrupteurs », ouverture sobre 200 ms, modules (Connexions, Concentration, Apparence, Son), barre du haut à 18 %. À vérifier sur le portable. 
 - **Luminosité, dock, fenêtres (ADR 0076, 0.56.0)** : curseur Luminosité (logind), filet du dock, barre latérale flottante et boutons à gauche (Fichiers, Paramètres, Mises à jour). Refusés : menus d'application dans la barre, bureaux hors barre, verrouillage flouté. À vérifier sur le portable.
+- **Décisions design 1.0 (ADR 0077, 0.57.0)** : canevas du 11/12 ; retenus 3C (billes VinX dans la barre des applis GTK/Firefox via gtk.css),
+  4C (réduire, agrandir, fermer à droite partout), 5B (gris VinX neutres, `gen_colorschemes.py`), 6B (symboles VinX Trait dans le thème d'icônes).
+  En attente : planche 1 (dossiers) et 2 (icônes d'applications). À vérifier sur le portable (Firefox, libadwaita).
 - Ensuite : version publique 1.0 (site, ISO signée, guide). Traduction anglaise faite (ADR 0034), y compris Store, accents et scripts.
