@@ -20,7 +20,9 @@ Item {
     readonly property var win: Window.window
     readonly property bool maximized: !!win && (win.visibility === Window.Maximized || win.visibility === Window.FullScreen)
     readonly property bool active: !!win && win.active
-    readonly property int controlsWidth: controls.width + Theme.space3 * 2
+    // Boutons à gauche (ADR 0076) : posés dans la barre latérale flottante, ordre fermer / réduire / agrandir.
+    property bool controlsLeft: false
+    readonly property int controlsWidth: controlsLeft ? Theme.space3 : controls.width + Theme.space3 * 2
 
     function toggleMaximize() { if (!win) return; maximized ? win.showNormal() : win.showMaximized() }
 
@@ -83,19 +85,24 @@ Item {
     // Pastilles : réduire, agrandir, fermer (comme la décoration VinX, ADR 0024).
     Row {
         id: controls
-        anchors { right: parent.right; rightMargin: Theme.space4; top: parent.top; topMargin: (chrome.titleHeight - height) / 2 }
+        x: chrome.controlsLeft ? 20 : parent.width - width - Theme.space4
+        y: chrome.controlsLeft ? 20 : (chrome.titleHeight - height) / 2
         spacing: 8
         property bool hovered: hoverZone.hovered
         HoverHandler { id: hoverZone }
         Repeater {
-            model: [
+            model: chrome.controlsLeft ? [
+                { kind: "close", color: "#FF5F57", tip: qsTr("Fermer") },
+                { kind: "min", color: "#FEBC2E", tip: qsTr("Réduire") },
+                { kind: "max", color: "#28C840", tip: qsTr("Agrandir") }
+            ] : [
                 { kind: "min", color: "#FEBC2E", tip: qsTr("Réduire") },
                 { kind: "max", color: "#28C840", tip: qsTr("Agrandir") },
                 { kind: "close", color: "#FF5F57", tip: qsTr("Fermer") }
             ]
             Rectangle {
                 required property var modelData
-                width: 14; height: 14; radius: 7
+                width: chrome.controlsLeft ? 12 : 14; height: width; radius: width / 2
                 color: chrome.active || controls.hovered ? modelData.color : (Theme.dark ? "#3A3E3C" : "#CDD4D1")
                 Accessible.role: Accessible.Button
                 Accessible.name: modelData.tip
@@ -106,7 +113,7 @@ Item {
                     property string kind: modelData.kind
                     onVisibleChanged: requestPaint()
                     onPaint: {
-                        const c = getContext("2d"); c.reset()
+                        const c = getContext("2d"); c.reset(); c.scale(width / 14, height / 14)
                         c.strokeStyle = "#4D1F0C"; c.lineWidth = 1.4; c.lineCap = "round"
                         c.beginPath()
                         if (kind === "min") { c.moveTo(4, 7); c.lineTo(10, 7) }
@@ -141,7 +148,8 @@ Item {
         visible: false
         z: 1000
         width: layoutGrid.width + 20; height: layoutGrid.height + layoutTitle.height + 26
-        anchors { right: controls.right; rightMargin: -6; top: controls.bottom; topMargin: 8 }
+        x: chrome.controlsLeft ? controls.x - 6 : controls.x + controls.width + 6 - width
+        y: controls.y + controls.height + 8
         radius: 12
         color: Theme.dark ? "#242A27" : "#FFFFFF"
         border.width: 1; border.color: Theme.border

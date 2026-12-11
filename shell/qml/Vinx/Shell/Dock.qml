@@ -75,6 +75,15 @@ Item {
         x: dock.vertical ? dock.margin : (parent.width - width) / 2
         y: dock.vertical ? (parent.height - height) / 2 : parent.height - height - dock.margin
         transform: Translate { x: dock.vertical ? -dock.hideOffset : 0; y: dock.vertical ? 0 : dock.hideOffset }
+        // Verre (ADR 0076) : filet clair intérieur qui détache le plateau du fond.
+        Rectangle {
+            anchors { fill: parent; margins: 1 }
+            radius: plate.radius - 1
+            color: "transparent"
+            visible: Theme.glass && !Theme.highContrast
+            border.width: 1
+            border.color: Theme.dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.70)
+        }
     }
 
     // Position du pointeur dans le dock (coordonnées du Dock), pour l'agrandissement.
@@ -143,20 +152,20 @@ Item {
         }
     }
 
-    // Infobulle au-dessus de l'icône survolée.
-    Surface {
+    // Infobulle au-dessus de l'icône survolée : pastille sombre (ADR 0076).
+    Rectangle {
         id: tip
         property Item target: null
         function show(t) { target = t }
-        kind: Surface.Strong
-        elevation: 1
-        radius: Theme.radiusSm
+        radius: height / 2
+        color: Theme.highContrast ? Theme.surfaceWindow : Qt.rgba(0.024, 0.075, 0.051, 0.86)
         visible: target !== null && ShellState.openPanel === ""
         width: tipLabel.implicitWidth + Theme.space3 * 2
         height: 26
         x: !target ? 0 : dock.vertical ? plate.x + plate.width + Theme.space3 : target.mapToItem(dock, target.width / 2, 0).x - width / 2
         y: !target ? 0 : dock.vertical ? target.mapToItem(dock, 0, target.height / 2).y - height / 2
                                        : plate.y - height - Theme.space3 - (dock.magnify ? dock.iconSize * 0.33 : 0)
-        Label { id: tipLabel; anchors.centerIn: parent; text: tip.target ? tip.target.appName : ""; font.pixelSize: Theme.fsSm }
+        Label { id: tipLabel; anchors.centerIn: parent; text: tip.target ? tip.target.appName : ""; font.pixelSize: Theme.fsSm
+                color: Theme.highContrast ? Theme.text : "#FFFFFF" }
     }
 }

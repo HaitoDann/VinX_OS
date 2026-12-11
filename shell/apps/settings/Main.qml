@@ -82,13 +82,12 @@ Window {
         width: 220
         anchors { top: parent.top; bottom: parent.bottom; left: parent.left }
         color: "transparent"
-        CornerFill { color: Theme.surfaceSunken; radius: chrome.radius; topLeft: true; bottomLeft: true }
-        Rectangle { anchors { right: parent.right; top: parent.top; bottom: parent.bottom } width: 1; color: Theme.border }
-        Label { id: sideTitle; text: qsTr("Paramètres"); font.pixelSize: Theme.fsXl; font.weight: Font.DemiBold; height: 40; x: Theme.space3 + Theme.space2; y: Theme.space4 }
+        FloatingSidebar { id: floating }   // ADR 0076 : barre latérale flottante, boutons de fenêtre dans son coin
+        Label { id: sideTitle; text: qsTr("Paramètres"); font.pixelSize: Theme.fsXl; font.weight: Font.DemiBold; height: 40; x: Theme.space3 + Theme.space2; y: floating.topInset - 4 }
         // Recherche : filtre les pages par nom (et mots-clés évidents).
         Rectangle {
             id: searchBox
-            anchors { top: sideTitle.bottom; left: parent.left; right: parent.right; margins: Theme.space3; topMargin: Theme.space1 }
+            anchors { top: sideTitle.bottom; left: parent.left; right: parent.right; margins: Theme.space3 + floating.inset; topMargin: Theme.space1 }
             height: 32; radius: Theme.radiusSm
             color: Theme.surfaceGlassStrong
             border.width: searchInput.activeFocus ? 2 : 1
@@ -106,7 +105,7 @@ Window {
             Label { visible: searchInput.text === ""; text: qsTr("Rechercher"); level: Label.Tertiary; font.pixelSize: Theme.fsSm; anchors { left: searchInput.left; verticalCenter: parent.verticalCenter } }
         }
         ListView {
-            anchors { top: searchBox.bottom; bottom: parent.bottom; left: parent.left; right: parent.right; margins: Theme.space3; topMargin: Theme.space2 }
+            anchors { top: searchBox.bottom; bottom: parent.bottom; left: parent.left; right: parent.right; margins: Theme.space3 + floating.inset; topMargin: Theme.space2 }
             clip: true
             spacing: 1
             boundsBehavior: Flickable.StopAtBounds
@@ -1087,5 +1086,5 @@ Window {
             }
         }
     }
-    WindowChrome { id: chrome; roundContent: String(Preferences.value("windows/roundedCorners", true)) !== "false"; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
+    WindowChrome { id: chrome; controlsLeft: true; roundContent: String(Preferences.value("windows/roundedCorners", true)) !== "false"; visible: parent.Window.window ? parent.Window.window.integratedTitle : true }
 }

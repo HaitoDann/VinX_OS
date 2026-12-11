@@ -1,3 +1,13 @@
+vinx-shell (0.56.0) trixie; urgency=medium
+
+  * Centre de contrôle : curseur Luminosité de l'écran intégré (lu dans /sys/class/backlight,
+    réglé par logind, sans mot de passe), au-dessus du Son (ADR 0076).
+  * Dock : filet clair intérieur sur le verre, infobulle en pastille sombre.
+  * Fenêtres d'un seul tenant (Fichiers, Paramètres, Mises à jour) : barre latérale flottante aux coins
+    doux, boutons fermer / réduire / agrandir dans son coin, plus de filet sous la barre d'outils.
+
+ -- VinX OS <vinx@localhost>  Fri, 11 Dec 2026 08:00:00 +0000
+
 vinx-shell (0.55.0) trixie; urgency=medium
 
   * Centre de contrôle en modules (ADR 0075 révisé) : bloc Connexions (Wi-Fi, Bluetooth, mode avion),

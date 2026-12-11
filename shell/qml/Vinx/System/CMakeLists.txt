@@ -7,6 +7,7 @@ qt_add_qml_module(vinxsystem
     SOURCES
         dbusutil.h wpctl.h
         battery.h battery.cpp
+        brightness.h brightness.cpp
         network.h network.cpp
         bluetooth.h bluetooth.cpp btparse.h
         tray.h tray.cpp traypixmap.h traywatcher.h launchutil.h launchutil.cpp

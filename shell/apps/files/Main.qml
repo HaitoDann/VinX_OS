@@ -339,9 +339,9 @@ Window {
                 onClicked: win.setListView(true)
             }
             IconButton { flat: true; iconName: "folder-plus"; toolTip: qsTr("Nouveau dossier (Ctrl+Maj+N)"); enabled: !win.inTrash; width: 30; height: 30; onClicked: win.newFolder(); anchors.verticalCenter: parent.verticalCenter }
-            Rectangle { visible: chrome.visible; width: 1; height: 20; color: Theme.border; anchors.verticalCenter: parent.verticalCenter }
+            Rectangle { visible: chrome.visible && !chrome.controlsLeft; width: 1; height: 20; color: Theme.border; anchors.verticalCenter: parent.verticalCenter }
         }
-        Rectangle { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } height: 1; color: Theme.border }
+        // Plus de filet sous la barre d'outils (ADR 0076) : l'espace seul sépare.
     }
 
     // ---------- Onglets ----------
@@ -667,6 +667,7 @@ Window {
     WindowChrome {
         id: chrome
         visible: parent.Window.window ? parent.Window.window.integratedTitle : true
+        controlsLeft: true
         // Coins arrondis sans masque (ADR 0069) : la barre latérale porte les coins de gauche.
         roundContent: String(Preferences.value("windows/roundedCorners", true)) !== "false"
     }

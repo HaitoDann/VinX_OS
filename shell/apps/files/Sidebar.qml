@@ -30,16 +30,15 @@ Rectangle {
     // Coins de gauche arrondis comme la fenêtre (ADR 0069) : fond arrondi + pièce carrée à droite.
     property int cornerRadius: 0
     color: "transparent"
-    Rectangle { anchors.fill: parent; radius: root.cornerRadius; color: Theme.surfaceSunken }
-    Rectangle { anchors { top: parent.top; bottom: parent.bottom; right: parent.right } width: parent.width - root.cornerRadius; color: Theme.surfaceSunken }
+    // Barre latérale flottante (ADR 0076) : les boutons de fenêtre se posent dans son coin.
+    FloatingSidebar { id: floating }
     property var places: source ? source.places() : []
     // Rafraîchit la liste des disques (branchement d'une clé USB).
     Timer { interval: 4000; running: true; repeat: true; onTriggered: { const p = root.source.places(); if (JSON.stringify(p) !== JSON.stringify(root.places)) root.places = p } }
 
-    Rectangle { anchors { right: parent.right; top: parent.top; bottom: parent.bottom } width: 1; color: Theme.border }
 
     ListView {
-        anchors { fill: parent; margins: Theme.space2; topMargin: Theme.space4; bottomMargin: diskInfo.height + Theme.space3 }
+        anchors { fill: parent; margins: Theme.space2 + floating.inset; topMargin: floating.topInset; bottomMargin: diskInfo.height + Theme.space3 + floating.inset }
         model: root.entries
         spacing: 1
         boundsBehavior: Flickable.StopAtBounds

@@ -221,6 +221,32 @@ Column {
         }
     }
 
+    // Luminosité de l'écran intégré (ADR 0076), même forme que le Son.
+    Module {
+        visible: Brightness.available
+        width: parent.width
+        height: brightCol.height + 20
+        Column {
+            id: brightCol
+            x: 12; y: 10
+            spacing: 6
+            width: parent.width - 24
+            Label { text: qsTr("Luminosité"); font.weight: Font.DemiBold; font.pixelSize: Theme.fsSm }
+            Row {
+                spacing: Theme.space2
+                Item { width: 24; height: 24; anchors.verticalCenter: parent.verticalCenter
+                       Icon { anchors.centerIn: parent; name: "brightness"; width: 16; height: 16; color: Theme.textSecondary } }
+                Slider {
+                    objectName: "brightnessSlider"
+                    width: brightCol.width - 32
+                    value: Brightness.value
+                    onMoved: (v) => Brightness.value = v
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+            }
+        }
+    }
+
     Module {
         visible: Audio.available
         width: parent.width
