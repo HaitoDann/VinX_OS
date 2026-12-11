@@ -266,13 +266,13 @@ void Session::syncGtk(bool dark, const QString &accentId, const QString &fill, c
         QFile ini(d + QStringLiteral("/settings.ini"));
         if (ini.open(QIODevice::WriteOnly | QIODevice::Truncate))
             ini.write(gtksync::settingsIni(dark).toUtf8());
-        // gtk.css personnel (sans la marque VinX) : on n'y touche pas.
+        // gtk.css : seul le bloc de couleurs VinX est remplacé ; le reste (KDE, billes, règles personnelles) reste.
         QFile css(d + QStringLiteral("/gtk.css"));
-        if (css.exists() && css.open(QIODevice::ReadOnly) && !css.readLine().startsWith(gtksync::marker()))
-            continue;
+        const QString existing = css.open(QIODevice::ReadOnly) ? QString::fromUtf8(css.readAll()) : QString();
         css.close();
-        if (css.open(QIODevice::WriteOnly | QIODevice::Truncate))
-            css.write(gtksync::css(fill, ink, dark).toUtf8());
+        const QString merged = gtksync::merge(existing, gtksync::css(fill, ink, dark));
+        if (merged != existing && css.open(QIODevice::WriteOnly | QIODevice::Truncate))
+            css.write(merged.toUtf8());
     }
     // libadwaita et portail : thème sombre, accent, police, curseurs (gsettings, si présent).
     const QString iface = QStringLiteral("org.gnome.desktop.interface");

@@ -19,17 +19,31 @@ private Q_SLOTS:
     void css()
     {
         const QString c = gtksync::css(QStringLiteral("#10DD8C"), QStringLiteral("#06130D"));
-        QVERIFY(c.startsWith(QString::fromUtf8(gtksync::marker())));
+        QVERIFY(c.startsWith(QString::fromUtf8(gtksync::blockBegin())));
         QVERIFY(c.contains(QLatin1String("@define-color accent_bg_color #10DD8C;")));
         QVERIFY(c.contains(QLatin1String("@define-color accent_fg_color #06130D;")));
         // Gris VinX neutres et billes VinX (ADR 0077).
         QVERIFY(c.contains(QLatin1String("@define-color window_bg_color #FBFCFC;")));
-        QVERIFY(c.contains(QLatin1String("button.titlebutton.close")));
-        QVERIFY(c.contains(QLatin1String("border-radius: 50%;")));
         QVERIFY(!c.contains(QStringLiteral("%") + QStringLiteral("8")));
         QVERIFY(gtksync::css(QStringLiteral("#10DD8C"), QStringLiteral("#06130D"), true)
                     .contains(QLatin1String("@define-color window_bg_color #1A1F1D;")));
         QVERIFY(gtksync::settingsIni(false).contains(QLatin1String("gtk-decoration-layout=:minimize,maximize,close")));
+    }
+    void merge()
+    {
+        const QString block = gtksync::css(QStringLiteral("#10DD8C"), QStringLiteral("#06130D"));
+        // Fichier de KDE avec les billes : conservé, bloc ajouté à la fin.
+        const QString kde = QStringLiteral("@import 'colors.css';\n/* billes */\n");
+        const QString once = gtksync::merge(kde, block);
+        QVERIFY(once.startsWith(kde));
+        QVERIFY(once.endsWith(block));
+        // Deuxième passage : remplacé, pas dupliqué.
+        const QString block2 = gtksync::css(QStringLiteral("#2E9BFF"), QStringLiteral("#04121F"));
+        const QString twice = gtksync::merge(once, block2);
+        QCOMPARE(twice.count(QString::fromUtf8(gtksync::blockBegin())), 1);
+        QVERIFY(twice.contains(QLatin1String("#2E9BFF")) && !twice.contains(QLatin1String("#10DD8C")));
+        // Ancienne feuille entièrement VinX : remplacée.
+        QCOMPARE(gtksync::merge(QString::fromUtf8(gtksync::marker()) + QStringLiteral("\nx\n"), block), block);
     }
     void accent()
     {

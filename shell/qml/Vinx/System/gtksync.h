@@ -22,9 +22,12 @@ inline QString settingsIni(bool dark)
         .arg(dark ? QStringLiteral("true") : QStringLiteral("false"));
 }
 
-// Couleur d'accent : sélection et boutons d'action (GTK 3 Adwaita et libadwaita).
-// Gris VinX neutres pour les surfaces (ADR 0077, variante B) et boutons de fenêtre en billes VinX
-// dans la barre de l'application elle-même (variante C : Firefox, GTK 3, libadwaita), sans barre en plus.
+// Couleur d'accent et gris VinX neutres (ADR 0077, variante B), en bloc délimité dans gtk.css :
+// KDE y écrit aussi ses règles (@import 'colors.css') et vinx-window-theme ses billes (variante C,
+// y compris windowcontrols de libadwaita). Placé à la fin, le bloc l'emporte sur colors.css.
+inline const char *blockBegin() { return "/* VinX : couleurs (début, géré par Paramètres → Apparence) */"; }
+inline const char *blockEnd() { return "/* VinX : couleurs (fin) */"; }
+
 inline QString css(const QString &fill, const QString &ink, bool dark = false)
 {
     // Valeurs de branding/tokens.toml ([themed] : surface_window, surface_group, surface_sunken, text, border).
@@ -33,8 +36,7 @@ inline QString css(const QString &fill, const QString &ink, bool dark = false)
     const QString sunken = dark ? QStringLiteral("#141816") : QStringLiteral("#F0F3F2");
     const QString text = dark ? QStringLiteral("#ECECEA") : QStringLiteral("#141414");
     const QString border = dark ? QStringLiteral("rgba(255,255,255,0.07)") : QStringLiteral("#E1E6E4");
-    const QString idle = dark ? QStringLiteral("#3A3E3C") : QStringLiteral("#CDD4D1");
-    return QString::fromUtf8(marker()) + QStringLiteral("\n"
+    return QString::fromUtf8(blockBegin()) + QStringLiteral("\n"
         "@define-color accent_color %1;\n"
         "@define-color accent_bg_color %1;\n"
         "@define-color accent_fg_color %2;\n"
@@ -44,31 +46,39 @@ inline QString css(const QString &fill, const QString &ink, bool dark = false)
         "@define-color theme_bg_color %3;\n"
         "@define-color headerbar_bg_color %3;\n"
         "@define-color headerbar_backdrop_color %3;\n"
+        "@define-color dialog_bg_color %3;\n"
         "@define-color sidebar_bg_color %5;\n"
         "@define-color view_bg_color %4;\n"
         "@define-color theme_base_color %4;\n"
         "@define-color card_bg_color %4;\n"
         "@define-color popover_bg_color %4;\n"
-        "@define-color dialog_bg_color %3;\n"
         "@define-color window_fg_color %6;\n"
         "@define-color view_fg_color %6;\n"
         "@define-color headerbar_fg_color %6;\n"
         "@define-color theme_fg_color %6;\n"
-        "@define-color borders %7;\n"
-        "\n"
-        "/* Billes VinX : réduire, agrandir, fermer, à droite (ADR 0077). */\n"
-        "headerbar button.titlebutton, .titlebar button.titlebutton, windowcontrols > button {\n"
-        "  min-width: 14px; min-height: 14px; padding: 0; margin: 0 4px; border: none; border-radius: 50%;\n"
-        "  background-image: none; box-shadow: none; color: transparent; -gtk-icon-shadow: none; }\n"
-        "windowcontrols > button > image, button.titlebutton image {\n"
-        "  min-width: 14px; min-height: 14px; padding: 0; margin: 0; background: none; box-shadow: none;\n"
-        "  -gtk-icon-size: 10px; color: transparent; }\n"
-        "button.titlebutton.close, windowcontrols > button.close { background-color: #FF5F57; }\n"
-        "button.titlebutton.minimize, windowcontrols > button.minimize { background-color: #FEBC2E; }\n"
-        "button.titlebutton.maximize, windowcontrols > button.maximize { background-color: #28C840; }\n"
-        "button.titlebutton:hover image, windowcontrols > button:hover > image { color: #4D1F0C; }\n"
-        "button.titlebutton:backdrop:not(:hover), windowcontrols > button:backdrop:not(:hover) { background-color: %8; }\n")
-        .arg(fill, ink, window, view, sunken, text, border, idle);
+        "@define-color borders %7;\n")
+        .arg(fill, ink, window, view, sunken, text, border) + QString::fromUtf8(blockEnd()) + QLatin1Char('\n');
+}
+
+// Remplace (ou ajoute à la fin) le bloc de couleurs VinX sans toucher au reste du fichier.
+// Une ancienne feuille entièrement VinX (marque en tête, 0.57.0 et avant) est remplacée en entier.
+inline QString merge(const QString &existing, const QString &block)
+{
+    if (existing.startsWith(QString::fromUtf8(marker())))
+        return block;
+    const QString begin = QString::fromUtf8(blockBegin()), end = QString::fromUtf8(blockEnd());
+    const qsizetype a = existing.indexOf(begin);
+    const qsizetype b = a >= 0 ? existing.indexOf(end, a) : -1;
+    if (a >= 0 && b >= 0) {
+        qsizetype after = b + end.size();
+        if (after < existing.size() && existing.at(after) == QLatin1Char('\n'))
+            ++after;
+        return existing.left(a) + existing.mid(after) + block;   // toujours en dernier
+    }
+    QString out = existing;
+    if (!out.isEmpty() && !out.endsWith(QLatin1Char('\n')))
+        out += QLatin1Char('\n');
+    return out + block;
 }
 
 // Accent nommé le plus proche, pour libadwaita (org.gnome.desktop.interface accent-color).

@@ -1,3 +1,11 @@
+vinx-shell (0.57.1) trixie; urgency=medium
+
+  * Gris VinX neutres des applications GTK : appliqués aussi quand KDE a déjà créé gtk.css
+    (bloc délimité ajouté à la fin, le reste du fichier est conservé) ; la 0.57.0 n'y touchait pas.
+  * Billes VinX aussi pour les boutons libadwaita (GTK 4).
+
+ -- VinX OS <vinx@localhost>  Fri, 11 Dec 2026 21:30:00 +0000
+
 vinx-shell (0.57.0) trixie; urgency=medium
 
   * Décisions design pour la 1.0 (ADR 0077) :

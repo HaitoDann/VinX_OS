@@ -280,6 +280,14 @@ inline QString gtkCss(const Colors &c)
         "button.titlebutton:hover, button.titlebutton:active { color: %5; }\n"
         "button.titlebutton:backdrop, button.titlebutton.minimize:backdrop, button.titlebutton.maximize:backdrop,\n"
         "button.titlebutton.close:backdrop { background-color: %6; color: transparent; }\n"
+        // libadwaita (GTK 4) : mêmes billes (ADR 0077).
+        "windowcontrols > button { min-width: 14px; min-height: 14px; padding: 0; margin: 0 4px; border-radius: 50%; box-shadow: none; }\n"
+        "windowcontrols > button > image { background: none; box-shadow: none; padding: 0; color: transparent; }\n"
+        "windowcontrols > button.minimize { background-color: %2; }\n"
+        "windowcontrols > button.maximize { background-color: %3; }\n"
+        "windowcontrols > button.close { background-color: %4; }\n"
+        "windowcontrols > button:hover > image { color: %5; }\n"
+        "windowcontrols > button:backdrop:not(:hover) { background-color: %6; }\n"
         "%7\n")
         .arg(QString::fromUtf8(gtkBlockBegin()), p.minimize, p.maximize, p.close, p.glyphOnColor, p.neutralInactive,
              QString::fromUtf8(gtkBlockEnd()));

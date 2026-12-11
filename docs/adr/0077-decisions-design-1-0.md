@@ -37,7 +37,7 @@ Choix de l'utilisateur : 3C, 4C, 5B et 6B.
 
 ## Conséquences
 
-- Le `gtk.css` est réécrit à chaque changement de thème ou d'accent, sauf si l'utilisateur en a écrit un lui-même, ce qui était déjà la règle.
+- Le `gtk.css` reçoit un bloc de couleurs délimité, placé à la fin et remplacé à chaque changement de thème ou d'accent ; le reste du fichier (règles de KDE, billes de vinx-window-theme, ajouts personnels) est conservé (0.57.1).
 - Certaines applications ne suivront pas :
   - Chrome et les applications Electron dessinent parfois leurs boutons eux-mêmes ;
   - les applications Qt tierces gardent la décoration KWin (Breeze) avec la même règle de position.
