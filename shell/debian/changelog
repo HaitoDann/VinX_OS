@@ -1,3 +1,18 @@
+vinx-shell (0.58.0) trixie; urgency=medium
+
+  * Look premium (ADR 0078), maquettes du 11/12 :
+    - dossiers « pastels par type » : dossier ordinaire gris doux, Documents bleu, Images pêche,
+      Musique jaune, Téléchargements vert, Vidéos rose, Bureau gris ; éléments cachés atténués ;
+    - menu VinX : profil (nom, ordinateur, version), mises à jour avec pastille, « Forcer à
+      quitter… », actions d'alimentation en ronds pastel (bleu verrouiller, rouge éteindre…) ;
+    - Terminal : onglets en pastilles, bouton « Parent » (cd ..) et fil d'Ariane cliquable,
+      branche git, invite et couleurs VinX (flèche rouge après une erreur), fond « VinX Nuit »,
+      marges plus larges ; arborescence masquée par défaut (Ctrl+Maj+B) ;
+    - animations des fenêtres : zoom doux à l'ouverture et à la fermeture, réduction vers le dock ;
+    - sons système VinX (session, notification, capture, chargeur), réglage dans Paramètres → Son.
+
+ -- VinX OS <vinx@localhost>  Fri, 11 Dec 2026 23:00:00 +0000
+
 vinx-shell (0.57.1) trixie; urgency=medium
 
   * Gris VinX neutres des applications GTK : appliqués aussi quand KDE a déjà créé gtk.css

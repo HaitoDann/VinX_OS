@@ -25,6 +25,9 @@
 #include <QStackedWidget>
 #include <QStandardPaths>
 #include <QTabBar>
+#include <QPainter>
+#include <QPixmap>
+#include <QIcon>
 #include <QToolButton>
 #include <QTreeView>
 #include <QUrl>
@@ -92,7 +95,7 @@ TerminalWindow::TerminalWindow(const QString &workingDirectory, QWidget *parent)
     m_treeButton->setObjectName(QStringLiteral("treeButton"));
     m_treeButton->setText(tr("Dossiers"));
     m_treeButton->setCheckable(true);
-    m_treeButton->setChecked(true);
+    m_treeButton->setChecked(false);   // ADR 0078 : fil d'Ariane par défaut, arborescence à la demande
     m_treeButton->setToolTip(tr("Afficher ou masquer l'arborescence (Ctrl+Maj+B)"));
     m_tabBar = new QTabBar(bar);
     m_tabBar->setDocumentMode(true);
@@ -110,14 +113,23 @@ TerminalWindow::TerminalWindow(const QString &workingDirectory, QWidget *parent)
     barLayout->addWidget(add);
     root->addWidget(bar);
 
+    // Fil d'Ariane (ADR 0078) : bouton « Parent » (cd ..), puis chaque dossier du chemin, cliquable.
+    m_pathBar = new QWidget(this);
+    m_pathBar->setObjectName(QStringLiteral("pathBar"));
+    auto *pathLayout = new QHBoxLayout(m_pathBar);
+    pathLayout->setContentsMargins(14, 5, 14, 5);
+    pathLayout->setSpacing(4);
+    root->addWidget(m_pathBar);
+
     // Arborescence à gauche, terminaux à droite.
     m_split = new QSplitter(Qt::Horizontal, this);
     m_split->setHandleWidth(1);
     m_split->setChildrenCollapsible(false);
     m_treePanel = buildTree();
     m_stack = new QStackedWidget(m_split);
-    m_stack->setContentsMargins(12, 10, 4, 4);   // marge autour du texte (même fond que le terminal)
+    m_stack->setContentsMargins(18, 12, 6, 6);   // marge autour du texte (même fond que le terminal)
     m_split->addWidget(m_treePanel);
+    m_treePanel->setVisible(false);
     m_split->addWidget(m_stack);
     m_split->setStretchFactor(1, 1);
     m_split->setSizes({250, 650});
@@ -143,6 +155,7 @@ TerminalWindow::TerminalWindow(const QString &workingDirectory, QWidget *parent)
         }
         updateTitle();
         followDirectory();
+        refreshTabDots();
         if (current()) current()->setFocus();
     });
 
@@ -276,7 +289,16 @@ QTermWidget *TerminalWindow::newTab(const QString &workingDirectory)
     auto env = QProcessEnvironment::systemEnvironment();
     env.insert(QStringLiteral("TERM"), QStringLiteral("xterm-256color"));
     env.insert(QStringLiteral("COLORTERM"), QStringLiteral("truecolor"));
+    // Invite et couleurs VinX (ADR 0078) : bash lit ~/.bashrc puis /usr/share/vinx/terminal/bashrc.
+    const QColor accent(m_appearance.accent);
+    env.insert(QStringLiteral("VINX_ACCENT"), QStringLiteral("%1;%2;%3").arg(accent.red()).arg(accent.green()).arg(accent.blue()));
     term->setEnvironment(env.toStringList());
+    const QString rc = QStringLiteral(VINX_TERMINAL_BASHRC);
+    const QString shell = qEnvironmentVariable("SHELL", QStringLiteral("/bin/bash"));
+    if (QFileInfo(shell).fileName() == QLatin1String("bash") && QFile::exists(rc)) {
+        term->setShellProgram(shell);
+        term->setArgs({QStringLiteral("--rcfile"), rc});
+    }
     term->setTerminalFont(terminalFont());
     term->setColorScheme(termtheme::schemeName(kDark));
     term->setScrollBarPosition(QTermWidget::ScrollBarRight);
@@ -300,6 +322,7 @@ QTermWidget *TerminalWindow::newTab(const QString &workingDirectory)
     m_tabBar->insertTab(i, QFileInfo(dir).fileName().isEmpty() ? QStringLiteral("/") : QFileInfo(dir).fileName());
     m_tabBar->setCurrentIndex(i);
     m_stack->setCurrentIndex(i);
+    refreshTabDots();
     term->startShellProgram();
     term->setFocus();
     setTreeRoot(dir);
@@ -344,6 +367,7 @@ void TerminalWindow::setTreeRoot(const QString &dir)
     m_crumb->setText(shortPath(dir));
     m_crumb->setToolTip(dir);
     m_status->setText(tr("Dossier : %1    ·    Double-clic : entrer dans un dossier ou ouvrir un fichier").arg(shortPath(dir)));
+    rebuildPath();
     const int i = m_tabBar->currentIndex();
     if (i >= 0 && (!current() || current()->title().isEmpty()))
         m_tabBar->setTabText(i, QFileInfo(dir).fileName().isEmpty() ? QStringLiteral("/") : QFileInfo(dir).fileName());
@@ -420,7 +444,7 @@ void TerminalWindow::showContextMenu(QTermWidget *term, const QPoint &pos)
 void TerminalWindow::applyAppearance()
 {
     m_appearance = termtheme::readAppearance(m_iniPath);
-    const QString bg = tok(vinx::tokens::surfaceWindow), bar = tok(vinx::tokens::surfaceGlassStrong),
+    const QString bg = kDark ? termtheme::background() : tok(vinx::tokens::surfaceWindow), bar = tok(vinx::tokens::surfaceGlassStrong),
                   side = tok(vinx::tokens::surfaceSunken), text = tok(vinx::tokens::text),
                   text2 = tok(vinx::tokens::textSecondary), text3 = tok(vinx::tokens::textTertiary),
                   line = QStringLiteral("#2C302E"), accent = m_appearance.accent, ink = m_appearance.accentInk;
@@ -428,9 +452,17 @@ void TerminalWindow::applyAppearance()
         "TerminalWindow, QStackedWidget { background: %1; }"
         "#bar { background: %2; border-bottom: 1px solid %7; }"
         "QTabBar { background: transparent; font-family: 'IBM Plex Sans'; font-size: 12px; }"
-        "QTabBar::tab { background: transparent; color: %5; padding: 6px 12px; margin: 0 2px; border-radius: 7px; min-width: 70px; max-width: 220px; }"
-        "QTabBar::tab:selected { background: %1; color: %4; border-bottom: 2px solid %8; }"
+        "QTabBar::tab { background: transparent; color: %5; padding: 5px 12px; margin: 0 2px; border-radius: 8px; min-width: 70px; max-width: 220px; }"
+        "QTabBar::tab:selected { background: %1; color: %4; }"
         "QTabBar::tab:hover:!selected { color: %4; background: %3; }"
+        "#pathBar { background: %1; border-bottom: 1px solid %7; }"
+        "#crumbButton { color: %5; background: rgba(255,255,255,0.05); border-radius: 6px; padding: 3px 8px; font-size: 11px; }"
+        "#crumbButton:hover { color: %4; background: rgba(255,255,255,0.10); }"
+        "#crumbLast { color: %8; background: rgba(16,221,140,0.13); border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 600; }"
+        "#crumbSep { color: %6; font-family: 'IBM Plex Sans'; font-size: 11px; }"
+        "#parentButton { color: %9; background: %8; border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 600; }"
+        "#parentButton:disabled { background: %3; color: %6; }"
+        "#gitLabel { color: %6; font-family: 'IBM Plex Mono'; font-size: 11px; }"
         "QToolButton { color: %5; background: transparent; border: 0; border-radius: 7px; padding: 4px 10px;"
         " font-family: 'IBM Plex Sans'; font-size: 12px; }"
         "QToolButton:hover { background: %1; color: %4; }"
@@ -454,6 +486,108 @@ void TerminalWindow::applyAppearance()
         "QMenu::item:selected { background: %8; color: %9; }"
         "QMenu::separator { height: 1px; background: %7; margin: 4px 8px; }")
         .arg(bg, bar, side, text, text2, text3, line, accent, ink));
+}
+
+// Branche git du dossier (lecture de .git/HEAD en remontant), vide hors dépôt.
+static QString gitBranch(const QString &dir)
+{
+    QDir d(dir);
+    for (int depth = 0; depth < 40; ++depth) {
+        QFile head(d.filePath(QStringLiteral(".git/HEAD")));
+        if (head.open(QIODevice::ReadOnly)) {
+            const QString h = QString::fromUtf8(head.readAll()).trimmed();
+            return h.startsWith(QLatin1String("ref: refs/heads/")) ? h.mid(16) : h.left(7);
+        }
+        if (!d.cdUp())
+            break;
+    }
+    return {};
+}
+
+void TerminalWindow::rebuildPath()
+{
+    auto *layout = static_cast<QHBoxLayout *>(m_pathBar->layout());
+    while (QLayoutItem *item = layout->takeAt(0)) {
+        delete item->widget();
+        delete item;
+    }
+    auto *parentButton = new QToolButton(m_pathBar);
+    parentButton->setObjectName(QStringLiteral("parentButton"));
+    parentButton->setText(QStringLiteral("↑ ") + tr("Parent"));
+    parentButton->setToolTip(tr("Dossier parent (cd ..)"));
+    parentButton->setEnabled(m_dir != QLatin1String("/"));
+    connect(parentButton, &QToolButton::clicked, this, [this] {
+        QDir d(m_dir);
+        if (d.cdUp()) changeDirectory(d.absolutePath());
+    });
+    layout->addWidget(parentButton);
+    layout->addSpacing(6);
+
+    // Segments : « ~ » pour le dossier personnel, sinon « / ».
+    const QString home = QDir::homePath();
+    QString base = QStringLiteral("/");
+    QString label = QStringLiteral("/");
+    QString rest = m_dir;
+    if (m_dir == home || m_dir.startsWith(home + QLatin1Char('/'))) {
+        base = home;
+        label = QStringLiteral("~");
+        rest = m_dir.mid(home.size());
+    }
+    QList<QPair<QString, QString>> parts{{label, base}};
+    QString acc = base;
+    for (const QString &seg : rest.split(QLatin1Char('/'), Qt::SkipEmptyParts)) {
+        acc = acc.endsWith(QLatin1Char('/')) ? acc + seg : acc + QLatin1Char('/') + seg;
+        parts.append({seg, acc});
+    }
+    // Chemin très long : seuls les derniers dossiers, précédés de « … ».
+    const int first = parts.size() > 6 ? parts.size() - 5 : 0;
+    if (first > 0) {
+        auto *more = new QLabel(QStringLiteral("…"), m_pathBar);
+        more->setObjectName(QStringLiteral("crumbSep"));
+        layout->addWidget(more);
+    }
+    for (int i = first; i < parts.size(); ++i) {
+        if (i > first) {
+            auto *sep = new QLabel(QStringLiteral("›"), m_pathBar);
+            sep->setObjectName(QStringLiteral("crumbSep"));
+            layout->addWidget(sep);
+        }
+        auto *b = new QToolButton(m_pathBar);
+        const bool last = i == parts.size() - 1;
+        b->setObjectName(last ? QStringLiteral("crumbLast") : QStringLiteral("crumbButton"));
+        b->setText(parts[i].first);
+        b->setToolTip(parts[i].second);
+        const QString target = parts[i].second;
+        if (!last)
+            connect(b, &QToolButton::clicked, this, [this, target] { changeDirectory(target); });
+        layout->addWidget(b);
+    }
+    layout->addStretch(1);
+    const QString branch = gitBranch(m_dir);
+    if (!branch.isEmpty()) {
+        auto *git = new QLabel(tr("git : %1").arg(branch), m_pathBar);
+        git->setObjectName(QStringLiteral("gitLabel"));
+        layout->addWidget(git);
+    }
+}
+
+// Onglets en pastilles (ADR 0078) : point de la couleur d'accent sur l'onglet actif.
+void TerminalWindow::refreshTabDots()
+{
+    auto dot = [](const QColor &c) {
+        QPixmap pm(16, 16);
+        pm.fill(Qt::transparent);
+        QPainter p(&pm);
+        p.setRenderHint(QPainter::Antialiasing);
+        p.setPen(Qt::NoPen);
+        p.setBrush(c);
+        p.drawEllipse(QRectF(4, 4, 8, 8));
+        return QIcon(pm);
+    };
+    const QIcon on = dot(QColor(m_appearance.accent)), off = dot(QColor(QString::fromLatin1(vinx::tokens::textTertiary[0]).left(7)));
+    m_tabBar->setIconSize(QSize(12, 12));
+    for (int i = 0; i < m_tabBar->count(); ++i)
+        m_tabBar->setTabIcon(i, i == m_tabBar->currentIndex() ? on : off);
 }
 
 void TerminalWindow::markActivity(QTermWidget *term, bool active)

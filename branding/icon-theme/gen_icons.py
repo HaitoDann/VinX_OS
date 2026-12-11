@@ -276,9 +276,9 @@ def symbol_svg(glyph):
 FILETYPES = os.path.join(HERE, "..", "filetypes")
 # Dossiers et types de fichiers : icônes « Plat VinX » (ADR 0055, branding/filetypes).
 FILETYPE_ICONS = {
-    # Dossiers spéciaux : dessinés par place_svg (dossier bleu et pictogramme blanc, ADR 0065).
+    # Dossiers : pastels par type (ADR 0078, branding/filetypes/gen_filetypes.py).
     # Dossiers personnels : une couleur et un repère blanc par dossier (ADR 0070).
-    "places": {"folder": "folder", "inode-directory": "folder",
+    "places": {"folder": "folder", "inode-directory": "folder", "user-desktop": "folder-desktop", "folder-desktop": "folder-desktop",
                "folder-documents": "folder-documents", "folder-download": "folder-downloads",
                "folder-downloads": "folder-downloads", "folder-pictures": "folder-images",
                "folder-images": "folder-images", "folder-music": "folder-music", "folder-videos": "folder-videos"},

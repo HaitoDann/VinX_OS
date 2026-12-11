@@ -55,7 +55,7 @@ Image {
     // Dossiers personnels (ADR 0070) : une couleur et un repère par dossier, d'après le nom
     // (noms XDG français et anglais).
     readonly property var folderByName: ({
-        "documents": "folder-documents",
+        "documents": "folder-documents", "bureau": "folder-desktop", "desktop": "folder-desktop",
         "images": "folder-images", "pictures": "folder-images",
         "musique": "folder-music", "music": "folder-music",
         "téléchargements": "folder-downloads", "downloads": "folder-downloads",
@@ -67,6 +67,8 @@ Image {
     }
 
     width: size; height: size
+    // Éléments cachés (.config, .cache…) atténués (ADR 0078).
+    opacity: String(fileName || "").startsWith(".") ? 0.45 : 1
     source: "qrc:/qt/qml/Vinx/Controls/filetypes/" + root.kind + ".svg"
     sourceSize: Qt.size(size * 2, size * 2)
     smooth: true

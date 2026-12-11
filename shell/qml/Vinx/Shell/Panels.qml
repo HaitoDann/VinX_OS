@@ -46,7 +46,17 @@ Item {
         function onLogoutRequested(action) { ShellState.askPower(action) }
     }
     // Capture d'écran VinX : l'image reste dans le presse-papiers après la fermeture de l'outil.
-    Connections { target: ShellService; function onImageCopyRequested(path) { Clipboard.copyImageFile(path) } }
+    Connections { target: ShellService; function onImageCopyRequested(path) { Clipboard.copyImageFile(path); ShellState.playSound("screenshot") } }
+    // Sons : ouverture de session (une fois), branchement du chargeur (ADR 0078).
+    Timer { running: true; interval: 2500; onTriggered: ShellState.playSound("login") }
+    property var _wasCharging: undefined
+    Connections {
+        target: Battery
+        function onChanged() {
+            if (Battery.charging && layer._wasCharging === false) ShellState.playSound("plug")
+            layer._wasCharging = Battery.charging
+        }
+    }
     Connections { target: ShellService; function onPinRequested(id) { if (Tasks.backend) Tasks.backend.pinApp(id) } }
     // Réglage modifié par Paramètres (fond d'écran, dock…) : relecture immédiate.
     Connections { target: ShellService; function onPreferencesReloadRequested() { Preferences.reload() } }
@@ -62,34 +72,12 @@ Item {
     // L'historique doit suivre le presse-papiers dès le démarrage, pas seulement à l'ouverture de Méta+V.
     Component.onCompleted: { sync(); Clipboard.items }
 
-    Menu {
+    // Menu VinX (ADR 0078) : profil, raccourcis, actions d'alimentation en ronds pastel.
+    Popover {
         id: systemMenu
+        padding: Theme.space1
         onClosed: if (ShellState.openPanel === "system") ShellState.close()
-        model: [
-            { text: qsTr("À propos de cet ordinateur"), iconName: "info" },
-            { separator: true },
-            { text: qsTr("Paramètres…"), iconName: "sliders" },
-            { text: qsTr("Store…"), iconName: "bag" },
-            { separator: true },
-            { text: qsTr("Verrouiller l'écran"), iconName: "lock" },
-            { text: qsTr("Mettre en veille"), iconName: "moon" },
-            { text: qsTr("Fermer la session…"), iconName: "logout" },
-            { text: qsTr("Redémarrer…"), iconName: "restart" },
-            { text: qsTr("Éteindre…"), iconName: "power" }
-        ]
-        onTriggered: (i) => {
-            ShellState.close()
-            switch (i) {
-            case 0: Session.launch("vinx-settings", ["--page", "about"]); break
-            case 2: Session.launch("vinx-settings"); break
-            case 3: Session.launch("vinx-store"); break
-            case 5: Session.lock(); break
-            case 6: Session.suspend(); break
-            case 7: ShellState.askPower("logout"); break
-            case 8: ShellState.askPower("reboot"); break
-            case 9: ShellState.askPower("poweroff"); break
-            }
-        }
+        SystemMenu { onDone: ShellState.close() }
     }
 
     // Fenêtres d'une application du dock (clic quand elle en a plusieurs) : les réduites sont marquées.

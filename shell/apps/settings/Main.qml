@@ -874,6 +874,12 @@ Window {
                     title: qsTr("Couper le son")
                     Switch { checked: Audio.muted; enabled: Audio.available; onToggled: (c) => Audio.muted = c }
                 }
+                // Sons système VinX (ADR 0078).
+                SettingsRow {
+                    title: qsTr("Sons du système")
+                    description: qsTr("Ouverture de session, notifications, capture d'écran et branchement du chargeur. Muets en mode Concentration, Jeu et Ne pas déranger.")
+                    Switch { checked: win.on("sound/system", true); onToggled: (c) => Preferences.setValue("sound/system", c) }
+                }
                 Label { visible: Audio.sinks.length > 0; text: qsTr("Sortie"); font.pixelSize: Theme.fsHeading; font.weight: Font.DemiBold; height: 44; verticalAlignment: Text.AlignBottom }
                 Repeater {
                     model: Audio.sinks

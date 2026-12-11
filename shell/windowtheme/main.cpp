@@ -100,6 +100,19 @@ int main(int argc, char **argv)
             QProcess::execute(QStringLiteral("kwriteconfig6"), {QStringLiteral("--file"), QStringLiteral("kwinrc"),
                               QStringLiteral("--group"), QStringLiteral("org.kde.kdecoration2"),
                               QStringLiteral("--key"), kv.first, kv.second});
+        // Animations des fenêtres (ADR 0078) : zoom doux à l'ouverture et à la fermeture (effet
+        // « scale », 0,90 → 1), réduction vers le dock (« squash »), à la place du simple fondu.
+        const QList<QStringList> effects = {
+            {QStringLiteral("Plugins"), QStringLiteral("scaleEnabled"), QStringLiteral("true")},
+            {QStringLiteral("Plugins"), QStringLiteral("fadeEnabled"), QStringLiteral("false")},
+            {QStringLiteral("Plugins"), QStringLiteral("squashEnabled"), QStringLiteral("true")},
+            {QStringLiteral("Plugins"), QStringLiteral("magiclampEnabled"), QStringLiteral("false")},
+            {QStringLiteral("Effect-scale"), QStringLiteral("InScale"), QStringLiteral("0.9")},
+            {QStringLiteral("Effect-scale"), QStringLiteral("OutScale"), QStringLiteral("0.9")},
+        };
+        for (const QStringList &e : effects)
+            QProcess::execute(QStringLiteral("kwriteconfig6"), {QStringLiteral("--file"), QStringLiteral("kwinrc"),
+                              QStringLiteral("--group"), e[0], QStringLiteral("--key"), e[1], e[2]});
         // Aurorae garde ses SVG en cache : KWin les relit à la reconfiguration.
         QDBusConnection::sessionBus().call(QDBusMessage::createMethodCall(
             QStringLiteral("org.kde.KWin"), QStringLiteral("/KWin"), QStringLiteral("org.kde.KWin"), QStringLiteral("reconfigure")),

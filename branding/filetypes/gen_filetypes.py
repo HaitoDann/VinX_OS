@@ -3,9 +3,8 @@
 
 Une même feuille céramique pour tous les fichiers ; le bas de la feuille est teinté de la couleur du
 type (bandeau), avec le pictogramme en blanc, et le sigle (TXT, PDF, MP3…) au-dessus, en couleur.
-Le dossier (folder.svg, plein bleu) n'est pas régénéré : il est conservé tel quel.
-Les dossiers personnels (folder-documents, -images, -music, -downloads, -videos : une couleur et un
-repère blanc par dossier, ADR 0070) sont dessinés à la main et conservés tels quels.
+Dossiers « pastels par type » (ADR 0078, variante E) : dossier ordinaire gris VinX doux, dossiers
+personnels teintés d'un pastel avec leur symbole dans la couleur du type.
 Utilisées par le bureau, Fichiers (Vinx.Controls/FileTypeIcon) et le thème d'icônes « VinX » (gen_icons.py).
 Usage : gen_filetypes.py [DOSSIER]   (défaut : ce dossier ; les SVG produits sont versionnés)
 """
@@ -63,11 +62,38 @@ def svg(kind):
     )
 
 
+# dossier → (corps, onglet, couleur du symbole, symbole au trait sur une grille de 24 ou "")
+FOLDERS = {
+    "folder": ("#E3E8E6", "#CDD5D2", "", ""),
+    "folder-desktop": ("#E3E8E6", "#CDD5D2", "#5F6B66", '<rect x="5" y="6" width="14" height="10" rx="2"/><path d="M9 19h6"/>'),
+    "folder-documents": ("#D6E4FA", "#B9D0F5", "#2F6FD0", '<path d="M7 8h10M7 12h10M7 16h6"/>'),
+    "folder-images": ("#FCE0D2", "#F8C6AE", "#E8590C", '<path d="M5 17l5-6 4 4 2-2 3 4z" fill="#E8590C"/><circle cx="15.5" cy="8.5" r="1.6"/>'),
+    "folder-music": ("#FBEDC6", "#F5DC94", "#C98A06", '<path d="M10 17V7l8-2v10"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="15" r="2"/>'),
+    "folder-downloads": ("#CFF5E6", "#A6EBCF", "#0A9E64", '<path d="M12 5v10M8 11l4 4 4-4M6 19h12"/>'),
+    "folder-videos": ("#F7D6E2", "#EFB6CB", "#C2255C", '<path d="M9 7l8 5-8 5z" fill="#C2255C"/>'),
+}
+
+
+def folder_svg(kind):
+    body, tab, color, glyph = FOLDERS[kind]
+    sym = (f'<g transform="translate(32 38) scale(1.05) translate(-12 -12)" fill="none" stroke="{color}" '
+           f'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">{glyph}</g>') if glyph else ""
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+            f'<path d="M5 17a6 6 0 0 1 6-6h12l5 5h25a6 6 0 0 1 6 6v3H5z" fill="{tab}"/>'
+            '<path d="M5 25a6 6 0 0 1 6-6h42a6 6 0 0 1 6 6v22a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7z" fill="#000000" opacity=".06" transform="translate(0 1.5)"/>'
+            f'<path d="M5 25a6 6 0 0 1 6-6h42a6 6 0 0 1 6 6v22a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7z" fill="{body}"/>'
+            '<path d="M11 20.5h42" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>'
+            f'{sym}</svg>')
+
+
 def main(out):
+    for kind in FOLDERS:
+        with open(os.path.join(out, kind + ".svg"), "w", encoding="utf-8") as f:
+            f.write(folder_svg(kind))
     for kind in TYPES:
         with open(os.path.join(out, kind + ".svg"), "w", encoding="utf-8") as f:
             f.write(svg(kind))
-    print(f"{len(TYPES)} icônes de fichiers générées dans {out} (dossier conservé)")
+    print(f"{len(TYPES) + len(FOLDERS)} icônes de fichiers et de dossiers générées dans {out}")
 
 
 if __name__ == "__main__":

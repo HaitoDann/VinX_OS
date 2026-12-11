@@ -12,3 +12,14 @@ Rows=1
 [Windows]
 ElectricBorderMaximize=true
 ElectricBorderTiling=true
+
+# Animations des fenêtres (ADR 0078) : zoom doux, réduction vers le dock.
+[Plugins]
+scaleEnabled=true
+fadeEnabled=false
+squashEnabled=true
+magiclampEnabled=false
+
+[Effect-scale]
+InScale=0.9
+OutScale=0.9

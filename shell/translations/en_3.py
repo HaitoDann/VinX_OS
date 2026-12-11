@@ -993,4 +993,10 @@ T = {
 'Choisir un fond d\'écran': 'Choose a wallpaper',
 'Images (*.png *.jpg *.jpeg *.webp)': 'Images (*.png *.jpg *.jpeg *.webp)',
 'Mode avion': 'Airplane mode',
+'Forcer à quitter…': 'Force quit…',
+'Déconnexion': 'Log out',
+'Parent': 'Parent',
+'git : %1': 'git: %1',
+'Sons du système': 'System sounds',
+"Ouverture de session, notifications, capture d'écran et branchement du chargeur. Muets en mode Concentration, Jeu et Ne pas déranger.": 'Login, notifications, screenshots and plugging in the charger. Silent in Focus, Game and Do Not Disturb modes.',
 }

@@ -198,6 +198,13 @@ QtObject {
         if (dark) args.push("--dark")
         Session.run("vinx-window-theme", args)
     }
+    // Sons système VinX (ADR 0078) : réglage Paramètres → Son ; muets en concentration, jeu,
+    // présentation et « Ne pas déranger » (sauf l'ouverture de session).
+    function playSound(name) {
+        if (String(Preferences.value("sound/system", true)) === "false" || Session.environment("VINX_SESSION") !== "1") return
+        if (name !== "login" && (focusing || gaming || presenting || Notifications.doNotDisturb)) return
+        Session.playSound(name)
+    }
     // Applications GTK (ADR 0052) : écrit seulement quand l'apparence change.
     property string _gtkKey: ""
     function syncGtk(dark, accentId, fill, ink) {

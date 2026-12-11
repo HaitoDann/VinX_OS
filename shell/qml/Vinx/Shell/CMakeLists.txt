@@ -9,6 +9,7 @@ qt_add_qml_module(vinxshell
     IMPORTS Vinx.Theme Vinx.Controls Vinx.System
     QML_FILES
         ShellState.qml
+        SystemMenu.qml
         ShortcutsPanel.qml
         GamePanel.qml
         WifiNetworks.qml

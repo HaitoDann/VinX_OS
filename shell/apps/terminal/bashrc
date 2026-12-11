@@ -1,0 +1,45 @@
+# Terminal VinX (ADR 0078) : lu à la place de ~/.bashrc, qui est chargé en premier.
+# Ajoute l'invite et les couleurs VinX. Pour garder votre propre invite : export VINX_KEEP_PROMPT=1
+# dans ~/.bashrc.
+[ -f /etc/bash.bashrc ] && . /etc/bash.bashrc
+[ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
+
+__vinx_acc="${VINX_ACCENT:-16;221;140}"
+
+# Couleurs des commandes courantes.
+if [ -x /usr/bin/dircolors ]; then
+    alias ls='ls --color=auto'
+    alias grep='grep --color=auto'
+    alias diff='diff --color=auto'
+    alias ip='ip -color=auto'
+fi
+export GCC_COLORS='error=01;31:warning=01;33:note=01;36:caret=01;32:locus=01:quote=01'
+# Pages de manuel en couleur (titres à l'accent, passages soulignés en bleu).
+export LESS_TERMCAP_md=$'\e[1;38;2;'"$__vinx_acc"'m'
+export LESS_TERMCAP_me=$'\e[0m'
+export LESS_TERMCAP_us=$'\e[4;38;2;108;182;255m'
+export LESS_TERMCAP_ue=$'\e[0m'
+export GROFF_NO_SGR=1
+
+if [ -z "$VINX_KEEP_PROMPT" ]; then
+    # Branche git du dossier courant (sans lancer git).
+    __vinx_git() {
+        local d=$PWD h
+        while :; do
+            if [ -f "$d/.git/HEAD" ]; then
+                read -r h < "$d/.git/HEAD"
+                case $h in "ref: refs/heads/"*) h=${h#ref: refs/heads/} ;; *) h=${h:0:7} ;; esac
+                printf ' \001\e[38;2;122;135;129m\002(%s)' "$h"
+                return
+            fi
+            [ -z "$d" ] || [ "$d" = / ] && return
+            d=${d%/*}
+        done
+    }
+    # Flèche verte (accent) si la dernière commande a réussi, rouge sinon.
+    __vinx_mark() {
+        if [ "$__vinx_last" = 0 ]; then printf '\001\e[38;2;%sm\002›' "$__vinx_acc"; else printf '\001\e[38;2;255;123;114m\002›'; fi
+    }
+    PROMPT_COMMAND="__vinx_last=\$?${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+    PS1='\[\e[1;38;2;'"$__vinx_acc"'m\]\u\[\e[0;38;2;122;135;129m\]@\h \[\e[38;2;108;182;255m\]\w$(__vinx_git) $(__vinx_mark)\[\e[0m\] '
+fi

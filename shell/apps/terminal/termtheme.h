@@ -33,6 +33,9 @@ inline Appearance readAppearance(const QString &iniPath)
     return a;
 }
 
+// Fond « VinX Nuit » (ADR 0078) : un vert-gris très profond, plus sombre que les fenêtres.
+inline QString background() { return QStringLiteral("#121816"); }
+
 inline QString schemeName(bool dark) { return dark ? QStringLiteral("VinX-sombre") : QStringLiteral("VinX-clair"); }
 
 // 16 couleurs ANSI (normales puis intenses), lisibles sur le fond de chaque thème.
@@ -54,7 +57,7 @@ inline QString rgb(const QString &hex)
 // Schéma de couleurs au format .colorscheme (Konsole / QTermWidget).
 inline QString colorScheme(bool dark)
 {
-    const QString bg = QString::fromLatin1(vinx::tokens::surfaceWindow[dark ? 0 : 1]).left(7);
+    const QString bg = dark ? background() : QString::fromLatin1(vinx::tokens::surfaceWindow[1]).left(7);
     const QString fg = QString::fromLatin1(vinx::tokens::text[dark ? 0 : 1]).left(7);
     const QStringList c = ansi(dark);
     QString s;

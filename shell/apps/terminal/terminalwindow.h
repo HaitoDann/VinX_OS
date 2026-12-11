@@ -41,6 +41,8 @@ private:
     bool eventFilter(QObject *watched, QEvent *event) override;
     void copyInto(const QList<QUrl> &urls, const QString &dir);
     void markActivity(QTermWidget *term, bool active);
+    void rebuildPath();
+    void refreshTabDots();
 
     QTabBar *m_tabBar = nullptr;
     QStackedWidget *m_stack = nullptr;
@@ -51,6 +53,7 @@ private:
     QFileSystemModel *m_model = nullptr;
     QLabel *m_crumb = nullptr;
     QLabel *m_status = nullptr;
+    QWidget *m_pathBar = nullptr;
     QString m_dir;
     QTimer m_follow;
     QFileSystemWatcher m_watcher;

@@ -16,6 +16,7 @@
 #include <QJsonObject>
 #include <QSysInfo>
 #include <QProcess>
+#include <QRegularExpression>
 #include <QStandardPaths>
 
 namespace {
@@ -285,6 +286,28 @@ void Session::syncGtk(bool dark, const QString &accentId, const QString &fill, c
         {QStringLiteral("gtk-theme"), QStringLiteral("Adwaita")}};
     for (const QStringList &kv : keys)
         QProcess::startDetached(QStringLiteral("gsettings"), {QStringLiteral("set"), iface, kv[0], kv[1]});
+}
+
+bool Session::playSound(const QString &name) const
+{
+    static const QRegularExpression valid(QStringLiteral("^[a-z-]+$"));
+    if (!valid.match(name).hasMatch())
+        return false;
+    QString dir = qEnvironmentVariable("VINX_SOUNDS_DIR");
+    if (dir.isEmpty())
+        dir = QStringLiteral("/usr/share/sounds/vinx");
+    const QString file = dir + QLatin1Char('/') + name + QStringLiteral(".wav");
+    if (!QFile::exists(file))
+        return false;
+    if (name == QLatin1String("login")) {
+        const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
+        QFile mark(runtime + QStringLiteral("/vinx-login-sound"));
+        if (runtime.isEmpty() || mark.exists() || !mark.open(QIODevice::WriteOnly))
+            return false;
+    }
+    if (QProcess::startDetached(QStringLiteral("pw-play"), {QStringLiteral("--volume"), QStringLiteral("0.6"), file}))
+        return true;
+    return QProcess::startDetached(QStringLiteral("paplay"), {file});
 }
 
 void Session::inhibitIdle(bool on, const QString &reason)

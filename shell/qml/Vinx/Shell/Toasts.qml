@@ -138,6 +138,7 @@ Item {
                 if (live.get(i).nid === id) { live.set(i, entry); return }
             live.insert(0, entry)
             if (live.count > 5) live.remove(5)
+            ShellState.playSound("notification")
         }
         function onClosed(id) { toasts.remove(id) }
         // Notification sans action par défaut : on ouvre l'application qui l'a envoyée.

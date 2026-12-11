@@ -58,6 +58,9 @@ public:
 
     // Mode Présentation (ADR 0072) : empêche la mise en veille et l'extinction de l'écran
     // (org.freedesktop.ScreenSaver, servi par KDE) tant que c'est actif.
+    // Son système VinX (ADR 0078) : /usr/share/sounds/vinx/<nom>.wav, joué par pw-play (ou paplay).
+    // « login » n'est joué qu'une fois par session (marque dans XDG_RUNTIME_DIR).
+    Q_INVOKABLE bool playSound(const QString &name) const;
     Q_INVOKABLE void inhibitIdle(bool on, const QString &reason = {});
 
 Q_SIGNALS:

@@ -3856,7 +3856,7 @@
     <message>
         <location filename="../apps/installer/Main.qml" line="45" />
         <location filename="../apps/settings/Main.qml" line="307" />
-        <location filename="../apps/settings/Main.qml" line="1045" />
+        <location filename="../apps/settings/Main.qml" line="1051" />
         <location filename="../apps/store/Main.qml" line="199" />
         <source>Installer</source>
         <translation>Install</translation>
@@ -4170,22 +4170,32 @@
         <translation>Ip address</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="877" />
+        <location filename="../apps/settings/Main.qml" line="879" />
+        <source>Sons du système</source>
+        <translation>System sounds</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/Main.qml" line="880" />
+        <source>Ouverture de session, notifications, capture d'écran et branchement du chargeur. Muets en mode Concentration, Jeu et Ne pas déranger.</source>
+        <translation>Login, notifications, screenshots and plugging in the charger. Silent in Focus, Game and Do Not Disturb modes.</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/Main.qml" line="883" />
         <source>Sortie</source>
         <translation>Output</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="982" />
+        <location filename="../apps/settings/Main.qml" line="988" />
         <source>Voir</source>
         <translation>See</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1022" />
+        <location filename="../apps/settings/Main.qml" line="1028" />
         <source>Entendre</source>
         <translation>Hear</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1050" />
+        <location filename="../apps/settings/Main.qml" line="1056" />
         <source>Bouger</source>
         <translation>Move</translation>
     </message>
@@ -4246,7 +4256,7 @@
     </message>
     <message>
         <location filename="../apps/settings/Main.qml" line="670" />
-        <location filename="../apps/settings/Main.qml" line="919" />
+        <location filename="../apps/settings/Main.qml" line="925" />
         <source>Changer…</source>
         <translation>Change…</translation>
     </message>
@@ -4337,7 +4347,7 @@
     </message>
     <message>
         <location filename="../apps/settings/Main.qml" line="751" />
-        <location filename="../apps/settings/Main.qml" line="972" />
+        <location filename="../apps/settings/Main.qml" line="978" />
         <source>Ouvrir…</source>
         <translation>Open…</translation>
     </message>
@@ -4661,32 +4671,32 @@
         <translation>Mute</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="884" />
+        <location filename="../apps/settings/Main.qml" line="890" />
         <source>Utilisée</source>
         <translation>Used</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="884" />
+        <location filename="../apps/settings/Main.qml" line="890" />
         <source>Utiliser</source>
         <translation>Use</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="909" />
+        <location filename="../apps/settings/Main.qml" line="915" />
         <source>Réglage automatique</source>
         <translation>Set automatically</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="910" />
+        <location filename="../apps/settings/Main.qml" line="916" />
         <source>Synchronise l'heure par Internet (NTP).</source>
         <translation>Syncs the time over the Internet (NTP).</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="917" />
+        <location filename="../apps/settings/Main.qml" line="923" />
         <source>Fuseau horaire</source>
         <translation>Time zone</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="918" />
+        <location filename="../apps/settings/Main.qml" line="924" />
         <source>Inconnu</source>
         <translation>Unknown</translation>
     </message>
@@ -4695,163 +4705,163 @@
         <location filename="../apps/installer/Main.qml" line="281" />
         <location filename="../apps/monitor/Main.qml" line="380" />
         <location filename="../apps/monitor/Main.qml" line="399" />
-        <location filename="../apps/settings/Main.qml" line="919" />
+        <location filename="../apps/settings/Main.qml" line="925" />
         <source>Fermer</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="934" />
+        <location filename="../apps/settings/Main.qml" line="940" />
         <source>Filtrer (ex. Paris)</source>
         <translation>Filter (e.g. Paris)</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="950" />
+        <location filename="../apps/settings/Main.qml" line="956" />
         <source>Format 24 heures</source>
         <translation>24-hour clock</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="960" />
+        <location filename="../apps/settings/Main.qml" line="966" />
         <source>Vérifier automatiquement</source>
         <translation>Check automatically</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="961" />
+        <location filename="../apps/settings/Main.qml" line="967" />
         <location filename="../apps/updates/Main.qml" line="443" />
         <source>Toutes les 6 heures ; une notification signale les mises à jour disponibles.</source>
         <translation>Every 6 hours; a notification tells you about available updates.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="965" />
+        <location filename="../apps/settings/Main.qml" line="971" />
         <location filename="../apps/updates/Main.qml" line="444" />
         <source>Mettre à jour les applications automatiquement</source>
         <translation>Update applications automatically</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="966" />
+        <location filename="../apps/settings/Main.qml" line="972" />
         <source>Les applications Flathub se mettent à jour en arrière-plan, sans mot de passe. Le système reste à votre initiative.</source>
         <translation>Flathub applications update in the background, without a password. System updates stay up to you.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="970" />
+        <location filename="../apps/settings/Main.qml" line="976" />
         <source>Installer les mises à jour</source>
         <translation>Install updates</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="971" />
+        <location filename="../apps/settings/Main.qml" line="977" />
         <source>Version de VinX OS, système Debian, bureau VinX et applications, avec l'historique.</source>
         <translation>VinX OS version, Debian system, VinX desktop and applications, with history.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="984" />
+        <location filename="../apps/settings/Main.qml" line="990" />
         <source>Taille du texte</source>
         <translation>Text size</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="987" />
-        <location filename="../apps/settings/Main.qml" line="1014" />
+        <location filename="../apps/settings/Main.qml" line="993" />
+        <location filename="../apps/settings/Main.qml" line="1020" />
         <source>Normale</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="987" />
-        <location filename="../apps/settings/Main.qml" line="1014" />
+        <location filename="../apps/settings/Main.qml" line="993" />
+        <location filename="../apps/settings/Main.qml" line="1020" />
         <source>Grande</source>
         <translation>Large</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="987" />
-        <location filename="../apps/settings/Main.qml" line="1014" />
+        <location filename="../apps/settings/Main.qml" line="993" />
+        <location filename="../apps/settings/Main.qml" line="1020" />
         <source>Très grande</source>
         <translation>Very large</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="993" />
+        <location filename="../apps/settings/Main.qml" line="999" />
         <source>Contraste élevé</source>
         <translation>High contrast</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="994" />
+        <location filename="../apps/settings/Main.qml" line="1000" />
         <source>Textes et bordures plus marqués, fonds unis.</source>
         <translation>Stronger text and borders, plain backgrounds.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="998" />
+        <location filename="../apps/settings/Main.qml" line="1004" />
         <source>Loupe</source>
         <translation>Magnifier</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="999" />
+        <location filename="../apps/settings/Main.qml" line="1005" />
         <source>Méta + = pour agrandir, Méta + − pour réduire, autour du pointeur.</source>
         <translation>Meta + = to zoom in, Meta + − to zoom out, around the pointer.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1010" />
+        <location filename="../apps/settings/Main.qml" line="1016" />
         <source>Taille du pointeur</source>
         <translation>Pointer size</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1011" />
+        <location filename="../apps/settings/Main.qml" line="1017" />
         <source>Pris en compte à la prochaine ouverture de session.</source>
         <translation>Takes effect at the next login.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1026" />
-        <location filename="../apps/settings/Main.qml" line="1046" />
+        <location filename="../apps/settings/Main.qml" line="1032" />
+        <location filename="../apps/settings/Main.qml" line="1052" />
         <source>Lecteur d'écran</source>
         <translation>Screen reader</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1027" />
+        <location filename="../apps/settings/Main.qml" line="1033" />
         <source>Lit à voix haute ce qui est à l'écran (Orca). Démarre aussi à chaque ouverture de session.</source>
         <translation>Reads what is on screen aloud (Orca). Also starts at every login.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1028" />
+        <location filename="../apps/settings/Main.qml" line="1034" />
         <source>Le lecteur d'écran Orca n'est pas installé.</source>
         <translation>The Orca screen reader is not installed.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1052" />
+        <location filename="../apps/settings/Main.qml" line="1058" />
         <source>Réduire les animations</source>
         <translation>Reduce animations</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1053" />
+        <location filename="../apps/settings/Main.qml" line="1059" />
         <source>Ouvre panneaux et menus sans transition.</source>
         <translation>Opens panels and menus without transitions.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1072" />
+        <location filename="../apps/settings/Main.qml" line="1078" />
         <source>Simple. Ergonomique. Stable.</source>
         <translation>Simple. Ergonomic. Stable.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1077" />
+        <location filename="../apps/settings/Main.qml" line="1083" />
         <source>Nom de l'ordinateur</source>
         <translation>Computer name</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1078" />
+        <location filename="../apps/settings/Main.qml" line="1084" />
         <source>Utilisateur</source>
         <translation>User</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1079" />
+        <location filename="../apps/settings/Main.qml" line="1085" />
         <source>Noyau Linux</source>
         <translation>Linux kernel</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1081" />
+        <location filename="../apps/settings/Main.qml" line="1087" />
         <source>Version de VinX OS</source>
         <translation>VinX OS version</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1082" />
+        <location filename="../apps/settings/Main.qml" line="1088" />
         <source>Versions détaillées et mises à jour.</source>
         <translation>Detailed versions and updates.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1083" />
+        <location filename="../apps/settings/Main.qml" line="1089" />
         <source>Mises à jour…</source>
         <translation>Updates…</translation>
     </message>
@@ -5734,236 +5744,200 @@
 <context>
     <name>Panels</name>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="69" />
-        <source>À propos de cet ordinateur</source>
-        <translation>About this computer</translation>
-    </message>
-    <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="71" />
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="190" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="178" />
         <source>Paramètres…</source>
         <translation>Settings…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="72" />
-        <source>Store…</source>
-        <translation>Store…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="74" />
-        <source>Verrouiller l'écran</source>
-        <translation>Lock screen</translation>
-    </message>
-    <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="75" />
-        <source>Mettre en veille</source>
-        <translation>Sleep</translation>
-    </message>
-    <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="76" />
-        <source>Fermer la session…</source>
-        <translation>Log out…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="77" />
-        <source>Redémarrer…</source>
-        <translation>Restart…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="78" />
-        <source>Éteindre…</source>
-        <translation>Shut down…</translation>
-    </message>
-    <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="109" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="97" />
         <source>Réduite</source>
         <translation>Minimized</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="110" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="98" />
         <source>Toutes les fenêtres</source>
         <translation>All windows</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="129" />
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="137" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="117" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="125" />
         <source>Nouvelle fenêtre</source>
         <translation>New window</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="130" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="118" />
         <source>Retirer du dock</source>
         <translation>Remove from dock</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="130" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="118" />
         <source>Garder dans le dock</source>
         <translation>Keep in dock</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="131" />
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="138" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="119" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="126" />
         <source>Quitter</source>
         <translation>Quit</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="175" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="163" />
         <source>Nouveau</source>
         <translation>New</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="176" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="164" />
         <source>Dossier</source>
         <translation>Folder</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="177" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="165" />
         <source>Document texte</source>
         <translation>Text document</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="177" />
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="178" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="165" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="166" />
         <source>Nouveau document</source>
         <translation>New document</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="178" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="166" />
         <source>Document Writer</source>
         <translation>Writer document</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="179" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="167" />
         <source>Classeur Calc</source>
         <translation>Calc spreadsheet</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="179" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="167" />
         <source>Nouveau classeur</source>
         <translation>New spreadsheet</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="180" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="168" />
         <source>Présentation Impress</source>
         <translation>Impress presentation</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="180" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="168" />
         <source>Nouvelle présentation</source>
         <translation>New presentation</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="182" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="170" />
         <source>Ouvrir le Terminal ici</source>
         <translation>Open Terminal here</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="184" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="172" />
         <source>Widgets</source>
         <translation>Widgets</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="185" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="173" />
         <source>Horloge</source>
         <translation>Clock</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="186" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="174" />
         <source>Calendrier</source>
         <translation>Calendar</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="187" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="175" />
         <source>Note rapide</source>
         <translation>Quick note</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="189" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="177" />
         <source>Changer le fond d'écran…</source>
         <translation>Change wallpaper…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="195" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="183" />
         <source>Nouveau dossier</source>
         <translation>New folder</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="212" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="200" />
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="213" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="201" />
         <source>Afficher dans Fichiers</source>
         <translation>Show in Files</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="214" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="202" />
         <source>Extraire ici</source>
         <translation>Extract here</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="215" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="203" />
         <source>Compresser en .zip</source>
         <translation>Compress to .zip</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="218" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="206" />
         <source>Convertir en PDF</source>
         <translation>Convert to PDF</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="219" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="207" />
         <source>Réduire ou convertir…</source>
         <translation>Reduce or convert…</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="220" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="208" />
         <source>Envoyer par e-mail</source>
         <translation>Send by email</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="221" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="209" />
         <source>Mettre à la corbeille</source>
         <translation>Move to trash</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="357" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="345" />
         <source>Éteindre l'ordinateur ?</source>
         <translation>Shut down the computer?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="357" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="345" />
         <source>Éteindre</source>
         <translation>Shut down</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="358" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="346" />
         <source>Redémarrer l'ordinateur ?</source>
         <translation>Restart the computer?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="358" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="346" />
         <source>Redémarrer</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="359" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="347" />
         <source>Fermer la session ?</source>
         <translation>Log out?</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="359" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="347" />
         <source>Fermer la session</source>
         <translation>Log out</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="368" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="356" />
         <source>Les documents non enregistrés seront perdus.</source>
         <translation>Unsaved documents will be lost.</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Panels.qml" line="373" />
+        <location filename="../qml/Vinx/Shell/Panels.qml" line="361" />
         <source>Annuler</source>
         <translation>Cancel</translation>
     </message>
@@ -8016,144 +7990,213 @@
     </message>
 </context>
 <context>
+    <name>SystemMenu</name>
+    <message>
+        <location filename="../qml/Vinx/Shell/SystemMenu.qml" line="84" />
+        <source>À propos de cet ordinateur</source>
+        <translation>About this computer</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/SystemMenu.qml" line="85" />
+        <source>Mises à jour disponibles</source>
+        <translation>Updates available</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/SystemMenu.qml" line="85" />
+        <source>Mises à jour</source>
+        <translation>Updates</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/SystemMenu.qml" line="86" />
+        <source>Paramètres…</source>
+        <translation>Settings…</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/SystemMenu.qml" line="87" />
+        <source>Store…</source>
+        <translation>Store…</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/SystemMenu.qml" line="88" />
+        <source>Forcer à quitter…</source>
+        <translation>Force quit…</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/SystemMenu.qml" line="121" />
+        <source>Verrouiller</source>
+        <translation>Lock</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/SystemMenu.qml" line="122" />
+        <source>Veille</source>
+        <translation>Sleep</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/SystemMenu.qml" line="123" />
+        <source>Déconnexion</source>
+        <translation>Log out</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/SystemMenu.qml" line="124" />
+        <source>Redémarrer</source>
+        <translation>Restart</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/SystemMenu.qml" line="125" />
+        <source>Éteindre</source>
+        <translation>Shut down</translation>
+    </message>
+</context>
+<context>
     <name>TerminalWindow</name>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="93" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="96" />
         <source>Dossiers</source>
         <translation>Folders</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="96" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="99" />
         <source>Afficher ou masquer l'arborescence (Ctrl+Maj+B)</source>
         <translation>Show or hide the folder tree (Ctrl+Shift+B)</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="107" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="110" />
         <source>Nouvel onglet (Ctrl+Maj+T)</source>
         <translation>New tab (Ctrl+Shift+T)</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="189" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="202" />
         <source>DOSSIER COURANT</source>
         <translation>CURRENT FOLDER</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="194" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="207" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="517" />
         <source>Dossier parent (cd ..)</source>
         <translation>Parent folder (cd ..)</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="228" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="241" />
         <source>Double-clic : se placer dans le dossier, ou ouvrir le fichier. Glissez des fichiers ici pour les copier.</source>
         <translation>Double-click: go to the folder, or open the file. Drop files here to copy them.</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="328" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="351" />
         <source>Terminal</source>
         <translation>Terminal</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="346" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="369" />
         <source>Dossier : %1    ·    Double-clic : entrer dans un dossier ou ouvrir un fichier</source>
         <translation>Folder: %1    ·    Double-click: enter a folder or open a file</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="370" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="394" />
         <source>Se placer dans ce dossier</source>
         <translation>Go to this folder</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="371" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="395" />
         <source>Ouvrir dans un nouvel onglet</source>
         <translation>Open in a new tab</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="372" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="396" />
         <source>Nouveau dossier…</source>
         <translation>New folder…</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="374" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="398" />
         <source>Nouveau dossier</source>
         <translation>New folder</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="374" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="398" />
         <source>Nom du dossier :</source>
         <translation>Folder name:</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="378" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="402" />
         <source>Ouvrir dans Fichiers</source>
         <translation>Open in Files</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="383" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="407" />
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="386" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="410" />
         <source>Écrire le chemin dans le terminal</source>
         <translation>Type the path in the terminal</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="389" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="413" />
         <source>Copier le chemin</source>
         <translation>Copy path</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="407" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="431" />
         <source>Copier</source>
         <translation>Copy</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="408" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="432" />
         <source>Coller</source>
         <translation>Paste</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="409" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="433" />
         <source>Rechercher…</source>
         <translation>Search…</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="411" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="435" />
         <source>Agrandir le texte</source>
         <translation>Larger text</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="412" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="436" />
         <source>Réduire le texte</source>
         <translation>Smaller text</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="414" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="438" />
         <source>Afficher les dossiers</source>
         <translation>Show folders</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="415" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="439" />
         <source>Nouvel onglet</source>
         <translation>New tab</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="416" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="440" />
         <source>Fermer l'onglet</source>
         <translation>Close tab</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="510" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="516" />
+        <source>Parent</source>
+        <translation>Parent</translation>
+    </message>
+    <message>
+        <location filename="../apps/terminal/terminalwindow.cpp" line="568" />
+        <source>git : %1</source>
+        <translation>git: %1</translation>
+    </message>
+    <message>
+        <location filename="../apps/terminal/terminalwindow.cpp" line="644" />
         <source>Copié dans %1.</source>
         <translation>Copied to %1.</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="510" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="644" />
         <source>La copie dans %1 a échoué.</source>
         <translation>Copying to %1 failed.</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="512" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="646" />
         <source>Copie en cours…</source>
         <translation>Copying…</translation>
     </message>
@@ -8232,7 +8275,7 @@
         <translation>Show</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Toasts.qml" line="277" />
+        <location filename="../qml/Vinx/Shell/Toasts.qml" line="278" />
         <source>Fermer</source>
         <translation>Close</translation>
     </message>
