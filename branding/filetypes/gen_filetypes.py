@@ -64,14 +64,52 @@ def svg(kind):
 
 # dossier → (corps, onglet, couleur du symbole, symbole au trait sur une grille de 24 ou "")
 FOLDERS = {
-    "folder": ("#E3E8E6", "#CDD5D2", "", ""),
+    "folder": ("#D3F3E2", "#A9E7C8", "", ""),   # vert VinX pastel (ADR 0079)
     "folder-desktop": ("#E3E8E6", "#CDD5D2", "#5F6B66", '<rect x="5" y="6" width="14" height="10" rx="2"/><path d="M9 19h6"/>'),
     "folder-documents": ("#D6E4FA", "#B9D0F5", "#2F6FD0", '<path d="M7 8h10M7 12h10M7 16h6"/>'),
     "folder-images": ("#FCE0D2", "#F8C6AE", "#E8590C", '<path d="M5 17l5-6 4 4 2-2 3 4z" fill="#E8590C"/><circle cx="15.5" cy="8.5" r="1.6"/>'),
     "folder-music": ("#FBEDC6", "#F5DC94", "#C98A06", '<path d="M10 17V7l8-2v10"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="15" r="2"/>'),
-    "folder-downloads": ("#CFF5E6", "#A6EBCF", "#0A9E64", '<path d="M12 5v10M8 11l4 4 4-4M6 19h12"/>'),
+    "folder-downloads": ("#CDEBEE", "#A8D8DE", "#0B7285", '<path d="M12 5v10M8 11l4 4 4-4M6 19h12"/>'),
     "folder-videos": ("#F7D6E2", "#EFB6CB", "#C2255C", '<path d="M9 7l8 5-8 5z" fill="#C2255C"/>'),
 }
+
+
+# Fichiers de code (ADR 0079, variante C) : lignes de code aux couleurs du langage, petit logo
+# du langage (dessin VinX simplifié, carré de 36), extension en pastille.
+CODE_LANGS = {
+    'python': ('#3776AB', '.py', '<path d="M18 0c-6 0-6 3-6 5v4h7v2H7c-4 0-7 3-7 8s3 8 7 8h3v-5c0-3 2-5 5-5h8c3 0 5-2 5-5V5c0-3-3-5-10-5z" fill="#3776AB"/><circle cx="14" cy="4" r="1.6" fill="#fff"/><path d="M18 36c6 0 6-3 6-5v-4h-7v-2h12c4 0 7-3 7-8s-3-8-7-8h-3v5c0 3-2 5-5 5h-8c-3 0-5 2-5 5v7c0 3 3 5 10 5z" fill="#FFD43B"/><circle cx="22" cy="32" r="1.6" fill="#fff"/>'),
+    'javascript': ('#C9A800', '.js', '<rect width="36" height="36" rx="5" fill="#F7DF1E"/><text x="30" y="31" text-anchor="end" font-family="IBM Plex Sans" font-weight="700" font-size="15" fill="#1E1E1E">JS</text>'),
+    'typescript': ('#3178C6', '.ts', '<rect width="36" height="36" rx="5" fill="#3178C6"/><text x="31" y="31" text-anchor="end" font-family="IBM Plex Sans" font-weight="700" font-size="15" fill="#fff">TS</text>'),
+    'rust': ('#B7410E', '.rs', '<circle cx="18" cy="18" r="16" fill="none" stroke="#B7410E" stroke-width="4" stroke-dasharray="3 2.3"/><circle cx="18" cy="18" r="12" fill="#B7410E"/><text x="18" y="24" text-anchor="middle" font-family="IBM Plex Sans" font-weight="700" font-size="16" fill="#fff">R</text>'),
+    'c': ('#5C6BC0', '.c', '<path d="M18 1l15 8.5v17L18 35 3 26.5v-17z" fill="#5C6BC0"/><text x="18" y="24" text-anchor="middle" font-family="IBM Plex Sans" font-weight="700" font-size="16" fill="#fff">C</text>'),
+    'cpp': ('#00599C', '.cpp', '<path d="M18 1l15 8.5v17L18 35 3 26.5v-17z" fill="#00599C"/><text x="18" y="23" text-anchor="middle" font-family="IBM Plex Sans" font-weight="700" font-size="11" fill="#fff">C++</text>'),
+    'go': ('#00ADD8', '.go', '<text x="18" y="25" text-anchor="middle" font-family="IBM Plex Sans" font-style="italic" font-weight="700" font-size="20" fill="#00ADD8">GO</text><path d="M0 12h6M2 17h5M0 22h5" stroke="#00ADD8" stroke-width="2" stroke-linecap="round"/>'),
+    'java': ('#E76F00', '.java', '<path d="M8 18h18v8a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z" fill="#E76F00"/><path d="M26 20h2a4 4 0 0 1 0 8h-3" fill="none" stroke="#E76F00" stroke-width="2.4"/><path d="M14 4c-2 3 2 4 0 8M20 2c-2 4 3 5 0 10" fill="none" stroke="#5382A1" stroke-width="2" stroke-linecap="round"/>'),
+    'html': ('#E34F26', '.html', '<path d="M2 0h32l-3 31-13 5-13-5z" fill="#E34F26"/><text x="18" y="24" text-anchor="middle" font-family="IBM Plex Sans" font-weight="700" font-size="14" fill="#fff">5</text>'),
+    'css': ('#663399', '.css', '<path d="M2 0h32l-3 31-13 5-13-5z" fill="#663399"/><text x="18" y="24" text-anchor="middle" font-family="IBM Plex Sans" font-weight="700" font-size="14" fill="#fff">3</text>'),
+    'shell': ('#2B3E37', '.sh', '<rect width="36" height="36" rx="6" fill="#1A1F1D"/><path d="M8 12l6 6-6 6" fill="none" stroke="#10DD8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 26h11" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'),
+    'qml': ('#2FA83E', '.qml', '<path d="M4 0h28l4 4v28l-4 4H4l-4-4V4z" fill="#41CD52"/><text x="18" y="23" text-anchor="middle" font-family="IBM Plex Sans" font-weight="700" font-size="12" fill="#fff">QML</text>'),
+    'json': ('#C27C0E', '.json', '<text x="18" y="27" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="22" fill="#F5A623">{ }</text>'),
+    'markdown': ('#1F2937', '.md', '<rect x="0" y="6" width="36" height="24" rx="4" fill="none" stroke="#1F2937" stroke-width="2.4"/><path d="M6 24V12l5 6 5-6v12M23 12v10M19 19l4 4 4-4" fill="none" stroke="#1F2937" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'),
+    'php': ('#777BB4', '.php', '<ellipse cx="18" cy="18" rx="18" ry="11" fill="#777BB4"/><text x="18" y="22.5" text-anchor="middle" font-family="IBM Plex Sans" font-style="italic" font-weight="700" font-size="12" fill="#fff">php</text>'),
+    'sql': ('#E38C00', '.sql', '<ellipse cx="18" cy="7" rx="13" ry="5" fill="#F29111"/><path d="M5 7v20c0 3 6 5 13 5s13-2 13-5V7c0 3-6 5-13 5S5 10 5 7z" fill="#E38C00"/><path d="M5 17c0 3 6 5 13 5s13-2 13-5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/>'),
+}
+
+
+def code_svg(kind):
+    color, ext, logo = CODE_LANGS[kind]
+    lines = "".join(f'<rect x="{13}" y="{12 + i * 5}" width="{w}" height="2.4" rx="1.2" fill="{c}"/>'
+                    for i, (w, c) in enumerate([(12, color), (22, "#C6CDCA"), (16, "#C6CDCA"), (20, color), (10, "#C6CDCA")]))
+    size = 6.5 if len(ext) <= 4 else 5.6
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g transform="translate(5 0)">'
+            '<path d="M7 4h30l14 14v41a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#000000" opacity=".08" transform="translate(0 1)"/>'
+            '<path d="M6 2h30l14 14v42a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#FFFFFF" stroke="#D5DCD9"/>'
+            '<path d="M36 2v10a4 4 0 0 0 4 4h10" fill="#EEF2F0" stroke="#D5DCD9"/>'
+            + lines.replace('x="13"', 'x="8"') +
+            f'<g transform="translate(6 36) scale(.56)">{logo}</g>'
+            f'<rect x="27" y="47" width="21" height="11" rx="5.5" fill="{color}"/>'
+            f'<text x="37.5" y="54.8" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="{size}" font-weight="700" fill="#FFFFFF">{ext}</text>'
+            '</g></svg>')
 
 
 def folder_svg(kind):
@@ -87,13 +125,16 @@ def folder_svg(kind):
 
 
 def main(out):
+    for kind in CODE_LANGS:
+        with open(os.path.join(out, "code-" + kind + ".svg"), "w", encoding="utf-8") as f:
+            f.write(code_svg(kind))
     for kind in FOLDERS:
         with open(os.path.join(out, kind + ".svg"), "w", encoding="utf-8") as f:
             f.write(folder_svg(kind))
     for kind in TYPES:
         with open(os.path.join(out, kind + ".svg"), "w", encoding="utf-8") as f:
             f.write(svg(kind))
-    print(f"{len(TYPES) + len(FOLDERS)} icônes de fichiers et de dossiers générées dans {out}")
+    print(f"{len(TYPES) + len(FOLDERS) + len(CODE_LANGS)} icônes de fichiers et de dossiers générées dans {out}")
 
 
 if __name__ == "__main__":

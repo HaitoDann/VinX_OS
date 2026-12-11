@@ -13,9 +13,15 @@ Image {
     // Type d'icône : « folder », « text », « writer », « calc », « impress », « pdf », « image »,
     // « archive », « audio », « video », « code », « deb » ou « other » ; d'après le type MIME, sinon l'extension.
     readonly property var byExt: ({
-        txt: "text", md: "text", log: "text", csv: "calc", ini: "text", conf: "text",
-        sh: "code", py: "code", js: "code", ts: "code", json: "code", xml: "code", html: "code", css: "code", c: "code", h: "code",
-        cpp: "code", hpp: "code", rs: "code", go: "code", java: "code", qml: "code", rb: "code", php: "code", sql: "code", yaml: "code", yml: "code", toml: "code",
+        txt: "text", log: "text", csv: "calc", ini: "text", conf: "text",
+        // Code : une icône par langage (ADR 0079), « code » pour les autres.
+        sh: "code-shell", bash: "code-shell", zsh: "code-shell", py: "code-python", pyw: "code-python",
+        js: "code-javascript", mjs: "code-javascript", cjs: "code-javascript", jsx: "code-javascript",
+        ts: "code-typescript", tsx: "code-typescript", json: "code-json", html: "code-html", htm: "code-html",
+        css: "code-css", scss: "code-css", c: "code-c", h: "code-c", cpp: "code-cpp", cc: "code-cpp", cxx: "code-cpp",
+        hpp: "code-cpp", hh: "code-cpp", rs: "code-rust", go: "code-go", java: "code-java", qml: "code-qml",
+        php: "code-php", sql: "code-sql", md: "code-markdown", markdown: "code-markdown",
+        xml: "code", rb: "code", yaml: "code", yml: "code", toml: "code",
         deb: "deb",
         odt: "writer", ott: "writer", doc: "writer", docx: "writer", rtf: "writer",
         ods: "calc", ots: "calc", xls: "calc", xlsx: "calc",
@@ -32,7 +38,23 @@ Image {
         if (m === "inode/directory") return "folder"
         if (m === "application/pdf") return "pdf"
         if (m === "application/vnd.debian.binary-package" || m === "application/x-deb") return "deb"
-        if (/x-shellscript|x-python|javascript|typescript|x-csrc|x-chdr|x-c\+\+|x-rust|x-go|x-java|x-qml|\/json|\/xml|text\/html|text\/css|x-yaml|toml|sql/.test(m)) return "code"
+        if (/x-shellscript/.test(m)) return "code-shell"
+        if (/x-python/.test(m)) return "code-python"
+        if (/typescript/.test(m)) return "code-typescript"
+        if (/javascript/.test(m)) return "code-javascript"
+        if (/x-c\+\+/.test(m)) return "code-cpp"
+        if (/x-csrc|x-chdr/.test(m)) return "code-c"
+        if (/x-rust/.test(m)) return "code-rust"
+        if (/x-go/.test(m)) return "code-go"
+        if (/x-java/.test(m)) return "code-java"
+        if (/x-qml/.test(m)) return "code-qml"
+        if (/\/json/.test(m)) return "code-json"
+        if (/text\/html/.test(m)) return "code-html"
+        if (/text\/css/.test(m)) return "code-css"
+        if (/markdown/.test(m)) return "code-markdown"
+        if (/x-php/.test(m)) return "code-php"
+        if (/sql/.test(m)) return "code-sql"
+        if (/\/xml|x-yaml|toml/.test(m)) return "code"
         if (/opendocument\.text|wordprocessingml|msword|rtf/.test(m)) return "writer"
         if (/opendocument\.spreadsheet|spreadsheetml|ms-excel|text\/csv/.test(m)) return "calc"
         if (/opendocument\.presentation|presentationml|ms-powerpoint/.test(m)) return "impress"
@@ -63,7 +85,10 @@ Image {
     })
     function typeOf(name, isDir, mime) {
         if (isDir) return folderByName[String(name || "").toLowerCase()] || "folder"
-        return forMime(mime) || forName(name, false)
+        // L'extension d'un langage connu l'emporte (.ts est aussi un type vidéo, .rs mal reconnu).
+        const byName = forName(name, false)
+        if (byName.indexOf("code-") === 0) return byName
+        return forMime(mime) || byName
     }
 
     width: size; height: size

@@ -1,3 +1,14 @@
+vinx-shell (0.59.0) trixie; urgency=medium
+
+  * Icônes (ADR 0079) :
+    - dossiers ordinaires en vert VinX pastel ; Téléchargements passe au turquoise pour s'en distinguer ;
+    - icône de Fichiers : un grand dossier vert, sans tuile ;
+    - fichiers de code : une icône par langage (Python, JavaScript, TypeScript, Rust, C, C++, Go, Java,
+      HTML, CSS, Shell, QML, JSON, Markdown, PHP, SQL) : lignes de code à la couleur du langage,
+      petit logo, extension en pastille ; aussi dans le thème d'icônes.
+
+ -- VinX OS <vinx@localhost>  Fri, 11 Dec 2026 23:45:00 +0000
+
 vinx-shell (0.58.0) trixie; urgency=medium
 
   * Look premium (ADR 0078), maquettes du 11/12 :

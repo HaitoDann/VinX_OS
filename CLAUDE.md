@@ -121,5 +121,6 @@ Préférences utilisateur : `~/.config/vinx/shell.ini` (QSettings, clés `sectio
   4C (réduire, agrandir, fermer à droite partout), 5B (gris VinX neutres, `gen_colorschemes.py`), 6B (symboles VinX Trait dans le thème d'icônes).
   En attente : planche 1 (dossiers) et 2 (icônes d'applications). À vérifier sur le portable (Firefox, libadwaita).
 - **Look premium 2 (ADR 0078, 0.58.0)** : dossiers pastel 2E, menu VinX 3B (ronds pastel), Terminal 4B (fil d'Ariane, Parent, invite bashrc), animations KWin scale/squash, sons `branding/sounds`.
-  En attente (maquette « Maquettes premium ») : icône Fichiers (1 bis), fonds « Rubans » (5 bis), icônes de code (6 bis). Firefox : billes absentes, tester `widget.gtk.non-native-titlebar-buttons.enabled=false`.
+  Puis ADR 0079 (0.59.0) : dossiers ordinaires vert pastel, Téléchargements turquoise, icône Fichiers = dossier vert sans tuile, icônes de code par langage (variante C).
+  En attente : fonds d'écran (l'utilisateur y reviendra plus tard). Firefox : billes absentes, tester `widget.gtk.non-native-titlebar-buttons.enabled=false`.
 - Ensuite : version publique 1.0 (site, ISO signée, guide). Traduction anglaise faite (ADR 0034), y compris Store, accents et scripts.
