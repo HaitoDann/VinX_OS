@@ -1,3 +1,12 @@
+vinx-shell (0.59.1) trixie; urgency=medium
+
+  * Fichiers : la bande du haut redevient une poignée de déplacement (le fil
+    d'Ariane captait tout le clic ; un glisser déplace maintenant la fenêtre).
+  * Menus : s'ouvrent au-dessus quand la place manque en dessous (menu
+    contextuel tronqué près du bas de la fenêtre).
+
+ -- VinX OS <vinx@localhost>  Sat, 12 Dec 2026 12:00:00 +0100
+
 vinx-shell (0.59.0) trixie; urgency=medium
 
   * Icônes (ADR 0079) :

@@ -20,7 +20,22 @@ Item {
         border.width: root.editing ? 2 : 0
         border.color: Theme.accentForeground
     }
-    MouseArea { anchors.fill: parent; enabled: !root.editing; onClicked: root.edit() }
+    // Zone vide : un clic ouvre la saisie, un glisser déplace la fenêtre (la barre d'outils sert
+    // aussi de barre de titre, ADR 0064) ; double-clic : agrandir, comme ailleurs dans la bande.
+    MouseArea {
+        anchors.fill: parent
+        enabled: !root.editing
+        property point origin
+        property bool moved: false
+        onPressed: (m) => { origin = Qt.point(m.x, m.y); moved = false }
+        onPositionChanged: (m) => {
+            if (moved || Math.abs(m.x - origin.x) + Math.abs(m.y - origin.y) < 6) return
+            moved = true
+            const w = root.Window.window
+            if (w) w.startSystemMove()
+        }
+        onClicked: if (!moved) root.edit()
+    }
 
     Row {
         id: crumbs

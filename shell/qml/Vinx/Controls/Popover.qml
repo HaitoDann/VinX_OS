@@ -57,7 +57,14 @@ Item {
         let x = align === Popover.End ? a.x + a.width - panel.width
               : align === Popover.Center ? a.x + (a.width - panel.width) / 2 : a.x
         panel.x = Math.max(8, Math.min(x, width - panel.width - 8))
-        panel.y = edge === Popover.Above ? a.y - panel.height - 6 : a.y + a.height + 6
+        let y = edge === Popover.Above ? a.y - panel.height - 6 : a.y + a.height + 6
+        // Pas la place en dessous (menu contextuel près du bas de la fenêtre) : ouvrir au-dessus ;
+        // et inversement. En dernier recours, rester entièrement dans la fenêtre.
+        if (edge !== Popover.Above && y + panel.height > height - 8 && a.y - panel.height - 6 >= 8)
+            y = a.y - panel.height - 6
+        else if (edge === Popover.Above && y < 8 && a.y + a.height + 6 + panel.height <= height - 8)
+            y = a.y + a.height + 6
+        panel.y = Math.max(8, Math.min(y, height - panel.height - 8))
         anchorCenterX = a.x + a.width / 2 - panel.x
         publishBlur()
     }
