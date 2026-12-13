@@ -1,0 +1,12 @@
+{
+ "KPlugin": {
+  "Id": "VinX-Vagues",
+  "Name": "Vagues",
+  "License": "GPL-3.0-or-later",
+  "Authors": [
+   {
+    "Name": "VinX OS"
+   }
+  ]
+ }
+}

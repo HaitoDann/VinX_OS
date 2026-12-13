@@ -18,7 +18,7 @@ int main(int argc, char *argv[])
     app.setApplicationName(QStringLiteral("vinx-installer"));
     app.setApplicationVersion(QStringLiteral(VINX_VERSION));
     app.setDesktopFileName(QStringLiteral("org.vinx.installer"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.vinx.store")));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.vinx.installer")));
 
     QCommandLineParser parser;
     parser.addHelpOption();

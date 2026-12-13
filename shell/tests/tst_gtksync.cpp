@@ -45,6 +45,14 @@ private Q_SLOTS:
         // Ancienne feuille entièrement VinX : remplacée.
         QCOMPARE(gtksync::merge(QString::fromUtf8(gtksync::marker()) + QStringLiteral("\nx\n"), block), block);
     }
+    void firefox()
+    {
+        const QString mine = QStringLiteral("user_pref(\"a\", 1);\n");
+        const QString once = gtksync::mergeFirefox(mine);
+        QVERIFY(once.startsWith(mine));
+        QVERIFY(once.contains(QLatin1String("non-native-titlebar-buttons.enabled\", false")));
+        QCOMPARE(gtksync::mergeFirefox(once), once);
+    }
     void accent()
     {
         QCOMPARE(gtksync::adwaitaAccent(QStringLiteral("vert")), QStringLiteral("green"));

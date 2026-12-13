@@ -125,7 +125,7 @@ QVariantList Session::wallpapers() const
         if (retired.contains(pkg))
             continue;
         const QDir images(root.filePath(pkg + QStringLiteral("/contents/images")));
-        QStringList files = images.entryList({QStringLiteral("*.png"), QStringLiteral("*.jpg"), QStringLiteral("*.jpeg")}, QDir::Files);
+        QStringList files = images.entryList({QStringLiteral("*.png"), QStringLiteral("*.jpg"), QStringLiteral("*.jpeg"), QStringLiteral("*.svg")}, QDir::Files);
         if (files.isEmpty())
             continue;
         // Préfère la plus grande définition (noms « LARGEURxHAUTEUR.ext »).
@@ -274,6 +274,21 @@ void Session::syncGtk(bool dark, const QString &accentId, const QString &fill, c
         const QString merged = gtksync::merge(existing, gtksync::css(fill, ink, dark));
         if (merged != existing && css.open(QIODevice::WriteOnly | QIODevice::Truncate))
             css.write(merged.toUtf8());
+    }
+    // Firefox : billes VinX dans la barre d'onglets (user.js de chaque profil existant).
+    const QString home = QDir::homePath();
+    for (const QString &base : {home + QStringLiteral("/.mozilla/firefox"), config + QStringLiteral("/mozilla/firefox")}) {
+        const QDir root(base);
+        for (const QString &profile : root.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+            if (!QFile::exists(root.filePath(profile + QStringLiteral("/prefs.js"))))
+                continue;
+            QFile js(root.filePath(profile + QStringLiteral("/user.js")));
+            const QString existing = js.open(QIODevice::ReadOnly) ? QString::fromUtf8(js.readAll()) : QString();
+            js.close();
+            const QString merged = gtksync::mergeFirefox(existing);
+            if (merged != existing && js.open(QIODevice::WriteOnly | QIODevice::Truncate))
+                js.write(merged.toUtf8());
+        }
     }
     // libadwaita et portail : thème sombre, accent, police, curseurs (gsettings, si présent).
     const QString iface = QStringLiteral("org.gnome.desktop.interface");

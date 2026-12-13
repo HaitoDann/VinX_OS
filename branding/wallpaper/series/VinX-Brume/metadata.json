@@ -1,0 +1,12 @@
+{
+ "KPlugin": {
+  "Id": "VinX-Brume",
+  "Name": "Brume",
+  "License": "GPL-3.0-or-later",
+  "Authors": [
+   {
+    "Name": "VinX OS"
+   }
+  ]
+ }
+}

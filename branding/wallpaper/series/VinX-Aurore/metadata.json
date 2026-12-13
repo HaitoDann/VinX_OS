@@ -1,0 +1,12 @@
+{
+ "KPlugin": {
+  "Id": "VinX-Aurore",
+  "Name": "Aurore",
+  "License": "GPL-3.0-or-later",
+  "Authors": [
+   {
+    "Name": "VinX OS"
+   }
+  ]
+ }
+}

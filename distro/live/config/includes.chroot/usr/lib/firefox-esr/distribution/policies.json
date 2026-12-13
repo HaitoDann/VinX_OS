@@ -27,7 +27,7 @@
       },
       "widget.gtk.non-native-titlebar-buttons.enabled": {
         "Value": false,
-        "Status": "default"
+        "Status": "user"
       },
       "layout.css.prefers-color-scheme.content-override": {
         "Value": 2,

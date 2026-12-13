@@ -1,0 +1,12 @@
+{
+ "KPlugin": {
+  "Id": "VinX-Rubans",
+  "Name": "Rubans",
+  "License": "GPL-3.0-or-later",
+  "Authors": [
+   {
+    "Name": "VinX OS"
+   }
+  ]
+ }
+}

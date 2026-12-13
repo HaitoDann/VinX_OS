@@ -1,3 +1,15 @@
+vinx-shell (0.60.0) trixie; urgency=medium
+
+  * Icônes sans tuile (ADR 0080) : Store en caddie, Images en photo,
+    Installeur de paquets en colis (identifiant d'icône propre).
+  * Firefox : billes VinX dans la barre d'onglets, réglage écrit dans le
+    user.js de chaque profil.
+  * Six fonds d'écran dessinés (Vagues, Vagues de nuit, Aurore, Brume,
+    Crépuscule, Rubans), fournis par le paquet.
+  * Applications tierces : ombre douce et filet dans la décoration VinX.
+
+ -- VinX OS <vinx@localhost>  Sun, 13 Dec 2026 12:00:00 +0100
+
 vinx-shell (0.59.1) trixie; urgency=medium
 
   * Fichiers : la bande du haut redevient une poignée de déplacement (le fil

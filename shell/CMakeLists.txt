@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(vinx-shell VERSION 0.59.1 LANGUAGES CXX)
+project(vinx-shell VERSION 0.60.0 LANGUAGES CXX)
 
 # Shell de bureau VinX OS — Qt 6 / QML, au-dessus de KWin.
 # Modules : Vinx.Theme, Vinx.Controls, Vinx.System, Vinx.Shell ; programmes vinx-shell et vinx-gallery.
@@ -64,6 +64,8 @@ install(DIRECTORY "${VINX_BRANDING_DIR}/cursors/vinx-cursors" DESTINATION "${CMA
 install(FILES "${VINX_BRANDING_DIR}/sounds/login.wav" "${VINX_BRANDING_DIR}/sounds/notification.wav"
               "${VINX_BRANDING_DIR}/sounds/screenshot.wav" "${VINX_BRANDING_DIR}/sounds/plug.wav"
         DESTINATION "${CMAKE_INSTALL_DATADIR}/sounds/vinx")
+# Fonds d'écran dessinés (maquette du 13/12/2026), générés par branding/wallpaper/gen_wallpapers.py.
+install(DIRECTORY "${VINX_BRANDING_DIR}/wallpaper/series/" DESTINATION "${CMAKE_INSTALL_DATADIR}/wallpapers")
 # Thème d'icônes « VinX » (branding/icon-theme/gen_icons.py), installé dans /usr/share/icons/VinX.
 add_custom_command(
     OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/icon-theme/VinX/index.theme"

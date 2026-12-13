@@ -122,5 +122,5 @@ Préférences utilisateur : `~/.config/vinx/shell.ini` (QSettings, clés `sectio
   En attente : planche 1 (dossiers) et 2 (icônes d'applications). À vérifier sur le portable (Firefox, libadwaita).
 - **Look premium 2 (ADR 0078, 0.58.0)** : dossiers pastel 2E, menu VinX 3B (ronds pastel), Terminal 4B (fil d'Ariane, Parent, invite bashrc), animations KWin scale/squash, sons `branding/sounds`.
   Puis ADR 0079 (0.59.0) : dossiers ordinaires vert pastel, Téléchargements turquoise, icône Fichiers = dossier vert sans tuile, icônes de code par langage (variante C).
-  En attente : fonds d'écran (l'utilisateur y reviendra plus tard). Firefox : billes absentes, tester `widget.gtk.non-native-titlebar-buttons.enabled=false`.
+- **Icônes, Firefox, fonds, applis tierces (ADR 0080, 0.60.0)** : Store caddie, Images photo, Paquets colis (sans tuile) ; Firefox via user.js ; 6 fonds dessinés dans le paquet ; ombre Aurorae (coins du bas carrés : effet KWin tiers refusé). À vérifier sur le portable.
 - Ensuite : version publique 1.0 (site, ISO signée, guide). Traduction anglaise faite (ADR 0034), y compris Store, accents et scripts.

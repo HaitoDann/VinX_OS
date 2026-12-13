@@ -13,6 +13,8 @@ const known = {
     "org.vinx.screenshot": { glyph: "fullscreen", tint: "#C2255C", art: "screenshot" },
     "org.vinx.monitor":    { glyph: "chip",       tint: "#0B7285", art: "monitor" },
     "org.vinx.pdf":        { glyph: "doc",        tint: "#E5484D", art: "pdfviewer" },
+    "org.vinx.images":     { glyph: "image",      tint: "#2F6FD0", art: "images" },
+    "org.vinx.installer":  { glyph: "archive",    tint: "#D4A13C", art: "installer" },
     "org.vinx.gallery":    { glyph: "grid",       tint: "#10DD8C" },
     "systemsettings":      { glyph: "sliders",    tint: "#5F6270", art: "settings" },
     "org.vinx.terminal":   { glyph: "terminal",   tint: "#141414", art: "terminal" },

@@ -1,0 +1,12 @@
+{
+ "KPlugin": {
+  "Id": "VinX-Crepuscule",
+  "Name": "Crépuscule",
+  "License": "GPL-3.0-or-later",
+  "Authors": [
+   {
+    "Name": "VinX OS"
+   }
+  ]
+ }
+}

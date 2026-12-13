@@ -27,7 +27,7 @@
       },
       "widget.gtk.non-native-titlebar-buttons.enabled": {
         "Value": false,
-        "Status": "default"
+        "Status": "user"
       },
       "layout.css.prefers-color-scheme.content-override": {
         "Value": 2,
@@ -47,10 +47,6 @@
       },
       "browser.theme.toolbar-theme": {
         "Value": 2,
-        "Status": "default"
-      },
-      "browser.tabs.inTitlebar": {
-        "Value": 0,
         "Status": "default"
       }
     }

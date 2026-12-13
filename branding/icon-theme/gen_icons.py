@@ -32,6 +32,7 @@ ICONS = {
     "vinx-logo": ("info", "#10DD8C", "apps"),
     "org.vinx.monitor": ("chip", "#0B7285", "apps"),
     "org.vinx.images": ("image", "#E8590C", "apps"),
+    "org.vinx.installer": ("archive", "#D4A13C", "apps"),
     "org.vinx.pdf": ("doc", "#E5484D", "apps"),
     "org.vinx.calculator": ("calculator", "#E8590C", "apps"),
     "org.vinx.screenshot": ("fullscreen", "#C2255C", "apps"),
@@ -127,7 +128,9 @@ ART_FOR = {"org.vinx.files": "files", "system-file-manager": "files", "org.vinx.
            "org.vinx.screenshot": "screenshot", "org.vinx.monitor": "monitor", "org.vinx.pdf": "pdfviewer",
            "okular": "pdfviewer", "org.kde.okular": "pdfviewer",
            "utilities-terminal": "terminal", "org.kde.konsole": "terminal",
-           "org.vinx.welcome": "welcome", "vinx-logo": "welcome"}
+           "org.vinx.welcome": "welcome", "vinx-logo": "welcome",
+           # Maquette du 13/12/2026 : Images (photos) et Installeur de paquets (colis), sans tuile.
+           "org.vinx.images": "images", "org.vinx.installer": "installer"}
 
 
 def _mix(hexc, f):

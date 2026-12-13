@@ -62,11 +62,11 @@ inline QString css(const QString &fill, const QString &ink, bool dark = false)
 
 // Remplace (ou ajoute à la fin) le bloc de couleurs VinX sans toucher au reste du fichier.
 // Une ancienne feuille entièrement VinX (marque en tête, 0.57.0 et avant) est remplacée en entier.
-inline QString merge(const QString &existing, const QString &block)
+inline QString merge(const QString &existing, const QString &block,
+                     const QString &begin = QString::fromUtf8(blockBegin()), const QString &end = QString::fromUtf8(blockEnd()))
 {
     if (existing.startsWith(QString::fromUtf8(marker())))
         return block;
-    const QString begin = QString::fromUtf8(blockBegin()), end = QString::fromUtf8(blockEnd());
     const qsizetype a = existing.indexOf(begin);
     const qsizetype b = a >= 0 ? existing.indexOf(end, a) : -1;
     if (a >= 0 && b >= 0) {
@@ -79,6 +79,22 @@ inline QString merge(const QString &existing, const QString &block)
     if (!out.isEmpty() && !out.endsWith(QLatin1Char('\n')))
         out += QLatin1Char('\n');
     return out + block;
+}
+
+// Firefox (maquette du 13/12/2026, planche 2 A) : billes VinX dans la barre d'onglets. La règle système
+// (policies.json, « default ») ne suffit pas quand le profil a déjà sa valeur : VinX écrit son bloc
+// dans le user.js de chaque profil, relu par Firefox à chaque démarrage.
+inline const char *firefoxBegin() { return "// VinX : réglages (début, géré par vinx-shell)"; }
+inline const char *firefoxEnd() { return "// VinX : réglages (fin)"; }
+inline QString firefoxUserJs()
+{
+    return QString::fromUtf8(firefoxBegin()) + QStringLiteral("\n"
+        "user_pref(\"widget.gtk.non-native-titlebar-buttons.enabled\", false);\n"
+        "user_pref(\"browser.tabs.inTitlebar\", 1);\n") + QString::fromUtf8(firefoxEnd()) + QLatin1Char('\n');
+}
+inline QString mergeFirefox(const QString &existing)
+{
+    return merge(existing, firefoxUserJs(), QString::fromUtf8(firefoxBegin()), QString::fromUtf8(firefoxEnd()));
 }
 
 // Accent nommé le plus proche, pour libadwaita (org.gnome.desktop.interface accent-color).
