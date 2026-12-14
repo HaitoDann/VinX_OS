@@ -54,45 +54,13 @@ inline QString rgbTriplet(const QString &h)
     return QStringLiteral("%1,%2,%3").arg(c.red()).arg(c.green()).arg(c.blue());
 }
 
-// Cadre (9 morceaux) : coins supérieurs arrondis, contour d'un pixel et ombre douce (maquette du
-// 13/12/2026, planche 4 B : applications tierces « comme VinX »). L'ombre est dessinée dans la marge
-// (Padding*) avec des dégradés, sans filtre SVG (KSvg n'en gère pas) ; Aurorae la reprend en ombre
-// de fenêtre. Les coins du bas restent carrés : l'application y dessine elle-même son contenu.
-constexpr int shadowSize = 18;
+// Cadre (9 morceaux) : coins supérieurs arrondis, contour d'un pixel.
 inline QByteArray decorationSvg(const Palette &p)
 {
-    QString out = QStringLiteral("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"240\">\n<defs>\n");
-    const int P = shadowSize;
-    const QString r = QString::number(radius), h = QString::number(bar), ps = QString::number(P);
-    // Dégradés : encre VinX, plus marquée sur la fenêtre active.
-    for (const QString &state : {QStringLiteral(""), QStringLiteral("inactive-")}) {
-        const QString a = state.isEmpty() ? QStringLiteral("0.16") : QStringLiteral("0.09");
-        const QString ink = QStringLiteral("#06130D");
-        auto lin = [&](const QString &id, int x1, int y1, int x2, int y2) {
-            out += QStringLiteral("<linearGradient id=\"%1%2\" x1=\"%3\" y1=\"%4\" x2=\"%5\" y2=\"%6\">"
-                                  "<stop offset=\"0\" stop-color=\"%7\" stop-opacity=\"0\"/><stop offset=\"1\" stop-color=\"%7\" stop-opacity=\"%8\"/></linearGradient>\n")
-                       .arg(state, id).arg(x1).arg(y1).arg(x2).arg(y2).arg(ink, a);
-        };
-        lin(QStringLiteral("sl"), 0, 0, 1, 0);   // ombre à gauche : opaque vers la fenêtre (à droite)
-        lin(QStringLiteral("sr"), 1, 0, 0, 0);
-        lin(QStringLiteral("st"), 0, 0, 0, 1);
-        lin(QStringLiteral("sb"), 0, 1, 0, 0);
-        // Coins : dégradés radiaux placés (userSpaceOnUse) sur le centre de l'arrondi (haut) ou sur
-        // l'angle de la fenêtre (bas), pour que chaque morceau garde exactement sa taille.
-        const QString stop = QString::number(double(radius) / (P + radius), 'f', 3);
-        auto rad = [&](const QString &id, int cx, int cy, int rr, const QString &from) {
-            out += QStringLiteral("<radialGradient id=\"%1%2\" gradientUnits=\"userSpaceOnUse\" cx=\"%3\" cy=\"%4\" r=\"%5\" fx=\"%3\" fy=\"%4\">"
-                                  "<stop offset=\"%6\" stop-color=\"%7\" stop-opacity=\"%8\"/><stop offset=\"1\" stop-color=\"%7\" stop-opacity=\"0\"/></radialGradient>\n")
-                       .arg(state, id).arg(cx).arg(cy).arg(rr).arg(from, ink, a);
-        };
-        rad(QStringLiteral("ctl"), P + radius, P + radius, P + radius, stop);
-        rad(QStringLiteral("ctr"), 12 - radius, P + radius, P + radius, stop);
-        rad(QStringLiteral("cbl"), P + 1, 0, P, QStringLiteral("0"));
-        rad(QStringLiteral("cbr"), 0, 0, P, QStringLiteral("0"));
-    }
-    out += QStringLiteral("</defs>\n");
-    // prefix "" = fenêtre active, "inactive-" = inactive.
-    // Les fenêtres agrandies (« maximized-* ») n'ont ni coins arrondis, ni contour, ni ombre.
+    QString out = QStringLiteral("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"200\">\n");
+    // prefix "" = fenêtre active, "inactive-" = inactive ; même dessin (le titre change de couleur).
+    // Les fenêtres agrandies (« maximized-* ») n'ont ni coins arrondis ni contour.
+    const QString r = QString::number(radius), h = QString::number(bar);
     int y = 0;
     for (const QString &state : {QStringLiteral(""), QStringLiteral("inactive-")}) {
         const QString oy = QString::number(y);
@@ -100,41 +68,23 @@ inline QByteArray decorationSvg(const Palette &p)
             out += QStringLiteral("<g id=\"decoration-%1%2\" transform=\"translate(%3 %4)\">%5</g>\n")
                        .arg(state, id).arg(0).arg(oy).arg(body);
         };
-        const QString R = QString::number(P + radius);
-        const QString ht = QString::number(P + bar);
-        // Coin haut-gauche ((P+12) × (P+barre)) : ombre radiale centrée sur le centre de l'arrondi.
-        g("topleft", QStringLiteral("<rect width=\"%6\" height=\"%7\" fill=\"none\"/>"
-                                    "<rect width=\"%6\" height=\"%8\" fill=\"url(#%10ctl)\"/>"
-                                    "<rect x=\"0\" y=\"%8\" width=\"%11\" height=\"%12\" fill=\"url(#%10sl)\"/>"
-                                    "<g transform=\"translate(%11 %11)\"><path d=\"M12,0H%1A%1,%1 0 0 0 0,%1V%2H12Z\" fill=\"%3\"/>"
-                                    "<path d=\"M12,1H%1A%4,%4 0 0 0 1,%1V%2H12Z\" fill=\"%5\"/></g>")
-                         .arg(r, h, p.border, QString::number(radius - 1), p.bar)
-                         .arg(P + 12).arg(ht).arg(R).arg(state).arg(ps).arg(bar - radius));
-        g("top", QStringLiteral("<rect width=\"1\" height=\"%1\" fill=\"url(#%5st)\"/>"
-                                "<rect y=\"%1\" width=\"1\" height=\"1\" fill=\"%2\"/><rect y=\"%6\" width=\"1\" height=\"%3\" fill=\"%4\"/>")
-                     .arg(ps, p.border, QString::number(bar - 1), p.bar, state, QString::number(P + 1)));
-        g("topright", QStringLiteral("<rect width=\"%6\" height=\"%7\" fill=\"none\"/>"
-                                     "<rect width=\"%6\" height=\"%8\" fill=\"url(#%10ctr)\"/>"
-                                     "<rect x=\"12\" y=\"%8\" width=\"%11\" height=\"%12\" fill=\"url(#%10sr)\"/>"
-                                     "<g transform=\"translate(0 %11)\"><path d=\"M0,0H2A%1,%1 0 0 1 12,%1V%2H0Z\" fill=\"%3\"/>"
-                                     "<path d=\"M0,1H2A%4,%4 0 0 1 11,%1V%2H0Z\" fill=\"%5\"/></g>")
-                          .arg(r, h, p.border, QString::number(radius - 1), p.bar)
-                          .arg(P + 12).arg(ht).arg(R).arg(state).arg(ps).arg(bar - radius));
-        // Côtés et bas : bande d'ombre + filet d'un pixel contre la fenêtre.
-        g("left", QStringLiteral("<rect width=\"%1\" height=\"1\" fill=\"url(#%3sl)\"/><rect x=\"%1\" width=\"1\" height=\"1\" fill=\"%2\"/>").arg(ps, p.border, state));
-        g("right", QStringLiteral("<rect width=\"1\" height=\"1\" fill=\"%2\"/><rect x=\"1\" width=\"%1\" height=\"1\" fill=\"url(#%3sr)\"/>").arg(ps, p.border, state));
-        g("bottom", QStringLiteral("<rect width=\"1\" height=\"1\" fill=\"%2\"/><rect y=\"1\" width=\"1\" height=\"%1\" fill=\"url(#%3sb)\"/>").arg(ps, p.border, state));
-        const QString s1 = QString::number(P + 1);
-        g("bottomleft", QStringLiteral("<rect width=\"%1\" height=\"%1\" fill=\"none\"/><rect width=\"%1\" height=\"%1\" fill=\"url(#%4cbl)\"/>"
-                                       "<rect x=\"%2\" width=\"1\" height=\"1\" fill=\"%3\"/>").arg(s1, ps, p.border, state));
-        g("bottomright", QStringLiteral("<rect width=\"%1\" height=\"%1\" fill=\"none\"/><rect width=\"%1\" height=\"%1\" fill=\"url(#%3cbr)\"/>"
-                                        "<rect width=\"1\" height=\"1\" fill=\"%2\"/>").arg(s1, p.border, state));
+        // Coin haut-gauche (12 × 40)
+        g("topleft", QStringLiteral("<path d=\"M12,0H%1A%1,%1 0 0 0 0,%1V%2H12Z\" fill=\"%3\"/>"
+                                    "<path d=\"M12,1H%1A%4,%4 0 0 0 1,%1V%2H12Z\" fill=\"%5\"/>")
+                         .arg(r, h, p.border, QString::number(radius - 1), p.bar));
+        g("top", QStringLiteral("<rect width=\"1\" height=\"1\" fill=\"%1\"/><rect y=\"1\" width=\"1\" height=\"%2\" fill=\"%3\"/>")
+                     .arg(p.border, QString::number(bar - 1), p.bar));
+        g("topright", QStringLiteral("<path d=\"M0,0H2A%1,%1 0 0 1 12,%1V%2H0Z\" fill=\"%3\"/>"
+                                     "<path d=\"M0,1H2A%4,%4 0 0 1 11,%1V%2H0Z\" fill=\"%5\"/>")
+                          .arg(r, h, p.border, QString::number(radius - 1), p.bar));
+        for (const char *id : {"left", "right", "bottom", "bottomleft", "bottomright"})
+            g(QString::fromLatin1(id), QStringLiteral("<rect width=\"1\" height=\"1\" fill=\"%1\"/>").arg(p.border));
         g("center", QStringLiteral("<rect width=\"1\" height=\"1\" fill=\"%1\"/>").arg(p.bar));
         // Fenêtre agrandie : barre pleine, sans contour.
         for (const char *id : {"maximized-topleft", "maximized-top", "maximized-topright"})
             g(QString::fromLatin1(id), QStringLiteral("<rect width=\"1\" height=\"%1\" fill=\"%2\"/>").arg(h, p.bar));
         g("maximized-center", QStringLiteral("<rect width=\"1\" height=\"1\" fill=\"%1\"/>").arg(p.bar));
-        y += 120;
+        y += bar + 10;
     }
     out += QStringLiteral("</svg>\n");
     return out.toUtf8();
@@ -205,7 +155,7 @@ inline QByteArray rcFile(const Palette &p)
     s += QStringLiteral("TitleBorderLeft=8\nTitleBorderRight=8\nTitleHeight=%1\n").arg(titleHeight);
     s += QStringLiteral("ButtonWidth=%1\nButtonHeight=%2\nButtonSpacing=2\nButtonMarginTop=0\nExplicitButtonSpacer=8\n")
              .arg(buttonWidth).arg(buttonHeight);
-    s += QStringLiteral("PaddingTop=%1\nPaddingBottom=%1\nPaddingLeft=%1\nPaddingRight=%1\n").arg(shadowSize);
+    s += QStringLiteral("PaddingTop=0\nPaddingBottom=0\nPaddingLeft=0\nPaddingRight=0\n");
     return s.toUtf8();
 }
 

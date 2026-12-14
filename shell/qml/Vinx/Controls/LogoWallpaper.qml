@@ -37,8 +37,8 @@ Rectangle {
                 ctx.fillRect(0, 0, width, height)
             }
             const u = root.unit
-            // Sphères de lumière (ADR 0074) : accent derrière le logo, bleu en haut à gauche, accent discret en bas.
-            glow(root.originX + 2590 * u, root.originY + 1180 * u, 1500 * u, tint, root.dark ? 0.28 : 0.42)
+            // Sphères de lumière (ADR 0074) : bleu en haut à gauche, accent discret en bas. Plus de halo
+            // derrière le logo (jugé laid sur le portable, 15/12/2026).
             glow(root.originX + 500 * u, root.originY + 150 * u, 1300 * u, Qt.rgba(0.298, 0.545, 0.902, 1), root.dark ? 0.16 : 0.24)
             glow(root.originX + 900 * u, root.originY + 2100 * u, 900 * u, tint, root.dark ? 0.12 : 0.18)
         }

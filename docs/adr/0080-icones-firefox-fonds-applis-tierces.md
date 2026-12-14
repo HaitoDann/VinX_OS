@@ -28,3 +28,11 @@
 
 Rendu réel dans KWin (ombre Aurorae, taille de la zone de redimensionnement), Firefox après
 relance, icônes dans le dock réel.
+
+## Révision 0.60.1 (15/12/2026, retours du portable)
+
+- L'ombre Aurorae (marge de 18 px) décalait la barre de titre et les billes (Terminal) : **retirée**,
+  décoration de la 0.59. Applications tierces : point 4 rouvert.
+- Firefox ignore gtk.css pour ses boutons : billes posées par `chrome/userChrome.css` (bloc géré)
+  et `toolkit.legacyUserProfileCustomizations.stylesheets`.
+- Fonds Debian : leurs SVG ne s'affichent pas avec Qt ; le PNG est préféré.

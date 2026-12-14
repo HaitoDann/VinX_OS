@@ -74,12 +74,13 @@ Window {
     }
 
     Flickable {
-        anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom }
+        // Bande du haut réservée aux billes (fenêtre à titre intégré) : le contenu défile dessous sans les toucher.
+        anchors { left: sidebar.right; right: parent.right; top: parent.top; bottom: parent.bottom; topMargin: chrome.visible ? chrome.titleHeight : 0 }
         contentHeight: content.height + Theme.space6 * 2
         clip: true
         Column {
             id: content
-            x: Theme.space6; y: Theme.space6
+            x: Theme.space6; y: chrome.visible ? Theme.space1 : Theme.space6
             width: parent.width - Theme.space6 * 2
             spacing: Theme.space4
 

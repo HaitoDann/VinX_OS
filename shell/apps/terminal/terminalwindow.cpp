@@ -309,7 +309,7 @@ QTermWidget *TerminalWindow::newTab(const QString &workingDirectory)
     connect(term, &QWidget::customContextMenuRequested, this, [this, term](const QPoint &pos) { showContextMenu(term, pos); });
     connect(term, &QTermWidget::titleChanged, this, [this, term] {
         const int i = m_stack->indexOf(term);
-        if (i >= 0 && !term->title().isEmpty()) m_tabBar->setTabText(i, term->title());
+        if (i >= 0 && !term->title().isEmpty() && term->title() != QLatin1String("QTermWidget")) m_tabBar->setTabText(i, term->title());
         updateTitle();
     });
     connect(term, &QTermWidget::finished, this, [this, term] { closeTab(m_stack->indexOf(term)); });
@@ -347,7 +347,9 @@ void TerminalWindow::closeTab(int index)
 
 void TerminalWindow::updateTitle()
 {
-    const QString t = current() ? current()->title() : QString();
+    QString t = current() ? current()->title() : QString();
+    if (t == QLatin1String("QTermWidget"))   // titre par défaut de la bibliothèque, avant que le shell en donne un
+        t.clear();
     setWindowTitle((t.isEmpty() ? shortPath(m_dir) : t) + QStringLiteral(" — ") + tr("Terminal"));
 }
 

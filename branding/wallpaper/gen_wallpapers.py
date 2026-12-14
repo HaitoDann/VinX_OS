@@ -8,7 +8,7 @@ def lin(i, stops, x2=0, y2=1):
     return f'<linearGradient id="{i}" x1="0" y1="0" x2="{x2}" y2="{y2}">' + ''.join(
         f'<stop offset="{o}" stop-color="{c[:7]}" stop-opacity="{int(c[7:],16)/255 if len(c)>7 else 1:.3f}"/>' for o, c in stops) + '</linearGradient>'
 def glow(i, c, a=1.0):
-    return f'<radialGradient id="{i}"><stop offset="0" stop-color="{c}" stop-opacity="{a}"/><stop offset=".55" stop-color="{c}" stop-opacity="{a*.45:.3f}"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>'
+    return f'<radialGradient id="{i}" gradientUnits="objectBoundingBox" cx="0.5" cy="0.5" r="0.5" fx="0.5" fy="0.5"><stop offset="0" stop-color="{c}" stop-opacity="{a}"/><stop offset=".55" stop-color="{c}" stop-opacity="{a*.45:.3f}"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>'
 def doc(defs, body): return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><defs>{defs}</defs>{body}</svg>\n'
 def waves(pal, bg):
     d = lin('bg', bg); s = f'<rect width="{W}" height="{H}" fill="url(#bg)"/>'

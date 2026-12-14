@@ -1,3 +1,15 @@
+vinx-shell (0.60.1) trixie; urgency=medium
+
+  * Fond d'écran : les fonds Debian s'affichent de nouveau (PNG préféré au
+    SVG) ; Aurore et Brume dessinés correctement.
+  * Fond « VinX Logo » : plus de halo vert derrière le logo.
+  * Paramètres et Mises à jour : le contenu ne passe plus sous les billes.
+  * Firefox : billes posées par userChrome.css (Firefox ignore gtk.css).
+  * Décoration des fenêtres : retour à la version 0.59 (l'ombre décalait la
+    barre de titre et les billes) ; Terminal sans « QTermWidget » au titre.
+
+ -- VinX OS <vinx@localhost>  Tue, 15 Dec 2026 09:00:00 +0100
+
 vinx-shell (0.60.0) trixie; urgency=medium
 
   * Icônes sans tuile (ADR 0080) : Store en caddie, Images en photo,

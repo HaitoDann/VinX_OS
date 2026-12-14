@@ -99,9 +99,6 @@ Préférences utilisateur : `~/.config/vinx/shell.ini` (QSettings, clés `sectio
   état précédent » du menu de démarrage (grub-btrfs, ADR 0031).
 - **Se détacher de KDE au maximum** (ADR 0051) : étapes 1 (applications, faite : ADR 0052), 2 (session sans Plasma, en service : ADR 0053), 4 (Fichiers sans KIO : ADR 0054, réseau à faire), 3 (services : briques 1-3 faites, ADR 0058, 0062 ; ensuite Wi-Fi, énergie) puis 5 (compositeur), chacune validée avant.
 - Canaux (ADR 0049) : `main` = essai (`vinx-dev`), `stable` = publié par le dépôt APT (« passe en stable »).
-- **Design en attente de décision** : habillage des applications tierces (variantes A à F,
-  maquette du 04/12/2026, recommandation B « gris VinX neutres ») ; icônes Céramique (ADR 0066) :
-  Store, Images et Installeur de paquets à redessiner (aucune proposition retenue). Rien à coder avant le choix.
 - **Nouveau look (ADR 0069, 0.49.0)** : points 1 à 5 faits (coins sans masque dans Fichiers, ombre et filet,
   icônes 64 px, barre d'outils allégée, barre latérale douce) ; coins étendus à toutes les applications VinX
   (0.49.2-0.49.3, CornerFill), barre latérale de Fichiers en couleur (0.49.3) ; applications tierces :
@@ -122,5 +119,5 @@ Préférences utilisateur : `~/.config/vinx/shell.ini` (QSettings, clés `sectio
   En attente : planche 1 (dossiers) et 2 (icônes d'applications). À vérifier sur le portable (Firefox, libadwaita).
 - **Look premium 2 (ADR 0078, 0.58.0)** : dossiers pastel 2E, menu VinX 3B (ronds pastel), Terminal 4B (fil d'Ariane, Parent, invite bashrc), animations KWin scale/squash, sons `branding/sounds`.
   Puis ADR 0079 (0.59.0) : dossiers ordinaires vert pastel, Téléchargements turquoise, icône Fichiers = dossier vert sans tuile, icônes de code par langage (variante C).
-- **Icônes, Firefox, fonds, applis tierces (ADR 0080, 0.60.0)** : Store caddie, Images photo, Paquets colis (sans tuile) ; Firefox via user.js ; 6 fonds dessinés dans le paquet ; ombre Aurorae (coins du bas carrés : effet KWin tiers refusé). À vérifier sur le portable.
+- **Icônes, Firefox, fonds, applis tierces (ADR 0080, 0.60.0)** : Store caddie, Images photo, Paquets colis (sans tuile) ; Firefox via user.js ; 6 fonds dessinés dans le paquet ; ombre Aurorae retirée en 0.60.1 (décalait la barre de titre) : applis tierces à rouvrir ; Firefox : billes par userChrome.css ; halo du logo retiré. À vérifier sur le portable.
 - Ensuite : version publique 1.0 (site, ISO signée, guide). Traduction anglaise faite (ADR 0034), y compris Store, accents et scripts.

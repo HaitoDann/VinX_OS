@@ -90,11 +90,35 @@ inline QString firefoxUserJs()
 {
     return QString::fromUtf8(firefoxBegin()) + QStringLiteral("\n"
         "user_pref(\"widget.gtk.non-native-titlebar-buttons.enabled\", false);\n"
-        "user_pref(\"browser.tabs.inTitlebar\", 1);\n") + QString::fromUtf8(firefoxEnd()) + QLatin1Char('\n');
+        "user_pref(\"browser.tabs.inTitlebar\", 1);\n"
+        "user_pref(\"toolkit.legacyUserProfileCustomizations.stylesheets\", true);\n") + QString::fromUtf8(firefoxEnd()) + QLatin1Char('\n');
 }
 inline QString mergeFirefox(const QString &existing)
 {
     return merge(existing, firefoxUserJs(), QString::fromUtf8(firefoxBegin()), QString::fromUtf8(firefoxEnd()));
+}
+
+// Firefox dessine ses boutons de fenêtre lui-même, sans tenir compte de gtk.css (constaté sur le portable
+// le 15/12/2026) : les billes sont posées par sa feuille userChrome.css (chrome/ du profil).
+inline const char *firefoxCssBegin() { return "/* VinX : billes des fenêtres (début, géré par vinx-shell) */"; }
+inline const char *firefoxCssEnd() { return "/* VinX : billes des fenêtres (fin) */"; }
+inline QString firefoxUserChrome()
+{
+    return QString::fromUtf8(firefoxCssBegin()) + QStringLiteral("\n"
+        ".titlebar-buttonbox .titlebar-button { appearance: none !important; background: none !important; padding: 0 5px !important; }\n"
+        ".titlebar-buttonbox .titlebar-button > .toolbarbutton-icon { appearance: none !important; width: 14px !important; height: 14px !important;\n"
+        "  min-width: 14px !important; padding: 0 !important; border-radius: 50% !important; list-style-image: none !important;\n"
+        "  background-image: none !important; fill-opacity: 0 !important; stroke: none !important; }\n"
+        ".titlebar-min > .toolbarbutton-icon { background-color: #FEBC2E !important; }\n"
+        ".titlebar-max > .toolbarbutton-icon, .titlebar-restore > .toolbarbutton-icon { background-color: #28C840 !important; }\n"
+        ".titlebar-close > .toolbarbutton-icon { background-color: #FF5F57 !important; }\n"
+        ".titlebar-button:hover > .toolbarbutton-icon { filter: brightness(0.92) !important; }\n"
+        ":root:-moz-window-inactive .titlebar-buttonbox .titlebar-button > .toolbarbutton-icon { background-color: #CDD4D1 !important; }\n")
+        + QString::fromUtf8(firefoxCssEnd()) + QLatin1Char('\n');
+}
+inline QString mergeFirefoxCss(const QString &existing)
+{
+    return merge(existing, firefoxUserChrome(), QString::fromUtf8(firefoxCssBegin()), QString::fromUtf8(firefoxCssEnd()));
 }
 
 // Accent nommé le plus proche, pour libadwaita (org.gnome.desktop.interface accent-color).

@@ -125,7 +125,11 @@ QVariantList Session::wallpapers() const
         if (retired.contains(pkg))
             continue;
         const QDir images(root.filePath(pkg + QStringLiteral("/contents/images")));
-        QStringList files = images.entryList({QStringLiteral("*.png"), QStringLiteral("*.jpg"), QStringLiteral("*.jpeg"), QStringLiteral("*.svg")}, QDir::Files);
+        // Images classiques d'abord : les SVG des fonds Debian (filtres, images incluses) ne s'affichent
+        // pas avec le moteur SVG de Qt ; le SVG ne sert que s'il est seul (fonds dessinés VinX).
+        QStringList files = images.entryList({QStringLiteral("*.png"), QStringLiteral("*.jpg"), QStringLiteral("*.jpeg")}, QDir::Files);
+        if (files.isEmpty())
+            files = images.entryList({QStringLiteral("*.svg")}, QDir::Files);
         if (files.isEmpty())
             continue;
         // Préfère la plus grande définition (noms « LARGEURxHAUTEUR.ext »).
@@ -288,6 +292,14 @@ void Session::syncGtk(bool dark, const QString &accentId, const QString &fill, c
             const QString merged = gtksync::mergeFirefox(existing);
             if (merged != existing && js.open(QIODevice::WriteOnly | QIODevice::Truncate))
                 js.write(merged.toUtf8());
+            const QString chromeDir = root.filePath(profile + QStringLiteral("/chrome"));
+            QDir().mkpath(chromeDir);
+            QFile css(chromeDir + QStringLiteral("/userChrome.css"));
+            const QString oldCss = css.open(QIODevice::ReadOnly) ? QString::fromUtf8(css.readAll()) : QString();
+            css.close();
+            const QString newCss = gtksync::mergeFirefoxCss(oldCss);
+            if (newCss != oldCss && css.open(QIODevice::WriteOnly | QIODevice::Truncate))
+                css.write(newCss.toUtf8());
         }
     }
     // libadwaita et portail : thème sombre, accent, police, curseurs (gsettings, si présent).

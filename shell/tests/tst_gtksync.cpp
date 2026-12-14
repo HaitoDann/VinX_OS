@@ -52,6 +52,9 @@ private Q_SLOTS:
         QVERIFY(once.startsWith(mine));
         QVERIFY(once.contains(QLatin1String("non-native-titlebar-buttons.enabled\", false")));
         QCOMPARE(gtksync::mergeFirefox(once), once);
+        const QString css = gtksync::mergeFirefoxCss(QStringLiteral("/* perso */\n"));
+        QVERIFY(css.startsWith(QLatin1String("/* perso */")) && css.contains(QLatin1String(".titlebar-close")));
+        QCOMPARE(gtksync::mergeFirefoxCss(css), css);
     }
     void accent()
     {
