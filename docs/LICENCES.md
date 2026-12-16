@@ -12,6 +12,7 @@ Inventaire de l'étape 6.8 (feuille de route), vérifié le 19 novembre 2026.
 | Fonds d'écran, Plymouth, GRUB | `branding/wallpaper`, `branding/boot` | CC BY-SA 4.0 | Fonds violets retirés (ADR 0040) |
 | Logo VinX et nom « VinX OS » | `branding/logo` | Marque, tous droits réservés | Un dérivé redistribué doit changer de nom et de logo |
 | Logos des applications tierces | — | Ceux de leurs projets | **Aucun n'est copié dans le dépôt** : ils viennent des paquets Debian, de Flathub (AppStream) ou du thème hérité |
+| VXS (shell VinX, paquet `vxs`) | dépôt `HaitoDann/VinX-Shell`, construit par `distro/scripts/build-vxs.sh` | MIT ou Apache-2.0 | Compatible avec la GPL ; ADR 0081 |
 | Catalogue du Store | `shell/apps/store/Catalog.js` | GPL (texte écrit pour VinX) | Noms de logiciels cités à titre descriptif |
 
 ## Points d'attention

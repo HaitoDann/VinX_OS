@@ -95,6 +95,7 @@ avec « VinX OS ». Si la session ne s'ouvre pas deux fois de suite, le bureau P
 | Applications au démarrage | Lancées | |
 | Firefox : « Enregistrer sous », partage d'écran (visio) | Fenêtre de fichiers, choix de l'écran | |
 | Mots de passe enregistrés (Wi-Fi, applications) | Retrouvés | |
+| Shell VXS (ADR 0081) : `vxs`, `vxs -c 'ls ~ -> sort .size'`, `chsh -s /usr/bin/vxs` puis retour à bash | Fonctionne ; bash reste le shell par défaut | |
 
 Inventaire à joindre au rapport, une fois dans chaque session (« VinX OS » puis « essai ») :
 

@@ -59,6 +59,17 @@ if [ -d "$ROOT/shell/debian" ]; then
 	rm -f "$ROOT"/vinx-shell_*.buildinfo "$ROOT"/vinx-shell_*.changes
 fi
 
+# VXS, le shell VinX (ADR 0081) : installé comme shell optionnel, bash reste le shell par défaut.
+# Facultatif : si la construction échoue (pas de réseau, Rust…), l'ISO se construit sans lui.
+# VINX_NO_VXS=1 pour l'omettre, VXS_DEB=<fichier.deb> pour fournir un paquet déjà construit.
+if [ -z "${VINX_NO_VXS:-}" ]; then
+	echo "==> Construction du paquet vxs (shell VinX)"
+	rm -f "$WORK"/config/packages.chroot/vxs_*.deb
+	command -v git >/dev/null && command -v curl >/dev/null || apt-get install -y --no-install-recommends git curl
+	"$DISTRO/scripts/build-vxs.sh" "$WORK/config/packages.chroot" \
+		|| echo "!! vxs non construit : l'ISO sera livrée sans le shell VinX"
+fi
+
 # Dépôt APT VinX (mises à jour du shell sans réinstaller) : actif dès que la clé publique existe.
 KEYRING="$DISTRO/keys/vinx-archive-keyring.asc"
 if [ -f "$KEYRING" ]; then
