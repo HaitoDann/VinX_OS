@@ -57,6 +57,7 @@ Window {
         { id: "accessibility", title: qsTr("Accessibilité"), icon: "eye", section: qsTr("Système") },
         { id: "keyboard", title: qsTr("Clavier"), icon: "keyboard", section: qsTr("Système") },
         { id: "defaultapps", title: qsTr("Applications par défaut"), icon: "grid", section: qsTr("Système") },
+        { id: "terminal", title: qsTr("Terminal"), icon: "terminal", section: qsTr("Système") },
         { id: "storage", title: qsTr("Stockage"), icon: "drive", section: qsTr("Système") },
         { id: "datetime", title: qsTr("Date et heure"), icon: "calendar", section: qsTr("Système") },
         { id: "agenda", title: qsTr("Agenda"), icon: "calendar", section: qsTr("Système") },
@@ -623,6 +624,7 @@ Window {
             DefaultAppsPage { visible: win.page === "defaultapps"; width: parent.width }
             AgendaPage { visible: win.page === "agenda"; width: parent.width }
             StoragePage { visible: win.page === "storage"; width: parent.width }
+            TerminalPage { visible: win.page === "terminal"; width: parent.width }
 
             // Bluetooth (ADR 0056)
             BluetoothPage { visible: win.page === "bluetooth"; width: parent.width }

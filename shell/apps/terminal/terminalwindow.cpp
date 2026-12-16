@@ -1,3 +1,4 @@
+#include <QSettings>
 #include "terminalwindow.h"
 
 #include <qtermwidget.h>
@@ -295,7 +296,13 @@ QTermWidget *TerminalWindow::newTab(const QString &workingDirectory)
     term->setEnvironment(env.toStringList());
     const QString rc = QStringLiteral(VINX_TERMINAL_BASHRC);
     const QString shell = qEnvironmentVariable("SHELL", QStringLiteral("/bin/bash"));
-    if (QFileInfo(shell).fileName() == QLatin1String("bash") && QFile::exists(rc)) {
+    // Shell choisi dans Paramètres → Terminal (ADR 0081) : VXS s'il est installé, sinon bash.
+    const QString vxs = QStringLiteral("/usr/bin/vxs");
+    if (QSettings(m_iniPath, QSettings::IniFormat).value(QStringLiteral("terminal/shell")).toString() == QLatin1String("vxs")
+        && QFileInfo(vxs).isExecutable()) {
+        term->setShellProgram(vxs);
+        term->setArgs({});
+    } else if (QFileInfo(shell).fileName() == QLatin1String("bash") && QFile::exists(rc)) {
         term->setShellProgram(shell);
         term->setArgs({QStringLiteral("--rcfile"), rc});
     }

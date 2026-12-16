@@ -27,9 +27,13 @@ manque. Vérifié le 16/12/2026 sur la version figée : compilation et tests ré
    `VXS_DEB=` pour un paquet déjà construit) et par le workflow `apt-repo.yml`.
 4. **Licence** : MIT/Apache-2.0, compatible avec une distribution GPL-3.0 ; noté dans `docs/LICENCES.md`.
 
+5. **Paramètres → Terminal** (0.61.0) : choix « Bash / VXS » pour le Terminal VinX seulement
+   (clé `terminal/shell` de `shell.ini`, lue à chaque nouvel onglet). Le shell de connexion du compte
+   n'est pas changé (`chsh` reste manuel) : la session, `~/.profile` et ssh gardent bash. Choix grisé
+   si `/usr/bin/vxs` est absent ; si VXS disparaît, le Terminal revient à bash.
+
 ## Étapes suivantes (chacune validée avant)
 
-- Paramètres → Terminal : choix « bash / VXS » et coloration VXS dans le Terminal VinX.
 - Outil pilote réécrit en VXS (`vinx-backup`) pour profiter de `needs` et du dry-run.
 - VXS shell par défaut : **pas avant la 1.0** ni avant un audit de sécurité extérieur, le contrôle
   des tâches et la lecture des variables de `~/.profile`.

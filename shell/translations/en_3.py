@@ -999,4 +999,10 @@ T = {
 'git : %1': 'git: %1',
 'Sons du système': 'System sounds',
 "Ouverture de session, notifications, capture d'écran et branchement du chargeur. Muets en mode Concentration, Jeu et Ne pas déranger.": 'Login, notifications, screenshots and plugging in the charger. Silent in Focus, Game and Do Not Disturb modes.',
+"Shell du Terminal": "Terminal shell",
+"Langage des commandes dans les nouveaux onglets du Terminal VinX.": "Command language for new tabs in VinX Terminal.",
+"VXS n'est pas installé. Installez le paquet « vxs » pour le choisir.": "VXS is not installed. Install the “vxs” package to choose it.",
+"Bash est le shell classique de Linux, compatible avec tous les scripts et tutoriels.": "Bash is the classic Linux shell, compatible with every script and tutorial.",
+"VXS est le shell de VinX : valeurs typées, aide en français, permissions déclarées par script et simulation (--dry-run). Tapez « help » pour commencer.": "VXS is the VinX shell: typed values, built-in help, per-script permissions and simulation (--dry-run). Type “help” to get started.",
+"Ce choix ne concerne que le Terminal VinX : la session, les scripts du système et les connexions à distance continuent d'utiliser bash.": "This only affects VinX Terminal: the session, system scripts and remote logins keep using bash.",
 }

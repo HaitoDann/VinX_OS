@@ -1,3 +1,12 @@
+vinx-shell (0.61.0) trixie; urgency=medium
+
+  * Paramètres → Terminal : choix du shell du Terminal VinX, bash ou VXS
+    (si le paquet « vxs » est installé). La session et les scripts du
+    système gardent bash (ADR 0081).
+  * ISO et dépôt APT : paquet « vxs », le shell VinX (ADR 0081).
+
+ -- VinX OS <vinx@localhost>  Wed, 16 Dec 2026 09:00:00 +0100
+
 vinx-shell (0.60.1) trixie; urgency=medium
 
   * Fond d'écran : les fonds Debian s'affichent de nouveau (PNG préféré au
