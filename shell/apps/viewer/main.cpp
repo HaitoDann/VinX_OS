@@ -1,4 +1,5 @@
 #include <QCommandLineParser>
+#include "vinxbuildtree.h"
 #include <QDir>
 #include <QGuiApplication>
 #include <QIcon>
@@ -58,7 +59,7 @@ int main(int argc, char *argv[])
     engine.addImageProvider(QStringLiteral("photo"), new PhotoImageProvider);
     engine.addImageProvider(QStringLiteral("pdfpage"), new PdfPageProvider);
     engine.addImportPath(QStringLiteral("qrc:/qt/qml"));
-    if (QDir(QStringLiteral(VINX_BUILD_QML_DIR)).exists())
+    if (vinxRunsFromBuildTree())
         engine.addImportPath(QStringLiteral(VINX_BUILD_QML_DIR));
     engine.setInitialProperties({{QStringLiteral("startMode"), parser.isSet(edit) ? QStringLiteral("edit") : QString()},
                                  {QStringLiteral("infoOpen"), parser.isSet(info)}});

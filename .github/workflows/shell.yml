@@ -41,6 +41,10 @@ jobs:
           shot --open control --screenshot captures/barre-centre-de-controle.png
           shot --open calendar --screenshot captures/barre-calendrier.png
           shot --demo --open dock --screenshot captures/dock.png
+      - name: Démarrage des applications installées
+        # Programmes de /usr/bin, le dossier de compilation encore présent : le cas du portable
+        # (vinx-dev) où Paramètres ne démarrait plus (« Vinx.Shell is ambiguous », 0.60.1).
+        run: sh shell/tests/apps-smoke.sh --installed
       - uses: actions/upload-artifact@v4
         with:
           name: vinx-shell

@@ -1,5 +1,6 @@
 // vinx-polkit-agent : agent d'authentification polkit de la session VinX (ADR 0028).
 #include "agent.h"
+#include "vinxbuildtree.h"
 #include "vinxi18n.h"
 
 #include <PolkitQt1/Subject>
@@ -29,7 +30,7 @@ int main(int argc, char **argv)
 
     QQmlApplicationEngine engine;
     engine.addImportPath(QStringLiteral("qrc:/qt/qml"));
-    if (QDir(QStringLiteral(VINX_BUILD_QML_DIR)).exists())
+    if (vinxRunsFromBuildTree())
         engine.addImportPath(QStringLiteral(VINX_BUILD_QML_DIR));
     engine.rootContext()->setContextProperty(QStringLiteral("agent"), &agent);
     engine.load(QUrl(QStringLiteral("qrc:/vinx-polkit-agent/AuthDialog.qml")));

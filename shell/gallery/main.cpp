@@ -1,4 +1,5 @@
 #include <QCommandLineParser>
+#include "vinxbuildtree.h"
 #include "vinxi18n.h"
 #include <QDir>
 #include <QQuickWindow>
@@ -33,7 +34,7 @@ int main(int argc, char *argv[])
     });
     engine.addImportPath(QStringLiteral("qrc:/qt/qml"));
     // Depuis le dossier de build, les modules Vinx.* sont dans build/qml/.
-    if (QDir(QStringLiteral(VINX_BUILD_QML_DIR)).exists())
+    if (vinxRunsFromBuildTree())
         engine.addImportPath(QStringLiteral(VINX_BUILD_QML_DIR));
 
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,

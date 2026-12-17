@@ -1,3 +1,15 @@
+vinx-shell (0.60.2) trixie; urgency=medium
+
+  * Paramètres s'ouvre de nouveau : les programmes installés ne chargent plus
+    les modules du dossier de compilation de vinx-dev (« Vinx.Shell is
+    ambiguous ») (ADR 0081).
+  * Une application qui ne démarre pas le signale par une bulle et un
+    journal (~/.local/state/vinx/echecs), joint par vinx-dev rapport.
+  * Test de démarrage étendu à toutes les applications et lancé en CI sur
+    les programmes installés ; erreur corrigée dans Images.
+
+ -- VinX OS <vinx@localhost>  Thu, 17 Dec 2026 12:00:00 +0100
+
 vinx-shell (0.60.1) trixie; urgency=medium
 
   * Fond d'écran : les fonds Debian s'affichent de nouveau (PNG préféré au

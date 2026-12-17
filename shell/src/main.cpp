@@ -4,6 +4,7 @@
 // Ailleurs (X11, développement, --preview) : une seule fenêtre d'aperçu.
 
 #include <cstdio>
+#include "vinxbuildtree.h"
 #include <cstdlib>
 #include <QCommandLineParser>
 #include "vinxi18n.h"
@@ -107,7 +108,7 @@ int main(int argc, char *argv[])
     QQmlEngine engine;
     engine.addImageProvider(QStringLiteral("theme"), new ThemeIconProvider);
     engine.addImportPath(QStringLiteral("qrc:/qt/qml"));
-    if (QDir(QStringLiteral(VINX_BUILD_QML_DIR)).exists())
+    if (vinxRunsFromBuildTree())
         engine.addImportPath(QStringLiteral(VINX_BUILD_QML_DIR));
 
     // Les composants vivent dans le plugin du module Vinx.Shell : on les instancie via un import.

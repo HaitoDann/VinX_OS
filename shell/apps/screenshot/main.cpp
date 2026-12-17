@@ -1,4 +1,5 @@
 #include <QCommandLineParser>
+#include "vinxbuildtree.h"
 #include <QDir>
 #include <QGuiApplication>
 #include <QIcon>
@@ -60,7 +61,7 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     engine.addImageProvider(QStringLiteral("shot"), new ShotImageProvider);
     engine.addImportPath(QStringLiteral("qrc:/qt/qml"));
-    if (QDir(QStringLiteral(VINX_BUILD_QML_DIR)).exists())
+    if (vinxRunsFromBuildTree())
         engine.addImportPath(QStringLiteral(VINX_BUILD_QML_DIR));
     engine.setInitialProperties({{QStringLiteral("startMode"), mode}, {QStringLiteral("video"), parser.isSet(rec)}});
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);

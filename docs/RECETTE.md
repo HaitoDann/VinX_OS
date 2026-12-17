@@ -7,6 +7,15 @@ Avant de commencer : ISO neuve (`sudo ./distro/build.sh`), installation **en btr
 `vinx-dev rapport` une première fois (captures de toutes les pages + journaux, voir [DEV.md](DEV.md)).
 Envoyer l'archive ou les captures à Claude avec la liste des ❌.
 
+## 0. Recette rapide (avant chaque passage en stable, ADR 0081)
+
+| # | Test | Attendu | État |
+|---|---|---|---|
+| 0.1 | Ouvrir chaque application VinX depuis la recherche : Paramètres, Fichiers, Store, Mises à jour, Calculatrice, Images, Moniteur, Terminal, Bienvenue | Chaque fenêtre s'ouvre ; aucune bulle « … n'a pas pu démarrer » | |
+| 0.2 | Clic droit sur le bureau → Paramètres, puis Fond d'écran | Paramètres s'ouvre sur la bonne page | |
+| 0.3 | Changer de fond d'écran et d'accent | Appliqué tout de suite | |
+| 0.4 | `ls ~/.local/state/vinx/echecs` | Dossier absent ou vide | |
+
 ## 1. Installation et démarrage
 
 | # | Test | Attendu | État |

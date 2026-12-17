@@ -1,4 +1,5 @@
 #include <QApplication>
+#include "vinxbuildtree.h"
 #include "vinxi18n.h"
 #include "windowshadow.h"
 #include <QCommandLineParser>
@@ -71,7 +72,7 @@ int main(int argc, char *argv[])
     engine.addImageProvider(QStringLiteral("theme"), new ThemeIconProvider);
     engine.addImageProvider(QStringLiteral("quicklook"), new QuickLookProvider);
     engine.addImportPath(QStringLiteral("qrc:/qt/qml"));
-    if (QDir(QStringLiteral(VINX_BUILD_QML_DIR)).exists())
+    if (vinxRunsFromBuildTree())
         engine.addImportPath(QStringLiteral(VINX_BUILD_QML_DIR));
     auto abs = [](const QString &f) { return f.isEmpty() ? QString() : QFileInfo(f).absoluteFilePath(); };
     engine.setInitialProperties({{QStringLiteral("startUrl"), start}, {QStringLiteral("extractOnStart"), extractArchive},

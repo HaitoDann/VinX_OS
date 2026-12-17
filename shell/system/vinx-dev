@@ -203,6 +203,8 @@ rapport)
 	journalctl --user -b -t vinx-shell --no-pager >"$out/journal-shell.txt" 2>&1 || true
 	journalctl --user -b -p warning --no-pager | tail -400 >"$out/journal-avertissements.txt" 2>&1 || true
 	coredumpctl list --no-pager 2>/dev/null | tail -20 >"$out/plantages.txt" || true
+	# Applications VinX qui n'ont pas pu démarrer (erreurs QML, lot fiabilité).
+	[ -d "$HOME/.local/state/vinx/echecs" ] && cp -r "$HOME/.local/state/vinx/echecs" "$out/echecs" 2>/dev/null || true
 	tar -czf "$out.tar.gz" -C "$(dirname "$out")" "$(basename "$out")"
 	say "Rapport prêt : $out.tar.gz ($(ls "$out/captures" | wc -l) captures)"
 	echo "Dossier : $out — joindre les captures ou l'archive à la conversation avec Claude."

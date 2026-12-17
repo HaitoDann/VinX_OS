@@ -50,8 +50,8 @@ Rectangle {
                     required property var modelData
                     width: parent.width
                     spacing: 2
-                    Label { text: modelData[0]; color: "#7A7D7A"; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold }
-                    Label { width: parent.width; text: modelData[1]; color: "#ECECEA"; wrapMode: Text.WrapAnywhere }
+                    Label { text: String(modelData[0] ?? ""); color: "#7A7D7A"; font.pixelSize: Theme.fsXs; font.weight: Font.DemiBold }
+                    Label { width: parent.width; text: String(modelData[1] ?? ""); color: "#ECECEA"; wrapMode: Text.WrapAnywhere }
                 }
             }
             Column {

@@ -999,4 +999,6 @@ T = {
 'git : %1': 'git: %1',
 'Sons du système': 'System sounds',
 "Ouverture de session, notifications, capture d'écran et branchement du chargeur. Muets en mode Concentration, Jeu et Ne pas déranger.": 'Login, notifications, screenshots and plugging in the charger. Silent in Focus, Game and Do Not Disturb modes.',
+"%1 n'a pas pu démarrer": '%1 could not start',
+"L'erreur est enregistrée ; « vinx-dev rapport » la joint au rapport.": 'The error was saved; "vinx-dev rapport" attaches it to the report.',
 }
