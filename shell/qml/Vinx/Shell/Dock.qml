@@ -64,10 +64,12 @@ Item {
                     : Qt.rect(plate.x, plate.y, plate.width, height - plate.y))
         : vertical ? Qt.rect(0, 0, 4, height) : Qt.rect(0, height - 4, width, 4)
     // Zones qui reçoivent le pointeur : le plateau et les îlots visibles.
+    // Liste plate [x, y, w, h, ...] : un tableau de rect JS n'arrive pas en QRectF côté C++
+    // (les îlots ne recevaient aucun clic en 0.62.0).
     readonly property var inputRects: {
-        const r = [inputRect]
-        if (shown && mediaIsland.visible) r.push(Qt.rect(mediaIsland.x, mediaIsland.y, mediaIsland.width, height - mediaIsland.y))
-        if (shown && placesIsland.visible) r.push(Qt.rect(placesIsland.x, placesIsland.y, placesIsland.width, height - placesIsland.y))
+        const r = [inputRect.x, inputRect.y, inputRect.width, inputRect.height]
+        if (shown && mediaIsland.visible) r.push(mediaIsland.x, mediaIsland.y, mediaIsland.width, height - mediaIsland.y)
+        if (shown && placesIsland.visible) r.push(placesIsland.x, placesIsland.y, placesIsland.width, height - placesIsland.y)
         return r
     }
     readonly property string downloadsPath: {

@@ -25,6 +25,7 @@
 #include <QQmlEngine>
 #include <QQuickWindow>
 #include <QTimer>
+#include <QJSValue>
 
 #ifdef VINX_HAVE_LAYERSHELL
 #include <LayerShellQt/Window>
@@ -241,8 +242,12 @@ int main(int argc, char *argv[])
             if (auto *layer = LayerShellQt::Window::get(dockWindow))
                 layer->setExclusiveZone(dockWindow->property("exclusiveZone").toInt());
             QRegion mask;
-            for (const QVariant &r : dockWindow->property("inputRects").toList())
-                mask += r.toRectF().toRect();
+            QVariant raw = dockWindow->property("inputRects");
+            if (raw.userType() == qMetaTypeId<QJSValue>())
+                raw = raw.value<QJSValue>().toVariant();
+            const QVariantList v = raw.toList();
+            for (qsizetype i = 0; i + 3 < v.size(); i += 4)
+                mask += QRectF(v[i].toReal(), v[i + 1].toReal(), v[i + 2].toReal(), v[i + 3].toReal()).toRect();
             dockWindow->setMask(mask.isEmpty() ? QRegion(dockWindow->property("inputRect").toRectF().toRect()) : mask);
         };
         auto *syncTimer = new QTimer(dock);   // regroupe les changements d'une même passe

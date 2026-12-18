@@ -1,3 +1,10 @@
+vinx-shell (0.62.1) trixie; urgency=medium
+
+  * Dock : les îlots reçoivent enfin les clics (zone sensible transmise en
+    liste plate au compositeur).
+
+ -- VinX OS <vinx@localhost>  Sat, 19 Dec 2026 13:00:00 +0100
+
 vinx-shell (0.62.0) trixie; urgency=medium
 
   * Dock (ADR 0083) : îlots de part et d'autre du dock (lecteur de musique à
