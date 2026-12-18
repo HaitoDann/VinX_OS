@@ -15,7 +15,7 @@ Image {
     readonly property var byExt: ({
         txt: "text", log: "text", csv: "calc", ini: "text", conf: "text",
         // Code : une icône par langage (ADR 0079), « code » pour les autres.
-        sh: "code-shell", bash: "code-shell", zsh: "code-shell", py: "code-python", pyw: "code-python",
+        sh: "code-shell", bash: "code-shell", zsh: "code-shell", vxs: "code-shell", py: "code-python", pyw: "code-python",
         js: "code-javascript", mjs: "code-javascript", cjs: "code-javascript", jsx: "code-javascript",
         ts: "code-typescript", tsx: "code-typescript", json: "code-json", html: "code-html", htm: "code-html",
         css: "code-css", scss: "code-css", c: "code-c", h: "code-c", cpp: "code-cpp", cc: "code-cpp", cxx: "code-cpp",

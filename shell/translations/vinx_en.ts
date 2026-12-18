@@ -255,12 +255,12 @@
 <context>
     <name>AppMain</name>
     <message>
-        <location filename="../apps/appmain.h" line="40" />
+        <location filename="../apps/appmain.h" line="42" />
         <source>%1 n'a pas pu démarrer</source>
         <translation>%1 could not start</translation>
     </message>
     <message>
-        <location filename="../apps/appmain.h" line="41" />
+        <location filename="../apps/appmain.h" line="43" />
         <source>L'erreur est enregistrée ; « vinx-dev rapport » la joint au rapport.</source>
         <translation>The error was saved; "vinx-dev rapport" attaches it to the report.</translation>
     </message>
@@ -1469,6 +1469,31 @@
         <location filename="../apps/settings/DefaultAppsPage.qml" line="44" />
         <source>Choisir</source>
         <translation>Choose</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="62" />
+        <source>Shell des terminaux</source>
+        <translation>Terminal shell</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="63" />
+        <source>VXS, le shell sécurisé de VinX (facultatif), n'est pas installé.</source>
+        <translation>VXS, VinX's secure shell (optional), is not installed.</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="64" />
+        <source>VXS est votre shell. Pour revenir en arrière, choisissez Bash.</source>
+        <translation>VXS is your shell. To go back, choose Bash.</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="65" />
+        <source>Bash, le shell habituel. VXS : valeurs typées, permissions déclarées, annulation. À essayer d'abord dans le Terminal (menu +).</source>
+        <translation>Bash, the usual shell. VXS: typed values, declared permissions, undo. Try it first in the Terminal (+ menu).</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="77" />
+        <source>Installer VXS</source>
+        <translation>Install VXS</translation>
     </message>
 </context>
 <context>
@@ -8078,138 +8103,144 @@
         <translation>New tab (Ctrl+Shift+T)</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="202" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="147" />
+        <source>Essayer VXS dans un onglet</source>
+        <translation>Try VXS in a tab</translation>
+    </message>
+    <message>
+        <location filename="../apps/terminal/terminalwindow.cpp" line="210" />
         <source>DOSSIER COURANT</source>
         <translation>CURRENT FOLDER</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="207" />
-        <location filename="../apps/terminal/terminalwindow.cpp" line="519" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="215" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="529" />
         <source>Dossier parent (cd ..)</source>
         <translation>Parent folder (cd ..)</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="241" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="249" />
         <source>Double-clic : se placer dans le dossier, ou ouvrir le fichier. Glissez des fichiers ici pour les copier.</source>
         <translation>Double-click: go to the folder, or open the file. Drop files here to copy them.</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="353" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="363" />
         <source>Terminal</source>
         <translation>Terminal</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="371" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="381" />
         <source>Dossier : %1    ·    Double-clic : entrer dans un dossier ou ouvrir un fichier</source>
         <translation>Folder: %1    ·    Double-click: enter a folder or open a file</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="396" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="406" />
         <source>Se placer dans ce dossier</source>
         <translation>Go to this folder</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="397" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="407" />
         <source>Ouvrir dans un nouvel onglet</source>
         <translation>Open in a new tab</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="398" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="408" />
         <source>Nouveau dossier…</source>
         <translation>New folder…</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="400" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="410" />
         <source>Nouveau dossier</source>
         <translation>New folder</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="400" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="410" />
         <source>Nom du dossier :</source>
         <translation>Folder name:</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="404" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="414" />
         <source>Ouvrir dans Fichiers</source>
         <translation>Open in Files</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="409" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="419" />
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="412" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="422" />
         <source>Écrire le chemin dans le terminal</source>
         <translation>Type the path in the terminal</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="415" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="425" />
         <source>Copier le chemin</source>
         <translation>Copy path</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="433" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="443" />
         <source>Copier</source>
         <translation>Copy</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="434" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="444" />
         <source>Coller</source>
         <translation>Paste</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="435" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="445" />
         <source>Rechercher…</source>
         <translation>Search…</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="437" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="447" />
         <source>Agrandir le texte</source>
         <translation>Larger text</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="438" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="448" />
         <source>Réduire le texte</source>
         <translation>Smaller text</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="440" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="450" />
         <source>Afficher les dossiers</source>
         <translation>Show folders</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="441" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="146" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="451" />
         <source>Nouvel onglet</source>
         <translation>New tab</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="442" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="452" />
         <source>Fermer l'onglet</source>
         <translation>Close tab</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="518" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="528" />
         <source>Parent</source>
         <translation>Parent</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="570" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="580" />
         <source>git : %1</source>
         <translation>git: %1</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="646" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="656" />
         <source>Copié dans %1.</source>
         <translation>Copied to %1.</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="646" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="656" />
         <source>La copie dans %1 a échoué.</source>
         <translation>Copying to %1 failed.</translation>
     </message>
     <message>
-        <location filename="../apps/terminal/terminalwindow.cpp" line="648" />
+        <location filename="../apps/terminal/terminalwindow.cpp" line="658" />
         <source>Copie en cours…</source>
         <translation>Copying…</translation>
     </message>

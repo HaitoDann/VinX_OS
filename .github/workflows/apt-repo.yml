@@ -35,6 +35,8 @@ jobs:
         run: |
           cd shell && dpkg-buildpackage -us -uc -b
           mkdir -p ../debs && mv ../vinx-shell_*.deb ../debs/ && rm -f ../debs/*dbgsym*
+      - name: VXS, shell optionnel (ADR 0082)
+        run: apt-get install -y --no-install-recommends curl && sh distro/scripts/fetch-vxs.sh debs
       - name: Dépôt signé
         env:
           APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}

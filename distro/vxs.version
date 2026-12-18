@@ -1,0 +1,3 @@
+# VXS, shell optionnel (ADR 0082) : version publiée retenue et empreinte SHA-256 de son paquet
+# (fichier SHA256SUMS de la Release). Changer de version = mettre à jour les deux champs.
+v1.0.0-beta.1 3f6973efda2390d81c73239a6017c7cfd7c8079cce7b6135460b4c068c94d2ee

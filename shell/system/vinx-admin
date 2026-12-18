@@ -12,6 +12,7 @@
 #   cleanup [--check]         retire les applications KDE remplacées par VinX (liste fixe ci-dessous) ;
 #                             --check : affiche seulement celles qui sont installées
 #   clean-cache               vide le cache des paquets Debian et retire les runtimes Flatpak inutilisés (Stockage, ADR 0067)
+#   login-shell bash|vxs      shell de connexion du compte qui le demande (PKEXEC_UID) : bash ou VXS (ADR 0082)
 #   journal                   avertissements et erreurs du journal système (assistant de dépannage)
 set -eu
 # Seule exception sans droits : « cleanup --check » (simple lecture de la liste des paquets installés).
@@ -126,11 +127,26 @@ cleanup)
 	# shellcheck disable=SC2086
 	DEBIAN_FRONTEND=noninteractive apt-get purge -y $present
 	;;
+login-shell)
+	# Seulement le compte qui a lancé pkexec, et seulement deux shells connus, présents dans /etc/shells.
+	if ! { [ $# -eq 2 ] && one_line "$2"; }; then echo "Arguments invalides." >&2; exit 2; fi
+	case "$2" in
+	bash) sh_path=/bin/bash ;;
+	vxs) sh_path=/usr/bin/vxs ;;
+	*) echo "Shell inconnu : $2" >&2; exit 2 ;;
+	esac
+	[ "${VINX_ADMIN_CHECK:-0}" = 1 ] && exit 0
+	[ -n "${PKEXEC_UID:-}" ] || { echo "Compte inconnu (lancer via pkexec)." >&2; exit 1; }
+	user=$(getent passwd "$PKEXEC_UID" | cut -d: -f1)
+	[ -n "$user" ] || { echo "Compte introuvable." >&2; exit 1; }
+	[ -x "$sh_path" ] && grep -qx "$sh_path" /etc/shells || { echo "$sh_path absent ou non déclaré dans /etc/shells." >&2; exit 1; }
+	usermod -s "$sh_path" "$user"
+	;;
 journal)
 	journalctl -b -p 4 -n 4000 -o short --no-pager
 	;;
 *)
-	echo "usage : vinx-admin printer-add FILE URI | printer-remove FILE | install PAQUET… | charge-limit 80|100 | shell-rollback VERSION | upgrade | auto-updates on|off | cleanup [--check] | clean-cache | journal" >&2
+	echo "usage : vinx-admin printer-add FILE URI | printer-remove FILE | install PAQUET… | charge-limit 80|100 | shell-rollback VERSION | upgrade | auto-updates on|off | cleanup [--check] | clean-cache | login-shell bash|vxs | journal" >&2
 	exit 2
 	;;
 esac

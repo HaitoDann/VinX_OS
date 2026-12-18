@@ -23,7 +23,7 @@ class TerminalWindow : public QWidget
     Q_OBJECT
 public:
     explicit TerminalWindow(const QString &workingDirectory = {}, QWidget *parent = nullptr);
-    QTermWidget *newTab(const QString &workingDirectory = {});
+    QTermWidget *newTab(const QString &workingDirectory = {}, const QString &program = {});
     QTermWidget *current() const;
 
 private:

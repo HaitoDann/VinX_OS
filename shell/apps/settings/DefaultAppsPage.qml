@@ -48,6 +48,39 @@ Column {
         }
     }
 
+    // Shell des terminaux (ADR 0082) : bash par défaut, VXS en option. Le changement passe par
+    // vinx-admin (pkexec) et vaut pour les prochains terminaux et la prochaine connexion.
+    SettingsRow {
+        id: shellRow
+        property string current: ""
+        readonly property bool vxsInstalled: Session.fileExists("/usr/bin/vxs")
+        function reload() {
+            const line = Session.capture("getent", ["passwd", Session.environment("USER")]).trim()
+            current = line.split(":").pop().endsWith("/vxs") ? "vxs" : "bash"
+        }
+        Component.onCompleted: reload()
+        title: qsTr("Shell des terminaux")
+        description: !vxsInstalled ? qsTr("VXS, le shell sécurisé de VinX (facultatif), n'est pas installé.")
+            : current === "vxs" ? qsTr("VXS est votre shell. Pour revenir en arrière, choisissez Bash.")
+            : qsTr("Bash, le shell habituel. VXS : valeurs typées, permissions déclarées, annulation. À essayer d'abord dans le Terminal (menu +).")
+        SegmentedControl {
+            visible: shellRow.vxsInstalled
+            model: ["Bash", "VXS"]
+            currentIndex: shellRow.current === "vxs" ? 1 : 0
+            onActivated: (i) => {
+                Session.launch("pkexec", ["/usr/lib/vinx/vinx-admin", "login-shell", i === 1 ? "vxs" : "bash"])
+                shellPoll.left = 30; shellPoll.start()
+            }
+        }
+        Button {
+            visible: !shellRow.vxsInstalled
+            text: qsTr("Installer VXS")
+            enabled: !DebianPackages.busy
+            onClicked: DebianPackages.installPackages(["vxs"], "VXS")
+        }
+        Timer { id: shellPoll; property int left: 0; interval: 2000; repeat: true; onTriggered: { shellRow.reload(); if (--left <= 0) stop() } }
+    }
+
     Menu {
         id: picker
         parent: page.Window.contentItem

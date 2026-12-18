@@ -140,6 +140,14 @@ TerminalWindow::TerminalWindow(const QString &workingDirectory, QWidget *parent)
     root->addWidget(m_status);
 
     connect(add, &QToolButton::clicked, this, [this] { newTab(); });
+    // VXS, shell optionnel (ADR 0082) : un onglet pour l'essayer, sans changer le shell du compte.
+    if (QFileInfo::exists(QStringLiteral("/usr/bin/vxs"))) {
+        auto *addMenu = new QMenu(add);
+        addMenu->addAction(tr("Nouvel onglet"), this, [this] { newTab(); });
+        addMenu->addAction(tr("Essayer VXS dans un onglet"), this, [this] { newTab({}, QStringLiteral("/usr/bin/vxs")); });
+        add->setMenu(addMenu);
+        add->setPopupMode(QToolButton::MenuButtonPopup);
+    }
     connect(m_treeButton, &QToolButton::toggled, this, &TerminalWindow::setTreeVisible);
     connect(m_tabBar, &QTabBar::tabCloseRequested, this, &TerminalWindow::closeTab);
     connect(m_tabBar, &QTabBar::tabMoved, this, [this](int from, int to) {
@@ -276,7 +284,7 @@ QTermWidget *TerminalWindow::current() const
     return qobject_cast<QTermWidget *>(m_stack->currentWidget());
 }
 
-QTermWidget *TerminalWindow::newTab(const QString &workingDirectory)
+QTermWidget *TerminalWindow::newTab(const QString &workingDirectory, const QString &program)
 {
     QString dir = workingDirectory;
     if (dir.isEmpty() && current())
@@ -295,7 +303,9 @@ QTermWidget *TerminalWindow::newTab(const QString &workingDirectory)
     term->setEnvironment(env.toStringList());
     const QString rc = QStringLiteral(VINX_TERMINAL_BASHRC);
     const QString shell = qEnvironmentVariable("SHELL", QStringLiteral("/bin/bash"));
-    if (QFileInfo(shell).fileName() == QLatin1String("bash") && QFile::exists(rc)) {
+    if (!program.isEmpty()) {
+        term->setShellProgram(program);   // VXS : son invite VinX propre
+    } else if (QFileInfo(shell).fileName() == QLatin1String("bash") && QFile::exists(rc)) {
         term->setShellProgram(shell);
         term->setArgs({QStringLiteral("--rcfile"), rc});
     }

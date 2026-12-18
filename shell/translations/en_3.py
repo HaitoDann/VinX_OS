@@ -1001,4 +1001,10 @@ T = {
 "Ouverture de session, notifications, capture d'écran et branchement du chargeur. Muets en mode Concentration, Jeu et Ne pas déranger.": 'Login, notifications, screenshots and plugging in the charger. Silent in Focus, Game and Do Not Disturb modes.',
 "%1 n'a pas pu démarrer": '%1 could not start',
 "L'erreur est enregistrée ; « vinx-dev rapport » la joint au rapport.": 'The error was saved; "vinx-dev rapport" attaches it to the report.',
+"Shell des terminaux": 'Terminal shell',
+"VXS, le shell sécurisé de VinX (facultatif), n'est pas installé.": "VXS, VinX's secure shell (optional), is not installed.",
+"VXS est votre shell. Pour revenir en arrière, choisissez Bash.": 'VXS is your shell. To go back, choose Bash.',
+"Bash, le shell habituel. VXS : valeurs typées, permissions déclarées, annulation. À essayer d'abord dans le Terminal (menu +).": 'Bash, the usual shell. VXS: typed values, declared permissions, undo. Try it first in the Terminal (+ menu).',
+'Installer VXS': 'Install VXS',
+'Essayer VXS dans un onglet': 'Try VXS in a tab',
 }

@@ -41,6 +41,7 @@ Depends: ${shlibs:Depends},
          rsync,
          xdg-user-dirs,
          libarchive-tools
+Suggests: vxs
 Recommends: plasma-workspace,
             gstreamer1.0-tools,
             gstreamer1.0-pipewire,

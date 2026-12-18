@@ -1,3 +1,14 @@
+vinx-shell (0.61.0) trixie; urgency=medium
+
+  * VXS, shell optionnel (ADR 0082) : réglage « Shell des terminaux » (Bash
+    ou VXS, ou « Installer VXS ») dans Paramètres → Applications par défaut ;
+    « Essayer VXS dans un onglet » dans le menu + du Terminal ; icône de code
+    pour les scripts .vxs ; action vinx-admin login-shell.
+  * Dépôt APT et ISO : paquet vxs de la Release épinglée (distro/vxs.version),
+    empreinte SHA-256 vérifiée.
+
+ -- VinX OS <vinx@localhost>  Fri, 18 Dec 2026 12:00:00 +0100
+
 vinx-shell (0.60.2) trixie; urgency=medium
 
   * Paramètres s'ouvre de nouveau : les programmes installés ne chargent plus

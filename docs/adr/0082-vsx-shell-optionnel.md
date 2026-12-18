@@ -1,6 +1,6 @@
 # ADR 0082 — VXS, shell optionnel de VinX OS
 
-- Statut : accepté (18/12/2026) ; rien n'est encore livré (voir « Mise en œuvre »)
+- Statut : accepté (18/12/2026) ; mis en œuvre en 0.61.0
 - Projet : VXS — VinX Shell, dépôt `HaitoDann/vinx-shell` (Rust, licence MIT OR Apache-2.0,
   version 1.0.0-beta.2 au 18/12/2026)
 
@@ -59,3 +59,17 @@ coloration, et s'ajoute à `/etc/shells`. Il ne change le shell de personne (`VI
 
 Je n'ai pas construit ni lancé VXS dans ce lot ; il faudra le passer à la recette sur le portable
 avant de l'activer dans l'ISO.
+
+## Mise en œuvre (0.61.0)
+
+- Version épinglée : `distro/vxs.version` (étiquette + SHA-256 du paquet, lu dans `SHA256SUMS` de la
+  Release). `distro/scripts/fetch-vxs.sh` télécharge et vérifie ; en cas d'échec, avertissement et
+  rien d'ajouté (VXS reste facultatif). Utilisé par `apt-repo.yml` et `distro/build.sh`.
+  Retenu : **v1.0.0-beta.1** (la beta.2 n'a pas encore de Release au 18/12/2026).
+- vinx-shell : `Suggests: vxs` (pas de dépendance) ; `vinx-admin login-shell bash|vxs` (seulement
+  le compte qui lance pkexec, deux chemins fixes présents dans `/etc/shells`) ; Paramètres →
+  Applications par défaut → « Shell des terminaux » ; Terminal : « Essayer VXS dans un onglet »
+  (menu du bouton +, visible si `/usr/bin/vxs` existe) ; `.vxs` : icône de code (shell).
+- Vérifié ici : paquet de la Release (empreinte, contenu, `vxs --version`, `vxs -c`), validation des
+  arguments de vinx-admin, rendu de la page de Paramètres sans VXS. **Non vérifié** : changement
+  réel de shell (pkexec, usermod), onglet VXS dans le Terminal (QTermWidget compilé seulement en CI).

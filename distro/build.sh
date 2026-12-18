@@ -59,6 +59,9 @@ if [ -d "$ROOT/shell/debian" ]; then
 	rm -f "$ROOT"/vinx-shell_*.buildinfo "$ROOT"/vinx-shell_*.changes
 fi
 
+# VXS, shell optionnel (ADR 0082) : paquet de la Release épinglée, empreinte vérifiée.
+"$DISTRO/scripts/fetch-vxs.sh" "$WORK/config/packages.chroot"
+
 # Dépôt APT VinX (mises à jour du shell sans réinstaller) : actif dès que la clé publique existe.
 KEYRING="$DISTRO/keys/vinx-archive-keyring.asc"
 if [ -f "$KEYRING" ]; then

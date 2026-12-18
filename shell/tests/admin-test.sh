@@ -32,6 +32,12 @@ bad clean-cache x
 ok cleanup --check
 bad cleanup --all
 bad cleanup --check x
+ok login-shell bash
+ok login-shell vxs
+bad login-shell zsh
+bad login-shell /bin/sh
+bad login-shell "vxs${NL}x"
+bad login-shell bash root
 bad unknown
 [ "$fail" = 0 ] && echo "vinx-admin : OK"
 exit "$fail"
