@@ -1007,4 +1007,8 @@ T = {
 "Bash, le shell habituel. VXS : valeurs typées, permissions déclarées, annulation. À essayer d'abord dans le Terminal (menu +).": 'Bash, the usual shell. VXS: typed values, declared permissions, undo. Try it first in the Terminal (+ menu).',
 'Installer VXS': 'Install VXS',
 'Essayer VXS dans un onglet': 'Try VXS in a tab',
+"Installation de VXS…": 'Installing VXS…',
+"Installation impossible : PackageKit (pkcon) est absent.": 'Cannot install: PackageKit (pkcon) is missing.',
+"L'installation de VXS a échoué.": 'VXS installation failed.',
+"VXS n'est peut-être pas encore publié dans le dépôt VinX.": 'VXS may not be published in the VinX repository yet.',
 }

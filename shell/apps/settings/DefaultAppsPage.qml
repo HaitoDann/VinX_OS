@@ -53,14 +53,18 @@ Column {
     SettingsRow {
         id: shellRow
         property string current: ""
-        readonly property bool vxsInstalled: Session.fileExists("/usr/bin/vxs")
+        property bool vxsInstalled: Session.fileExists("/usr/bin/vxs")
+        property bool installing: false
+        property string status: ""     // résultat de « Installer VXS » (plus d'échec silencieux)
         function reload() {
             const line = Session.capture("getent", ["passwd", Session.environment("USER")]).trim()
             current = line.split(":").pop().endsWith("/vxs") ? "vxs" : "bash"
         }
         Component.onCompleted: reload()
         title: qsTr("Shell des terminaux")
-        description: !vxsInstalled ? qsTr("VXS, le shell sécurisé de VinX (facultatif), n'est pas installé.")
+        description: installing ? (DebianPackages.task || qsTr("Installation de VXS…"))
+            : status !== "" ? status
+            : !vxsInstalled ? qsTr("VXS, le shell sécurisé de VinX (facultatif), n'est pas installé.")
             : current === "vxs" ? qsTr("VXS est votre shell. Pour revenir en arrière, choisissez Bash.")
             : qsTr("Bash, le shell habituel. VXS : valeurs typées, permissions déclarées, annulation. À essayer d'abord dans le Terminal (menu +).")
         SegmentedControl {
@@ -76,7 +80,22 @@ Column {
             visible: !shellRow.vxsInstalled
             text: qsTr("Installer VXS")
             enabled: !DebianPackages.busy
-            onClicked: DebianPackages.installPackages(["vxs"], "VXS")
+            onClicked: {
+                if (!DebianPackages.available) { shellRow.status = qsTr("Installation impossible : PackageKit (pkcon) est absent."); return }
+                shellRow.status = ""; shellRow.installing = true
+                DebianPackages.installPackages(["vxs"], "VXS")
+            }
+        }
+        Connections {
+            target: DebianPackages
+            enabled: shellRow.installing
+            function onFinished(success, message) {
+                shellRow.installing = false
+                shellRow.vxsInstalled = Session.fileExists("/usr/bin/vxs")
+                shellRow.status = success && shellRow.vxsInstalled ? "" : (message !== "" ? message : qsTr("L'installation de VXS a échoué."))
+                    + (success ? "" : " " + qsTr("VXS n'est peut-être pas encore publié dans le dépôt VinX."))
+                shellRow.reload()
+            }
         }
         Timer { id: shellPoll; property int left: 0; interval: 2000; repeat: true; onTriggered: { shellRow.reload(); if (--left <= 0) stop() } }
     }

@@ -1471,29 +1471,49 @@
         <translation>Choose</translation>
     </message>
     <message>
-        <location filename="../apps/settings/DefaultAppsPage.qml" line="62" />
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="64" />
         <source>Shell des terminaux</source>
         <translation>Terminal shell</translation>
     </message>
     <message>
-        <location filename="../apps/settings/DefaultAppsPage.qml" line="63" />
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="65" />
+        <source>Installation de VXS…</source>
+        <translation>Installing VXS…</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="67" />
         <source>VXS, le shell sécurisé de VinX (facultatif), n'est pas installé.</source>
         <translation>VXS, VinX's secure shell (optional), is not installed.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/DefaultAppsPage.qml" line="64" />
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="68" />
         <source>VXS est votre shell. Pour revenir en arrière, choisissez Bash.</source>
         <translation>VXS is your shell. To go back, choose Bash.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/DefaultAppsPage.qml" line="65" />
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="69" />
         <source>Bash, le shell habituel. VXS : valeurs typées, permissions déclarées, annulation. À essayer d'abord dans le Terminal (menu +).</source>
         <translation>Bash, the usual shell. VXS: typed values, declared permissions, undo. Try it first in the Terminal (+ menu).</translation>
     </message>
     <message>
-        <location filename="../apps/settings/DefaultAppsPage.qml" line="77" />
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="81" />
         <source>Installer VXS</source>
         <translation>Install VXS</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="84" />
+        <source>Installation impossible : PackageKit (pkcon) est absent.</source>
+        <translation>Cannot install: PackageKit (pkcon) is missing.</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="95" />
+        <source>L'installation de VXS a échoué.</source>
+        <translation>VXS installation failed.</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/DefaultAppsPage.qml" line="96" />
+        <source>VXS n'est peut-être pas encore publié dans le dépôt VinX.</source>
+        <translation>VXS may not be published in the VinX repository yet.</translation>
     </message>
 </context>
 <context>
