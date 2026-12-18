@@ -450,9 +450,23 @@ Window {
                 }
                 SettingsRow { title: qsTr("Agrandissement au survol"); Switch { checked: win.on("dock/magnify", true); onToggled: (c) => Preferences.setValue("dock/magnify", c) } }
                 SettingsRow {
-                    title: qsTr("Masquer automatiquement")
-                    description: qsTr("Le dock réapparaît quand le pointeur touche le bas de l'écran.")
-                    Switch { checked: win.on("dock/autohide", false); onToggled: (c) => Preferences.setValue("dock/autohide", c) }
+                    title: qsTr("Masquer le dock")
+                    description: qsTr("Masqué, le dock réapparaît quand le pointeur touche le bas de l'écran.")
+                    SegmentedControl {
+                        readonly property string mode: {
+                            const m = String(win.pref("dock/hide", ""))
+                            if (m === "never" || m === "fullscreen" || m === "always") return m
+                            return win.on("dock/autohide", false) ? "always" : "fullscreen"
+                        }
+                        model: [qsTr("Jamais"), qsTr("En plein écran"), qsTr("Toujours")]
+                        currentIndex: ["never", "fullscreen", "always"].indexOf(mode)
+                        onActivated: (i) => Preferences.setValue("dock/hide", ["never", "fullscreen", "always"][i])
+                    }
+                }
+                SettingsRow {
+                    title: qsTr("Îlots à côté du dock")
+                    description: qsTr("Lecteur de musique à gauche, Téléchargements et corbeille à droite.")
+                    Switch { checked: win.on("dock/islands", true); onToggled: (c) => Preferences.setValue("dock/islands", c) }
                 }
             }
 

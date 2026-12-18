@@ -24,7 +24,19 @@ Item {
 
     // Masquage automatique (Paramètres → Dock) : le dock glisse sous le bord de l'écran et
     // revient quand le pointeur touche le bas de l'écran. Il ne réserve alors plus de place.
-    readonly property bool autohide: { rev; const v = Preferences.value("dock/autohide", false); return v === true || v === "true" }
+    // Masquage (ADR 0083) : "never", "fullscreen" (par défaut : le dock s'efface quand la fenêtre active
+    // passe en plein écran) ou "always" (le dock n'apparaît que quand le pointeur touche le bas).
+    // Ancienne clé booléenne dock/autohide reprise : vrai = "always".
+    readonly property string hideMode: {
+        rev
+        const m = String(Preferences.value("dock/hide", ""))
+        if (m === "never" || m === "fullscreen" || m === "always") return m
+        const v = Preferences.value("dock/autohide", false)
+        return (v === true || v === "true") ? "always" : "fullscreen"
+    }
+    readonly property bool autohide: hideMode === "always" || (hideMode === "fullscreen" && !!backend && !!backend.activeFullScreen)
+    // Îlots (ADR 0083) : lecteur média à gauche, Téléchargements et corbeille à droite (en bas seulement).
+    readonly property bool islands: { rev; const v = Preferences.value("dock/islands", true); return !vertical && (v === true || v === "true") }
     // Arrivée (ADR 0061) : le dock monte juste après la barre.
     property bool shown: !ShellState.arriving
     property bool instantHide: false
@@ -51,6 +63,17 @@ Item {
         ? (vertical ? Qt.rect(0, plate.y, plate.x + plate.width, plate.height)
                     : Qt.rect(plate.x, plate.y, plate.width, height - plate.y))
         : vertical ? Qt.rect(0, 0, 4, height) : Qt.rect(0, height - 4, width, 4)
+    // Zones qui reçoivent le pointeur : le plateau et les îlots visibles.
+    readonly property var inputRects: {
+        const r = [inputRect]
+        if (shown && mediaIsland.visible) r.push(Qt.rect(mediaIsland.x, mediaIsland.y, mediaIsland.width, height - mediaIsland.y))
+        if (shown && placesIsland.visible) r.push(Qt.rect(placesIsland.x, placesIsland.y, placesIsland.width, height - placesIsland.y))
+        return r
+    }
+    readonly property string downloadsPath: {
+        const d = Session.capture("xdg-user-dir", ["DOWNLOAD"]).trim()
+        return d !== "" ? d : Session.environment("HOME") + "/Downloads"
+    }
 
     // Icône à la position i (tests, aperçu).
     function itemAt(i) { const c = rep.itemAt(i); return c ? c.children[1] : null }
@@ -167,5 +190,70 @@ Item {
                                        : plate.y - height - Theme.space3 - (dock.magnify ? dock.iconSize * 0.33 : 0)
         Label { id: tipLabel; anchors.centerIn: parent; text: tip.target ? tip.target.appName : ""; font.pixelSize: Theme.fsSm
                 color: Theme.highContrast ? Theme.text : "#FFFFFF" }
+    }
+
+    // ---------- Îlots (ADR 0083) ----------
+    Surface {
+        id: mediaIsland
+        kind: Surface.Glass
+        elevation: 1
+        radius: Theme.radiusXl
+        visible: dock.islands && Media.available
+        height: dock.plateHeight
+        width: Math.min(320, mediaRow.implicitWidth + Theme.space3 * 2)
+        x: Theme.space4
+        y: dock.height - height - dock.margin
+        transform: Translate { y: dock.hideOffset }
+        Row {
+            id: mediaRow
+            anchors { verticalCenter: parent.verticalCenter; left: parent.left; leftMargin: Theme.space3 }
+            spacing: Theme.space3
+            Rectangle {
+                width: dock.iconSize * 0.8; height: width; radius: Theme.radiusMd
+                color: Theme.accent; clip: true
+                anchors.verticalCenter: parent.verticalCenter
+                Image { anchors.fill: parent; source: Media.artUrl; fillMode: Image.PreserveAspectCrop; visible: status === Image.Ready }
+                MouseArea { anchors.fill: parent; onClicked: Media.raise() }
+            }
+            Column {
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.min(180, Math.max(titleL.implicitWidth, artistL.implicitWidth))
+                Label { id: titleL; width: parent.width; elide: Text.ElideRight; text: Media.title || Media.player; font.pixelSize: Theme.fsSm; font.weight: Font.DemiBold }
+                Label { id: artistL; width: parent.width; elide: Text.ElideRight; text: Media.artist; font.pixelSize: Theme.fsXs; color: Theme.textSecondary; visible: text !== "" }
+            }
+            IconButton { flat: true; anchors.verticalCenter: parent.verticalCenter; iconName: Media.playing ? "media-playback-pause" : "media-playback-start"
+                         onClicked: Media.playPause(); toolTip: Media.playing ? qsTr("Pause") : qsTr("Lecture") }
+            IconButton { flat: true; anchors.verticalCenter: parent.verticalCenter; iconName: "media-skip-forward"; visible: Media.canGoNext
+                         onClicked: Media.next(); toolTip: qsTr("Suivant") }
+        }
+    }
+    Surface {
+        id: placesIsland
+        kind: Surface.Glass
+        elevation: 1
+        radius: Theme.radiusXl
+        visible: dock.islands
+        height: dock.plateHeight
+        width: placesRow.implicitWidth + Theme.space3 * 2
+        x: dock.width - width - Theme.space4
+        y: dock.height - height - dock.margin
+        transform: Translate { y: dock.hideOffset }
+        Row {
+            id: placesRow
+            anchors.centerIn: parent
+            spacing: Theme.space2
+            DockItem {
+                id: dlItem
+                appId: "folder-download"; appName: qsTr("Téléchargements"); base: dock.iconSize; magnify: false; coordItem: dock
+                onClicked: { ShellState.close(); Session.launch("vinx-files", [dock.downloadsPath]) }
+                onHoveredChanged: if (hovered) tip.show(dlItem); else if (tip.target === dlItem) tip.target = null
+            }
+            DockItem {
+                id: trashItem
+                appId: "user-trash"; appName: qsTr("Corbeille"); base: dock.iconSize; magnify: false; coordItem: dock
+                onClicked: { ShellState.close(); Session.launch("vinx-files", ["trash:/"]) }
+                onHoveredChanged: if (hovered) tip.show(trashItem); else if (tip.target === trashItem) tip.target = null
+            }
+        }
     }
 }

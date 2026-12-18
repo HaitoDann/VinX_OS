@@ -240,7 +240,10 @@ int main(int argc, char *argv[])
         const auto syncDock = [dockWindow] {
             if (auto *layer = LayerShellQt::Window::get(dockWindow))
                 layer->setExclusiveZone(dockWindow->property("exclusiveZone").toInt());
-            dockWindow->setMask(QRegion(dockWindow->property("inputRect").toRectF().toRect()));
+            QRegion mask;
+            for (const QVariant &r : dockWindow->property("inputRects").toList())
+                mask += r.toRectF().toRect();
+            dockWindow->setMask(mask.isEmpty() ? QRegion(dockWindow->property("inputRect").toRectF().toRect()) : mask);
         };
         auto *syncTimer = new QTimer(dock);   // regroupe les changements d'une même passe
         syncTimer->setSingleShot(true);
@@ -248,6 +251,7 @@ int main(int argc, char *argv[])
         QObject::connect(syncTimer, &QTimer::timeout, dock, syncDock);
         QQmlProperty(dock, QStringLiteral("exclusiveZone")).connectNotifySignal(syncTimer, SLOT(start()));
         QQmlProperty(dock, QStringLiteral("inputRect")).connectNotifySignal(syncTimer, SLOT(start()));
+        QQmlProperty(dock, QStringLiteral("inputRects")).connectNotifySignal(syncTimer, SLOT(start()));
         syncDock();
         watchBlur(dock, "inputRect", 16);
         // Changement de position (bas / gauche) : la surface est recréée avec le nouvel ancrage.

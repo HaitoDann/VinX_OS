@@ -1931,6 +1931,34 @@
     </message>
 </context>
 <context>
+    <name>Dock</name>
+    <message>
+        <location filename="../qml/Vinx/Shell/Dock.qml" line="225" />
+        <source>Pause</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/Dock.qml" line="225" />
+        <source>Lecture</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/Dock.qml" line="227" />
+        <source>Suivant</source>
+        <translation>Next</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/Dock.qml" line="247" />
+        <source>Téléchargements</source>
+        <translation>Downloads</translation>
+    </message>
+    <message>
+        <location filename="../qml/Vinx/Shell/Dock.qml" line="253" />
+        <source>Corbeille</source>
+        <translation>Trash</translation>
+    </message>
+</context>
+<context>
     <name>Drivers</name>
     <message>
         <location filename="../qml/Vinx/System/drivers.cpp" line="51" />
@@ -3445,7 +3473,7 @@
     </message>
     <message>
         <location filename="../apps/settings/Main.qml" line="45" />
-        <location filename="../apps/settings/Main.qml" line="650" />
+        <location filename="../apps/settings/Main.qml" line="664" />
         <source>Bureau</source>
         <translation>Desktop</translation>
     </message>
@@ -3523,7 +3551,7 @@
         <location filename="../apps/settings/Main.qml" line="65" />
         <location filename="../apps/settings/Main.qml" line="66" />
         <location filename="../apps/settings/Main.qml" line="67" />
-        <location filename="../apps/settings/Main.qml" line="748" />
+        <location filename="../apps/settings/Main.qml" line="762" />
         <source>Système</source>
         <translation>System</translation>
     </message>
@@ -3797,7 +3825,7 @@
     <message>
         <location filename="../apps/settings/Main.qml" line="161" />
         <location filename="../apps/settings/Main.qml" line="212" />
-        <location filename="../apps/settings/Main.qml" line="812" />
+        <location filename="../apps/settings/Main.qml" line="826" />
         <source>Automatique</source>
         <translation>Automatic</translation>
     </message>
@@ -3914,7 +3942,7 @@
     <message>
         <location filename="../apps/installer/Main.qml" line="45" />
         <location filename="../apps/settings/Main.qml" line="308" />
-        <location filename="../apps/settings/Main.qml" line="1052" />
+        <location filename="../apps/settings/Main.qml" line="1066" />
         <location filename="../apps/store/Main.qml" line="199" />
         <source>Installer</source>
         <translation>Install</translation>
@@ -4006,259 +4034,250 @@
         <translation>Magnify on hover</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="453" />
-        <source>Masquer automatiquement</source>
-        <translation>Hide automatically</translation>
-    </message>
-    <message>
-        <location filename="../apps/settings/Main.qml" line="454" />
-        <source>Le dock réapparaît quand le pointeur touche le bas de l'écran.</source>
-        <translation>The dock reappears when the pointer touches the bottom of the screen.</translation>
-    </message>
-    <message>
-        <location filename="../apps/settings/Main.qml" line="464" />
+        <location filename="../apps/settings/Main.qml" line="478" />
         <source>Afficher la date</source>
         <translation>Show the date</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="466" />
+        <location filename="../apps/settings/Main.qml" line="480" />
         <source>Pourcentage de batterie</source>
         <translation>Battery percentage</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="467" />
+        <location filename="../apps/settings/Main.qml" line="481" />
         <source>Sinon, affiché seulement sous 20 %.</source>
         <translation>Otherwise, shown only below 20 %.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="477" />
+        <location filename="../apps/settings/Main.qml" line="491" />
         <source>Ne pas déranger</source>
         <translation>Do Not Disturb</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="478" />
+        <location filename="../apps/settings/Main.qml" line="492" />
         <source>Masque les bulles ; les notifications restent dans le calendrier.</source>
         <translation>Hides the pop-ups; notifications stay in the calendar.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="483" />
+        <location filename="../apps/settings/Main.qml" line="497" />
         <source>Laisser passer appels et alarmes</source>
         <translation>Allow calls and alarms</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="484" />
+        <location filename="../apps/settings/Main.qml" line="498" />
         <source>Pendant Ne pas déranger ou la concentration, les bulles urgentes s'affichent quand même.</source>
         <translation>During Do Not Disturb or focus, urgent banners still appear.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="488" />
+        <location filename="../apps/settings/Main.qml" line="502" />
         <source>Concentration programmée</source>
         <translation>Scheduled focus</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="489" />
+        <location filename="../apps/settings/Main.qml" line="503" />
         <source>Active la concentration chaque jour sur une plage horaire.</source>
         <translation>Turns focus on every day during a time range.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="494" />
+        <location filename="../apps/settings/Main.qml" line="508" />
         <source>Plage horaire</source>
         <translation>Time range</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="497" />
+        <location filename="../apps/settings/Main.qml" line="511" />
         <source>9 h – 12 h</source>
         <translation>9 am – 12 pm</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="497" />
+        <location filename="../apps/settings/Main.qml" line="511" />
         <source>14 h – 17 h</source>
         <translation>2 pm – 5 pm</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="497" />
+        <location filename="../apps/settings/Main.qml" line="511" />
         <source>9 h – 17 h</source>
         <translation>9 am – 5 pm</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="497" />
+        <location filename="../apps/settings/Main.qml" line="511" />
         <source>20 h – 8 h</source>
         <translation>8 pm – 8 am</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="517" />
+        <location filename="../apps/settings/Main.qml" line="531" />
         <source>%1 h %2</source>
         <translation>%1 h %2</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="517" />
+        <location filename="../apps/settings/Main.qml" line="531" />
         <source>%1 min</source>
         <translation>%1 min</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="537" />
+        <location filename="../apps/settings/Main.qml" line="551" />
         <source>Éteindre l'écran après</source>
         <translation>Turn off the screen after</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="540" />
-        <location filename="../apps/settings/Main.qml" line="549" />
+        <location filename="../apps/settings/Main.qml" line="461" />
+        <location filename="../apps/settings/Main.qml" line="554" />
+        <location filename="../apps/settings/Main.qml" line="563" />
         <source>Jamais</source>
         <translation>Never</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="546" />
+        <location filename="../apps/settings/Main.qml" line="560" />
         <source>Mettre en veille après</source>
         <translation>Sleep after</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="556" />
+        <location filename="../apps/settings/Main.qml" line="570" />
         <source>Mode d'énergie</source>
         <translation>Power mode</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="557" />
+        <location filename="../apps/settings/Main.qml" line="571" />
         <source>Économie : autonomie maximale. Performances : plus rapide, plus bruyant.</source>
         <translation>Power saver: longest battery life. Performance: faster, louder.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="560" />
+        <location filename="../apps/settings/Main.qml" line="574" />
         <source>Économie</source>
         <translation>Power saver</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="560" />
+        <location filename="../apps/settings/Main.qml" line="574" />
         <source>Équilibré</source>
         <translation>Balanced</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="560" />
+        <location filename="../apps/settings/Main.qml" line="574" />
         <source>Performances</source>
         <translation>Performance</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="567" />
+        <location filename="../apps/settings/Main.qml" line="581" />
         <source>Batterie</source>
         <translation>Battery</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="569" />
+        <location filename="../apps/settings/Main.qml" line="583" />
         <source>Chargée dans %1</source>
         <translation>Charged in %1</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="569" />
+        <location filename="../apps/settings/Main.qml" line="583" />
         <source>Environ %1 restantes</source>
         <translation>About %1 left</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="573" />
+        <location filename="../apps/settings/Main.qml" line="587" />
         <source> · en charge</source>
         <translation> · charging</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="578" />
+        <location filename="../apps/settings/Main.qml" line="592" />
         <source>Santé de la batterie</source>
         <translation>Battery health</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="579" />
+        <location filename="../apps/settings/Main.qml" line="593" />
         <source>Capacité actuelle par rapport à une batterie neuve.</source>
         <translation>Current capacity compared with a new battery.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="589" />
+        <location filename="../apps/settings/Main.qml" line="603" />
         <source>Limiter la charge à 80 %</source>
         <translation>Limit charging to 80%</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="590" />
+        <location filename="../apps/settings/Main.qml" line="604" />
         <source>Prolonge la durée de vie de la batterie si l'ordinateur reste souvent branché.</source>
         <translation>Extends battery life if the computer is often plugged in.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="604" />
+        <location filename="../apps/settings/Main.qml" line="618" />
         <source>Fermer le couvercle</source>
         <translation>Closing the lid</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="608" />
+        <location filename="../apps/settings/Main.qml" line="622" />
         <source>Mettre en veille</source>
         <translation>Sleep</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="608" />
+        <location filename="../apps/settings/Main.qml" line="622" />
         <source>Verrouiller</source>
         <translation>Lock</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="608" />
+        <location filename="../apps/settings/Main.qml" line="622" />
         <source>Ne rien faire</source>
         <translation>Do nothing</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="650" />
+        <location filename="../apps/settings/Main.qml" line="664" />
         <source>Documents</source>
         <translation>Documents</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="650" />
+        <location filename="../apps/settings/Main.qml" line="664" />
         <location filename="../apps/viewer/Main.qml" line="19" />
         <source>Images</source>
         <translation>Images</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="651" />
+        <location filename="../apps/settings/Main.qml" line="665" />
         <source>Musique</source>
         <translation>Music</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="651" />
+        <location filename="../apps/settings/Main.qml" line="665" />
         <source>Vidéos</source>
         <translation>Videos</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="651" />
+        <location filename="../apps/settings/Main.qml" line="665" />
         <source>Téléchargements</source>
         <translation>Downloads</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="806" />
+        <location filename="../apps/settings/Main.qml" line="820" />
         <source>Adresse IP</source>
         <translation>Ip address</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="880" />
+        <location filename="../apps/settings/Main.qml" line="894" />
         <source>Sons du système</source>
         <translation>System sounds</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="881" />
+        <location filename="../apps/settings/Main.qml" line="895" />
         <source>Ouverture de session, notifications, capture d'écran et branchement du chargeur. Muets en mode Concentration, Jeu et Ne pas déranger.</source>
         <translation>Login, notifications, screenshots and plugging in the charger. Silent in Focus, Game and Do Not Disturb modes.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="884" />
+        <location filename="../apps/settings/Main.qml" line="898" />
         <source>Sortie</source>
         <translation>Output</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="989" />
+        <location filename="../apps/settings/Main.qml" line="1003" />
         <source>Voir</source>
         <translation>See</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1029" />
+        <location filename="../apps/settings/Main.qml" line="1043" />
         <source>Entendre</source>
         <translation>Hear</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1057" />
+        <location filename="../apps/settings/Main.qml" line="1071" />
         <source>Bouger</source>
         <translation>Move</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="668" />
+        <location filename="../apps/settings/Main.qml" line="682" />
         <source>Disque de sauvegarde : %1</source>
         <translation>Backup drive: %1</translation>
     </message>
@@ -4293,257 +4312,287 @@
         <translation>Images (*.png *.jpg *.jpeg *.webp)</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="668" />
+        <location filename="../apps/settings/Main.qml" line="453" />
+        <source>Masquer le dock</source>
+        <translation>Hide the dock</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/Main.qml" line="454" />
+        <source>Masqué, le dock réapparaît quand le pointeur touche le bas de l'écran.</source>
+        <translation>When hidden, the dock comes back when the pointer touches the bottom of the screen.</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/Main.qml" line="461" />
+        <source>En plein écran</source>
+        <translation>In full screen</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/Main.qml" line="461" />
+        <source>Toujours</source>
+        <translation>Always</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/Main.qml" line="467" />
+        <source>Îlots à côté du dock</source>
+        <translation>Islands next to the dock</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/Main.qml" line="468" />
+        <source>Lecteur de musique à gauche, Téléchargements et corbeille à droite.</source>
+        <translation>Music player on the left, Downloads and Trash on the right.</translation>
+    </message>
+    <message>
+        <location filename="../apps/settings/Main.qml" line="682" />
         <source>Disque de sauvegarde</source>
         <translation>Backup drive</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="669" />
+        <location filename="../apps/settings/Main.qml" line="683" />
         <source>Branchez une clé USB ou un disque externe, puis choisissez-le.</source>
         <translation>Plug in a USB stick or an external drive, then choose it.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="670" />
+        <location filename="../apps/settings/Main.qml" line="684" />
         <source>Branché.</source>
         <translation>Plugged in.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="670" />
+        <location filename="../apps/settings/Main.qml" line="684" />
         <source>Débranché : la sauvegarde reprendra dès qu'il sera branché.</source>
         <translation>Unplugged: backups will resume as soon as it is plugged in.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="671" />
-        <location filename="../apps/settings/Main.qml" line="926" />
+        <location filename="../apps/settings/Main.qml" line="685" />
+        <location filename="../apps/settings/Main.qml" line="940" />
         <source>Changer…</source>
         <translation>Change…</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="671" />
+        <location filename="../apps/settings/Main.qml" line="685" />
         <source>Choisir…</source>
         <translation>Choose…</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="678" />
+        <location filename="../apps/settings/Main.qml" line="692" />
         <source>Aucun disque externe détecté. Branchez-le, attendez quelques secondes, puis rouvrez cette liste.</source>
         <translation>No external drive found. Plug it in, wait a few seconds, then open this list again.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="684" />
+        <location filename="../apps/settings/Main.qml" line="698" />
         <source>%1 libres sur %2</source>
         <translation>%1 free of %2</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="685" />
+        <location filename="../apps/settings/Main.qml" line="699" />
         <source>Utiliser ce disque</source>
         <translation>Use this drive</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="691" />
+        <location filename="../apps/settings/Main.qml" line="705" />
         <source>Automatiquement</source>
         <translation>Automatically</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="692" />
+        <location filename="../apps/settings/Main.qml" line="706" />
         <source>Une fois par jour, dès que le disque est branché. 30 versions sont gardées ; les fichiers inchangés ne prennent pas de place en plus.</source>
         <translation>Once a day, as soon as the drive is plugged in. 30 versions are kept; unchanged files take no extra space.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="695" />
+        <location filename="../apps/settings/Main.qml" line="709" />
         <source>Dossiers sauvegardés</source>
         <translation>Folders backed up</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="720" />
+        <location filename="../apps/settings/Main.qml" line="734" />
         <source>Sauvegarde en cours…</source>
         <translation>Backing up…</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="721" />
+        <location filename="../apps/settings/Main.qml" line="735" />
         <source>Dernière sauvegarde : %1</source>
         <translation>Last backup: %1</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="721" />
+        <location filename="../apps/settings/Main.qml" line="735" />
         <source>Aucune sauvegarde pour l'instant</source>
         <translation>No backup yet</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="722" />
+        <location filename="../apps/settings/Main.qml" line="736" />
         <source>La dernière sauvegarde est incomplète : vérifiez la place libre sur le disque.</source>
         <translation>The last backup is incomplete: check the free space on the drive.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="724" />
+        <location filename="../apps/settings/Main.qml" line="738" />
         <source>Sauvegarder maintenant</source>
         <translation>Back up now</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="736" />
+        <location filename="../apps/settings/Main.qml" line="750" />
         <source>Restaurer…</source>
         <translation>Restore…</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="739" />
+        <location filename="../apps/settings/Main.qml" line="753" />
         <source>Fichiers copiés dans « %1 » : vos fichiers actuels n'ont pas été modifiés.</source>
         <translation>Files copied to "%1": your current files were not changed.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="740" />
+        <location filename="../apps/settings/Main.qml" line="754" />
         <source>La restauration a échoué.</source>
         <translation>Restore failed.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="750" />
+        <location filename="../apps/settings/Main.qml" line="764" />
         <source>Instantanés du système</source>
         <translation>System snapshots</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="751" />
+        <location filename="../apps/settings/Main.qml" line="765" />
         <source>Programmes et réglages, pour revenir en arrière après une mise à jour.</source>
         <translation>Programs and settings, to go back after an update.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="752" />
-        <location filename="../apps/settings/Main.qml" line="979" />
+        <location filename="../apps/settings/Main.qml" line="766" />
+        <location filename="../apps/settings/Main.qml" line="993" />
         <source>Ouvrir…</source>
         <translation>Open…</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="763" />
+        <location filename="../apps/settings/Main.qml" line="777" />
         <source>État</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="764" />
-        <location filename="../apps/settings/Main.qml" line="871" />
+        <location filename="../apps/settings/Main.qml" line="778" />
+        <location filename="../apps/settings/Main.qml" line="885" />
         <source>Indisponible</source>
         <translation>Unavailable</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="764" />
+        <location filename="../apps/settings/Main.qml" line="778" />
         <source>Connecté · %1</source>
         <translation>Connected · %1</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="764" />
+        <location filename="../apps/settings/Main.qml" line="778" />
         <source>Déconnecté</source>
         <translation>Disconnected</translation>
     </message>
     <message>
         <location filename="../apps/settings/Main.qml" line="53" />
-        <location filename="../apps/settings/Main.qml" line="769" />
+        <location filename="../apps/settings/Main.qml" line="783" />
         <source>Bluetooth</source>
         <translation>Bluetooth</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="463" />
+        <location filename="../apps/settings/Main.qml" line="477" />
         <source>Barre supérieure</source>
         <translation>Top bar</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="666" />
+        <location filename="../apps/settings/Main.qml" line="680" />
         <source>Vos documents</source>
         <translation>Your documents</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="729" />
+        <location filename="../apps/settings/Main.qml" line="743" />
         <source>Versions</source>
         <translation>Versions</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="775" />
+        <location filename="../apps/settings/Main.qml" line="789" />
         <source>VPN</source>
         <translation>VPN</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="776" />
+        <location filename="../apps/settings/Main.qml" line="790" />
         <source>Importer…</source>
         <translation>Import…</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="781" />
+        <location filename="../apps/settings/Main.qml" line="795" />
         <source>Aucun VPN. Importez le fichier fourni par votre entreprise ou votre fournisseur (WireGuard .conf, OpenVPN .ovpn).</source>
         <translation>No VPN. Import the file provided by your company or provider (WireGuard .conf, OpenVPN .ovpn).</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="788" />
+        <location filename="../apps/settings/Main.qml" line="802" />
         <source> · connecté</source>
         <translation> · connected</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="791" />
+        <location filename="../apps/settings/Main.qml" line="805" />
         <location filename="../apps/store/Main.qml" line="390" />
         <source>Supprimer</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="801" />
+        <location filename="../apps/settings/Main.qml" line="815" />
         <source>Importer un VPN</source>
         <translation>Import a VPN</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="802" />
+        <location filename="../apps/settings/Main.qml" line="816" />
         <source>Fichiers VPN (*.conf *.ovpn)</source>
         <translation>VPN files (*.conf *.ovpn)</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="809" />
+        <location filename="../apps/settings/Main.qml" line="823" />
         <source>Adresse de « %1 »</source>
         <translation>Address of "%1"</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="810" />
+        <location filename="../apps/settings/Main.qml" line="824" />
         <source>Automatique dans presque tous les cas. Une adresse fixe sert à un serveur ou à une imprimante partagée.</source>
         <translation>Automatic in almost every case. A static address is for a server or a shared printer.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="812" />
+        <location filename="../apps/settings/Main.qml" line="826" />
         <source>Fixe</source>
         <translation>Static</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="825" />
+        <location filename="../apps/settings/Main.qml" line="839" />
         <source>Adresse</source>
         <translation>Address</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="826" />
+        <location filename="../apps/settings/Main.qml" line="840" />
         <source>Masque (longueur)</source>
         <translation>Netmask (prefix length)</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="827" />
+        <location filename="../apps/settings/Main.qml" line="841" />
         <source>Passerelle</source>
         <translation>Gateway</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="828" />
+        <location filename="../apps/settings/Main.qml" line="842" />
         <source>Serveur DNS</source>
         <translation>DNS server</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="851" />
+        <location filename="../apps/settings/Main.qml" line="865" />
         <source>Enregistrer l'adresse</source>
         <translation>Save address</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="858" />
+        <location filename="../apps/settings/Main.qml" line="872" />
         <source>Réseaux d'entreprise (802.1X), proxy et cas particuliers</source>
         <translation>Enterprise networks (802.1X), proxy and special cases</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="859" />
+        <location filename="../apps/settings/Main.qml" line="873" />
         <source>Réglages experts.</source>
         <translation>Expert settings.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="860" />
+        <location filename="../apps/settings/Main.qml" line="874" />
         <source>Avancé…</source>
         <translation>Advanced…</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="870" />
+        <location filename="../apps/settings/Main.qml" line="884" />
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
@@ -4577,7 +4626,7 @@
     <message>
         <location filename="../apps/installer/Main.qml" line="246" />
         <location filename="../apps/monitor/Main.qml" line="47" />
-        <location filename="../apps/settings/Main.qml" line="871" />
+        <location filename="../apps/settings/Main.qml" line="885" />
         <location filename="../apps/viewer/Main.qml" line="185" />
         <source>%1 %</source>
         <translation>%1 %</translation>
@@ -4724,37 +4773,37 @@
         <translation>Low priority</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="875" />
+        <location filename="../apps/settings/Main.qml" line="889" />
         <source>Couper le son</source>
         <translation>Mute</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="891" />
+        <location filename="../apps/settings/Main.qml" line="905" />
         <source>Utilisée</source>
         <translation>Used</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="891" />
+        <location filename="../apps/settings/Main.qml" line="905" />
         <source>Utiliser</source>
         <translation>Use</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="916" />
+        <location filename="../apps/settings/Main.qml" line="930" />
         <source>Réglage automatique</source>
         <translation>Set automatically</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="917" />
+        <location filename="../apps/settings/Main.qml" line="931" />
         <source>Synchronise l'heure par Internet (NTP).</source>
         <translation>Syncs the time over the Internet (NTP).</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="924" />
+        <location filename="../apps/settings/Main.qml" line="938" />
         <source>Fuseau horaire</source>
         <translation>Time zone</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="925" />
+        <location filename="../apps/settings/Main.qml" line="939" />
         <source>Inconnu</source>
         <translation>Unknown</translation>
     </message>
@@ -4763,163 +4812,163 @@
         <location filename="../apps/installer/Main.qml" line="281" />
         <location filename="../apps/monitor/Main.qml" line="380" />
         <location filename="../apps/monitor/Main.qml" line="399" />
-        <location filename="../apps/settings/Main.qml" line="926" />
+        <location filename="../apps/settings/Main.qml" line="940" />
         <source>Fermer</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="941" />
+        <location filename="../apps/settings/Main.qml" line="955" />
         <source>Filtrer (ex. Paris)</source>
         <translation>Filter (e.g. Paris)</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="957" />
+        <location filename="../apps/settings/Main.qml" line="971" />
         <source>Format 24 heures</source>
         <translation>24-hour clock</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="967" />
+        <location filename="../apps/settings/Main.qml" line="981" />
         <source>Vérifier automatiquement</source>
         <translation>Check automatically</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="968" />
+        <location filename="../apps/settings/Main.qml" line="982" />
         <location filename="../apps/updates/Main.qml" line="444" />
         <source>Toutes les 6 heures ; une notification signale les mises à jour disponibles.</source>
         <translation>Every 6 hours; a notification tells you about available updates.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="972" />
+        <location filename="../apps/settings/Main.qml" line="986" />
         <location filename="../apps/updates/Main.qml" line="445" />
         <source>Mettre à jour les applications automatiquement</source>
         <translation>Update applications automatically</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="973" />
+        <location filename="../apps/settings/Main.qml" line="987" />
         <source>Les applications Flathub se mettent à jour en arrière-plan, sans mot de passe. Le système reste à votre initiative.</source>
         <translation>Flathub applications update in the background, without a password. System updates stay up to you.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="977" />
+        <location filename="../apps/settings/Main.qml" line="991" />
         <source>Installer les mises à jour</source>
         <translation>Install updates</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="978" />
+        <location filename="../apps/settings/Main.qml" line="992" />
         <source>Version de VinX OS, système Debian, bureau VinX et applications, avec l'historique.</source>
         <translation>VinX OS version, Debian system, VinX desktop and applications, with history.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="991" />
+        <location filename="../apps/settings/Main.qml" line="1005" />
         <source>Taille du texte</source>
         <translation>Text size</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="994" />
-        <location filename="../apps/settings/Main.qml" line="1021" />
+        <location filename="../apps/settings/Main.qml" line="1008" />
+        <location filename="../apps/settings/Main.qml" line="1035" />
         <source>Normale</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="994" />
-        <location filename="../apps/settings/Main.qml" line="1021" />
+        <location filename="../apps/settings/Main.qml" line="1008" />
+        <location filename="../apps/settings/Main.qml" line="1035" />
         <source>Grande</source>
         <translation>Large</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="994" />
-        <location filename="../apps/settings/Main.qml" line="1021" />
+        <location filename="../apps/settings/Main.qml" line="1008" />
+        <location filename="../apps/settings/Main.qml" line="1035" />
         <source>Très grande</source>
         <translation>Very large</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1000" />
+        <location filename="../apps/settings/Main.qml" line="1014" />
         <source>Contraste élevé</source>
         <translation>High contrast</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1001" />
+        <location filename="../apps/settings/Main.qml" line="1015" />
         <source>Textes et bordures plus marqués, fonds unis.</source>
         <translation>Stronger text and borders, plain backgrounds.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1005" />
+        <location filename="../apps/settings/Main.qml" line="1019" />
         <source>Loupe</source>
         <translation>Magnifier</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1006" />
+        <location filename="../apps/settings/Main.qml" line="1020" />
         <source>Méta + = pour agrandir, Méta + − pour réduire, autour du pointeur.</source>
         <translation>Meta + = to zoom in, Meta + − to zoom out, around the pointer.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1017" />
+        <location filename="../apps/settings/Main.qml" line="1031" />
         <source>Taille du pointeur</source>
         <translation>Pointer size</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1018" />
+        <location filename="../apps/settings/Main.qml" line="1032" />
         <source>Pris en compte à la prochaine ouverture de session.</source>
         <translation>Takes effect at the next login.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1033" />
-        <location filename="../apps/settings/Main.qml" line="1053" />
+        <location filename="../apps/settings/Main.qml" line="1047" />
+        <location filename="../apps/settings/Main.qml" line="1067" />
         <source>Lecteur d'écran</source>
         <translation>Screen reader</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1034" />
+        <location filename="../apps/settings/Main.qml" line="1048" />
         <source>Lit à voix haute ce qui est à l'écran (Orca). Démarre aussi à chaque ouverture de session.</source>
         <translation>Reads what is on screen aloud (Orca). Also starts at every login.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1035" />
+        <location filename="../apps/settings/Main.qml" line="1049" />
         <source>Le lecteur d'écran Orca n'est pas installé.</source>
         <translation>The Orca screen reader is not installed.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1059" />
+        <location filename="../apps/settings/Main.qml" line="1073" />
         <source>Réduire les animations</source>
         <translation>Reduce animations</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1060" />
+        <location filename="../apps/settings/Main.qml" line="1074" />
         <source>Ouvre panneaux et menus sans transition.</source>
         <translation>Opens panels and menus without transitions.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1079" />
+        <location filename="../apps/settings/Main.qml" line="1093" />
         <source>Simple. Ergonomique. Stable.</source>
         <translation>Simple. Ergonomic. Stable.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1084" />
+        <location filename="../apps/settings/Main.qml" line="1098" />
         <source>Nom de l'ordinateur</source>
         <translation>Computer name</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1085" />
+        <location filename="../apps/settings/Main.qml" line="1099" />
         <source>Utilisateur</source>
         <translation>User</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1086" />
+        <location filename="../apps/settings/Main.qml" line="1100" />
         <source>Noyau Linux</source>
         <translation>Linux kernel</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1088" />
+        <location filename="../apps/settings/Main.qml" line="1102" />
         <source>Version de VinX OS</source>
         <translation>VinX OS version</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1089" />
+        <location filename="../apps/settings/Main.qml" line="1103" />
         <source>Versions détaillées et mises à jour.</source>
         <translation>Detailed versions and updates.</translation>
     </message>
     <message>
-        <location filename="../apps/settings/Main.qml" line="1090" />
+        <location filename="../apps/settings/Main.qml" line="1104" />
         <source>Mises à jour…</source>
         <translation>Updates…</translation>
     </message>
