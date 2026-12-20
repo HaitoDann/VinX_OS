@@ -202,7 +202,7 @@ Item {
         radius: Theme.radiusXl
         visible: dock.islands && Media.available
         height: dock.plateHeight
-        width: Math.min(320, mediaRow.implicitWidth + Theme.space3 * 2)
+        width: mediaRow.implicitWidth + Theme.space3 * 2
         x: Theme.space4
         y: dock.height - height - dock.margin
         transform: Translate { y: dock.hideOffset }
@@ -219,14 +219,33 @@ Item {
             }
             Column {
                 anchors.verticalCenter: parent.verticalCenter
-                width: Math.min(180, Math.max(titleL.implicitWidth, artistL.implicitWidth))
-                Label { id: titleL; width: parent.width; elide: Text.ElideRight; text: Media.title || Media.player; font.pixelSize: Theme.fsSm; font.weight: Font.DemiBold }
-                Label { id: artistL; width: parent.width; elide: Text.ElideRight; text: Media.artist; font.pixelSize: Theme.fsXs; color: Theme.textSecondary; visible: text !== "" }
+                width: 170
+                spacing: 2
+                Label { width: parent.width; elide: Text.ElideRight; text: Media.title || Media.player; font.pixelSize: Theme.fsSm; font.weight: Font.DemiBold
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Media.raise() } }
+                Label { width: parent.width; elide: Text.ElideRight; text: Media.artist || Media.player; font.pixelSize: Theme.fsXs; color: Theme.textSecondary }
+                // Progression cliquable (avance dans le morceau).
+                Rectangle {
+                    visible: Media.length > 0
+                    width: parent.width; height: 3; radius: 1.5
+                    color: Theme.surfaceActive
+                    Rectangle { width: parent.width * Math.min(1, Media.position / Math.max(1, Media.length)); height: parent.height; radius: 1.5; color: Theme.accent }
+                    MouseArea { anchors { fill: parent; margins: -5 } cursorShape: Qt.PointingHandCursor; onClicked: (m) => Media.seek(Media.length * m.x / width) }
+                }
             }
-            IconButton { flat: true; anchors.verticalCenter: parent.verticalCenter; iconName: Media.playing ? "media-playback-pause" : "media-playback-start"
-                         onClicked: Media.playPause(); toolTip: Media.playing ? qsTr("Pause") : qsTr("Lecture") }
-            IconButton { flat: true; anchors.verticalCenter: parent.verticalCenter; iconName: "media-skip-forward"; visible: Media.canGoNext
-                         onClicked: Media.next(); toolTip: qsTr("Suivant") }
+            IconButton { flat: true; anchors.verticalCenter: parent.verticalCenter; iconName: "skip-back"; enabled: Media.canGoPrevious
+                         toolTip: qsTr("Précédent"); onClicked: Media.previous() }
+            Rectangle {
+                width: 32; height: 32; radius: 16
+                color: Theme.text
+                anchors.verticalCenter: parent.verticalCenter
+                Icon { anchors.centerIn: parent; name: Media.playing ? "pause" : "play"; color: Theme.surfaceGroup; width: 16; height: 16 }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Media.playPause() }
+                Accessible.role: Accessible.Button
+                Accessible.name: Media.playing ? qsTr("Pause") : qsTr("Lecture")
+            }
+            IconButton { flat: true; anchors.verticalCenter: parent.verticalCenter; iconName: "skip-forward"; enabled: Media.canGoNext
+                         toolTip: qsTr("Suivant"); onClicked: Media.next() }
         }
     }
     // Corbeille seule, sans tuile (ADR 0083) : clic = ouvrir, dépôt de fichiers = mettre à la corbeille.
