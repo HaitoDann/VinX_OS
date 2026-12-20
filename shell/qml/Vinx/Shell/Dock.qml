@@ -229,32 +229,32 @@ Item {
                          onClicked: Media.next(); toolTip: qsTr("Suivant") }
         }
     }
-    Surface {
+    // Corbeille seule, sans tuile (ADR 0083) : clic = ouvrir, dépôt de fichiers = mettre à la corbeille.
+    Item {
         id: placesIsland
-        kind: Surface.Glass
-        elevation: 1
-        radius: Theme.radiusXl
         visible: dock.islands
         height: dock.plateHeight
-        width: placesRow.implicitWidth + Theme.space3 * 2
+        width: dock.plateHeight
         x: dock.width - width - Theme.space4
         y: dock.height - height - dock.margin
         transform: Translate { y: dock.hideOffset }
-        Row {
-            id: placesRow
+        DockItem {
+            id: trashItem
             anchors.centerIn: parent
-            spacing: Theme.space2
-            DockItem {
-                id: dlItem
-                appId: "folder-download"; appName: qsTr("Téléchargements"); base: dock.iconSize; magnify: false; coordItem: dock
-                onClicked: { ShellState.close(); Session.launch("vinx-files", [dock.downloadsPath]) }
-                onHoveredChanged: if (hovered) tip.show(dlItem); else if (tip.target === dlItem) tip.target = null
-            }
-            DockItem {
-                id: trashItem
-                appId: "user-trash"; appName: qsTr("Corbeille"); base: dock.iconSize; magnify: false; coordItem: dock
-                onClicked: { ShellState.close(); Session.launch("vinx-files", ["trash:/"]) }
-                onHoveredChanged: if (hovered) tip.show(trashItem); else if (tip.target === trashItem) tip.target = null
+            appId: "user-trash"; appName: qsTr("Corbeille"); base: dock.iconSize; magnify: false; coordItem: dock
+            scale: trashDrop.containsDrag ? 1.18 : 1
+            Behavior on scale { NumberAnimation { duration: Theme.durFast } }
+            onClicked: { ShellState.close(); Session.launch("vinx-files", ["trash:/"]) }
+            onHoveredChanged: if (hovered) tip.show(trashItem); else if (tip.target === trashItem) tip.target = null
+        }
+        DropArea {
+            id: trashDrop
+            anchors.fill: parent
+            keys: ["text/uri-list"]
+            onDropped: (drop) => {
+                const paths = []
+                for (const u of drop.urls) { const t = String(u); if (t.startsWith("file://")) paths.push(decodeURIComponent(t.slice(7))) }
+                if (paths.length) { Session.launch("gio", ["trash"].concat(paths)); drop.accept(Qt.MoveAction) }
             }
         }
     }

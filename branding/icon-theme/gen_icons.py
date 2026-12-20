@@ -130,7 +130,9 @@ ART_FOR = {"org.vinx.files": "files", "system-file-manager": "files", "org.vinx.
            "utilities-terminal": "terminal", "org.kde.konsole": "terminal",
            "org.vinx.welcome": "welcome", "vinx-logo": "welcome",
            # Maquette du 13/12/2026 : Images (photos) et Installeur de paquets (colis), sans tuile.
-           "org.vinx.images": "images", "org.vinx.installer": "installer"}
+           "org.vinx.images": "images", "org.vinx.installer": "installer",
+           # Corbeille VinX (ADR 0083, style flat) : même dessin vide ou pleine.
+           "user-trash": "trash", "user-trash-full": "trash"}
 
 
 def _mix(hexc, f):

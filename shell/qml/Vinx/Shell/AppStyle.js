@@ -7,6 +7,7 @@ const known = {
     "org.vinx.files":      { glyph: "folder",     tint: "#2F6FD0", art: "files" },
     "org.vinx.settings":   { glyph: "sliders",    tint: "#5F6270", art: "settings" },
     "org.vinx.store":      { glyph: "bag",        tint: "#10DD8C", art: "store" },
+    "user-trash":          { glyph: "trash",      tint: "#10DD8C", art: "trash" },
     "org.vinx.welcome":    { glyph: "info",       tint: "#10DD8C", art: "welcome" },
     "org.vinx.updates":    { glyph: "restart",    tint: "#10DD8C", art: "updates" },
     "org.vinx.calculator": { glyph: "calculator", tint: "#E8590C", art: "calculator" },

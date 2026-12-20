@@ -16,7 +16,10 @@ disparaît en plein écran ou, au choix, n'apparaît que quand le pointeur est e
   d'entrée = plateau + îlots, propriété `inputRects` lue par `main.cpp`) :
   - à gauche, le lecteur média (MPRIS : pochette, titre, lecture/pause, suivant), visible
     seulement quand un lecteur est présent ;
-  - à droite, Téléchargements et corbeille (ouverts dans Fichiers).
+  - à droite, la corbeille seule, sans tuile (0.62.2) : clic = ouvrir dans Fichiers,
+    fichiers déposés dessus = mis à la corbeille (`gio trash`). Icône VinX « flat »
+    (`branding/appicons/trash.svg`, choisie le 20/12 parmi 4 styles), une seule pour vide et pleine,
+    reprise dans le thème d'icônes (`user-trash`, `user-trash-full`).
 - Clé `dock/islands` (vrai par défaut), seulement pour le dock en bas.
 - Masquage `dock/hide` : `never`, `fullscreen` (par défaut, fenêtre active en plein écran),
   `always`. L'ancienne clé `dock/autohide` (booléen) est reprise : vrai = `always`.

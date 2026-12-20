@@ -1933,27 +1933,22 @@
 <context>
     <name>Dock</name>
     <message>
-        <location filename="../qml/Vinx/Shell/Dock.qml" line="225" />
+        <location filename="../qml/Vinx/Shell/Dock.qml" line="227" />
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Dock.qml" line="225" />
+        <location filename="../qml/Vinx/Shell/Dock.qml" line="227" />
         <source>Lecture</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Dock.qml" line="227" />
+        <location filename="../qml/Vinx/Shell/Dock.qml" line="229" />
         <source>Suivant</source>
         <translation>Next</translation>
     </message>
     <message>
-        <location filename="../qml/Vinx/Shell/Dock.qml" line="247" />
-        <source>Téléchargements</source>
-        <translation>Downloads</translation>
-    </message>
-    <message>
-        <location filename="../qml/Vinx/Shell/Dock.qml" line="253" />
+        <location filename="../qml/Vinx/Shell/Dock.qml" line="244" />
         <source>Corbeille</source>
         <translation>Trash</translation>
     </message>
