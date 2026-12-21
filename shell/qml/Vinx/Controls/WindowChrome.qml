@@ -41,11 +41,16 @@ Item {
     readonly property bool rounded: roundContent && cornersAllowed && chrome.visible && !maximized
     // Rayon à appliquer aux zones de l'application qui touchent un coin (0 si coins carrés).
     readonly property int radius: rounded ? cornerRadius : 0
+    // Fenêtre transparente dès que les coins arrondis sont possibles, même agrandie ou en plein écran :
+    // le fond est alors toujours le rectangle « background » (carré quand la fenêtre est agrandie).
+    // Avant la 0.63.1, la couleur de la fenêtre était rendue au passage en plein écran, ce qui échouait
+    // parfois : fond noir et textes à peine lisibles (« mode sombre bizarre »).
+    readonly property bool transparentWindow: roundContent && cornersAllowed
     property color _savedColor
-    onRoundedChanged: applyCorners()
+    onTransparentWindowChanged: applyCorners()
     function applyCorners() {
         if (!win) return
-        if (rounded) { if (win.color.a > 0) _savedColor = win.color; win.color = "transparent" }
+        if (transparentWindow) { if (win.color.a > 0) _savedColor = win.color; win.color = "transparent" }
         else if (win.color.a === 0) win.color = _savedColor.a > 0 ? _savedColor : windowColor
     }
     Component.onCompleted: Qt.callLater(applyCorners)
@@ -54,8 +59,8 @@ Item {
         parent: chrome.parent
         z: -2
         anchors.fill: parent
-        visible: chrome.rounded
-        radius: chrome.cornerRadius
+        visible: chrome.transparentWindow
+        radius: chrome.rounded ? chrome.cornerRadius : 0
         color: chrome.windowColor
     }
 

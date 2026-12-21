@@ -1,3 +1,11 @@
+vinx-shell (0.63.1) trixie; urgency=medium
+
+  * Fenêtres VinX en plein écran ou agrandies : le fond n'est plus noir
+    (textes à peine lisibles). Le fond de fenêtre est toujours dessiné,
+    carré quand la fenêtre est agrandie.
+
+ -- VinX OS <vinx@localhost>  Mon, 21 Dec 2026 15:19:04 +0000
+
 vinx-shell (0.63.0) trixie; urgency=medium
 
   * Dock modulable (ADR 0084) : modules au choix et dans l'ordre (lanceur,
