@@ -58,6 +58,8 @@ Window {
         id: folder
         url: win.startUrl
         showHidden: win.showHiddenFiles
+        sortKey: String(Preferences.value("files/sortKey", "name"))
+        sortDescending: String(Preferences.value("files/sortDescending", false)) === "true"
         onUrlChanged: { win.clearSelection(); filterField.text = ""; win.filterOpen = filterField.activeFocus }
         onCountChanged: if (win.current >= count) win.current = count - 1
     }
@@ -189,7 +191,7 @@ Window {
 
     Connections {
         target: folder
-        function onCountChanged() {
+        function onEntriesUpdated() {
             if (win.pendingMany.length && win.selectNames(win.pendingMany)) win.pendingMany = []
             if (!win.pendingSelect) return
             const i = folder.indexOfName(win.pendingSelect)
@@ -299,9 +301,9 @@ Window {
             // (loupe, Ctrl+F) et se referme vide ; vues en deux icônes ; séparateur avant les pastilles.
             Rectangle {
                 id: filterBox
-                readonly property bool shown: win.filterOpen || filterField.text !== ""
-                visible: shown
-                width: shown ? 200 : 0; height: 30; radius: Theme.radiusSm
+                // Toujours visible (améliorations 0.64) : on voit tout de suite où chercher.
+                readonly property bool shown: true
+                width: Math.min(220, Math.max(130, toolbar.width * 0.22)); height: 30; radius: Theme.radiusSm
                 color: Theme.surfaceSunken
                 border.width: filterField.activeFocus ? 2 : 1
                 border.color: filterField.activeFocus ? Theme.accentForeground : Theme.border
@@ -314,10 +316,9 @@ Window {
                     selectByMouse: true
                     Accessible.name: qsTr("Filtrer ce dossier")
                     onTextChanged: folder.filter = text
-                    onActiveFocusChanged: if (!activeFocus && text === "") win.filterOpen = false
                     Keys.onEscapePressed: { text = ""; win.filterOpen = false; view.forceActiveFocus() }
                     Keys.onDownPressed: { view.forceActiveFocus(); if (folder.count) win.select(0, 0) }
-                    Label { visible: !filterField.text; text: qsTr("Filtrer"); level: Label.Tertiary; anchors.verticalCenter: parent.verticalCenter }
+                    Label { visible: !filterField.text; text: qsTr("Rechercher ici"); level: Label.Tertiary; anchors.verticalCenter: parent.verticalCenter }
                 }
             }
             IconButton {
@@ -338,10 +339,36 @@ Window {
                 highlighted: win.listView
                 onClicked: win.setListView(true)
             }
+            IconButton {
+                id: sortButton
+                flat: true; iconName: "sliders"; toolTip: qsTr("Trier")
+                width: 30; height: 30; anchors.verticalCenter: parent.verticalCenter
+                highlighted: sortMenu.open
+                onClicked: sortMenu.show(sortButton)
+            }
             IconButton { flat: true; iconName: "folder-plus"; toolTip: qsTr("Nouveau dossier (Ctrl+Maj+N)"); enabled: !win.inTrash; width: 30; height: 30; onClicked: win.newFolder(); anchors.verticalCenter: parent.verticalCenter }
             Rectangle { visible: chrome.visible && !chrome.controlsLeft; width: 1; height: 20; color: Theme.border; anchors.verticalCenter: parent.verticalCenter }
         }
         // Plus de filet sous la barre d'outils (ADR 0076) : l'espace seul sépare.
+    }
+
+    // Tri (améliorations 0.64) : dossiers toujours en premier.
+    Menu {
+        id: sortMenu
+        parent: win.contentItem
+        readonly property var keys: ["name", "modified", "size", "type"]
+        model: [{ header: qsTr("Trier par") },
+                { text: qsTr("Nom"), checked: folder.sortKey === "name" },
+                { text: qsTr("Date de modification"), checked: folder.sortKey === "modified" },
+                { text: qsTr("Taille"), checked: folder.sortKey === "size" },
+                { text: qsTr("Type"), checked: folder.sortKey === "type" },
+                { separator: true },
+                { text: qsTr("Ordre décroissant"), checked: folder.sortDescending }]
+        onTriggered: (i) => {
+            open = false
+            if (i >= 1 && i <= 4) Preferences.setValue("files/sortKey", keys[i - 1])
+            else if (i === 6) Preferences.setValue("files/sortDescending", !folder.sortDescending)
+        }
     }
 
     // ---------- Onglets ----------
@@ -501,13 +528,29 @@ Window {
         height: 30
         Rectangle { width: parent.width; height: 1; color: Theme.border }
         Label {
+            id: statusText
             anchors { left: parent.left; leftMargin: Theme.space4; verticalCenter: parent.verticalCenter }
             level: Label.Secondary; font.pixelSize: Theme.fsSm
             text: {
-                const n = qsTr("%n élément(s)", "", folder.count)
+                const n = folder.count === 1 ? qsTr("1 élément") : qsTr("%1 éléments").arg(folder.count)
                 if (win.selectedCount === 1 && win.current >= 0) { const e = folder.get(win.current); return n + " · « " + e.name + " »" + (e.sizeText ? " · " + e.sizeText : "") }
-                return win.selectedCount > 1 ? n + " · " + qsTr("%n sélectionné(s)", "", win.selectedCount) : n
+                if (win.selectedCount > 1) {
+                    const size = FileOps.totalSize(win.selectedUrls())
+                    return n + " · " + qsTr("%1 sélectionnés").arg(win.selectedCount) + (size > 0 ? " · " + folder.formatSize(size) : "")
+                }
+                return n
             }
+        }
+        // Éléments cachés : nombre et bouton pour les afficher ou les masquer (Ctrl+H).
+        Label {
+            id: hiddenHint
+            visible: folder.hiddenCount > 0 && !win.inTrash
+            anchors { left: statusText.right; leftMargin: Theme.space3; verticalCenter: parent.verticalCenter }
+            text: (win.showHiddenFiles ? qsTr("Masquer les %1 éléments cachés") : qsTr("%1 éléments cachés · Afficher")).arg(folder.hiddenCount)
+            color: Theme.accentForeground; font.pixelSize: Theme.fsSm
+            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setShowHidden(!win.showHiddenFiles) }
+            Accessible.role: Accessible.Button
+            Accessible.name: text
         }
         // Curseur « Taille » des icônes (vue en icônes, caché pendant une opération).
         Row {

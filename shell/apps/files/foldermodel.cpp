@@ -8,6 +8,11 @@
 #include <QStorageInfo>
 
 #include <QCollator>
+#include <QCoreApplication>
+#include <QDirIterator>
+#include <QPointer>
+#include <QSet>
+#include <QThreadPool>
 #include <QDir>
 #include <QLocale>
 #include <QStandardPaths>
@@ -62,6 +67,67 @@ bool folderEntryLessThan(const FolderEntry &a, const FolderEntry &b)
         return a.isDir;
     const int c = naturalCompare(a.name, b.name);
     return c != 0 ? c < 0 : a.name < b.name;
+}
+
+bool folderEntrySortLess(const FolderEntry &a, const FolderEntry &b, const QString &key, bool descending)
+{
+    if (a.isDir != b.isDir)
+        return a.isDir;
+    int c = 0;
+    if (key == QLatin1String("modified"))
+        c = a.modified < b.modified ? -1 : (b.modified < a.modified ? 1 : 0);
+    else if (key == QLatin1String("size") && !a.isDir)
+        c = a.size < b.size ? -1 : (b.size < a.size ? 1 : 0);
+    else if (key == QLatin1String("type") && !a.isDir)
+        c = QString::compare(a.mimeType, b.mimeType);
+    if (c == 0)
+        c = naturalCompare(a.name, b.name);
+    if (c == 0)
+        c = QString::compare(a.name, b.name);
+    return descending ? c > 0 : c < 0;
+}
+
+QList<FolderEntry> listLocalFolder(const QString &path, bool *ok)
+{
+    QList<FolderEntry> list;
+    const QDir dir(path);
+    *ok = dir.exists() && dir.isReadable();
+    if (!*ok)
+        return list;
+    QDirIterator it(path, QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System);
+    while (it.hasNext()) {
+        it.next();
+        list.append(FolderEntry::fromFileInfo(it.fileInfo()));
+    }
+    return list;
+}
+
+QVariantList FolderModel::subfolders(const QUrl &url, bool showHidden)
+{
+    QVariantList out;
+    if (!url.isLocalFile())
+        return out;
+    QDir dir(url.toLocalFile());
+    QDir::Filters f = QDir::Dirs | QDir::NoDotAndDotDot;
+    if (showHidden)
+        f |= QDir::Hidden;
+    QStringList names = dir.entryList(f);
+    std::sort(names.begin(), names.end(), [](const QString &a, const QString &b) { return naturalCompare(a, b) < 0; });
+    for (const QString &n : std::as_const(names)) {
+        if (!showHidden && n.startsWith(QLatin1Char('.')))
+            continue;
+        const QString path = dir.absoluteFilePath(n);
+        // « a des sous-dossiers » : un seul élément lu, pour garder l'arborescence rapide.
+        QDirIterator sub(path, f);
+        bool has = false;
+        while (sub.hasNext()) {
+            sub.next();
+            if (showHidden || !sub.fileName().startsWith(QLatin1Char('.'))) { has = true; break; }
+        }
+        out.append(QVariantMap{{QStringLiteral("name"), n}, {QStringLiteral("url"), QUrl::fromLocalFile(path)},
+                               {QStringLiteral("hasChildren"), has}});
+    }
+    return out;
 }
 
 FolderModel::FolderModel(QObject *parent)
@@ -206,31 +272,75 @@ void FolderModel::listLocal()
         setError(tr("Cet emplacement nécessite les bibliothèques KDE (KIO)."));
         return;
     }
-    QDir dir(m_url.toLocalFile());
-    if (!dir.exists() || !dir.isReadable()) {
-        setEntries({});
-        setError(tr("Impossible d'ouvrir ce dossier."));
-        return;
-    }
-    QList<FolderEntry> list;
-    const QFileInfoList infos = dir.entryInfoList(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System);
-    list.reserve(infos.size());
-    for (const QFileInfo &fi : infos)
-        list.append(FolderEntry::fromFileInfo(fi));
-    setEntries(list);
+    // Lecture dans un fil à part (gros dossiers, disques lents) : la fenêtre ne se fige plus.
+    // Seule la dernière lecture demandée est prise en compte.
+    const quint64 gen = ++m_generation;
+    const QString path = m_url.toLocalFile();
+    QPointer<FolderModel> self(this);
+    setLoading(true);
+    QThreadPool::globalInstance()->start([self, gen, path] {
+        bool ok = false;
+        QList<FolderEntry> list = listLocalFolder(path, &ok);
+        QMetaObject::invokeMethod(qApp, [self, gen, ok, list = std::move(list)]() mutable {
+            if (!self || gen != self->m_generation)
+                return;
+            self->setLoading(false);
+            if (!ok) {
+                self->setEntries({});
+                self->setError(FolderModel::tr("Impossible d'ouvrir ce dossier."));
+                return;
+            }
+            self->setEntries(std::move(list));
+        }, Qt::QueuedConnection);
+    });
+}
+
+void FolderModel::sortEntries(QList<FolderEntry> &entries) const
+{
+    const QString key = m_sortKey;
+    const bool desc = m_sortDescending;
+    std::sort(entries.begin(), entries.end(), [&](const FolderEntry &a, const FolderEntry &b) { return folderEntrySortLess(a, b, key, desc); });
 }
 
 void FolderModel::setEntries(QList<FolderEntry> entries)
 {
-    std::sort(entries.begin(), entries.end(), folderEntryLessThan);
+    sortEntries(entries);
     m_all = entries;
     applyFilter();
+}
+
+void FolderModel::setSortKey(const QString &k)
+{
+    const QString key = (k == QLatin1String("modified") || k == QLatin1String("size") || k == QLatin1String("type")) ? k : QStringLiteral("name");
+    if (key == m_sortKey)
+        return;
+    m_sortKey = key;
+    Q_EMIT sortChanged();
+    setEntries(m_all);
+}
+
+void FolderModel::setSortDescending(bool d)
+{
+    if (d == m_sortDescending)
+        return;
+    m_sortDescending = d;
+    Q_EMIT sortChanged();
+    setEntries(m_all);
+}
+
+static bool sameEntry(const FolderEntry &a, const FolderEntry &b)
+{
+    return a.name == b.name && a.size == b.size && a.modified == b.modified && a.mimeType == b.mimeType
+        && a.iconName == b.iconName && a.isDir == b.isDir;
 }
 
 void FolderModel::applyFilter()
 {
     QList<FolderEntry> visible;
+    int hidden = 0;
     for (const FolderEntry &e : std::as_const(m_all)) {
+        if (e.hidden)
+            ++hidden;
         if (e.hidden && !m_showHidden)
             continue;
         if (!m_filter.isEmpty() && !e.name.contains(m_filter, Qt::CaseInsensitive))
@@ -238,11 +348,53 @@ void FolderModel::applyFilter()
         visible.append(e);
     }
     const int before = count();
-    beginResetModel();
-    m_visible = visible;
-    endResetModel();
-    if (before != count())
+    const bool hiddenChanged = hidden != m_hiddenCount;
+    m_hiddenCount = hidden;
+
+    // Mise à jour fine (un fichier ajouté pendant un téléchargement) : lignes retirées, ajoutées ou
+    // modifiées seulement, pour garder sélection et défilement. Réinitialisation complète quand
+    // l'ordre change ou que presque tout change (changement de dossier).
+    QSet<QUrl> newUrls, oldUrls;
+    for (const FolderEntry &e : std::as_const(visible)) newUrls.insert(e.url);
+    for (const FolderEntry &e : std::as_const(m_visible)) oldUrls.insert(e.url);
+    int common = 0;
+    for (const QUrl &u : std::as_const(newUrls)) common += oldUrls.contains(u) ? 1 : 0;
+    bool incremental = !m_visible.isEmpty() && common * 2 >= m_visible.size();
+    if (incremental) {
+        // Les éléments communs doivent rester dans le même ordre relatif.
+        QList<QUrl> a, b;
+        for (const FolderEntry &e : std::as_const(m_visible)) if (newUrls.contains(e.url)) a.append(e.url);
+        for (const FolderEntry &e : std::as_const(visible)) if (oldUrls.contains(e.url)) b.append(e.url);
+        incremental = a == b;
+    }
+    if (!incremental) {
+        beginResetModel();
+        m_visible = visible;
+        endResetModel();
+    } else {
+        for (int i = int(m_visible.size()) - 1; i >= 0; --i) {
+            if (!newUrls.contains(m_visible.at(i).url)) {
+                beginRemoveRows({}, i, i);
+                m_visible.removeAt(i);
+                endRemoveRows();
+            }
+        }
+        for (int i = 0; i < visible.size(); ++i) {
+            if (i < m_visible.size() && m_visible.at(i).url == visible.at(i).url) {
+                if (!sameEntry(m_visible.at(i), visible.at(i))) {
+                    m_visible[i] = visible.at(i);
+                    Q_EMIT dataChanged(index(i), index(i));
+                }
+                continue;
+            }
+            beginInsertRows({}, i, i);
+            m_visible.insert(i, visible.at(i));
+            endInsertRows();
+        }
+    }
+    if (before != count() || hiddenChanged)
         Q_EMIT countChanged();
+    Q_EMIT entriesUpdated();
 }
 
 void FolderModel::setLoading(bool v)
@@ -425,7 +577,7 @@ QVariantList FolderModel::places()
                 out.last() = m;
             }
         }
-        add(tr("Se connecter à un serveur…"), QUrl(QStringLiteral("connect:")), QStringLiteral("plus"), tr("Réseau"));
+        add(tr("Serveur…"), QUrl(QStringLiteral("connect:")), QStringLiteral("plus"), tr("Réseau"));
     }
     return out;
 }

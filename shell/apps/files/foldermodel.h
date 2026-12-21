@@ -26,6 +26,11 @@ class FolderModel : public QAbstractListModel
     Q_PROPERTY(QString error READ error NOTIFY errorChanged)
     Q_PROPERTY(QString title READ title NOTIFY urlChanged)
     Q_PROPERTY(bool canGoUp READ canGoUp NOTIFY urlChanged)
+    // Tri : « name », « modified », « size » ou « type » ; dossiers toujours en premier.
+    Q_PROPERTY(QString sortKey READ sortKey WRITE setSortKey NOTIFY sortChanged)
+    Q_PROPERTY(bool sortDescending READ sortDescending WRITE setSortDescending NOTIFY sortChanged)
+    // Éléments cachés (nom commençant par un point) du dossier, affichés ou non.
+    Q_PROPERTY(int hiddenCount READ hiddenCount NOTIFY countChanged)
 
 public:
     enum Roles { NameRole = Qt::UserRole + 1, UrlRole, PathRole, IsDirRole, SizeRole, SizeTextRole,
@@ -49,6 +54,11 @@ public:
     QString error() const { return m_error; }
     QString title() const;
     bool canGoUp() const;
+    QString sortKey() const { return m_sortKey; }
+    void setSortKey(const QString &k);
+    bool sortDescending() const { return m_sortDescending; }
+    void setSortDescending(bool d);
+    int hiddenCount() const { return m_hiddenCount; }
 
     Q_INVOKABLE void refresh();
     Q_INVOKABLE QUrl parentUrl() const;
@@ -66,12 +76,17 @@ public:
     // Part occupée du disque personnel (0 à 1), -1 si inconnue.
     Q_INVOKABLE static double homeDiskUsage();
     Q_INVOKABLE static bool kioAvailable();
+    // Arborescence : sous-dossiers locaux de url, triés : [{ name, url, hasChildren }].
+    Q_INVOKABLE static QVariantList subfolders(const QUrl &url, bool showHidden = false);
 
 Q_SIGNALS:
     void urlChanged();
     void showHiddenChanged();
     void filterChanged();
     void countChanged();
+    void sortChanged();
+    // Liste mise à jour (lecture terminée, fichier ajouté ou renommé), même à nombre égal.
+    void entriesUpdated();
     void loadingChanged();
     void errorChanged();
 
@@ -81,6 +96,7 @@ private:
     void setLoading(bool v);
     void setError(const QString &e);
     void listLocal();
+    void sortEntries(QList<FolderEntry> &entries) const;
 
     QUrl m_url;
     bool m_showHidden = false;
@@ -89,6 +105,10 @@ private:
     QString m_error;
     QList<FolderEntry> m_all;
     QList<FolderEntry> m_visible;
+    QString m_sortKey = QStringLiteral("name");
+    bool m_sortDescending = false;
+    int m_hiddenCount = 0;
+    quint64 m_generation = 0;           // lecture en cours (les lectures périmées sont ignorées)
     QFileSystemWatcher m_watcher;
 #ifdef VINX_HAVE_KIO
     KCoreDirLister *m_lister = nullptr;

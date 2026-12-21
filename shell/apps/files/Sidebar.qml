@@ -2,6 +2,7 @@ import QtQuick
 import Vinx.Theme
 import Vinx.Controls
 import Vinx.Files
+import Vinx.System
 
 // Barre latérale : emplacements, puis appareils (disques, clés USB, réseau).
 Rectangle {
@@ -37,8 +38,136 @@ Rectangle {
     Timer { interval: 4000; running: true; repeat: true; onTriggered: { const p = root.source.places(); if (JSON.stringify(p) !== JSON.stringify(root.places)) root.places = p } }
 
 
+    // Deux vues (améliorations 0.64) : emplacements, ou arborescence des dossiers.
+    property bool treeMode: String(Preferences.value("files/sidebarTree", false)) === "true"
+    function setTreeMode(on) { treeMode = on; Preferences.setValue("files/sidebarTree", on) }
+    Row {
+        id: modeSwitch
+        anchors { left: parent.left; right: parent.right; top: parent.top; leftMargin: Theme.space2 + floating.inset; rightMargin: Theme.space2 + floating.inset; topMargin: floating.topInset }
+        height: 30
+        spacing: 2
+        Repeater {
+            model: [qsTr("Emplacements"), qsTr("Arborescence")]
+            delegate: Rectangle {
+                required property string modelData
+                required property int index
+                readonly property bool on: (index === 1) === root.treeMode
+                width: (modeSwitch.width - 2) / 2; height: 26; radius: 13
+                color: on ? Theme.surfaceActive : modeMouse.containsMouse ? Theme.surfaceHover : "transparent"
+                Label { anchors.centerIn: parent; text: parent.modelData; font.pixelSize: Theme.fsXs; font.weight: parent.on ? Font.DemiBold : Font.Normal
+                        color: parent.on ? Theme.text : Theme.textSecondary }
+                MouseArea { id: modeMouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.setTreeMode(parent.index === 1) }
+                Accessible.role: Accessible.Button
+                Accessible.name: modelData
+            }
+        }
+    }
+
+    // ---------- Arborescence ----------
+    // Lignes à plat [{ name, url, depth, hasChildren }] ; sous-dossiers lus à l'ouverture d'un nœud (FolderModel.subfolders).
+    property var expanded: ({})
+    property var childCache: ({})
+    property var treeRows: []
+    readonly property url homeUrl: source ? source.urlFromText("~") : ""
+    function children(u) {
+        const k = u.toString()
+        if (!childCache[k]) childCache[k] = source.subfolders(u, false)
+        return childCache[k]
+    }
+    function rebuildTree() {
+        if (!source || !treeMode) return
+        const rows = []
+        const walk = (node, depth) => {
+            rows.push({ name: node.name, url: node.url, depth: depth, hasChildren: node.hasChildren })
+            if (expanded[node.url.toString()]) for (const c of children(node.url)) walk(c, depth + 1)
+        }
+        walk({ name: qsTr("Dossier personnel"), url: homeUrl, hasChildren: true }, 0)
+        walk({ name: qsTr("Système de fichiers"), url: "file:///", hasChildren: true }, 0)
+        treeRows = rows
+    }
+    function toggleNode(u) {
+        const e = Object.assign({}, expanded); const k = u.toString()
+        if (e[k]) delete e[k]; else { e[k] = true; delete childCache[k] }
+        expanded = e; rebuildTree()
+    }
+    // Ouvre les dossiers parents du dossier affiché, pour qu'il soit visible dans l'arborescence.
+    function revealCurrent() {
+        if (!source || !treeMode) return
+        const cur = currentUrl.toString(), e = Object.assign({}, expanded)
+        const home = homeUrl.toString()
+        const base = cur.startsWith(home + "/") || cur === home ? home : "file://"
+        if (cur.startsWith("file:")) {
+            const parts = cur.slice(base.length).split("/").filter(x => x !== "")
+            let acc = base === "file://" ? "file:///" : base
+            e[acc] = true
+            for (let i = 0; i < parts.length - 1; ++i) { acc = acc.replace(/\/$/, "") + "/" + parts[i]; e[acc] = true }
+        }
+        expanded = e
+        rebuildTree()
+    }
+    onCurrentUrlChanged: revealCurrent()
+    onTreeModeChanged: revealCurrent()
+    Component.onCompleted: revealCurrent()
+
     ListView {
-        anchors { fill: parent; margins: Theme.space2 + floating.inset; topMargin: floating.topInset; bottomMargin: diskInfo.height + Theme.space3 + floating.inset }
+        id: tree
+        visible: root.treeMode
+        clip: true
+        anchors { fill: parent; margins: Theme.space2 + floating.inset; topMargin: modeSwitch.y + modeSwitch.height + Theme.space2; bottomMargin: diskInfo.height + Theme.space3 + floating.inset }
+        model: root.treeRows
+        spacing: 1
+        boundsBehavior: Flickable.StopAtBounds
+        delegate: Rectangle {
+            id: node
+            required property var modelData
+            readonly property bool active: modelData.url.toString() === root.currentUrl.toString()
+            readonly property bool open: !!root.expanded[modelData.url.toString()]
+            width: ListView.view.width; height: 28
+            radius: 8
+            color: active ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, Theme.dark ? 0.24 : 0.18) : nodeMouse.containsMouse ? Theme.surfaceHover : "transparent"
+            Accessible.role: Accessible.Button
+            Accessible.name: modelData.name
+            MouseArea {
+                id: nodeMouse
+                anchors.fill: parent
+                hoverEnabled: true
+                onClicked: root.openRequested(node.modelData.url)
+                onDoubleClicked: if (node.modelData.hasChildren) root.toggleNode(node.modelData.url)
+            }
+            Row {
+                anchors { left: parent.left; leftMargin: 2 + node.modelData.depth * 14; right: parent.right; verticalCenter: parent.verticalCenter }
+                spacing: 4
+                Item {
+                    width: 18; height: 18; anchors.verticalCenter: parent.verticalCenter
+                    Icon { visible: node.modelData.hasChildren; anchors.centerIn: parent; name: "chevron-r"; width: 12; height: 12; color: Theme.textSecondary
+                           rotation: node.open ? 90 : 0
+                           Behavior on rotation { NumberAnimation { duration: Theme.durFast } } }
+                    MouseArea { anchors.fill: parent; enabled: node.modelData.hasChildren; onClicked: root.toggleNode(node.modelData.url) }
+                    Accessible.role: Accessible.Button
+                    Accessible.name: node.open ? qsTr("Replier") : qsTr("Déplier")
+                }
+                Icon { name: node.modelData.depth === 0 && node.modelData.url.toString() !== "file:///" ? "home" : node.modelData.depth === 0 ? "drive" : "folder"
+                       width: 14; height: 14; anchors.verticalCenter: parent.verticalCenter
+                       color: node.active ? Theme.accentForeground : Theme.textSecondary }
+                Label { text: node.modelData.name; elide: Text.ElideRight; font.pixelSize: Theme.fsSm
+                        width: parent.width - 40 - node.modelData.depth * 14; anchors.verticalCenter: parent.verticalCenter
+                        color: node.active ? Theme.accentForeground : Theme.text; font.weight: node.active ? Font.DemiBold : Font.Normal }
+            }
+            DropArea {
+                id: nodeDrop
+                anchors.fill: parent
+                keys: ["text/uri-list"]
+                onDropped: (d) => { root.dropRequested(d.urls, node.modelData.url, d.proposedAction === Qt.CopyAction || (d.modifiers & Qt.ControlModifier)); d.accept() }
+            }
+            border.width: nodeDrop.containsDrag ? 2 : 0
+            border.color: Theme.accentForeground
+        }
+    }
+
+    ListView {
+        visible: !root.treeMode
+        clip: true
+        anchors { fill: parent; margins: Theme.space2 + floating.inset; topMargin: modeSwitch.y + modeSwitch.height + Theme.space2; bottomMargin: diskInfo.height + Theme.space3 + floating.inset }
         model: root.entries
         spacing: 1
         boundsBehavior: Flickable.StopAtBounds

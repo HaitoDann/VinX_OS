@@ -36,6 +36,10 @@ struct FolderEntry {
 
 // Tri : dossiers d'abord, puis nom (ordre « naturel » : fichier2 avant fichier10).
 bool folderEntryLessThan(const FolderEntry &a, const FolderEntry &b);
+// Tri choisi (« name », « modified », « size », « type »), dossiers d'abord, nom en départage.
+bool folderEntrySortLess(const FolderEntry &a, const FolderEntry &b, const QString &key, bool descending);
+// Lecture d'un dossier local (appelable hors du fil principal).
+QList<FolderEntry> listLocalFolder(const QString &path, bool *ok);
 
 // « Rapport.odt » → « Rapport (2).odt » : premier nom libre dans exists().
 template<typename Exists>

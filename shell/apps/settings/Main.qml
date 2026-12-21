@@ -463,27 +463,23 @@ Window {
                         onActivated: (i) => Preferences.setValue("dock/hide", ["never", "fullscreen", "always"][i])
                     }
                 }
-                // Dock modulable (ADR 0084) : disposition, modules dans l'ordre, réglages de l'horloge.
-                SettingsRow {
-                    title: qsTr("Disposition")
-                    description: qsTr("En vertical, le dock est toujours compact.")
-                    SegmentedControl {
-                        model: [qsTr("Compacte"), qsTr("Îlots"), qsTr("Aux bords"), qsTr("Barre")]
-                        currentIndex: ["compact", "islands", "spread", "stretched"].indexOf(dockMods.layout)
-                        onActivated: (i) => Preferences.setValue("dock/layout", ["compact", "islands", "spread", "stretched"][i])
-                    }
-                }
-                Label { text: qsTr("Modules du dock, de gauche à droite"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 32; verticalAlignment: Text.AlignBottom }
+                // Dock modulable (ADR 0084, éditeur revu en 0.64) : aperçu cliquable, puis ajout de modules.
                 Item {
                     id: dockMods
                     width: 1; height: 0
                     readonly property var names: ({ launcher: qsTr("Lanceur"), apps: qsTr("Applications"), media: qsTr("Lecture en cours"),
-                                                    clock: qsTr("Horloge"), status: qsTr("État (Wi-Fi, son, batterie)"), downloads: qsTr("Téléchargements"),
+                                                    clock: qsTr("Horloge"), status: qsTr("Wi-Fi, son, batterie"), downloads: qsTr("Téléchargements"),
                                                     trash: qsTr("Corbeille"), separator: qsTr("Séparateur") })
-                    readonly property var descriptions: ({ launcher: qsTr("Ouvre la recherche et les applications."), apps: qsTr("Applications épinglées et fenêtres ouvertes."),
-                                                           media: qsTr("Titre en cours, lecture et pause (visible pendant la lecture)."), clock: qsTr("Un clic ouvre l'agenda."),
+                    readonly property var icons: ({ launcher: "grid", apps: "home", media: "music", clock: "calendar", status: "wifi",
+                                                    downloads: "download", trash: "trash", separator: "minus" })
+                    readonly property var descriptions: ({ launcher: qsTr("Ouvre la recherche et les applications."), apps: qsTr("Applications épinglées et fenêtres ouvertes. Toujours présent."),
+                                                           media: qsTr("Titre en cours, lecture et pause, visible pendant la lecture."), clock: qsTr("Un clic ouvre l'agenda."),
                                                            status: qsTr("Un clic ouvre le centre de contrôle."), downloads: qsTr("Ouvre le dossier Téléchargements."),
-                                                           trash: qsTr("Déposez-y des fichiers pour les supprimer."), separator: qsTr("Sépare deux groupes.") })
+                                                           trash: qsTr("Déposez-y des fichiers pour les supprimer."), separator: qsTr("Petit trait entre deux groupes.") })
+                    readonly property var layoutHelp: ({ compact: qsTr("Tous les modules dans un seul dock, au centre."),
+                                                         islands: qsTr("Chaque module flotte dans sa propre bulle, au centre."),
+                                                         spread: qsTr("Les applications au centre ; les modules placés avant elles vont au bord gauche, ceux d'après au bord droit."),
+                                                         stretched: qsTr("Une barre sur toute la largeur de l'écran, comme une barre des tâches.") })
                     readonly property var known: ["launcher", "apps", "media", "clock", "status", "downloads", "trash", "separator"]
                     readonly property bool legacy: win.on("dock/islands", true)
                     readonly property string layout: {
@@ -498,43 +494,100 @@ Window {
                         for (const k of raw) { const t = String(k).trim(); if (known.indexOf(t) >= 0 && out.indexOf(t) < 0) out.push(t) }
                         return out
                     }
+                    property string selectedKey: ""
+                    readonly property int selectedIndex: list.indexOf(selectedKey)
                     function save(l) { Preferences.setValue("dock/modules", l) }
-                    function move(i, d) { const l = list.slice(); const j = i + d; if (j < 0 || j >= l.length) return; const t = l[i]; l[i] = l[j]; l[j] = t; save(l) }
-                    function remove(i) { const l = list.slice(); l.splice(i, 1); save(l) }
-                    function add(k) { const l = list.slice(); l.push(k); save(l) }
-                }
-                Repeater {
-                    model: dockMods.list
-                    delegate: SettingsRow {
-                        required property string modelData
-                        required property int index
-                        title: dockMods.names[modelData]
-                        description: dockMods.descriptions[modelData]
-                        Row {
-                            spacing: Theme.space1
-                            IconButton { iconName: "chevron-l"; toolTip: qsTr("Vers la gauche"); enabled: index > 0; onClicked: dockMods.move(index, -1) }
-                            IconButton { iconName: "chevron-r"; toolTip: qsTr("Vers la droite"); enabled: index < dockMods.list.length - 1; onClicked: dockMods.move(index, 1) }
-                            IconButton { iconName: "close"; toolTip: qsTr("Retirer du dock"); visible: modelData !== "apps"; onClicked: dockMods.remove(index) }
-                        }
-                    }
+                    function move(d) { const i = selectedIndex, j = i + d; if (i < 0 || j < 0 || j >= list.length) return; const l = list.slice(); l[i] = l[j]; l[j] = selectedKey; save(l) }
+                    function remove() { if (selectedIndex < 0 || selectedKey === "apps") return; const l = list.slice(); l.splice(selectedIndex, 1); save(l); selectedKey = "" }
+                    function add(k) { save(list.concat([k])); selectedKey = k }
                 }
                 SettingsRow {
-                    title: qsTr("Ajouter un module")
-                    visible: addFlow.children.length > 1
+                    title: qsTr("Disposition")
+                    description: dockMods.layoutHelp[dockMods.layout]
+                    SegmentedControl {
+                        model: [qsTr("Compacte"), qsTr("Bulles"), qsTr("Aux bords"), qsTr("Barre")]
+                        currentIndex: ["compact", "islands", "spread", "stretched"].indexOf(dockMods.layout)
+                        onActivated: (i) => Preferences.setValue("dock/layout", ["compact", "islands", "spread", "stretched"][i])
+                    }
+                }
+
+                Label { text: qsTr("Votre dock"); font.weight: Font.DemiBold; height: 40; verticalAlignment: Text.AlignBottom }
+                Label { text: qsTr("Cliquez un module pour le déplacer ou le retirer. L'ordre va de gauche à droite."); level: Label.Secondary; font.pixelSize: Theme.fsSm; width: parent.width; wrapMode: Text.WordWrap }
+                Item { width: 1; height: Theme.space3 }
+                // Aperçu : le dock tel qu'il sera, en pastilles.
+                Rectangle {
+                    width: parent.width
+                    height: dockPreview.height + Theme.space4 * 2
+                    radius: Theme.radiusLg
+                    color: Theme.surfaceSunken
+                    Rectangle {
+                        anchors { fill: parent; margins: Theme.space4 - Theme.space3 + 4 }
+                        radius: Theme.radiusXl
+                        color: Theme.surfaceWindow
+                        border.width: 1; border.color: Theme.border
+                    }
                     Flow {
-                        id: addFlow
-                        width: 360
+                        id: dockPreview
+                        anchors.centerIn: parent
+                        width: parent.width - Theme.space4 * 2 - 8
                         spacing: Theme.space2
-                        layoutDirection: Qt.RightToLeft
                         Repeater {
-                            model: dockMods.known.filter(k => dockMods.list.indexOf(k) < 0)
-                            delegate: Button { required property string modelData; text: dockMods.names[modelData]; iconName: "plus"; onClicked: dockMods.add(modelData) }
+                            model: dockMods.list
+                            delegate: Rectangle {
+                                id: chip
+                                required property string modelData
+                                readonly property bool sel: dockMods.selectedKey === modelData
+                                width: chipRow.implicitWidth + Theme.space3 * 2; height: 40
+                                radius: Theme.radiusMd
+                                color: sel ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.20) : chipMouse.containsMouse ? Theme.surfaceHover : Theme.surfaceGroup
+                                border.width: sel ? 2 : 1
+                                border.color: sel ? Theme.accentForeground : Theme.border
+                                Row {
+                                    id: chipRow
+                                    anchors.centerIn: parent
+                                    spacing: Theme.space2
+                                    Icon { name: dockMods.icons[chip.modelData]; width: 16; height: 16; color: chip.sel ? Theme.accentForeground : Theme.text; anchors.verticalCenter: parent.verticalCenter }
+                                    Label { text: dockMods.names[chip.modelData]; font.pixelSize: Theme.fsSm; font.weight: chip.sel ? Font.DemiBold : Font.Normal; anchors.verticalCenter: parent.verticalCenter }
+                                }
+                                MouseArea { id: chipMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                                            onClicked: dockMods.selectedKey = chip.sel ? "" : chip.modelData }
+                                Accessible.role: Accessible.Button
+                                Accessible.name: dockMods.names[modelData]
+                            }
                         }
                     }
                 }
+                Item { width: 1; height: Theme.space2 }
+                // Module choisi : ce qu'il fait et ses actions.
+                SettingsRow {
+                    visible: dockMods.selectedIndex >= 0
+                    title: dockMods.names[dockMods.selectedKey] || ""
+                    description: dockMods.descriptions[dockMods.selectedKey] || ""
+                    Row {
+                        spacing: Theme.space2
+                        Button { text: qsTr("Vers la gauche"); iconName: "chevron-l"; enabled: dockMods.selectedIndex > 0; onClicked: dockMods.move(-1) }
+                        Button { text: qsTr("Vers la droite"); iconName: "chevron-r"; enabled: dockMods.selectedIndex < dockMods.list.length - 1; onClicked: dockMods.move(1) }
+                        Button { text: qsTr("Retirer"); iconName: "close"; visible: dockMods.selectedKey !== "apps"; onClicked: dockMods.remove() }
+                    }
+                }
+
+                Label { visible: addRep.count > 0; text: qsTr("Ajouter au dock"); font.weight: Font.DemiBold; height: 40; verticalAlignment: Text.AlignBottom }
+                Item { width: 1; height: Theme.space2 }
+                Flow {
+                    width: parent.width
+                    spacing: Theme.space2
+                    Repeater {
+                        id: addRep
+                        model: dockMods.known.filter(k => dockMods.list.indexOf(k) < 0)
+                        delegate: Button { required property string modelData; text: dockMods.names[modelData]; iconName: "plus"; onClicked: dockMods.add(modelData) }
+                    }
+                }
+
+                Label { visible: dockMods.list.indexOf("clock") >= 0; text: qsTr("Horloge"); font.weight: Font.DemiBold; height: 40; verticalAlignment: Text.AlignBottom }
+                Item { width: 1; height: Theme.space2 }
                 SettingsRow {
                     visible: dockMods.list.indexOf("clock") >= 0
-                    title: qsTr("Style de l'horloge")
+                    title: qsTr("Style")
                     SegmentedControl {
                         model: [qsTr("Heure"), qsTr("Heure et date"), qsTr("Analogique")]
                         currentIndex: Math.max(0, ["time", "date", "analog"].indexOf(String(win.pref("dock/clockStyle", "date"))))
@@ -546,9 +599,11 @@ Window {
                     title: qsTr("Afficher les secondes")
                     Switch { checked: win.on("dock/clockSeconds", false); onToggled: (c) => Preferences.setValue("dock/clockSeconds", c) }
                 }
+                Item { width: 1; height: Theme.space4 }
                 SettingsRow {
                     title: qsTr("Revenir au dock d'origine")
-                    Button { text: qsTr("Réinitialiser"); onClicked: { Preferences.setValue("dock/modules", ["media", "apps", "trash"]); Preferences.setValue("dock/layout", "spread"); Preferences.setValue("dock/clockStyle", "date"); Preferences.setValue("dock/clockSeconds", false) } }
+                    description: qsTr("Lecture en cours, applications et corbeille, aux bords de l'écran.")
+                    Button { text: qsTr("Réinitialiser"); onClicked: { dockMods.selectedKey = ""; Preferences.setValue("dock/modules", ["media", "apps", "trash"]); Preferences.setValue("dock/layout", "spread"); Preferences.setValue("dock/clockStyle", "date"); Preferences.setValue("dock/clockSeconds", false) } }
                 }
             }
 

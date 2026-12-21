@@ -38,11 +38,37 @@ private Q_SLOTS:
     {
         FolderModel m;
         m.setUrl(QUrl::fromLocalFile(m_dir.path()));
-        QCOMPARE(names(m), QStringList({"dossier", "fichier2.txt", "fichier10.txt"}));
+        // Lecture en arrière-plan (0.64) : la liste arrive un peu après.
+        QTRY_COMPARE(names(m), QStringList({"dossier", "fichier2.txt", "fichier10.txt"}));
+        QCOMPARE(m.hiddenCount(), 1);
         m.setShowHidden(true);
         QCOMPARE(m.count(), 4);
         m.setFilter("FICHIER1");
         QCOMPARE(names(m), QStringList({"fichier10.txt"}));
+        m.setFilter({});
+        m.setShowHidden(false);
+        // Tri décroissant : dossiers toujours d'abord.
+        m.setSortDescending(true);
+        QCOMPARE(names(m), QStringList({"dossier", "fichier10.txt", "fichier2.txt"}));
+        m.setSortDescending(false);
+        // Fichier ajouté : une ligne insérée, sans réinitialiser le modèle.
+        QSignalSpy resets(&m, &QAbstractItemModel::modelReset);
+        QSignalSpy inserts(&m, &QAbstractItemModel::rowsInserted);
+        QFile f(path("fichier3.txt"));
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.close();
+        m.refresh();
+        QTRY_COMPARE(names(m), QStringList({"dossier", "fichier2.txt", "fichier3.txt", "fichier10.txt"}));
+        QCOMPARE(resets.count(), 0);
+        QCOMPARE(inserts.count(), 1);
+        QFile::remove(path("fichier3.txt"));
+    }
+
+    void subfolders()
+    {
+        const QVariantList l = FolderModel::subfolders(QUrl::fromLocalFile(m_dir.path()));
+        QCOMPARE(l.size(), 1);
+        QCOMPARE(l.first().toMap().value("name").toString(), QStringLiteral("dossier"));
     }
 
     void uniqueNames()
