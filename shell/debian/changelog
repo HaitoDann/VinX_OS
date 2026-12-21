@@ -1,3 +1,14 @@
+vinx-shell (0.63.0) trixie; urgency=medium
+
+  * Dock modulable (ADR 0084) : modules au choix et dans l'ordre (lanceur,
+    applications, lecture en cours, horloge, état, Téléchargements, corbeille,
+    séparateur) et quatre dispositions (compacte, îlots, aux bords, barre).
+    Horloge : heure, heure et date ou analogique, secondes en option.
+    Réglages dans Paramètres → Dock ; clic droit sur le dock pour y aller.
+    Sans réglage, le dock 0.62 est repris à l'identique.
+
+ -- VinX OS <vinx@localhost>  Mon, 21 Dec 2026 14:55:05 +0000
+
 vinx-shell (0.62.3) trixie; urgency=medium
 
   * Dock, îlot média : boutons précédent, lecture/pause et suivant visibles

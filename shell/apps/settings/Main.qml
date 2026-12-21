@@ -463,10 +463,92 @@ Window {
                         onActivated: (i) => Preferences.setValue("dock/hide", ["never", "fullscreen", "always"][i])
                     }
                 }
+                // Dock modulable (ADR 0084) : disposition, modules dans l'ordre, réglages de l'horloge.
                 SettingsRow {
-                    title: qsTr("Îlots à côté du dock")
-                    description: qsTr("Lecteur de musique à gauche, Téléchargements et corbeille à droite.")
-                    Switch { checked: win.on("dock/islands", true); onToggled: (c) => Preferences.setValue("dock/islands", c) }
+                    title: qsTr("Disposition")
+                    description: qsTr("En vertical, le dock est toujours compact.")
+                    SegmentedControl {
+                        model: [qsTr("Compacte"), qsTr("Îlots"), qsTr("Aux bords"), qsTr("Barre")]
+                        currentIndex: ["compact", "islands", "spread", "stretched"].indexOf(dockMods.layout)
+                        onActivated: (i) => Preferences.setValue("dock/layout", ["compact", "islands", "spread", "stretched"][i])
+                    }
+                }
+                Label { text: qsTr("Modules du dock, de gauche à droite"); level: Label.Secondary; font.pixelSize: Theme.fsXs; height: 32; verticalAlignment: Text.AlignBottom }
+                Item {
+                    id: dockMods
+                    width: 1; height: 0
+                    readonly property var names: ({ launcher: qsTr("Lanceur"), apps: qsTr("Applications"), media: qsTr("Lecture en cours"),
+                                                    clock: qsTr("Horloge"), status: qsTr("État (Wi-Fi, son, batterie)"), downloads: qsTr("Téléchargements"),
+                                                    trash: qsTr("Corbeille"), separator: qsTr("Séparateur") })
+                    readonly property var descriptions: ({ launcher: qsTr("Ouvre la recherche et les applications."), apps: qsTr("Applications épinglées et fenêtres ouvertes."),
+                                                           media: qsTr("Titre en cours, lecture et pause (visible pendant la lecture)."), clock: qsTr("Un clic ouvre l'agenda."),
+                                                           status: qsTr("Un clic ouvre le centre de contrôle."), downloads: qsTr("Ouvre le dossier Téléchargements."),
+                                                           trash: qsTr("Déposez-y des fichiers pour les supprimer."), separator: qsTr("Sépare deux groupes.") })
+                    readonly property var known: ["launcher", "apps", "media", "clock", "status", "downloads", "trash", "separator"]
+                    readonly property bool legacy: win.on("dock/islands", true)
+                    readonly property string layout: {
+                        const s = String(win.pref("dock/layout", ""))
+                        return ["compact", "islands", "spread", "stretched"].indexOf(s) >= 0 ? s : (legacy ? "spread" : "compact")
+                    }
+                    readonly property var list: {
+                        let raw = win.pref("dock/modules", "")
+                        if (raw === undefined || raw === null || raw === "") raw = legacy ? ["media", "apps", "trash"] : ["apps"]
+                        else if (!Array.isArray(raw)) raw = String(raw).split(",")
+                        const out = []
+                        for (const k of raw) { const t = String(k).trim(); if (known.indexOf(t) >= 0 && out.indexOf(t) < 0) out.push(t) }
+                        return out
+                    }
+                    function save(l) { Preferences.setValue("dock/modules", l) }
+                    function move(i, d) { const l = list.slice(); const j = i + d; if (j < 0 || j >= l.length) return; const t = l[i]; l[i] = l[j]; l[j] = t; save(l) }
+                    function remove(i) { const l = list.slice(); l.splice(i, 1); save(l) }
+                    function add(k) { const l = list.slice(); l.push(k); save(l) }
+                }
+                Repeater {
+                    model: dockMods.list
+                    delegate: SettingsRow {
+                        required property string modelData
+                        required property int index
+                        title: dockMods.names[modelData]
+                        description: dockMods.descriptions[modelData]
+                        Row {
+                            spacing: Theme.space1
+                            IconButton { iconName: "chevron-l"; toolTip: qsTr("Vers la gauche"); enabled: index > 0; onClicked: dockMods.move(index, -1) }
+                            IconButton { iconName: "chevron-r"; toolTip: qsTr("Vers la droite"); enabled: index < dockMods.list.length - 1; onClicked: dockMods.move(index, 1) }
+                            IconButton { iconName: "close"; toolTip: qsTr("Retirer du dock"); visible: modelData !== "apps"; onClicked: dockMods.remove(index) }
+                        }
+                    }
+                }
+                SettingsRow {
+                    title: qsTr("Ajouter un module")
+                    visible: addFlow.children.length > 1
+                    Flow {
+                        id: addFlow
+                        width: 360
+                        spacing: Theme.space2
+                        layoutDirection: Qt.RightToLeft
+                        Repeater {
+                            model: dockMods.known.filter(k => dockMods.list.indexOf(k) < 0)
+                            delegate: Button { required property string modelData; text: dockMods.names[modelData]; iconName: "plus"; onClicked: dockMods.add(modelData) }
+                        }
+                    }
+                }
+                SettingsRow {
+                    visible: dockMods.list.indexOf("clock") >= 0
+                    title: qsTr("Style de l'horloge")
+                    SegmentedControl {
+                        model: [qsTr("Heure"), qsTr("Heure et date"), qsTr("Analogique")]
+                        currentIndex: Math.max(0, ["time", "date", "analog"].indexOf(String(win.pref("dock/clockStyle", "date"))))
+                        onActivated: (i) => Preferences.setValue("dock/clockStyle", ["time", "date", "analog"][i])
+                    }
+                }
+                SettingsRow {
+                    visible: dockMods.list.indexOf("clock") >= 0
+                    title: qsTr("Afficher les secondes")
+                    Switch { checked: win.on("dock/clockSeconds", false); onToggled: (c) => Preferences.setValue("dock/clockSeconds", c) }
+                }
+                SettingsRow {
+                    title: qsTr("Revenir au dock d'origine")
+                    Button { text: qsTr("Réinitialiser"); onClicked: { Preferences.setValue("dock/modules", ["media", "apps", "trash"]); Preferences.setValue("dock/layout", "spread"); Preferences.setValue("dock/clockStyle", "date"); Preferences.setValue("dock/clockSeconds", false) } }
                 }
             }
 

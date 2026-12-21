@@ -26,6 +26,7 @@ qt_add_qml_module(vinxshell
         PreviewTasksBackend.qml
         AppStyle.js
         Dock.qml
+        DockModule.qml
         DockItem.qml
         DockWindow.qml
         Background.qml

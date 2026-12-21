@@ -2,6 +2,7 @@ import QtQuick
 import QtTest
 import Vinx.Theme
 import Vinx.Shell
+import Vinx.System
 
 Item {
     id: root
@@ -29,6 +30,28 @@ Item {
             verify(r.x > 0 && r.x + r.width < dock.width, "pas sur toute la largeur")
             verify(first.x >= r.x && first.y >= r.y, "les icônes sont dans la zone")
             verify(r.y >= dock.height - dock.reservedHeight - 1, "pas plus haut que la zone réservée")
+        }
+
+        // Dock modulable (ADR 0084) : ordre des modules et dispositions.
+        function test_modules_and_layouts() {
+            Preferences.setValue("dock/modules", ["launcher", "apps", "clock", "trash"])
+            Preferences.setValue("dock/layout", "compact")
+            compare(dock.modules, ["launcher", "apps", "clock", "trash"])
+            compare(dock.groups.center.length, 1)
+            compare(dock.groups.center[0].length, 4)
+            Preferences.setValue("dock/layout", "spread")
+            compare(dock.groups.left, [["launcher"]])
+            compare(dock.groups.center, [["apps"]])
+            compare(dock.groups.right, [["clock"], ["trash"]])
+            Preferences.setValue("dock/layout", "stretched")
+            verify(dock.stretched)
+            compare(dock.inputRect.width, dock.width)
+            Preferences.setValue("dock/modules", "apps,inconnu,apps")      // texte, nom inconnu et doublon
+            compare(dock.modules, ["apps"])
+            verify(dock.itemAt(0) !== null, "les applications restent accessibles")
+            Preferences.setValue("dock/modules", "")
+            Preferences.setValue("dock/layout", "")
+            compare(dock.layout, "spread")                                  // reprise de l'ancien mode îlots
         }
 
         function test_preview_backend_and_pinned_items() {
