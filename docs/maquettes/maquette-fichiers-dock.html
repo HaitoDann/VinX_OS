@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Plex;src:url(/home/user/VinX_OS/branding/fonts/ibm-plex-sans/IBMPlexSans-Regular.otf)}
+@font-face{font-family:Plex;font-weight:500;src:url(/home/user/VinX_OS/branding/fonts/ibm-plex-sans/IBMPlexSans-Medium.otf)}
+@font-face{font-family:Plex;font-weight:600;src:url(/home/user/VinX_OS/branding/fonts/ibm-plex-sans/IBMPlexSans-SemiBold.otf)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Plex;background:#E9EEEB;color:#14201A;padding:28px;width:1400px}
+h1{font-size:26px;font-weight:600;margin-bottom:4px}
+.sub{color:#5B6B63;margin-bottom:18px;font-size:14px}
+.desk{position:relative;border-radius:16px;overflow:hidden;height:760px;margin-bottom:34px;
+ background:radial-gradient(circle,#10DD8C33 1.4px,transparent 1.6px) 0 0/22px 22px,#F3F6F4}
+.win{position:absolute;background:#fff;border-radius:12px;box-shadow:0 18px 50px #0b2a1c33,0 0 0 1px #0b2a1c14;overflow:hidden}
+.tb{height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid #E4EAE6}
+.btn{height:28px;padding:0 10px;border-radius:7px;background:#F1F4F2;display:flex;align-items:center;font-size:12px;color:#33433B}
+.search{flex:1;height:30px;border-radius:8px;border:2px solid #10DD8C;display:flex;align-items:center;padding:0 10px;font-size:13px;gap:8px}
+.chip{font-size:11px;padding:2px 8px;border-radius:10px;background:#10DD8C;color:#06130D;font-weight:500}
+.ctl{display:flex;gap:6px;margin-left:auto}.ctl i{width:13px;height:13px;border-radius:50%;background:#D6DDD9}.ctl i:last-child{background:#10DD8C}
+.side{width:190px;background:#F5F8F6;padding:12px 10px;font-size:13px}
+.side h4{font-size:11px;color:#6B7A72;font-weight:500;margin:10px 6px 4px}
+.side div{padding:6px 8px;border-radius:7px;display:flex;gap:8px;align-items:center}
+.side .on{background:#10DD8C2A;color:#0A7A4E;font-weight:500}
+.dot{width:9px;height:9px;border-radius:50%}
+.cols{display:flex;flex:1;font-size:13px}
+.col{width:200px;border-right:1px solid #EDF1EE;padding:6px}
+.col div{padding:5px 8px;border-radius:6px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.col .sel{background:#10DD8C;color:#06130D;font-weight:500}
+.col .par{background:#E6F7EF}
+.fi{width:16px;height:13px;border-radius:3px;background:#9FE9C8;flex:none}
+.doc{width:12px;height:15px;border-radius:2px;background:#C9D3CE;flex:none}
+.pdf{background:#F4A3A3}.img{background:#9CC7F4}
+.prev{flex:1;padding:16px;background:#FAFBFA}
+.thumb{height:190px;border-radius:10px;background:linear-gradient(135deg,#b7e4f9,#7ec1a0 60%,#3d7d5c);margin-bottom:12px}
+.kv{font-size:12px;display:grid;grid-template-columns:90px 1fr;gap:5px;color:#33433B}.kv b{font-weight:400;color:#6B7A72}
+.tags{display:flex;gap:6px;margin-top:12px}
+.res{position:absolute;background:#fff;border-radius:10px;box-shadow:0 10px 30px #0b2a1c30;font-size:13px;padding:8px}
+.res div{padding:6px 8px;border-radius:6px;display:flex;gap:10px;align-items:center}.res small{color:#6B7A72;margin-left:auto;font-size:11px}
+.ops{position:absolute;right:16px;bottom:16px;width:330px;background:#14201A;color:#fff;border-radius:12px;padding:12px 14px;font-size:12px}
+.bar{height:5px;border-radius:3px;background:#2E3D35;margin:6px 0 10px}.bar i{display:block;height:100%;border-radius:3px;background:#10DD8C}
+.num{position:absolute;width:26px;height:26px;border-radius:50%;background:#F05A3C;color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0004}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:-20px;margin-bottom:34px;font-size:13px}
+.legend div{background:#fff;border-radius:10px;padding:10px 12px}.legend b{color:#F05A3C}
+/* dock */
+.dock{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;height:64px;background:#fff;border-radius:16px;box-shadow:0 10px 30px #0b2a1c30,0 0 0 1px #0b2a1c14;display:flex;align-items:center;gap:6px;padding:0 10px}
+.mod{height:48px;white-space:nowrap;border-radius:11px;display:flex;align-items:center;gap:8px;padding:0 8px;position:relative}
+.edit .mod{outline:2px dashed #10DD8C;outline-offset:1px;background:#F5FBF8}
+.edit .mod.cur{outline:2px solid #10DD8C;background:#10DD8C22}
+.ic{width:40px;height:40px;border-radius:10px}
+.sep{width:1px;height:34px;background:#E1E7E3}
+.handle{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:18px;height:6px;border-radius:3px;background:#10DD8C}
+.panel{position:absolute;left:50%;transform:translateX(-50%);bottom:106px;width:760px;background:#fff;border-radius:14px;box-shadow:0 20px 50px #0b2a1c33;overflow:hidden;font-size:13px}
+.ph{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid #E4EAE6;gap:12px}
+.seg{display:flex;background:#F1F4F2;border-radius:8px;padding:3px;margin:0 auto}.seg span{padding:4px 18px;border-radius:6px;font-size:12px}.seg .on{background:#10DD8C;color:#06130D;font-weight:500}
+.pb{display:flex}
+.lib{width:230px;border-right:1px solid #E4EAE6;padding:10px}
+.lib div{padding:7px 8px;border-radius:7px;display:flex;gap:9px;align-items:center}.lib .on{background:#10DD8C2A;color:#0A7A4E;font-weight:500}
+.lib i{width:18px;height:18px;border-radius:5px;background:#CFEFDF}
+.set{flex:1;padding:14px 18px}
+.styles{display:flex;gap:10px;margin:8px 0 14px}
+.st{flex:1;height:70px;border-radius:10px;border:1px solid #E1E7E3;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#5B6B63;gap:4px}
+.st.on{border:2px solid #10DD8C;background:#F2FCF7}
+.st b{font-size:17px;color:#14201A;font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid #EEF2EF}
+.sw{width:34px;height:20px;border-radius:10px;background:#10DD8C;position:relative}.sw::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.dd{padding:4px 10px;border-radius:7px;background:#F1F4F2;font-size:12px}
+.pf{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid #E4EAE6;background:#FAFBFA}
+.done{margin-left:auto;background:#10DD8C;color:#06130D;font-weight:600;padding:6px 16px;border-radius:8px}
+.slider{width:160px;height:4px;background:#E1E7E3;border-radius:2px;position:relative}.slider i{position:absolute;left:0;width:60%;height:100%;background:#10DD8C;border-radius:2px}.slider i::after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #10DD8C}
+.variants{display:flex;gap:30px;justify-content:center;margin-top:-14px}
+.var{text-align:center;font-size:13px;color:#33433B}
+.mini{height:44px;background:#fff;border-radius:12px;box-shadow:0 6px 18px #0b2a1c22;display:flex;align-items:center;gap:6px;padding:0 8px;margin-bottom:8px}
+.mini i{width:28px;height:28px;border-radius:8px;display:block}
+</style></head><body>
+
+<h1>Proposition 1 — Fichiers : plus rapide, plus puissant</h1>
+<p class="sub">Même identité qu'aujourd'hui (clair, vert #10DD8C, IBM Plex). Les nouveautés sont numérotées.</p>
+<div class="desk">
+ <div class="win" style="left:40px;top:30px;width:1240px;height:690px;display:flex;flex-direction:column">
+  <div class="tb">
+   <div class="btn">‹</div><div class="btn">›</div>
+   <div class="btn" style="gap:6px">Documents › Projets › <b style="font-weight:500">VinX</b></div>
+   <div class="search">🔍 <span>facture</span><span class="chip">Dans « Projets » et sous-dossiers</span><span style="margin-left:auto;color:#6B7A72;font-size:12px">38 résultats · 0,04 s</span></div>
+   <div class="btn">▦</div><div class="btn" style="background:#10DD8C;color:#06130D">⫴ Colonnes</div><div class="btn">⫼ Double volet</div>
+   <div class="ctl"><i></i><i></i><i></i></div>
+  </div>
+  <div style="display:flex;flex:1">
+   <div class="side">
+    <h4>Emplacements</h4><div>🏠 Dossier personnel</div><div class="on">📄 Documents</div><div>⬇ Téléchargements</div><div>🖼 Images</div><div>🕘 Récents</div>
+    <h4>Étiquettes</h4><div><span class="dot" style="background:#10DD8C"></span>En cours</div><div><span class="dot" style="background:#F5B83D"></span>À relire</div><div><span class="dot" style="background:#F05A3C"></span>Urgent</div>
+    <h4>Appareils</h4><div>💾 Clé USB 32 Go</div>
+   </div>
+   <div class="cols">
+    <div class="col"><div class="par"><span class="fi"></span>Administratif</div><div class="par" style="background:#10DD8C;color:#06130D"><span class="fi"></span>Projets</div><div><span class="fi"></span>Cours</div><div><span class="fi"></span>Voyages</div><div><span class="doc"></span>CV.odt</div></div>
+    <div class="col"><div><span class="fi"></span>Site web</div><div class="par" style="background:#10DD8C;color:#06130D"><span class="fi"></span>VinX</div><div><span class="fi"></span>Archives</div><div><span class="doc pdf"></span>Devis 2026.pdf</div></div>
+    <div class="col"><div><span class="fi"></span>Captures</div><div><span class="doc"></span>Notes.md</div><div class="sel"><span class="doc img"></span>maquette-dock.png</div><div><span class="doc pdf"></span>Facture-112.pdf</div><div><span class="doc"></span>Budget.ods</div><div><span class="doc img"></span>logo.svg</div></div>
+    <div class="prev">
+     <div class="thumb"></div>
+     <div style="font-weight:600;font-size:15px;margin-bottom:8px">maquette-dock.png</div>
+     <div class="kv"><b>Type</b>Image PNG<b>Taille</b>1,2 Mo · 2800×1520<b>Modifié</b>Aujourd'hui, 10:41<b>Emplacement</b>Projets › VinX</div>
+     <div class="tags"><span class="chip">En cours</span><span class="chip" style="background:#F5B83D">À relire</span><span class="chip" style="background:#F1F4F2;color:#5B6B63">+ étiquette</span></div>
+     <div style="display:flex;gap:8px;margin-top:16px"><div class="btn" style="background:#10DD8C;color:#06130D">Ouvrir</div><div class="btn">Partager</div><div class="btn">…</div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="res" style="left:430px;top:80px;width:470px">
+  <div><span class="doc pdf"></span>Facture-112.pdf<small>Projets › VinX</small></div>
+  <div style="background:#E6F7EF"><span class="doc pdf"></span>Facture-EDF-novembre.pdf<small>Administratif › Maison</small></div>
+  <div><span class="doc"></span>factures-2026.ods<small>Administratif</small></div>
+  <div style="color:#6B7A72;font-size:12px">↵ ouvrir · Ctrl+↵ afficher dans le dossier · Tab résultats suivants</div>
+ </div>
+ <div class="ops">
+  <div style="display:flex"><b style="font-weight:600">Copie vers Clé USB</b><span style="margin-left:auto;opacity:.7">⏸ ✕</span></div>
+  <div style="opacity:.75;margin-top:2px">Photos 2026 · 1 248 / 3 900 fichiers · 42 Mo/s · ~1 min</div>
+  <div class="bar"><i style="width:34%"></i></div>
+  <div style="display:flex;opacity:.75"><span>Compression « Archives.zip »</span><span style="margin-left:auto">78 %</span></div>
+  <div class="bar" style="margin-bottom:0"><i style="width:78%"></i></div>
+ </div>
+ <div class="num" style="left:330px;top:30px">1</div>
+ <div class="num" style="left:660px;top:120px">2</div>
+ <div class="num" style="left:1060px;top:118px">3</div>
+ <div class="num" style="left:52px;top:330px">4</div>
+ <div class="num" style="left:1000px;top:476px">5</div>
+ <div class="num" style="left:1080px;top:590px">6</div>
+ <div class="num" style="left:1004px;top:30px">7</div>
+</div>
+<div class="legend">
+ <div><b>1</b> Recherche récursive instantanée, temps affiché (lecture en arrière-plan, plus de gel)</div>
+ <div><b>2</b> Vue en colonnes : on remonte et descend sans perdre le fil</div>
+ <div><b>3</b> Volet d'aperçu : image, PDF, texte, infos, actions</div>
+ <div><b>4</b> Étiquettes de couleur dans la barre latérale + « Récents »</div>
+ <div><b>5</b> Étiquettes sur le fichier, en un clic</div>
+ <div><b>6</b> File d'opérations : progression, pause, annulation</div>
+ <div><b>7</b> Double volet (F3) pour copier entre deux dossiers</div>
+ <div><b>+</b> Ctrl+K barre de commande, renommage en lot (non dessinés)</div>
+</div>
+
+<h1>Proposition 2 — Dock modulable</h1>
+<p class="sub">Clic droit sur le dock → « Personnaliser le dock ». Chaque bloc est un module qu'on ajoute, déplace et règle.</p>
+<div class="desk" style="height:620px">
+ <div class="panel">
+  <div class="ph"><b style="font-weight:600">Personnaliser le dock</b><div class="seg"><span class="on">Modules</span><span>Disposition</span><span>Apparence</span></div><span style="color:#6B7A72">✕</span></div>
+  <div class="pb">
+   <div class="lib">
+    <div style="font-size:11px;color:#6B7A72">Ajouter un module (glisser vers le dock)</div>
+    <div><i></i>Lanceur</div><div><i></i>Applications</div><div><i></i>Média</div><div class="on"><i style="background:#10DD8C"></i>Horloge</div><div><i></i>Météo</div><div><i></i>Bureaux virtuels</div><div><i></i>Pile de dossier</div><div><i></i>État (Wi-Fi, son, batterie)</div><div><i></i>Corbeille</div><div><i></i>Séparateur</div>
+   </div>
+   <div class="set">
+    <b style="font-weight:600;font-size:15px">Horloge</b>
+    <div style="color:#6B7A72;font-size:12px">L'heure et la date, grande, analogique ou deux fuseaux. Un clic ouvre l'agenda.</div>
+    <div class="styles">
+     <div class="st"><b>10:10</b>Heure seule</div>
+     <div class="st on"><b>10:10</b>lun. 21 déc.</div>
+     <div class="st"><b style="font-size:24px">◷</b>Analogique</div>
+     <div class="st"><b style="font-size:13px">10:10 · 04:10</b>Deux fuseaux</div>
+    </div>
+    <div class="row"><span>Taille</span><div class="slider"><i></i></div></div>
+    <div class="row"><span>Secondes</span><div class="sw" style="background:#D6DDD9"></div></div>
+    <div class="row"><span>Format</span><span class="dd">24 h (France) ⌄</span></div>
+    <div class="row"><span>Au clic</span><span class="dd">Agenda VinX ⌄</span></div>
+   </div>
+  </div>
+  <div class="pf"><span class="btn">Annuler</span><span class="btn">Réinitialiser</span><span style="color:#6B7A72;font-size:12px">Cliquez un autre module du dock pour le régler.</span><span class="done">Terminé</span></div>
+ </div>
+
+ <div class="dock edit">
+  <div class="mod"><span class="handle"></span><div class="ic" style="background:#10DD8C;display:flex;align-items:center;justify-content:center;font-weight:600;color:#06130D">V</div></div>
+  <div class="mod"><span class="handle"></span>
+   <div class="ic" style="background:#9FE9C8"></div><div class="ic" style="background:#FF9F43"></div><div class="ic" style="background:#4A9DF0"></div><div class="ic" style="background:#2B2B2B"></div><div class="ic" style="background:#F5B83D"></div></div>
+  <div class="mod" style="width:190px"><span class="handle"></span><div class="ic" style="background:linear-gradient(135deg,#333,#777);width:36px;height:36px"></div><div style="font-size:12px;line-height:1.25"><b style="font-weight:500">No Thing</b><br><span style="color:#6B7A72">ptasinski</span></div><span style="margin-left:auto">⏯</span></div>
+  <div class="mod"><span class="handle"></span><span style="font-size:13px">☀ 7°</span></div>
+  <div class="mod"><span class="handle"></span><span style="font-size:15px;letter-spacing:4px">📶🔊🔋</span></div>
+  <div class="mod cur"><span class="handle"></span><div style="line-height:1.1"><b style="font-size:18px;font-weight:600">10:10</b><br><span style="font-size:11px;color:#5B6B63">lun. 21 déc.</span></div></div>
+  <div class="mod"><span class="handle"></span><div class="ic" style="background:#E1E7E3"></div></div>
+  <div class="mod" style="outline-style:dashed;background:none;color:#0A7A4E;font-size:22px;width:44px;justify-content:center">＋</div>
+ </div>
+</div>
+
+<h1 style="font-size:20px">Dispositions possibles (onglet « Disposition »)</h1>
+<p class="sub">Le même dock, quatre réglages. Par défaut je propose « Flottant compact », sans grossissement.</p>
+<div class="variants">
+ <div class="var"><div class="mini" style="width:300px;justify-content:center"><i style="background:#10DD8C"></i><i style="background:#9FE9C8"></i><i style="background:#FF9F43"></i><i style="background:#4A9DF0"></i><i style="background:#F5B83D"></i></div>Flottant compact</div>
+ <div class="var"><div class="mini" style="width:420px;border-radius:0"><i style="background:#10DD8C"></i><span style="margin:0 auto;display:flex;gap:6px"><i style="background:#9FE9C8"></i><i style="background:#FF9F43"></i><i style="background:#4A9DF0"></i></span><span style="font-size:12px">📶🔋 10:10</span></div>Barre étirée</div>
+ <div class="var"><div class="mini" style="width:360px;background:none;box-shadow:none;padding:0;gap:10px"><span class="mini" style="margin:0"><i style="background:#10DD8C"></i></span><span class="mini" style="margin:0"><i style="background:#9FE9C8"></i><i style="background:#FF9F43"></i><i style="background:#4A9DF0"></i></span><span class="mini" style="margin:0;font-size:12px;padding:0 10px">10:10</span></div>Îlots séparés</div>
+ <div class="var"><div style="display:flex;justify-content:center"><div class="mini" style="flex-direction:column;height:150px;width:44px;padding:8px 0;justify-content:flex-start"><i style="background:#10DD8C"></i><i style="background:#9FE9C8"></i><i style="background:#FF9F43"></i><i style="background:#4A9DF0"></i></div></div>Vertical (gauche)</div>
+</div>
+</body></html>
