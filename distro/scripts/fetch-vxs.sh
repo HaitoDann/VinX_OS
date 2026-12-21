@@ -5,6 +5,7 @@
 set -eu
 DEST="$1"
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck disable=SC2046 # découpage voulu : « étiquette sha256 »
 set -- $(grep -v '^#' "$DIR/vxs.version" | head -1)
 TAG="$1"; SUM="$2"
 URL="https://github.com/HaitoDann/vinx-shell/releases/download/$TAG/vxs_amd64.deb"
