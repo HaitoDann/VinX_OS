@@ -28,6 +28,9 @@ toute la liste à chaque changement (sélection et défilement perdus pendant un
 ## Conséquences
 
 - Pas de réécriture en Rust : le gain vient de la lecture hors interface et des mises à jour fines.
-- Non fait : recherche dans les sous-dossiers, Récents, nouveau look de Fichiers (directions A–F en attente).
+- Ajouts 0.65.0 : recherche dans les sous-dossiers (`files/searchRecursive`, vrai par défaut ; fil à part,
+  1 000 résultats au plus, nom = chemin relatif, rôles `displayName` et `location`) ; épingler fichiers et
+  dossiers (favoris de l'ADR 0059 renommés « Épinglés », `isDir` enregistré, glisser sous la liste, Monter/Descendre).
+- Non fait : Récents, nouveau look de Fichiers (directions A–F en attente).
 - À vérifier sur le portable : arborescence sur un vrai dossier personnel, téléchargement en cours
   (sélection gardée), gros dossiers (KIO).

@@ -64,6 +64,26 @@ private Q_SLOTS:
         QFile::remove(path("fichier3.txt"));
     }
 
+    void recursiveSearch()
+    {
+        FolderModel m;
+        m.setUrl(QUrl::fromLocalFile(m_dir.path()));
+        QTRY_VERIFY(m.count() > 0);
+        QFile f(path("dossier/fichier-profond.txt"));
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.close();
+        m.setRecursive(true);
+        m.setFilter("profond");
+        QTRY_COMPARE(m.count(), 1);
+        QCOMPARE(m.get(0).value("name").toString(), QStringLiteral("dossier/fichier-profond.txt"));
+        QCOMPARE(m.get(0).value("displayName").toString(), QStringLiteral("fichier-profond.txt"));
+        QCOMPARE(m.get(0).value("location").toString(), QStringLiteral("dossier"));
+        m.setRecursive(false);
+        QTRY_COMPARE(m.count(), 0);                       // dans ce dossier seul : rien
+        m.setFilter({});
+        QFile::remove(path("dossier/fichier-profond.txt"));
+    }
+
     void subfolders()
     {
         const QVariantList l = FolderModel::subfolders(QUrl::fromLocalFile(m_dir.path()));

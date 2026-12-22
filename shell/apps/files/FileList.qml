@@ -38,6 +38,8 @@ ListView {
         id: row
         required property int index
         required property string name
+        required property string displayName
+        required property string location
         required property url url
         required property bool isDir
         required property bool isImage
@@ -64,12 +66,12 @@ ListView {
         Label {
             visible: list.host.renaming !== row.name
             anchors { left: icon.right; leftMargin: Theme.space2; right: date.left; rightMargin: Theme.space3; verticalCenter: parent.verticalCenter }
-            text: row.name; elide: Text.ElideMiddle
+            text: row.location && row.location !== "./" ? row.displayName + "  —  " + row.location : row.displayName; elide: Text.ElideMiddle
         }
         Loader {
             active: list.host.renaming === row.name
             anchors { left: icon.right; leftMargin: Theme.space2; right: date.left; rightMargin: Theme.space3; verticalCenter: parent.verticalCenter }
-            sourceComponent: RenameField { name: row.name; url: row.url; onFinished: { list.host.renaming = ""; list.forceActiveFocus() } }
+            sourceComponent: RenameField { name: row.displayName; url: row.url; onFinished: { list.host.renaming = ""; list.forceActiveFocus() } }
         }
         Label {
             id: date

@@ -13,10 +13,11 @@ Rectangle {
     signal ejectRequested(url url)
     signal removeFavorite(url url)
     signal addFavorite(url url, string name)
+    signal moveFavorite(url url, int delta)
     // Favoris (ADR 0059) : [{ name, url }], insérés entre les emplacements et les appareils.
     property var favorites: []
     readonly property var entries: {
-        const fav = favorites.map(f => ({ name: f.name, url: f.url, icon: "folder", section: qsTr("Favoris"), favorite: true }))
+        const fav = favorites.map(f => ({ name: f.name, url: f.url, icon: f.isDir === false ? "doc" : "folder", section: qsTr("Épinglés"), favorite: true }))
         const i = places.findIndex(p => p.section !== places[0].section)
         return i < 0 ? places.concat(fav) : places.slice(0, i).concat(fav, places.slice(i))
     }
@@ -131,7 +132,11 @@ Rectangle {
                 id: nodeMouse
                 anchors.fill: parent
                 hoverEnabled: true
-                onClicked: root.openRequested(node.modelData.url)
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                onClicked: (m) => {
+                    if (m.button === Qt.RightButton) { treeMenu.target = node.modelData.url; treeMenu.name = node.modelData.name; treeMenu.show(node) }
+                    else root.openRequested(node.modelData.url)
+                }
                 onDoubleClicked: if (node.modelData.hasChildren) root.toggleNode(node.modelData.url)
             }
             Row {
@@ -170,6 +175,22 @@ Rectangle {
         anchors { fill: parent; margins: Theme.space2 + floating.inset; topMargin: modeSwitch.y + modeSwitch.height + Theme.space2; bottomMargin: diskInfo.height + Theme.space3 + floating.inset }
         model: root.entries
         spacing: 1
+        // Déposer un dossier ou un fichier sous la liste : il est épinglé.
+        footer: Rectangle {
+            width: ListView.view.width
+            height: pinDrop.containsDrag ? 40 : 24
+            radius: 10
+            color: pinDrop.containsDrag ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14) : "transparent"
+            border.width: pinDrop.containsDrag ? 1 : 0
+            border.color: Theme.accentForeground
+            Label { anchors.centerIn: parent; visible: pinDrop.containsDrag; text: qsTr("Déposer ici pour épingler"); font.pixelSize: Theme.fsSm; color: Theme.accentForeground }
+            DropArea {
+                id: pinDrop
+                anchors.fill: parent
+                keys: ["text/uri-list"]
+                onDropped: (d) => { for (const u of d.urls) root.addFavorite(u, ""); d.accept(Qt.LinkAction) }
+            }
+        }
         boundsBehavior: Flickable.StopAtBounds
         section.property: "section"
         section.delegate: Label {
@@ -260,7 +281,25 @@ Rectangle {
         id: favMenu
         parent: root.Window.contentItem
         property url target
-        model: [{ text: qsTr("Retirer des favoris") }]
-        onTriggered: { open = false; root.removeFavorite(target) }
+        model: [{ text: qsTr("Monter") }, { text: qsTr("Descendre") }, { separator: true }, { text: qsTr("Détacher de la barre latérale") }]
+        onTriggered: (i) => {
+            open = false
+            if (i === 0) root.moveFavorite(target, -1)
+            else if (i === 1) root.moveFavorite(target, 1)
+            else if (i === 3) root.removeFavorite(target)
+        }
+    }
+    // Clic droit sur un dossier de l'arborescence : l'épingler.
+    Menu {
+        id: treeMenu
+        parent: root.Window.contentItem
+        property url target
+        property string name
+        model: [{ text: root.favorites.some(f => f.url === treeMenu.target.toString()) ? qsTr("Détacher de la barre latérale") : qsTr("Épingler dans la barre latérale") }]
+        onTriggered: {
+            open = false
+            if (root.favorites.some(f => f.url === target.toString())) root.removeFavorite(target)
+            else root.addFavorite(target, name)
+        }
     }
 }

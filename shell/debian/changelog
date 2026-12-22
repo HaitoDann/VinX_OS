@@ -1,3 +1,14 @@
+vinx-shell (0.65.0) trixie; urgency=medium
+
+  * Fichiers : recherche dans les sous-dossiers (activée par défaut, pastille
+    « Avec les sous-dossiers » / « Ce dossier seul »), dossier de chaque
+    résultat affiché sous son nom, « Afficher dans son dossier ».
+  * Fichiers : épingler dossiers et fichiers dans la barre latérale (menu,
+    clic droit dans l'arborescence, glisser sous la liste), section
+    « Épinglés », ordre modifiable (Monter, Descendre).
+
+ -- VinX OS <vinx@localhost>  Tue, 22 Dec 2026 14:21:18 +0000
+
 vinx-shell (0.64.0) trixie; urgency=medium
 
   * Fichiers (ADR 0085) : arborescence des dossiers dans la barre latérale,

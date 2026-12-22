@@ -2366,6 +2366,14 @@
     </message>
 </context>
 <context>
+    <name>FileGrid</name>
+    <message>
+        <location filename="../apps/files/FileGrid.qml" line="69" />
+        <source>Ici</source>
+        <translation>Here</translation>
+    </message>
+</context>
+<context>
     <name>FileList</name>
     <message>
         <location filename="../apps/files/FileList.qml" line="24" />
@@ -2690,110 +2698,110 @@
 <context>
     <name>FolderModel</name>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="272" />
+        <location filename="../apps/files/foldermodel.cpp" line="338" />
         <source>Cet emplacement nécessite les bibliothèques KDE (KIO).</source>
         <translation>This location requires the KDE libraries (KIO).</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="290" />
+        <location filename="../apps/files/foldermodel.cpp" line="356" />
         <source>Impossible d'ouvrir ce dossier.</source>
         <translation>Unable to open this folder.</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="419" />
-        <location filename="../apps/files/foldermodel.cpp" line="510" />
+        <location filename="../apps/files/foldermodel.cpp" line="497" />
+        <location filename="../apps/files/foldermodel.cpp" line="588" />
         <source>Corbeille</source>
         <translation>Trash</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="421" />
-        <location filename="../apps/files/foldermodel.cpp" line="540" />
-        <location filename="../apps/files/foldermodel.cpp" line="573" />
-        <location filename="../apps/files/foldermodel.cpp" line="580" />
+        <location filename="../apps/files/foldermodel.cpp" line="499" />
+        <location filename="../apps/files/foldermodel.cpp" line="618" />
+        <location filename="../apps/files/foldermodel.cpp" line="651" />
+        <location filename="../apps/files/foldermodel.cpp" line="658" />
         <source>Réseau</source>
         <translation>Network</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="425" />
-        <location filename="../apps/files/foldermodel.cpp" line="476" />
         <location filename="../apps/files/foldermodel.cpp" line="503" />
+        <location filename="../apps/files/foldermodel.cpp" line="554" />
+        <location filename="../apps/files/foldermodel.cpp" line="581" />
         <source>Dossier personnel</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="427" />
-        <location filename="../apps/files/foldermodel.cpp" line="568" />
+        <location filename="../apps/files/foldermodel.cpp" line="505" />
+        <location filename="../apps/files/foldermodel.cpp" line="646" />
         <source>Système de fichiers</source>
         <translation>File system</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="473" />
+        <location filename="../apps/files/foldermodel.cpp" line="551" />
         <source>Système</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="501" />
-        <location filename="../apps/files/foldermodel.cpp" line="503" />
-        <location filename="../apps/files/foldermodel.cpp" line="510" />
+        <location filename="../apps/files/foldermodel.cpp" line="579" />
+        <location filename="../apps/files/foldermodel.cpp" line="581" />
+        <location filename="../apps/files/foldermodel.cpp" line="588" />
         <source>Emplacements</source>
         <translation>Places</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="504" />
+        <location filename="../apps/files/foldermodel.cpp" line="582" />
         <source>Bureau</source>
         <translation>Desktop</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="505" />
+        <location filename="../apps/files/foldermodel.cpp" line="583" />
         <source>Documents</source>
         <translation>Documents</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="506" />
+        <location filename="../apps/files/foldermodel.cpp" line="584" />
         <source>Téléchargements</source>
         <translation>Downloads</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="507" />
+        <location filename="../apps/files/foldermodel.cpp" line="585" />
         <source>Images</source>
         <translation>Images</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="508" />
+        <location filename="../apps/files/foldermodel.cpp" line="586" />
         <source>Musique</source>
         <translation>Music</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="509" />
+        <location filename="../apps/files/foldermodel.cpp" line="587" />
         <source>Vidéos</source>
         <translation>Videos</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="524" />
-        <location filename="../apps/files/foldermodel.cpp" line="540" />
-        <location filename="../apps/files/foldermodel.cpp" line="552" />
-        <location filename="../apps/files/foldermodel.cpp" line="563" />
-        <location filename="../apps/files/foldermodel.cpp" line="568" />
+        <location filename="../apps/files/foldermodel.cpp" line="602" />
+        <location filename="../apps/files/foldermodel.cpp" line="618" />
+        <location filename="../apps/files/foldermodel.cpp" line="630" />
+        <location filename="../apps/files/foldermodel.cpp" line="641" />
+        <location filename="../apps/files/foldermodel.cpp" line="646" />
         <source>Appareils</source>
         <translation>Devices</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="551" />
+        <location filename="../apps/files/foldermodel.cpp" line="629" />
         <source>Disque de %1</source>
         <translation>%1 drive</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="580" />
+        <location filename="../apps/files/foldermodel.cpp" line="658" />
         <source>Serveur…</source>
         <translation>Server…</translation>
     </message>
     <message>
-        <location filename="../apps/files/foldermodel.cpp" line="601" />
+        <location filename="../apps/files/foldermodel.cpp" line="679" />
         <source>%1 libres sur %2</source>
         <translation>%1 free of %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../apps/files/foldermodel.cpp" line="617" />
+        <location filename="../apps/files/foldermodel.cpp" line="695" />
         <source>%n octet(s)</source>
         <translation><numerusform>%n byte</numerusform><numerusform>%n bytes</numerusform></translation>
     </message>
@@ -3182,337 +3190,352 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../apps/files/Main.qml" line="188" />
-        <location filename="../apps/files/Main.qml" line="488" />
-        <location filename="../apps/files/Main.qml" line="647" />
+        <location filename="../apps/files/Main.qml" line="203" />
+        <location filename="../apps/files/Main.qml" line="521" />
+        <location filename="../apps/files/Main.qml" line="682" />
         <source>Nouveau dossier</source>
         <translation>New folder</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="222" />
+        <location filename="../apps/files/Main.qml" line="237" />
         <source>« %1 » peut être retiré en toute sécurité.</source>
         <translation>“%1” can now be safely removed.</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="222" />
+        <location filename="../apps/files/Main.qml" line="237" />
         <source>Déconnecté.</source>
         <translation>Disconnected.</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="287" />
+        <location filename="../apps/files/Main.qml" line="305" />
         <source>Précédent (Alt+←)</source>
         <translation>Back (Alt+←)</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="288" />
+        <location filename="../apps/files/Main.qml" line="306" />
         <source>Suivant (Alt+→)</source>
         <translation>Forward (Alt+→)</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="317" />
+        <location filename="../apps/files/Main.qml" line="335" />
         <source>Filtrer ce dossier</source>
         <translation>Filter this folder</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="349" />
+        <location filename="../apps/files/Main.qml" line="351" />
+        <source>Avec les sous-dossiers</source>
+        <translation>Including subfolders</translation>
+    </message>
+    <message>
+        <location filename="../apps/files/Main.qml" line="351" />
+        <source>Ce dossier seul</source>
+        <translation>This folder only</translation>
+    </message>
+    <message>
+        <location filename="../apps/files/Main.qml" line="355" />
+        <source>Chercher aussi dans les sous-dossiers</source>
+        <translation>Also search in subfolders</translation>
+    </message>
+    <message>
+        <location filename="../apps/files/Main.qml" line="382" />
         <source>Nouveau dossier (Ctrl+Maj+N)</source>
         <translation>New folder (Ctrl+Shift+N)</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="406" />
+        <location filename="../apps/files/Main.qml" line="439" />
         <source>Fermer l'onglet (Ctrl+W)</source>
         <translation>Close tab (Ctrl+W)</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="424" />
+        <location filename="../apps/files/Main.qml" line="457" />
         <source>Les éléments de la corbeille peuvent être restaurés depuis leur menu.</source>
         <translation>Items in the trash can be restored from their menu.</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="425" />
-        <location filename="../apps/files/Main.qml" line="624" />
+        <location filename="../apps/files/Main.qml" line="458" />
+        <location filename="../apps/files/Main.qml" line="657" />
         <source>Vider la corbeille</source>
         <translation>Empty trash</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="471" />
+        <location filename="../apps/files/Main.qml" line="504" />
         <source>Aucun élément ne correspond à « %1 ».</source>
         <translation>Nothing matches "%1".</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="472" />
+        <location filename="../apps/files/Main.qml" line="505" />
         <source>La corbeille est vide.</source>
         <translation>The trash is empty.</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="472" />
+        <location filename="../apps/files/Main.qml" line="505" />
         <source>Ce dossier est vide.</source>
         <translation>This folder is empty.</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="481" />
+        <location filename="../apps/files/Main.qml" line="514" />
         <source>Glissez des fichiers ici, ou créez :</source>
         <translation>Drop files here, or create:</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="490" />
-        <location filename="../apps/files/Main.qml" line="493" />
-        <location filename="../apps/files/Main.qml" line="648" />
-        <location filename="../apps/files/Main.qml" line="649" />
+        <location filename="../apps/files/Main.qml" line="523" />
+        <location filename="../apps/files/Main.qml" line="526" />
+        <location filename="../apps/files/Main.qml" line="683" />
+        <location filename="../apps/files/Main.qml" line="684" />
         <source>Nouveau document</source>
         <translation>New document</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="623" />
+        <location filename="../apps/files/Main.qml" line="656" />
         <source>Restaurer</source>
         <translation>Restore</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="623" />
+        <location filename="../apps/files/Main.qml" line="656" />
         <source>Supprimer définitivement</source>
         <translation>Delete permanently</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="515" />
-        <location filename="../apps/files/Main.qml" line="626" />
+        <location filename="../apps/files/Main.qml" line="548" />
+        <location filename="../apps/files/Main.qml" line="659" />
         <location filename="../apps/installer/Main.qml" line="42" />
         <location filename="../apps/installer/Main.qml" line="299" />
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="211" />
+        <location filename="../apps/files/Main.qml" line="226" />
         <source>PDF créé : « %1 »</source>
         <translation>PDF created: “%1”</translation>
     </message>
     <message numerus="yes">
-        <location filename="../apps/files/Main.qml" line="211" />
+        <location filename="../apps/files/Main.qml" line="226" />
         <source>%n PDF créé(s)</source>
         <translation><numerusform>%n PDF created</numerusform><numerusform>%n PDFs created</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../apps/files/Main.qml" line="217" />
+        <location filename="../apps/files/Main.qml" line="232" />
         <source>%n copie(s) réduite(s) créée(s)</source>
         <translation><numerusform>%n reduced copy created</numerusform><numerusform>%n reduced copies created</numerusform></translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="321" />
-        <source>Rechercher ici</source>
-        <translation>Search here</translation>
-    </message>
-    <message>
-        <location filename="../apps/files/Main.qml" line="326" />
+        <location filename="../apps/files/Main.qml" line="359" />
         <source>Filtrer ce dossier (Ctrl+F)</source>
         <translation>Filter this folder (Ctrl+F)</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="331" />
+        <location filename="../apps/files/Main.qml" line="364" />
         <source>Vue en icônes (Ctrl+1)</source>
         <translation>Icon view (Ctrl+1)</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="337" />
+        <location filename="../apps/files/Main.qml" line="370" />
         <source>Vue en liste (Ctrl+2)</source>
         <translation>List view (Ctrl+2)</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="344" />
+        <location filename="../apps/files/Main.qml" line="377" />
         <source>Trier</source>
         <translation>Sort</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="360" />
+        <location filename="../apps/files/Main.qml" line="393" />
         <source>Trier par</source>
         <translation>Sort by</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="361" />
+        <location filename="../apps/files/Main.qml" line="394" />
         <source>Nom</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="362" />
+        <location filename="../apps/files/Main.qml" line="395" />
         <source>Date de modification</source>
         <translation>Date modified</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="363" />
-        <location filename="../apps/files/Main.qml" line="560" />
+        <location filename="../apps/files/Main.qml" line="396" />
+        <location filename="../apps/files/Main.qml" line="593" />
         <source>Taille</source>
         <translation>Size</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="364" />
+        <location filename="../apps/files/Main.qml" line="397" />
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="366" />
+        <location filename="../apps/files/Main.qml" line="399" />
         <source>Ordre décroissant</source>
         <translation>Descending order</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="535" />
+        <location filename="../apps/files/Main.qml" line="568" />
         <source>1 élément</source>
         <translation>1 item</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="535" />
+        <location filename="../apps/files/Main.qml" line="568" />
         <source>%1 éléments</source>
         <translation>%1 items</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="539" />
+        <location filename="../apps/files/Main.qml" line="572" />
         <source>%1 sélectionnés</source>
         <translation>%1 selected</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="549" />
+        <location filename="../apps/files/Main.qml" line="582" />
         <source>Masquer les %1 éléments cachés</source>
         <translation>Hide the %1 hidden items</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="549" />
+        <location filename="../apps/files/Main.qml" line="582" />
         <source>%1 éléments cachés · Afficher</source>
         <translation>%1 hidden items · Show</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="600" />
+        <location filename="../apps/files/Main.qml" line="633" />
         <source>Convertir en PDF</source>
         <translation>Convert to PDF</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="601" />
+        <location filename="../apps/files/Main.qml" line="634" />
         <source>Réduire ou convertir…</source>
         <translation>Reduce or convert…</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="602" />
+        <location filename="../apps/files/Main.qml" line="635" />
         <source>Envoyer par e-mail</source>
         <translation>Send by email</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="626" />
+        <location filename="../apps/files/Main.qml" line="659" />
         <source>Entrée</source>
         <translation>Enter</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="626" />
-        <location filename="../apps/files/Main.qml" line="628" />
+        <location filename="../apps/files/Main.qml" line="659" />
+        <location filename="../apps/files/Main.qml" line="661" />
         <source>Ouvrir avec %1</source>
         <translation>Open with %1</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="629" />
+        <location filename="../apps/files/Main.qml" line="662" />
         <source>Autre application…</source>
         <translation>Other application…</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="630" />
+        <location filename="../apps/files/Main.qml" line="663" />
         <source>Ouvrir dans un nouvel onglet</source>
         <translation>Open in a new tab</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="631" />
-        <source>Retirer des favoris</source>
-        <translation>Remove from favourites</translation>
+        <location filename="../apps/files/Main.qml" line="664" />
+        <source>Afficher dans son dossier</source>
+        <translation>Show in its folder</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="631" />
-        <source>Ajouter aux favoris</source>
-        <translation>Add to favourites</translation>
+        <location filename="../apps/files/Main.qml" line="665" />
+        <source>Détacher de la barre latérale</source>
+        <translation>Unpin from the sidebar</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="634" />
+        <location filename="../apps/files/Main.qml" line="666" />
+        <source>Épingler dans la barre latérale</source>
+        <translation>Pin to the sidebar</translation>
+    </message>
+    <message>
+        <location filename="../apps/files/Main.qml" line="669" />
         <source>Extraire ici</source>
         <translation>Extract here</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="635" />
+        <location filename="../apps/files/Main.qml" line="670" />
         <source>Compresser en .zip</source>
         <translation>Compress to .zip</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="639" />
+        <location filename="../apps/files/Main.qml" line="674" />
         <source>Couper</source>
         <translation>Cut</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="640" />
+        <location filename="../apps/files/Main.qml" line="675" />
         <source>Copier</source>
         <translation>Copy</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="641" />
-        <location filename="../apps/files/Main.qml" line="653" />
+        <location filename="../apps/files/Main.qml" line="676" />
+        <location filename="../apps/files/Main.qml" line="688" />
         <source>Coller</source>
         <translation>Paste</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="643" />
+        <location filename="../apps/files/Main.qml" line="678" />
         <source>Renommer…</source>
         <translation>Rename…</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="644" />
+        <location filename="../apps/files/Main.qml" line="679" />
         <location filename="../apps/viewer/Main.qml" line="272" />
         <source>Mettre à la corbeille</source>
         <translation>Move to trash</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="644" />
+        <location filename="../apps/files/Main.qml" line="679" />
         <location filename="../apps/monitor/Main.qml" line="399" />
         <location filename="../apps/viewer/Main.qml" line="272" />
         <source>Suppr</source>
         <translation>Del</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="646" />
+        <location filename="../apps/files/Main.qml" line="681" />
         <source>Propriétés</source>
         <translation>Properties</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="648" />
+        <location filename="../apps/files/Main.qml" line="683" />
         <source>Nouveau document texte</source>
         <translation>New text document</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="649" />
+        <location filename="../apps/files/Main.qml" line="684" />
         <source>Nouveau document Writer</source>
         <translation>New Writer document</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="650" />
+        <location filename="../apps/files/Main.qml" line="685" />
         <source>Nouveau classeur Calc</source>
         <translation>New Calc spreadsheet</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="650" />
+        <location filename="../apps/files/Main.qml" line="685" />
         <source>Nouveau classeur</source>
         <translation>New spreadsheet</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="651" />
+        <location filename="../apps/files/Main.qml" line="686" />
         <source>Nouvelle présentation Impress</source>
         <translation>New Impress presentation</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="651" />
+        <location filename="../apps/files/Main.qml" line="686" />
         <source>Nouvelle présentation</source>
         <translation>New presentation</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="655" />
+        <location filename="../apps/files/Main.qml" line="690" />
         <source>Afficher les fichiers cachés</source>
         <translation>Show hidden files</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="656" />
+        <location filename="../apps/files/Main.qml" line="691" />
         <source>Ouvrir un terminal ici</source>
         <translation>Open a terminal here</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="658" />
+        <location filename="../apps/files/Main.qml" line="693" />
         <source>Propriétés du dossier</source>
         <translation>Folder properties</translation>
     </message>
@@ -4074,7 +4097,7 @@
         <translation>Name of desktop %1</translation>
     </message>
     <message>
-        <location filename="../apps/files/Main.qml" line="565" />
+        <location filename="../apps/files/Main.qml" line="598" />
         <location filename="../apps/settings/Main.qml" line="433" />
         <source>Taille des icônes</source>
         <translation>Icon size</translation>
@@ -5232,6 +5255,7 @@
         <translation>Featured</translation>
     </message>
     <message>
+        <location filename="../apps/files/Main.qml" line="339" />
         <location filename="../apps/settings/Main.qml" line="105" />
         <location filename="../apps/store/Main.qml" line="73" />
         <source>Rechercher</source>
@@ -5294,6 +5318,7 @@
         <translation>Type the name of an app or what you want to do ("photo", "music"…).</translation>
     </message>
     <message>
+        <location filename="../apps/files/Main.qml" line="351" />
         <location filename="../apps/store/Main.qml" line="314" />
         <location filename="../apps/updates/Main.qml" line="139" />
         <source>Recherche…</source>
@@ -8086,59 +8111,80 @@
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../apps/files/Sidebar.qml" line="19" />
-        <source>Favoris</source>
-        <translation>Favourites</translation>
+        <location filename="../apps/files/Sidebar.qml" line="20" />
+        <source>Épinglés</source>
+        <translation>Pinned</translation>
     </message>
     <message>
-        <location filename="../apps/files/Sidebar.qml" line="50" />
+        <location filename="../apps/files/Sidebar.qml" line="51" />
         <source>Emplacements</source>
         <translation>Places</translation>
     </message>
     <message>
-        <location filename="../apps/files/Sidebar.qml" line="50" />
+        <location filename="../apps/files/Sidebar.qml" line="51" />
         <source>Arborescence</source>
         <translation>Folder tree</translation>
     </message>
     <message>
-        <location filename="../apps/files/Sidebar.qml" line="84" />
+        <location filename="../apps/files/Sidebar.qml" line="85" />
         <source>Dossier personnel</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../apps/files/Sidebar.qml" line="85" />
+        <location filename="../apps/files/Sidebar.qml" line="86" />
         <source>Système de fichiers</source>
         <translation>File system</translation>
     </message>
     <message>
-        <location filename="../apps/files/Sidebar.qml" line="147" />
+        <location filename="../apps/files/Sidebar.qml" line="152" />
         <source>Replier</source>
         <translation>Collapse</translation>
     </message>
     <message>
-        <location filename="../apps/files/Sidebar.qml" line="147" />
+        <location filename="../apps/files/Sidebar.qml" line="152" />
         <source>Déplier</source>
         <translation>Expand</translation>
     </message>
     <message>
-        <location filename="../apps/files/Sidebar.qml" line="218" />
+        <location filename="../apps/files/Sidebar.qml" line="186" />
+        <source>Déposer ici pour épingler</source>
+        <translation>Drop here to pin</translation>
+    </message>
+    <message>
+        <location filename="../apps/files/Sidebar.qml" line="239" />
         <source>Éjecter</source>
         <translation>Eject</translation>
     </message>
     <message>
-        <location filename="../apps/files/Sidebar.qml" line="243" />
+        <location filename="../apps/files/Sidebar.qml" line="264" />
         <source>Disque</source>
         <translation>Disk</translation>
     </message>
     <message>
-        <location filename="../apps/files/Sidebar.qml" line="249" />
+        <location filename="../apps/files/Sidebar.qml" line="270" />
         <source>Espace disque utilisé</source>
         <translation>Disk space used</translation>
     </message>
     <message>
-        <location filename="../apps/files/Sidebar.qml" line="263" />
-        <source>Retirer des favoris</source>
-        <translation>Remove from favourites</translation>
+        <location filename="../apps/files/Sidebar.qml" line="284" />
+        <source>Monter</source>
+        <translation>Move up</translation>
+    </message>
+    <message>
+        <location filename="../apps/files/Sidebar.qml" line="284" />
+        <source>Descendre</source>
+        <translation>Move down</translation>
+    </message>
+    <message>
+        <location filename="../apps/files/Sidebar.qml" line="284" />
+        <location filename="../apps/files/Sidebar.qml" line="298" />
+        <source>Détacher de la barre latérale</source>
+        <translation>Unpin from the sidebar</translation>
+    </message>
+    <message>
+        <location filename="../apps/files/Sidebar.qml" line="298" />
+        <source>Épingler dans la barre latérale</source>
+        <translation>Pin to the sidebar</translation>
     </message>
 </context>
 <context>

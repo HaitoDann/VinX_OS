@@ -31,6 +31,8 @@ GridView {
         id: cell
         required property int index
         required property string name
+        required property string displayName
+        required property string location
         required property url url
         required property bool isDir
         required property bool isImage
@@ -55,16 +57,25 @@ GridView {
         Label {
             visible: grid.host.renaming !== cell.name
             anchors { top: icon.bottom; topMargin: 6; left: parent.left; right: parent.right; margins: 6 }
-            text: cell.name
+            text: cell.displayName
             horizontalAlignment: Text.AlignHCenter
             font.pixelSize: Theme.fsSm
             lineHeight: 1.1
-            wrapMode: Text.WrapAtWordBoundaryOrAnywhere; maximumLineCount: 2; elide: Text.ElideRight
+            wrapMode: Text.WrapAtWordBoundaryOrAnywhere; maximumLineCount: cell.location ? 1 : 2; elide: Text.ElideRight
+            // Résultat de recherche dans les sous-dossiers : dossier où il se trouve, sous le nom.
+            Label {
+                visible: cell.location !== ""
+                anchors { top: parent.bottom; left: parent.left; right: parent.right }
+                text: cell.location === "./" ? qsTr("Ici") : cell.location
+                horizontalAlignment: Text.AlignHCenter
+                level: Label.Tertiary; font.pixelSize: Theme.fsXs
+                elide: Text.ElideMiddle
+            }
         }
         Loader {
             active: grid.host.renaming === cell.name
             anchors { top: icon.bottom; topMargin: 4; left: parent.left; right: parent.right; margins: 4 }
-            sourceComponent: RenameField { name: cell.name; url: cell.url; onFinished: { grid.host.renaming = ""; grid.forceActiveFocus() } }
+            sourceComponent: RenameField { name: cell.displayName; url: cell.url; onFinished: { grid.host.renaming = ""; grid.forceActiveFocus() } }
         }
         // Glisser : la sélection part comme liste d'URL (vers Fichiers ou une autre application).
         Item {

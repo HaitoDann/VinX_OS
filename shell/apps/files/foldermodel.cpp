@@ -170,6 +170,70 @@ FolderModel::FolderModel(QObject *parent)
 
 FolderModel::~FolderModel() = default;
 
+bool FolderModel::recursiveActive() const
+{
+    return m_recursive && !m_filter.isEmpty() && m_url.isLocalFile();
+}
+
+void FolderModel::setRecursive(bool r)
+{
+    if (r == m_recursive)
+        return;
+    m_recursive = r;
+    Q_EMIT recursiveChanged();
+    applyFilter();
+}
+
+// Recherche dans toute l'arborescence du dossier, dans un fil à part ; au plus 1 000 résultats.
+// Le nom affiché dans la liste est le chemin relatif (unique), « displayName » le nom seul.
+void FolderModel::startSearch()
+{
+    const quint64 gen = ++m_searchGeneration;
+    const QString root = m_url.toLocalFile();
+    const QString needle = m_filter;
+    const bool hidden = m_showHidden;
+    QPointer<FolderModel> self(this);
+    if (!m_searching) { m_searching = true; Q_EMIT searchingChanged(); }
+    QThreadPool::globalInstance()->start([self, gen, root, needle, hidden] {
+        QList<FolderEntry> found;
+        QDir::Filters f = QDir::AllEntries | QDir::NoDotAndDotDot;
+        if (hidden)
+            f |= QDir::Hidden;
+        QDirIterator it(root, f, QDirIterator::Subdirectories);
+        const QDir base(root);
+        int seen = 0;
+        while (it.hasNext() && found.size() < 1000 && ++seen < 300000) {
+            it.next();
+            const QFileInfo fi = it.fileInfo();
+            const QString rel = base.relativeFilePath(fi.absoluteFilePath());
+            if (!hidden && (rel.startsWith(QLatin1Char('.')) || rel.contains(QLatin1String("/."))))
+                continue;
+            if (!fi.fileName().contains(needle, Qt::CaseInsensitive))
+                continue;
+            FolderEntry e = FolderEntry::fromFileInfo(fi);
+            e.name = rel;
+            e.location = QFileInfo(rel).path() == QLatin1String(".") ? QString() : QFileInfo(rel).path();
+            if (e.location.isEmpty())
+                e.location = QStringLiteral("./");
+            found.append(e);
+            if (self.isNull())
+                return;
+        }
+        QMetaObject::invokeMethod(qApp, [self, gen, found = std::move(found)]() mutable {
+            if (!self || gen != self->m_searchGeneration)
+                return;
+            self->sortEntries(found);
+            self->beginResetModel();
+            self->m_visible = found;
+            self->endResetModel();
+            self->m_searching = false;
+            Q_EMIT self->searchingChanged();
+            Q_EMIT self->countChanged();
+            Q_EMIT self->entriesUpdated();
+        }, Qt::QueuedConnection);
+    });
+}
+
 int FolderModel::rowCount(const QModelIndex &parent) const
 {
     return parent.isValid() ? 0 : int(m_visible.size());
@@ -190,6 +254,8 @@ QVariant FolderModel::data(const QModelIndex &index, int role) const
     case ModifiedRole: return e.modified;
     case MimeTypeRole: return e.mimeType;
     case IconNameRole: return e.iconName;
+    case LocationRole: return e.location;
+    case DisplayNameRole: return e.location.isEmpty() ? e.name : e.url.fileName();
     case IsImageRole: return e.url.isLocalFile() && e.mimeType.startsWith(QLatin1String("image/")) && e.size < 40 * 1024 * 1024;
     }
     return {};
@@ -199,7 +265,7 @@ QHash<int, QByteArray> FolderModel::roleNames() const
 {
     return {{NameRole, "name"}, {UrlRole, "url"}, {PathRole, "path"}, {IsDirRole, "isDir"}, {SizeRole, "size"},
             {SizeTextRole, "sizeText"}, {ModifiedRole, "modified"}, {MimeTypeRole, "mimeType"},
-            {IconNameRole, "iconName"}, {IsImageRole, "isImage"}};
+            {IconNameRole, "iconName"}, {IsImageRole, "isImage"}, {LocationRole, "location"}, {DisplayNameRole, "displayName"}};
 }
 
 void FolderModel::setUrl(const QUrl &url)
@@ -336,6 +402,18 @@ static bool sameEntry(const FolderEntry &a, const FolderEntry &b)
 
 void FolderModel::applyFilter()
 {
+    if (recursiveActive()) {
+        // Recherche dans les sous-dossiers : lancée après une courte pause de frappe.
+        if (!m_searchDelay) {
+            m_searchDelay = new QTimer(this);
+            m_searchDelay->setSingleShot(true);
+            m_searchDelay->setInterval(220);
+            connect(m_searchDelay, &QTimer::timeout, this, &FolderModel::startSearch);
+        }
+        m_searchDelay->start();
+        return;
+    }
+    if (m_searching) { ++m_searchGeneration; m_searching = false; Q_EMIT searchingChanged(); }
     QList<FolderEntry> visible;
     int hidden = 0;
     for (const FolderEntry &e : std::as_const(m_all)) {

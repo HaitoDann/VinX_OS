@@ -42,7 +42,18 @@ Window {
     property var favorites: { try { return JSON.parse(String(Preferences.value("files/favorites", "[]"))) || [] } catch (e) { return [] } }
     function isFavorite(u) { return favorites.some(f => f.url === u.toString()) }
     function saveFavorites(list) { favorites = list; Preferences.setValue("files/favorites", JSON.stringify(list)) }
-    function addFavorite(u, name) { if (!isFavorite(u)) saveFavorites(favorites.concat([{ name: name, url: u.toString() }])) }
+    // Épingler (0.65) : dossiers et fichiers ; isDir faux = le fichier s'ouvre au clic.
+    function addFavorite(u, name, isDir) {
+        if (isFavorite(u)) return
+        const dir = isDir === undefined ? FileOps.properties(u).isDir !== false : isDir
+        const n = name || decodeURIComponent(u.toString().replace(/\/+$/, "").split("/").pop())
+        saveFavorites(favorites.concat([{ name: n, url: u.toString(), isDir: dir }]))
+    }
+    function moveFavorite(u, d) {
+        const l = favorites.slice(), i = l.findIndex(f => f.url === u.toString()), j = i + d
+        if (i < 0 || j < 0 || j >= l.length) return
+        const t = l[i]; l[i] = l[j]; l[j] = t; saveFavorites(l)
+    }
     function removeFavorite(u) { saveFavorites(favorites.filter(f => f.url !== u.toString())) }
     // Champ de filtre ouvert (loupe ou Ctrl+F) ; il se referme quand il perd le focus en restant vide.
     property bool filterOpen: false
@@ -50,6 +61,9 @@ Window {
     // Taille des icônes (nouveau look, point 3) : 48 à 128 px, 64 par défaut, réglée dans la barre d'état.
     property int iconSize: Math.max(48, Math.min(128, Number(Preferences.value("files/iconSize", 64)) || 64))
     function setIconSize(v) { iconSize = v; Preferences.setValue("files/iconSize", v) }
+    // Recherche dans les sous-dossiers (0.65), activée par défaut.
+    property bool searchRecursive: String(Preferences.value("files/searchRecursive", true)) !== "false"
+    function setSearchRecursive(on) { searchRecursive = on; Preferences.setValue("files/searchRecursive", on) }
     property bool showHiddenFiles: String(Preferences.value("files/showHidden", false)) === "true"
     function setShowHidden(on) { showHiddenFiles = on; Preferences.setValue("files/showHidden", on) }
 
@@ -58,6 +72,7 @@ Window {
         id: folder
         url: win.startUrl
         showHidden: win.showHiddenFiles
+        recursive: win.searchRecursive
         sortKey: String(Preferences.value("files/sortKey", "name"))
         sortDescending: String(Preferences.value("files/sortDescending", false)) === "true"
         onUrlChanged: { win.clearSelection(); filterField.text = ""; win.filterOpen = filterField.activeFocus }
@@ -266,10 +281,13 @@ Window {
             if (u.startsWith("device:")) FileOps.mount(url)
             else if (u.startsWith("gvfs:")) FileOps.mountRemote(u.slice(5))
             else if (u === "connect:") connectDialog.openNew()
+            else if (win.favorites.some(f => f.url === u && f.isDir === false)) FileOps.open(url)
             else win.go(url)
         }
         favorites: win.favorites
         onRemoveFavorite: (url) => win.removeFavorite(url)
+        onAddFavorite: (url, name) => win.addFavorite(url, name)
+        onMoveFavorite: (url, d) => win.moveFavorite(url, d)
         onEjectRequested: (url) => { if (folder.url.toString().startsWith(url.toString())) win.go(folder.urlFromText("~")); FileOps.eject(url) }
         // Corbeille : y déposer = mettre à la corbeille.
         onDropRequested: (urls, dest, copy) => dest.toString().startsWith("trash:") ? FileOps.trash(urls) : win.dropUrls(urls, dest, copy)
@@ -318,8 +336,23 @@ Window {
                     onTextChanged: folder.filter = text
                     Keys.onEscapePressed: { text = ""; win.filterOpen = false; view.forceActiveFocus() }
                     Keys.onDownPressed: { view.forceActiveFocus(); if (folder.count) win.select(0, 0) }
-                    Label { visible: !filterField.text; text: qsTr("Rechercher ici"); level: Label.Tertiary; anchors.verticalCenter: parent.verticalCenter }
+                    Label { visible: !filterField.text; text: qsTr("Rechercher"); level: Label.Tertiary; anchors.verticalCenter: parent.verticalCenter }
                 }
+            }
+            // Portée de la recherche : ce dossier seul ou aussi ses sous-dossiers.
+            Rectangle {
+                id: scopeChip
+                visible: filterField.text !== "" && folder.url.toString().startsWith("file:")
+                width: scopeLabel.implicitWidth + Theme.space3 * 2; height: 26; radius: 13
+                anchors.verticalCenter: parent.verticalCenter
+                color: win.searchRecursive ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.20) : Theme.surfaceSunken
+                border.width: 1; border.color: win.searchRecursive ? Theme.accentForeground : Theme.border
+                Label { id: scopeLabel; anchors.centerIn: parent; font.pixelSize: Theme.fsXs
+                        text: folder.searching ? qsTr("Recherche…") : win.searchRecursive ? qsTr("Avec les sous-dossiers") : qsTr("Ce dossier seul")
+                        color: win.searchRecursive ? Theme.accentForeground : Theme.textSecondary }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setSearchRecursive(!win.searchRecursive) }
+                Accessible.role: Accessible.Button
+                Accessible.name: qsTr("Chercher aussi dans les sous-dossiers")
             }
             IconButton {
                 visible: !filterBox.shown
@@ -627,8 +660,10 @@ Window {
                    // Ouvrir avec (ADR 0059) : autres applications capables d'ouvrir ce fichier, puis « Autre application… ».
                    win.openWithEntries.slice(1, 4).map(a => ({ text: qsTr("Ouvrir avec %1").arg(a.name), act: "openwith", app: a.id })),
                    win.openWithEntries.length ? [{ text: qsTr("Autre application…"), act: "openother" }] : [],
-                   win.current >= 0 && folder.get(win.current).isDir ? [{ text: qsTr("Ouvrir dans un nouvel onglet"), act: "tab" },
-                       win.isFavorite(folder.get(win.current).url) ? { text: qsTr("Retirer des favoris"), act: "unfav" } : { text: qsTr("Ajouter aux favoris"), act: "fav" }] : []).concat(
+                   win.current >= 0 && folder.get(win.current).isDir ? [{ text: qsTr("Ouvrir dans un nouvel onglet"), act: "tab" }] : [],
+                   win.current >= 0 && folder.get(win.current).location ? [{ text: qsTr("Afficher dans son dossier"), act: "reveal" }] : [],
+                   win.current >= 0 && !win.inTrash ? [win.isFavorite(folder.get(win.current).url) ? { text: qsTr("Détacher de la barre latérale"), act: "unfav" }
+                                                                                       : { text: qsTr("Épingler dans la barre latérale"), act: "fav" }] : []).concat(
                    // Archives (ADR 0052) : extraire une archive, compresser la sélection.
                    folder.url.toString().startsWith("file:") ? (win.selectedCount <= 1 && win.current >= 0 && FileOps.isArchive(folder.get(win.current).name)
                        ? [{ separator: true }, { text: qsTr("Extraire ici"), act: "extract" }]
@@ -663,7 +698,8 @@ Window {
                 case "openwith": DefaultApps.openWith(e.app, folder.get(win.current).path); break
                 case "openother": openWith.ask(folder.get(win.current).path); break
                 case "props": properties.show(contextMenu.onItem ? folder.get(win.current).url : folder.url); break
-                case "fav": win.addFavorite(folder.get(win.current).url, folder.get(win.current).name); break
+                case "fav": { const e = folder.get(win.current); win.addFavorite(e.url, e.displayName, e.isDir); break }
+                case "reveal": { const e = folder.get(win.current); const u = e.url.toString(); win.go(u.slice(0, u.lastIndexOf("/"))); win.pendingSelect = e.displayName; break }
                 case "unfav": win.removeFavorite(folder.get(win.current).url); break
                 case "tab": win.newTab(folder.get(win.current).url); break
                 case "cut": FileOps.setClipboard(win.selectedUrls(), true); break

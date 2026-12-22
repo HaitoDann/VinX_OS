@@ -16,6 +16,7 @@ struct FolderEntry {
     QDateTime modified;
     QString mimeType;
     QString iconName;
+    QString location;   // recherche dans les sous-dossiers : dossier relatif (« Projets/VinX »)
 
     static FolderEntry fromFileInfo(const QFileInfo &fi)
     {

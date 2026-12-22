@@ -2,6 +2,7 @@
 
 #include <QAbstractListModel>
 #include <QFileSystemWatcher>
+#include <QTimer>
 #include <QUrl>
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
@@ -31,10 +32,13 @@ class FolderModel : public QAbstractListModel
     Q_PROPERTY(bool sortDescending READ sortDescending WRITE setSortDescending NOTIFY sortChanged)
     // Éléments cachés (nom commençant par un point) du dossier, affichés ou non.
     Q_PROPERTY(int hiddenCount READ hiddenCount NOTIFY countChanged)
+    // Recherche dans les sous-dossiers (0.65) : avec un filtre, résultats de toute l'arborescence locale.
+    Q_PROPERTY(bool recursive READ recursive WRITE setRecursive NOTIFY recursiveChanged)
+    Q_PROPERTY(bool searching READ searching NOTIFY searchingChanged)
 
 public:
     enum Roles { NameRole = Qt::UserRole + 1, UrlRole, PathRole, IsDirRole, SizeRole, SizeTextRole,
-                 ModifiedRole, MimeTypeRole, IconNameRole, IsImageRole };
+                 ModifiedRole, MimeTypeRole, IconNameRole, IsImageRole, LocationRole, DisplayNameRole };
 
     explicit FolderModel(QObject *parent = nullptr);
     ~FolderModel() override;
@@ -59,6 +63,9 @@ public:
     bool sortDescending() const { return m_sortDescending; }
     void setSortDescending(bool d);
     int hiddenCount() const { return m_hiddenCount; }
+    bool recursive() const { return m_recursive; }
+    void setRecursive(bool r);
+    bool searching() const { return m_searching; }
 
     Q_INVOKABLE void refresh();
     Q_INVOKABLE QUrl parentUrl() const;
@@ -85,6 +92,8 @@ Q_SIGNALS:
     void filterChanged();
     void countChanged();
     void sortChanged();
+    void recursiveChanged();
+    void searchingChanged();
     // Liste mise à jour (lecture terminée, fichier ajouté ou renommé), même à nombre égal.
     void entriesUpdated();
     void loadingChanged();
@@ -97,6 +106,8 @@ private:
     void setError(const QString &e);
     void listLocal();
     void sortEntries(QList<FolderEntry> &entries) const;
+    bool recursiveActive() const;
+    void startSearch();
 
     QUrl m_url;
     bool m_showHidden = false;
@@ -108,6 +119,10 @@ private:
     QString m_sortKey = QStringLiteral("name");
     bool m_sortDescending = false;
     int m_hiddenCount = 0;
+    bool m_recursive = false;
+    bool m_searching = false;
+    quint64 m_searchGeneration = 0;
+    QTimer *m_searchDelay = nullptr;
     quint64 m_generation = 0;           // lecture en cours (les lectures périmées sont ignorées)
     QFileSystemWatcher m_watcher;
 #ifdef VINX_HAVE_KIO
