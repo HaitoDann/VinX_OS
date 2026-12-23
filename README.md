@@ -33,6 +33,7 @@ Identité : thème clair, **vert du logo `#10DD8C`**, police IBM Plex Sans, desi
 |---|---|
 | Construire l'ISO | `sudo ./distro/build.sh` (Debian 13) — [ADR 0007](docs/adr/0007-construction-iso.md) |
 | Installer VinX | [docs/INSTALL.md](docs/INSTALL.md) |
+| Dessiner un écran ou un widget | [docs/STUDIO.md](docs/STUDIO.md) |
 | Faire évoluer VinX depuis VinX | `vinx-dev` — [docs/DEV.md](docs/DEV.md) |
 | Dépôt de mises à jour | [docs/APT.md](docs/APT.md) |
 | Tests | [docs/TESTS.md](docs/TESTS.md) |

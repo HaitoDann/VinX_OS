@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=VinX Studio
+GenericName=Création d'écrans
+GenericName[en]=Screen designer
+Comment=Dessiner une page de Paramètres ou un widget avec les composants VinX
+Comment[en]=Design a Settings page or a widget with VinX components
+Exec=vinx-studio %f
+Icon=org.vinx.studio
+Terminal=false
+Categories=Development;GUIDesigner;
+MimeType=text/x-qml;
+Keywords=studio;qml;interface;widget;paramètres;dessiner;claude;
+Keywords[en]=studio;qml;interface;widget;settings;design;claude;

@@ -256,3 +256,16 @@ qt_add_executable(tst_storage tst_storage.cpp ${PROJECT_SOURCE_DIR}/qml/Vinx/Sys
 target_include_directories(tst_storage PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/System")
 target_link_libraries(tst_storage PRIVATE Qt6::Test Qt6::DBus Qt6::Qml)
 add_test(NAME storage-media COMMAND tst_storage)
+
+# VinX Studio (ADR 0084) : --guide, --check, --render et suivi du fichier ; le reste dans tests/studio/*.qml.
+add_test(NAME studio COMMAND sh "${CMAKE_CURRENT_SOURCE_DIR}/studio-test.sh" "$<TARGET_FILE:vinx-studio>")
+qt_add_executable(tst_studio tst_studio.cpp "${PROJECT_SOURCE_DIR}/apps/studio/studiofile.cpp" "${PROJECT_SOURCE_DIR}/apps/studio/studiofile.h")
+target_include_directories(tst_studio PRIVATE "${PROJECT_SOURCE_DIR}/apps/studio")
+target_link_libraries(tst_studio PRIVATE Qt6::Test Qt6::Quick)
+target_compile_definitions(tst_studio PRIVATE VINX_BUILD_QML_DIR="${QT_QML_OUTPUT_DIRECTORY}")
+# Mêmes fichiers, à la même adresse que dans vinx-studio.
+file(GLOB STUDIO_QML "${PROJECT_SOURCE_DIR}/apps/studio/*.qml" "${PROJECT_SOURCE_DIR}/apps/studio/*.js")
+qt_add_resources(tst_studio studio_qml PREFIX /qt/qml/Vinx/Studio BASE "${PROJECT_SOURCE_DIR}/apps/studio" FILES ${STUDIO_QML})
+add_test(NAME studio-window COMMAND tst_studio)
+set_tests_properties(studio-window PROPERTIES ENVIRONMENT
+    "QT_QPA_PLATFORM=offscreen;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/config-qml;LANG=C.UTF-8")

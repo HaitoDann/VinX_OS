@@ -1,3 +1,16 @@
+vinx-shell (0.63.0) trixie; urgency=medium
+
+  * Nouvelle application VinX Studio (ADR 0084) : dessiner une page de
+    Paramètres ou un widget en glissant des composants VinX ; le fichier
+    enregistré est du QML avec les jetons du thème. Vue QML modifiable,
+    aperçu réel, essai des contrôles, suivi en direct d'un fichier modifié
+    par un autre programme, demande et réponse pour Claude.
+  * vinx-studio --guide, --check et --render : sans fenêtre, pour les scripts
+    et les assistants.
+  * Nouveau composant ClockLabel (heure ou date tenue à jour).
+
+ -- VinX OS <vinx@localhost>  Wed, 23 Dec 2026 14:00:00 +0100
+
 vinx-shell (0.62.3) trixie; urgency=medium
 
   * Dock, îlot média : boutons précédent, lecture/pause et suivant visibles

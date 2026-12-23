@@ -17,6 +17,7 @@ Item {
     property int align: Popover.Start
     property int padding: Theme.space1
     property bool closeOnOutsideClick: true
+    property bool opaque: false              // voir Surface.opaque
     // Ouverture depuis le point d'attache (centre de contrôle, ADR 0075) : le panneau grandit
     // légèrement depuis l'icône (200 ms, petit rebond) au lieu de glisser.
     property bool unfold: false
@@ -85,6 +86,7 @@ Item {
     Surface {
         id: panel
         kind: Surface.Strong
+        opaque: root.opaque
         elevation: 2
         width: body.childrenRect.width + root.padding * 2
         height: body.childrenRect.height + root.padding * 2

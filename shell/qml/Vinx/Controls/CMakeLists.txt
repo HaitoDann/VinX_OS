@@ -34,6 +34,7 @@ qt_add_qml_module(vinxcontrols
         WindowChrome.qml
         CornerFill.qml
         ListRow.qml
+        ClockLabel.qml
         BatteryIcon.qml
         FileTypeIcon.qml
         Slider.qml

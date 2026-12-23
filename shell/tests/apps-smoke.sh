@@ -36,7 +36,7 @@ for p in appearance wallpaper desktop dock notifications office displays sound p
 	run "settings-$p" "$(exe apps/settings/vinx-settings)" --page "$p"
 done
 for a in store/vinx-store files/vinx-files updates/vinx-updates welcome/vinx-welcome monitor/vinx-monitor \
-	calculator/vinx-calculator viewer/vinx-images; do
+	calculator/vinx-calculator viewer/vinx-images studio/vinx-studio; do
 	[ -x "$(exe apps/$a)" ] && run "$(basename "$a")" "$(exe apps/$a)"
 done
 # Installer (ADR 0063) : sans fichier, avec un fichier inconnu, et sur le store en mode « Installées ».

@@ -13,6 +13,7 @@ testable. En parallèle : **se détacher de KDE** (ADR 0051), étape par étape.
 | 4 — Paramètres | Pages natives (écrans, Wi-Fi, Bluetooth, son, énergie, imprimantes, pilotes, utilisateurs, sauvegarde, dépannage, mises à jour, accessibilité, clavier, raccourcis, applications par défaut) | ✅ à valider sur matériel |
 | 5 — Applications | Store, Fichiers (sans KIO ; Ouvrir avec, Propriétés, Favoris, réseau et téléphones par gvfs : ADR 0059 ; aperçu rapide), Terminal, Mises à jour, Moniteur, Capture et enregistrement d'écran, Presse-papiers, Images et PDF, Calculatrice | ✅ à valider sur matériel |
 | 5 quater — Installation d'applications | Installer : ouvrir un `.deb`, une `.AppImage` ou un `.flatpakref` téléchargé (ADR 0063, maquette A) | ✅ à vérifier sur le portable |
+| 5 quinquies — VinX Studio | Dessiner une page de Paramètres ou un widget, en QML (ADR 0084, [guide](STUDIO.md)) ; étape 2 à valider : poser ses widgets sur le bureau | ⏳ à voir sur le portable |
 | 5 bis — Système | Instantanés btrfs + retour arrière au démarrage (ADR 0031), sauvegarde des documents | ✅ à valider sur ISO neuve |
 | 5 ter — Traduction | Anglais (ADR 0034) | ✅ sauf catalogue du Store, noms d'accents, messages des scripts |
 | **6 — Consolidation** | Gel des fonctions, recette sur matériel ([RECETTE.md](RECETTE.md)), corrections, qualité | ⏳ **en cours** |

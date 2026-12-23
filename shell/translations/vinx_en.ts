@@ -1038,6 +1038,67 @@
     </message>
 </context>
 <context>
+    <name>Check</name>
+    <message>
+        <location filename="../apps/studio/Check.qml" line="20" />
+        <source>code non exécuté par l'aperçu sans accord : %1</source>
+        <translation>code the preview does not run without consent: %1</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Check.qml" line="22" />
+        <source>import non autorisé : %1</source>
+        <translation>import not allowed: %1</translation>
+    </message>
+</context>
+<context>
+    <name>ClaudePanel</name>
+    <message>
+        <location filename="../apps/studio/ClaudePanel.qml" line="24" />
+        <source>Le presse-papiers ne contient pas d'écran QML lisible (ligne %1 : %2).</source>
+        <translation>The clipboard does not contain a readable QML screen (line %1: %2).</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/ClaudePanel.qml" line="34" />
+        <source>Créer ou modifier avec Claude</source>
+        <translation>Create or edit with Claude</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/ClaudePanel.qml" line="35" />
+        <source>Votre demande</source>
+        <translation>Your request</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/ClaudePanel.qml" line="35" />
+        <source>Ex. : ajoute un réglage pour la taille du texte</source>
+        <translation>E.g. add a setting for the text size</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/ClaudePanel.qml" line="39" />
+        <source>Copier la demande</source>
+        <translation>Copy the request</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/ClaudePanel.qml" line="43" />
+        <source>Copié. Collez-la dans Claude, puis copiez sa réponse et revenez ici.</source>
+        <translation>Copied. Paste it into Claude, then copy the answer and come back here.</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/ClaudePanel.qml" line="46" />
+        <source>Coller la réponse</source>
+        <translation>Paste the answer</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/ClaudePanel.qml" line="52" />
+        <source>La demande contient l'écran actuel et la liste des composants VinX. Enregistrez le fichier pour que Claude Code puisse aussi le modifier directement.</source>
+        <translation>The request contains the current screen and the list of VinX components. Save the file so that Claude Code can also edit it directly.</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/ClaudePanel.qml" line="53" />
+        <source>La demande contient l'écran actuel et la liste des composants VinX. Claude Code peut aussi modifier le fichier : l'aperçu suit en direct.</source>
+        <translation>The request contains the current screen and the list of VinX components. Claude Code can also edit the file: the preview follows live.</translation>
+    </message>
+</context>
+<context>
     <name>ClipboardPanel</name>
     <message>
         <location filename="../qml/Vinx/Shell/ClipboardPanel.qml" line="29" />
@@ -1098,6 +1159,401 @@
         <location filename="../qml/Vinx/Shell/ClipboardPanel.qml" line="202" />
         <source>Tout effacer</source>
         <translation>Clear all</translation>
+    </message>
+</context>
+<context>
+    <name>CodeView</name>
+    <message>
+        <location filename="../apps/studio/CodeView.qml" line="62" />
+        <source>Code QML</source>
+        <translation>QML code</translation>
+    </message>
+</context>
+<context>
+    <name>ComponentList</name>
+    <message>
+        <location filename="../apps/studio/ComponentList.qml" line="47" />
+        <source>Ajouter : %1</source>
+        <translation>Add: %1</translation>
+    </message>
+</context>
+<context>
+    <name>Components</name>
+    <message>
+        <location filename="../apps/studio/Components.js" line="13" />
+        <location filename="../apps/studio/Components.js" line="15" />
+        <location filename="../apps/studio/Components.js" line="35" />
+        <location filename="../apps/studio/Components.js" line="37" />
+        <location filename="../apps/studio/Components.js" line="38" />
+        <location filename="../apps/studio/Components.js" line="61" />
+        <source>Texte</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="13" />
+        <location filename="../apps/studio/Components.js" line="19" />
+        <location filename="../apps/studio/Components.js" line="63" />
+        <source>Discret</source>
+        <translation>Subtle</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="14" />
+        <source>Accent</source>
+        <translation>Accent</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="14" />
+        <source>Danger</source>
+        <translation>Danger</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="15" />
+        <source>Légende</source>
+        <translation>Caption</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="15" />
+        <source>Groupe</source>
+        <translation>Group</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="16" />
+        <location filename="../apps/studio/Components.js" line="91" />
+        <source>Titre</source>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="16" />
+        <source>Page</source>
+        <translation>Page</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="16" />
+        <source>Géant</source>
+        <translation>Huge</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="17" />
+        <source>Fin</source>
+        <translation>Light</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="17" />
+        <location filename="../apps/studio/Components.js" line="63" />
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="17" />
+        <location filename="../apps/studio/Components.js" line="85" />
+        <source>Moyen</source>
+        <translation>Medium</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="18" />
+        <source>Gras</source>
+        <translation>Bold</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="19" />
+        <location filename="../apps/studio/Components.js" line="63" />
+        <source>Principal</source>
+        <translation>Primary</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="19" />
+        <source>Secondaire</source>
+        <translation>Secondary</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="22" />
+        <source>Ligne de réglage</source>
+        <translation>Setting row</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="22" />
+        <location filename="../apps/studio/Components.js" line="26" />
+        <location filename="../apps/studio/Components.js" line="30" />
+        <source>Disposition</source>
+        <translation>Layout</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="24" />
+        <source>Nouveau réglage</source>
+        <translation>New setting</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="25" />
+        <source>Intitulé</source>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="25" />
+        <source>Description</source>
+        <translation>Description</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="26" />
+        <source>Colonne</source>
+        <translation>Column</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="29" />
+        <location filename="../apps/studio/Components.js" line="33" />
+        <source>Écart</source>
+        <translation>Spacing</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="30" />
+        <source>Rangée</source>
+        <translation>Row</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="35" />
+        <location filename="../apps/studio/Components.js" line="42" />
+        <location filename="../apps/studio/Components.js" line="50" />
+        <source>Contenu</source>
+        <translation>Contents</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="39" />
+        <location filename="../apps/studio/Components.js" line="47" />
+        <source>Taille</source>
+        <translation>Size</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="40" />
+        <location filename="../apps/studio/Components.js" line="48" />
+        <source>Graisse</source>
+        <translation>Weight</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="41" />
+        <location filename="../apps/studio/Components.js" line="49" />
+        <source>Niveau</source>
+        <translation>Level</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="42" />
+        <source>Heure et date</source>
+        <translation>Time and date</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="45" />
+        <source>Format</source>
+        <translation>Format</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="46" />
+        <source>Jour et date</source>
+        <translation>Day and date</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="46" />
+        <source>Date courte</source>
+        <translation>Short date</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="50" />
+        <location filename="../apps/studio/Components.js" line="64" />
+        <location filename="../apps/studio/Components.js" line="69" />
+        <location filename="../apps/studio/Components.js" line="91" />
+        <source>Icône</source>
+        <translation>Icon</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="53" />
+        <source>Dessin</source>
+        <translation>Design</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="54" />
+        <location filename="../apps/studio/Components.js" line="81" />
+        <source>Largeur</source>
+        <translation>Width</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="55" />
+        <source>Hauteur</source>
+        <translation>Height</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="56" />
+        <source>Couleur</source>
+        <translation>Color</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="58" />
+        <location filename="../apps/studio/Components.js" line="60" />
+        <source>Bouton</source>
+        <translation>Button</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="58" />
+        <location filename="../apps/studio/Components.js" line="66" />
+        <location filename="../apps/studio/Components.js" line="71" />
+        <location filename="../apps/studio/Components.js" line="75" />
+        <location filename="../apps/studio/Components.js" line="82" />
+        <location filename="../apps/studio/Components.js" line="88" />
+        <source>Contrôles</source>
+        <translation>Controls</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="62" />
+        <source>Style</source>
+        <translation>Style</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="65" />
+        <source>Bouts ronds</source>
+        <translation>Rounded ends</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="66" />
+        <source>Bouton icône</source>
+        <translation>Icon button</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="68" />
+        <source>Ajouter</source>
+        <translation>Add</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="69" />
+        <source>Nom (accessibilité)</source>
+        <translation>Name (accessibility)</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="70" />
+        <source>Sans fond</source>
+        <translation>No background</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="71" />
+        <source>Interrupteur</source>
+        <translation>Switch</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="74" />
+        <source>Activé</source>
+        <translation>On</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="75" />
+        <source>Curseur</source>
+        <translation>Slider</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="79" />
+        <source>Minimum</source>
+        <translation>Minimum</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="79" />
+        <source>Maximum</source>
+        <translation>Maximum</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="80" />
+        <source>Valeur</source>
+        <translation>Value</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="82" />
+        <source>Choix</source>
+        <translation>Choice</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="85" />
+        <source>Petit</source>
+        <translation>Small</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="85" />
+        <source>Grand</source>
+        <translation>Large</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="86" />
+        <source>Options (une par ligne)</source>
+        <translation>Options (one per line)</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="87" />
+        <source>Option choisie (0 = première)</source>
+        <translation>Selected option (0 = first)</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="88" />
+        <location filename="../apps/studio/Components.js" line="90" />
+        <source>Tuile</source>
+        <translation>Tile</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="90" />
+        <location filename="../apps/studio/Components.js" line="92" />
+        <source>Activée</source>
+        <translation>On</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="92" />
+        <source>État</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="95" />
+        <source>Widget</source>
+        <translation>Widget</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="96" />
+        <source>Identifiant</source>
+        <translation>Identifier</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="102" />
+        <source>Batterie</source>
+        <translation>Battery</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="103" />
+        <source>Réseau</source>
+        <translation>Network</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="104" />
+        <source>Volume</source>
+        <translation>Volume</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="105" />
+        <source>Musique en cours</source>
+        <translation>Now playing</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="240" />
+        <source>Widget dessiné avec VinX Studio</source>
+        <translation>Widget designed with VinX Studio</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="240" />
+        <source>Page dessinée avec VinX Studio</source>
+        <translation>Page designed with VinX Studio</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="246" />
+        <source>Nouvelle page</source>
+        <translation>New page</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="247" />
+        <source>Premier réglage</source>
+        <translation>First setting</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Components.js" line="247" />
+        <source>Ce que fait ce réglage, en une phrase.</source>
+        <translation>What this setting does, in one sentence.</translation>
     </message>
 </context>
 <context>
@@ -3064,6 +3520,85 @@
     </message>
 </context>
 <context>
+    <name>Inspector</name>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="36" />
+        <source>Racine du document</source>
+        <translation>Document root</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="41" />
+        <source>Monter</source>
+        <translation>Move up</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="42" />
+        <source>Descendre</source>
+        <translation>Move down</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="43" />
+        <source>Dupliquer</source>
+        <translation>Duplicate</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="44" />
+        <source>Supprimer</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="49" />
+        <source>Ce composant n'est pas dans le catalogue. Il est gardé tel quel ; modifiez-le dans la vue QML.</source>
+        <translation>This component is not in the catalogue. It is kept as is; edit it in the QML view.</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="128" />
+        <source>Aucune icône</source>
+        <translation>No icon</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="138" />
+        <source>Texte fixe</source>
+        <translation>Fixed text</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="140" />
+        <source>Texte</source>
+        <translation>Text</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="145" />
+        <source>Suit la préférence ci-dessous. L'aperçu montre sa valeur par défaut.</source>
+        <translation>Follows the preference below. The preview shows its default value.</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="152" />
+        <source>Remplacer par une valeur simple</source>
+        <translation>Replace with a simple value</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="165" />
+        <location filename="../apps/studio/Inspector.qml" line="167" />
+        <source>Préférence VinX</source>
+        <translation>VinX preference</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="168" />
+        <source>groupe/nom</source>
+        <translation>group/name</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="180" />
+        <source>Écrivez une clé comme « dock/taille », sans espace ni accent.</source>
+        <translation>Write a key such as “dock/size”, without spaces or accents.</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Inspector.qml" line="181" />
+        <source>Le contrôle lit et enregistre cette clé de shell.ini. Vide : il ne règle rien.</source>
+        <translation>The control reads and saves this key of shell.ini. Empty: it sets nothing.</translation>
+    </message>
+</context>
+<context>
     <name>LocalApps</name>
     <message>
         <location filename="../qml/Vinx/System/localapps.cpp" line="403" />
@@ -3267,6 +3802,7 @@
         <location filename="../apps/files/Main.qml" line="583" />
         <location filename="../apps/installer/Main.qml" line="42" />
         <location filename="../apps/installer/Main.qml" line="299" />
+        <location filename="../apps/studio/Main.qml" line="177" />
         <source>Ouvrir</source>
         <translation>Open</translation>
     </message>
@@ -4813,6 +5349,7 @@
         <location filename="../apps/monitor/Main.qml" line="380" />
         <location filename="../apps/monitor/Main.qml" line="399" />
         <location filename="../apps/settings/Main.qml" line="940" />
+        <location filename="../apps/studio/Main.qml" line="187" />
         <source>Fermer</source>
         <translation>Close</translation>
     </message>
@@ -5357,6 +5894,8 @@
     </message>
     <message>
         <location filename="../apps/installer/Main.qml" line="281" />
+        <location filename="../apps/studio/Main.qml" line="163" />
+        <location filename="../apps/studio/Main.qml" line="278" />
         <location filename="../apps/updates/Main.qml" line="403" />
         <location filename="../apps/viewer/Main.qml" line="160" />
         <source>Annuler</source>
@@ -5545,9 +6084,177 @@
         <translation>Rotation not saved</translation>
     </message>
     <message>
+        <location filename="../apps/studio/Main.qml" line="21" />
+        <source>VinX Studio</source>
+        <translation>VinX Studio</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="30" />
+        <source>Nouveau widget</source>
+        <translation>New widget</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="30" />
+        <source>Nouvelle page</source>
+        <translation>New page</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="41" />
+        <source>Impossible d'ouvrir ce fichier : %1</source>
+        <translation>Could not open this file: %1</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="47" />
+        <source>Impossible d'enregistrer : %1</source>
+        <translation>Could not save: %1</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="85" />
+        <source>Ouvrir un écran QML</source>
+        <translation>Open a QML screen</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="86" />
+        <location filename="../apps/studio/Main.qml" line="94" />
+        <source>Fichiers QML (*.qml)</source>
+        <translation>QML files (*.qml)</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="91" />
+        <source>Enregistrer l'écran</source>
+        <translation>Save the screen</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="124" />
+        <source>Studio</source>
+        <translation>Studio</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="138" />
+        <source>Structure</source>
+        <translation>Structure</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="157" />
+        <source>Non enregistré</source>
+        <translation>Not saved</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="157" />
+        <source>Brouillon</source>
+        <translation>Draft</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="157" />
+        <source>Enregistré, suivi en direct</source>
+        <translation>Saved, followed live</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="164" />
+        <source>Rétablir</source>
+        <translation>Restore</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="166" />
+        <source>Dessin</source>
+        <translation>Design</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="166" />
+        <source>Les deux</source>
+        <translation>Both</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="166" />
+        <source>QML</source>
+        <translation>QML</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="173" />
+        <source>Dessiner</source>
+        <translation>Draw</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="173" />
+        <source>Essayer</source>
+        <translation>Try</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="176" />
+        <source>Nouveau</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="178" />
+        <source>Claude</source>
+        <translation>Claude</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="179" />
+        <location filename="../apps/studio/Main.qml" line="276" />
         <location filename="../apps/viewer/Main.qml" line="162" />
         <source>Enregistrer</source>
         <translation>Save</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="190" />
+        <source>Ce fichier a été modifié par un autre programme, et vous avez des changements non enregistrés.</source>
+        <translation>This file was changed by another program, and you have unsaved changes.</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="191" />
+        <source>Charger l'autre version</source>
+        <translation>Load the other version</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="191" />
+        <source>Garder la mienne</source>
+        <translation>Keep mine</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="197" />
+        <source>Ligne %1 : %2. L'aperçu montre la dernière version lisible.</source>
+        <translation>Line %1: %2. The preview shows the last readable version.</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="199" />
+        <source>Qt refuse cet écran : %1</source>
+        <translation>Qt rejects this screen: %1</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="202" />
+        <source>Ce fichier contient du code (%1). L'aperçu ne l'exécute pas ; ne l'autorisez que si vous savez d'où il vient.</source>
+        <translation>This file contains code (%1). The preview does not run it; only allow it if you know where it comes from.</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="203" />
+        <source>Exécuter le code</source>
+        <translation>Run the code</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="262" />
+        <source>Page de Paramètres</source>
+        <translation>Settings page</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="262" />
+        <source>Widget du bureau</source>
+        <translation>Desktop widget</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="272" />
+        <source>Enregistrer les changements ?</source>
+        <translation>Save changes?</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="273" />
+        <source>Sinon, les changements de « %1 » seront perdus.</source>
+        <translation>Otherwise, the changes to “%1” will be lost.</translation>
+    </message>
+    <message>
+        <location filename="../apps/studio/Main.qml" line="277" />
+        <source>Ne pas enregistrer</source>
+        <translation>Don't save</translation>
     </message>
     <message>
         <location filename="../apps/viewer/Main.qml" line="163" />
@@ -7401,7 +8108,7 @@
     <message>
         <location filename="../qml/Vinx/System/shortcutdefs.h" line="35" />
         <source>Enregistrer l'écran</source>
-        <translation>Record the screen</translation>
+        <translation>Save the screen</translation>
     </message>
     <message>
         <location filename="../qml/Vinx/System/shortcutdefs.h" line="36" />
@@ -8094,6 +8801,30 @@
         <location filename="../apps/settings/StoragePage.qml" line="180" />
         <source>Corbeille</source>
         <translation>Trash</translation>
+    </message>
+</context>
+<context>
+    <name>StudioCode</name>
+    <message>
+        <location filename="../apps/studio/StudioCode.qml" line="13" />
+        <source>Code : %1</source>
+        <translation>Code: %1</translation>
+    </message>
+</context>
+<context>
+    <name>StudioEmpty</name>
+    <message>
+        <location filename="../apps/studio/StudioEmpty.qml" line="11" />
+        <source>Déposer un composant ici</source>
+        <translation>Drop a component here</translation>
+    </message>
+</context>
+<context>
+    <name>StudioFile</name>
+    <message>
+        <location filename="../apps/studio/studiofile.cpp" line="24" />
+        <source>Fichier trop gros pour un écran QML.</source>
+        <translation>File too large for a QML screen.</translation>
     </message>
 </context>
 <context>
