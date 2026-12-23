@@ -5,7 +5,7 @@ if(QMLTESTRUNNER)
         COMMAND "${QMLTESTRUNNER}" -input "${CMAKE_CURRENT_SOURCE_DIR}" -import "${QT_QML_OUTPUT_DIRECTORY}")
     # Préférences isolées : les tests ne lisent jamais la configuration de l'utilisateur qui construit.
     set_tests_properties(qml-controls PROPERTIES ENVIRONMENT
-        "QT_QPA_PLATFORM=offscreen;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/config-qml;LANG=C.UTF-8;VINX_TASKS_BACKEND=preview")
+        "QT_QPA_PLATFORM=offscreen;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/config-qml;XDG_DATA_HOME=${CMAKE_CURRENT_BINARY_DIR}/data-qml;XDG_STATE_HOME=${CMAKE_CURRENT_BINARY_DIR}/state-qml;LANG=C.UTF-8;VINX_TASKS_BACKEND=preview")
 else()
     message(WARNING "qmltestrunner introuvable : tests QML désactivés")
 endif()
@@ -96,7 +96,7 @@ set_tests_properties(lockscreen PROPERTIES ENVIRONMENT
     "QT_QPA_PLATFORM=offscreen;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/config-lockscreen;LANG=C.UTF-8")
 
 # Repartir de préférences vierges à chaque exécution des tests.
-file(REMOVE_RECURSE "${CMAKE_CURRENT_BINARY_DIR}/config-qml" "${CMAKE_CURRENT_BINARY_DIR}/config-lockscreen")
+file(REMOVE_RECURSE "${CMAKE_CURRENT_BINARY_DIR}/config-qml" "${CMAKE_CURRENT_BINARY_DIR}/data-qml" "${CMAKE_CURRENT_BINARY_DIR}/state-qml" "${CMAKE_CURRENT_BINARY_DIR}/config-lockscreen")
 
 # Relance automatique : 3 plantages simulés → abandon avec le code du shell. Le « logger » factice
 # évite d'écrire ces faux plantages dans le journal réel (visible dans Dépannage).
@@ -264,8 +264,14 @@ target_include_directories(tst_studio PRIVATE "${PROJECT_SOURCE_DIR}/apps/studio
 target_link_libraries(tst_studio PRIVATE Qt6::Test Qt6::Quick)
 target_compile_definitions(tst_studio PRIVATE VINX_BUILD_QML_DIR="${QT_QML_OUTPUT_DIRECTORY}")
 # Mêmes fichiers, à la même adresse que dans vinx-studio.
-file(GLOB STUDIO_QML "${PROJECT_SOURCE_DIR}/apps/studio/*.qml" "${PROJECT_SOURCE_DIR}/apps/studio/*.js")
+file(GLOB STUDIO_QML "${PROJECT_SOURCE_DIR}/apps/studio/*.qml")
 qt_add_resources(tst_studio studio_qml PREFIX /qt/qml/Vinx/Studio BASE "${PROJECT_SOURCE_DIR}/apps/studio" FILES ${STUDIO_QML})
 add_test(NAME studio-window COMMAND tst_studio)
 set_tests_properties(studio-window PROPERTIES ENVIRONMENT
-    "QT_QPA_PLATFORM=offscreen;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/config-qml;LANG=C.UTF-8")
+    "QT_QPA_PLATFORM=offscreen;XDG_CONFIG_HOME=${CMAKE_CURRENT_BINARY_DIR}/config-qml;XDG_DATA_HOME=${CMAKE_CURRENT_BINARY_DIR}/data-qml;XDG_STATE_HOME=${CMAKE_CURRENT_BINARY_DIR}/state-qml;LANG=C.UTF-8")
+
+# Widgets personnels (ADR 0085) : fichiers, noms, arrêts répétés du bureau.
+qt_add_executable(tst_userwidgets tst_userwidgets.cpp "${PROJECT_SOURCE_DIR}/qml/Vinx/System/userwidgets.cpp" "${PROJECT_SOURCE_DIR}/qml/Vinx/System/userwidgets.h")
+target_include_directories(tst_userwidgets PRIVATE "${PROJECT_SOURCE_DIR}/qml/Vinx/System")
+target_link_libraries(tst_userwidgets PRIVATE Qt6::Test Qt6::Qml)
+add_test(NAME user-widgets COMMAND tst_userwidgets)

@@ -149,6 +149,34 @@ private Q_SLOTS:
         QVERIFY(text().contains(QLatin1String("claude")));
         QCOMPARE(disk(), m_page);                           // rien n'est écrit sans « Enregistrer »
     }
+    void placeOnDesktop()
+    {
+        const QString placed = QString::fromUtf8(qgetenv("XDG_DATA_HOME")) + QStringLiteral("/vinx/widgets/essai.qml");
+        const auto content = [&] { QFile f(placed); return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray(); };
+        const QByteArray widget = "import QtQuick\nimport Vinx.Theme\nimport Vinx.Controls\nimport Vinx.Shell\n\nWidget {\n    key: \"essai\"\n    Column { Label { text: \"un\" } }\n}\n";
+        QFile::remove(placed);
+        replace(widget);
+        click(QStringLiteral("Poser sur le bureau"));
+        QTRY_COMPARE(content(), widget);
+        // Le même document met à jour sans question.
+        replace(QByteArray(widget).replace("un", "deux"));
+        click(QStringLiteral("Mettre à jour sur le bureau"));
+        QTRY_VERIFY(content().contains("deux"));
+        // Un autre document au même identifiant : demander avant de remplacer.
+        cleanup();
+        init();
+        replace(QByteArray(widget).replace("un", "autre"));
+        click(QStringLiteral("Poser sur le bureau"));
+        QTest::qWait(300);
+        QVERIFY(content().contains("deux"));
+        click(QStringLiteral("Remplacer"));
+        QTRY_VERIFY(content().contains("autre"));
+        // Avec du code : refusé, et dit.
+        replace(QByteArray(widget).replace("text: \"un\"", "text: Session.user"));
+        click(QStringLiteral("Mettre à jour sur le bureau"));
+        QVERIFY(m_win->property("notice").toString().contains(QLatin1String("code")));
+        QVERIFY(content().contains("autre"));
+    }
     // Frappe dans la vue QML encore en attente : enregistrée quand même.
     void typingIsFlushedBySave()
     {

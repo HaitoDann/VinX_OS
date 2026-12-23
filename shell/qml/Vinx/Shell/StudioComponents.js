@@ -1,5 +1,6 @@
 .pragma library
-.import "Document.js" as Doc
+// Partagé par VinX Studio, le bureau (widgets personnels, ADR 0085) et Paramètres.
+.import "StudioDocument.js" as Doc
 // VinX Studio (ADR 0084) : composants proposés, leurs propriétés, et le texte QML qui en découle.
 // Ajouter un composant = une entrée dans « components ».
 //
@@ -129,8 +130,10 @@ function settingOf(node) {
     const v = Doc.get(node, def.setting.prop) || ""
     const m = /^Preferences\.revision >= 0 && String\(Preferences\.value\("([\w\/.-]+)", (true|false)\)\) === "true"$/.exec(v)
            || /^Preferences\.revision >= 0 \? Number\(Preferences\.value\("([\w\/.-]+)", (-?[\d.]+)\)\) : -?[\d.]+$/.exec(v)
-    return m ? { key: m[1], def: m[2] } : null
+    // Le gestionnaire doit être exactement celui que le Studio écrit : tout autre est du code.
+    return m && Doc.get(node, def.setting.on) === handler(def.setting, m[1]) ? { key: m[1], def: m[2] } : null
 }
+function handler(s, key) { return "(" + s.arg + ") => Preferences.setValue(\"" + key + "\", " + s.arg + ")" }
 // Lie le contrôle à une préférence ; clé vide : le contrôle redevient indépendant.
 function bindSetting(node, key) {
     const s = find(node.type).setting, old = settingOf(node)
@@ -144,7 +147,7 @@ function bindSetting(node, key) {
     Doc.set(node, s.prop, s.kind === "bool"
         ? "Preferences.revision >= 0 && String(Preferences.value(\"" + key + "\", " + def + ")) === \"true\""
         : "Preferences.revision >= 0 ? Number(Preferences.value(\"" + key + "\", " + def + ")) : " + def)
-    Doc.set(node, s.on, "(" + s.arg + ") => Preferences.setValue(\"" + key + "\", " + s.arg + ")")
+    Doc.set(node, s.on, handler(s, key))
 }
 function isKey(key) { return /^[a-zA-Z][\w-]*(\/[\w.-]+)+$/.test(key) }
 
@@ -152,8 +155,11 @@ function isKey(key) { return /^[a-zA-Z][\w-]*(\/[\w.-]+)+$/.test(key) }
 // Expression sans effet : littéraux, jetons du thème, énumérations, dimensions du parent, calculs.
 function isSafe(value) {
     if (sources.some(s => s.v === value)) return true
-    const list = Doc.listOf(value)
-    if (list) return true
+    // Un texte avec « < » serait lu comme du HTML : <img src="http…"> irait chercher une image distante.
+    // Les échappements que unquote() ne lit pas (\u{…}, octal) sont refusés aussi.
+    const texts = value.match(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g) || []
+    if (texts.some(t => Doc.unquote(t).indexOf("<") >= 0 || /\\(?:u\{|\d)/.test(t))) return false
+    if (Doc.listOf(value)) return true
     let bare = value.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g, "0")
     bare = bare.replace(/\bqsTr\(\s*0\s*\)/g, "0").replace(/\bTheme\.[a-z]\w*\b(?!\s*[(.\[])/g, "0")
                .replace(/\b(?:Label|Button|Surface|Font|Text|Qt|Icon)\.[A-Z]\w*\b(?!\s*[(.\[])/g, "0")
@@ -206,6 +212,40 @@ function preview(doc, allowCode, editing) {
     const more = allowCode ? doc.imports.filter(i => base.indexOf(i) < 0) : []
     return base.concat(more).map(i => "import " + i + "\n").join("") + body(doc.root, [])
 }
+
+// ---------- Widgets posés sur le bureau (ADR 0085) ----------
+// Pourquoi le bureau refuse ce widget ; "" s'il est accepté. Même règle que l'aperçu : aucun code.
+function refusal(text) {
+    if (text.length > 64 * 1024) return qsTr("Ce widget est trop gros.")
+    let doc
+    try { doc = Doc.parse(text) } catch (e) {
+        if (e.line === undefined) throw e
+        return qsTr("Fichier illisible (ligne %1 : %2).").arg(e.line).arg(e.message)
+    }
+    if (doc.root.type !== "Widget") return qsTr("Ce n'est pas un widget.")
+    const count = n => Doc.children(n).reduce((sum, c) => sum + count(c), 1)
+    if (count(doc.root) > 150) return qsTr("Ce widget est trop gros.")
+    const code = codeIn(doc)
+    return code.length ? qsTr("Ce widget contient du code (%1) : le bureau ne l'exécute pas.").arg(code.map(c => c.what).slice(0, 3).join(", ")) : ""
+}
+// QML chargé par le bureau : réécrit à partir de l'arbre, jamais le texte du fichier. Le contenu est
+// rogné : un élément démesuré ne peut ni recouvrir le bureau ni en prendre les clics.
+function desktop(text, key) {
+    const body = node => {
+        const def = find(node.type), setting = settingOf(node)
+        let out = def.type + " {\n"
+        node.members.forEach(m => {
+            if (m.k === "node") out += body(m.node)
+            else if (m.k === "prop" && ["id", "objectName", "parent", "z"].indexOf(m.name) < 0
+                     && (isSafe(m.value) || (setting && (m.name === def.setting.prop || m.name === def.setting.on)))) out += m.name + ": " + m.value + "\n"
+        })
+        return out + "}\n"
+    }
+    return ["QtQuick", "Vinx.Theme", "Vinx.Controls", "Vinx.System", "Vinx.Shell"].map(i => "import " + i + "\n").join("")
+        + "Widget {\nkey: " + Doc.quote(key) + "\nItem {\nwidth: parent.width; height: Math.min(900, childrenRect.height); clip: true\n"
+        + Doc.children(Doc.parse(text).root).map(body).join("") + "}\n}\n"
+}
+function identifier(doc) { return Doc.textOf(Doc.get(doc.root, "key") || "") || "" }
 
 // ---------- Édition ----------
 function accepts(node, type) {

@@ -4,7 +4,7 @@
 set -u
 STUDIO=$1
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-export XDG_CONFIG_HOME="$T/config" XDG_STATE_HOME="$T/state" HOME="$T" LANG=C.UTF-8 QT_QPA_PLATFORM=offscreen
+export XDG_CONFIG_HOME="$T/config" XDG_STATE_HOME="$T/state" XDG_DATA_HOME="$T/data" HOME="$T" LANG=C.UTF-8 QT_QPA_PLATFORM=offscreen
 fail=0
 bad() { echo "ÉCHEC : $1"; fail=1; }
 HEAD='import QtQuick

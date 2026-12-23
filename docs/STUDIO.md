@@ -44,14 +44,28 @@ vinx-studio --render image.png mon-ecran.qml
 Un fichier qui contient du code (fonctions, `onClicked`…) s'affiche sans l'exécuter ; le bouton
 « Exécuter le code » l'autorise, à réserver aux fichiers dont on connaît l'origine.
 
+## Poser un widget sur le bureau
+
+Bouton **Poser sur le bureau**, en bas de l'aperçu d'un widget. Il apparaît aussitôt et se déplace à la souris ;
+**Mettre à jour sur le bureau** le remplace après une modification. Le fichier est copié dans
+`~/.local/share/vinx/widgets/`, sous le nom de l'identifiant (« Ma météo » → `ma-meteo.qml`).
+
+Masquer, modifier ou retirer : Paramètres → Bureau → **Mes widgets**. Le clic droit sur le bureau permet aussi
+de masquer et d'afficher.
+
+Le bureau n'accepte qu'un widget **sans code** : composants du catalogue, valeurs fixes, jetons du thème,
+sources proposées (batterie, réseau, volume, musique) et préférences VinX. Un texte contenant « < » est refusé
+(il serait lu comme du HTML). Limites : 20 widgets, 150 éléments et 64 Kio par widget
+([ADR 0085](adr/0085-widgets-personnels.md)).
+
 ## Utiliser l'écran dans VinX
 
 - **Page** : copier le fichier dans `shell/apps/settings/` (ex. `ConfortPage.qml`), l'ajouter à son
   `CMakeLists.txt`, à `pages` et au contenu de `Main.qml`.
-- **Widget** : copier le bloc `Widget { … }` dans `shell/qml/Vinx/Shell/DesktopWidgets.qml`.
+- **Widget fourni avec VinX** : copier le bloc `Widget { … }` dans `shell/qml/Vinx/Shell/DesktopWidgets.qml`.
 - Traduire les nouveaux textes ([TRADUCTION.md](TRADUCTION.md)).
 
 ## Ajouter un composant au catalogue
 
-Une entrée dans `components` de `shell/apps/studio/Components.js` : l'inspecteur, l'aide-mémoire et les
-tests le prennent en compte.
+Une entrée dans `components` de `shell/qml/Vinx/Shell/StudioComponents.js` : l'inspecteur, l'aide-mémoire et les
+tests le prennent en compte. Le bureau aussi : n'y ajouter que des composants sans effet au chargement.

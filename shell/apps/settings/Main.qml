@@ -388,6 +388,7 @@ Window {
                 SettingsRow { title: qsTr("Widget Calendrier"); Switch { checked: win.on("widgets/calendar", false); onToggled: (c) => Preferences.setValue("widgets/calendar", c) } }
                 SettingsRow { title: qsTr("Widget Prochains rendez-vous"); description: qsTr("Agendas : Paramètres → Agenda."); Switch { checked: win.on("widgets/agenda", false); onToggled: (c) => Preferences.setValue("widgets/agenda", c) } }
                 SettingsRow { title: qsTr("Widget Note rapide"); Switch { checked: win.on("widgets/note", false); onToggled: (c) => Preferences.setValue("widgets/note", c) } }
+                PersonalWidgets { width: parent.width }
                 // Bureaux virtuels (ADR 0030) : nombre et noms, sans le module KDE.
                 SettingsRow {
                     title: qsTr("Bureaux virtuels")

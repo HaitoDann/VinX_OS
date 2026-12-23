@@ -9,7 +9,7 @@ qt_add_qml_module(vinx-studio
         studiofile.h studiofile.cpp
     QML_FILES
         Main.qml Render.qml Check.qml
-        Project.qml Document.js Components.js
+        Project.qml
         ComponentList.qml Structure.qml Stage.qml Inspector.qml CodeView.qml ClaudePanel.qml
         Field.qml Chips.qml Strip.qml
         StudioWidget.qml StudioCode.qml StudioEmpty.qml

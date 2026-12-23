@@ -1,8 +1,9 @@
 import QtQuick
 import Vinx.Theme
 import Vinx.Controls
-import "Document.js" as Doc
-import "Components.js" as Kit
+import Vinx.Shell
+import "qrc:/qt/qml/Vinx/Shell/StudioDocument.js" as Doc
+import "qrc:/qt/qml/Vinx/Shell/StudioComponents.js" as Kit
 
 // Propriétés du composant sélectionné. Seules les propriétés du catalogue sont proposées ; une valeur
 // écrite en code est montrée telle quelle.

@@ -40,6 +40,8 @@ qt_add_qml_module(vinxshell
         ClipboardPanel.qml
         Calc.js
         Emoji.js
+        StudioDocument.js
+        StudioComponents.js
         EmojiPanel.qml
         ScreenCorner.qml
         AppearanceSync.qml

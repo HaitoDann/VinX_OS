@@ -2,8 +2,11 @@ import QtQuick
 import Vinx.Theme
 import Vinx.Controls
 import Vinx.System
+import Vinx.Shell
+import "StudioComponents.js" as Kit
 
-// Widgets optionnels du bureau : Horloge, Calendrier, Note rapide (désactivés sauf l'horloge).
+// Widgets optionnels du bureau : Horloge, Calendrier, Note rapide (désactivés sauf l'horloge),
+// et widgets personnels dessinés avec VinX Studio (ADR 0085).
 Item {
     id: widgets
     readonly property int rev: Preferences.revision
@@ -98,6 +101,50 @@ Item {
                 Timer { id: saveTimer; interval: 600; onTriggered: Preferences.setValue("widgets/note/text", note.text) }
                 Label { visible: note.text === "" && !note.activeFocus; text: qsTr("Écrire une note…"); level: Label.Tertiary }
             }
+        }
+    }
+
+    // ---------- Widgets personnels ----------
+    // Recréés seulement si leur fichier change ; un widget refusé ou en erreur est ignoré, les autres restent.
+    property var personal: ({})              // nom → { text, item }
+    readonly property bool suspended: isOn("suspended", false)
+    readonly property var wanted: suspended ? [] : UserWidgets.items.filter(w => isOn("perso/" + w.name, true))
+    readonly property string wantedKey: JSON.stringify(wanted)   // les autres préférences ne rechargent rien
+    onWantedKeyChanged: Qt.callLater(syncPersonal)          // différé : syncPersonal peut changer une préférence
+
+    function syncPersonal() {
+        const next = {}, fresh = []
+        for (const w of wanted) {
+            const old = personal[w.name]
+            if (old && old.text === w.text) next[w.name] = old
+            else fresh.push(w)
+        }
+        for (const name in personal) if (!next[name] && personal[name].item) { personal[name].item.visible = false; personal[name].item.destroy() }
+        if (fresh.length && !UserWidgets.guard()) {
+            // Le bureau s'est arrêté deux fois juste après les avoir chargés.
+            personal = next
+            Preferences.setValue("widgets/suspended", true)
+            Notifications.notify("VinX OS", qsTr("Vos widgets sont en pause"),
+                                 qsTr("Le bureau s'est arrêté deux fois en les affichant. Paramètres → Bureau permet de les retirer ou de les réactiver."))
+            return
+        }
+        for (const w of fresh) {
+            let item = null
+            const no = Kit.refusal(w.text)
+            if (no === "") {
+                try { item = Qt.createQmlObject(Kit.desktop(w.text, "perso/" + w.name), widgets, "widget-" + w.name + ".qml") }
+                catch (e) { console.warn("widget " + w.name + " : " + (e.qmlErrors && e.qmlErrors.length ? e.qmlErrors[0].message : e)) }
+            } else console.warn("widget " + w.name + " : " + no)
+            next[w.name] = { text: w.text, item: item }
+        }
+        personal = next
+        // Position de départ : une deuxième colonne, l'un sous l'autre.
+        let above = null
+        for (const w of wanted) {
+            const it = next[w.name].item, top = above
+            if (!it) continue
+            it.defaultPosition = Qt.binding(() => Qt.point(Theme.space5 * 2 + 260, top ? top.y + top.height + Theme.space4 : widgets.firstY))
+            above = it
         }
     }
 }

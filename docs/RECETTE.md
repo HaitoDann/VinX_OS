@@ -15,6 +15,7 @@ Envoyer l'archive ou les captures à Claude avec la liste des ❌.
 | 0.2 | Clic droit sur le bureau → Paramètres, puis Fond d'écran | Paramètres s'ouvre sur la bonne page | |
 | 0.3 | Changer de fond d'écran et d'accent | Appliqué tout de suite | |
 | 0.4 | `ls ~/.local/state/vinx/echecs` | Dossier absent ou vide | |
+| 0.5 | Studio → Nouveau → Widget → « Poser sur le bureau », le déplacer, se reconnecter, puis le retirer dans Paramètres → Bureau | Il apparaît aussitôt, garde sa place, disparaît ; la barre et le dock ne bougent pas | |
 
 ## 1. Installation et démarrage
 

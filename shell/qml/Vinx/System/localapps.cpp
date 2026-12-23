@@ -151,9 +151,11 @@ void LocalApps::inspectDeb(const QString &path)
         const QVariantMap c = pkgfile::parseDebControl(out);
         const QString pkg = c.value(QStringLiteral("Package")).toString();
         m_info.insert(QStringLiteral("package"), pkg);
-        m_info.insert(QStringLiteral("name"), pkg);
+        // Le lanceur, lu en parallèle, peut avoir déjà donné le vrai nom et une meilleure description.
+        const auto orKeep = [this](const QString &key, const QString &value) { if (m_info.value(key).toString().isEmpty()) m_info.insert(key, value); };
+        orKeep(QStringLiteral("name"), pkg);
+        orKeep(QStringLiteral("summary"), c.value(QStringLiteral("summary")).toString());
         m_info.insert(QStringLiteral("version"), c.value(QStringLiteral("Version")));
-        m_info.insert(QStringLiteral("summary"), c.value(QStringLiteral("summary")));
         m_info.insert(QStringLiteral("description"), c.value(QStringLiteral("description")));
         m_info.insert(QStringLiteral("publisher"), c.value(QStringLiteral("publisher")));
         m_info.insert(QStringLiteral("homepage"), c.value(QStringLiteral("Homepage")));

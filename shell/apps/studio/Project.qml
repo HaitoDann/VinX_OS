@@ -1,6 +1,7 @@
 import QtQuick
-import "Document.js" as Doc
-import "Components.js" as Kit
+import Vinx.Shell
+import "qrc:/qt/qml/Vinx/Shell/StudioDocument.js" as Doc
+import "qrc:/qt/qml/Vinx/Shell/StudioComponents.js" as Kit
 
 // Document en cours : son texte QML (seule source de vérité), l'arbre lu, la sélection et l'historique.
 QtObject {

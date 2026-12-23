@@ -1,8 +1,9 @@
 import QtQuick
 import Vinx.Controls  // jeu d'icônes de l'aide-mémoire
 import Vinx.Studio  // types C++ du module (StudioFile), import explicite requis avant Qt 6.5
-import "Document.js" as Doc
-import "Components.js" as Kit
+import Vinx.Shell
+import "qrc:/qt/qml/Vinx/Shell/StudioDocument.js" as Doc
+import "qrc:/qt/qml/Vinx/Shell/StudioComponents.js" as Kit
 
 // Vérification d'un document : lecture par le Studio, puis compilation par Qt. Rien n'est exécuté.
 QtObject {

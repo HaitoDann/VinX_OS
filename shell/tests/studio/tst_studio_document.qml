@@ -1,7 +1,7 @@
 import QtQuick
 import QtTest
-import "../../apps/studio/Document.js" as Doc
-import "../../apps/studio/Components.js" as Kit
+import "../../qml/Vinx/Shell/StudioDocument.js" as Doc
+import "../../qml/Vinx/Shell/StudioComponents.js" as Kit
 
 // VinX Studio (ADR 0084) : lecture et écriture du QML, déplacements, aperçu sans code.
 TestCase {
@@ -134,5 +134,28 @@ TestCase {
     function test_answer() {
         compare(Kit.fromAnswer("Voici :\n```qml\nItem {}\n```\nVoilà."), "Item {}\n")
         compare(Kit.fromAnswer("Item {}"), "Item {}")
+    }
+
+    // Widgets du bureau : rien d'autre que le catalogue, et des gestionnaires exactement connus.
+    function widget(inner) { return "import QtQuick\nWidget {\n key: \"a\"\n Column {\n" + inner + "\n }\n}\n" }
+    function test_desktop_refuses_code() {
+        compare(Kit.refusal(Kit.template("widget")), "")
+        for (const bad of ["Timer { running: true }", "Label { text: Session.user }", "Label { onTextChanged: Session.x() }", "function f() {}",
+                           "Label { text: \"<img src='http://x/y.png'>\" }", "Label { text: \"\\u003cimg src='http://x'>\" }",
+                           "Label { text: \"\\u{3c}img src='http://x'>\" }", "Label { text: \"\\074img src='http://x'>\" }",
+                           "SegmentedControl { model: [\"<img src='http://x'>\", \"b\"] }",
+                           "Switch { checked: Preferences.revision >= 0 && String(Preferences.value(\"a/b\", true)) === \"true\"; onToggled: Session.run(\"x\") }",
+                           "Switch { checked: Preferences.revision >= 0 && String(Preferences.value(\"a/b\", true)) === \"true\"; onToggled: (on) => Preferences.setValue(\"c/d\", on) }"])
+            verify(Kit.refusal(widget(bad)) !== "", bad)
+        verify(Kit.refusal(Kit.template("page")) !== "")
+        verify(Kit.refusal("Widget {") !== "")
+        verify(Kit.refusal("import Autre\n" + Kit.template("widget")) !== "")
+        verify(Kit.refusal(widget(new Array(200).join("Label {}\n"))) !== "")
+    }
+    function test_desktop_keeps_settings_and_owns_the_key() {
+        const n = Kit.create("Switch"); Kit.bindSetting(n, "demo/on")
+        const out = Kit.desktop(widget(Doc.writeNode(n, "")), "perso/x")
+        verify(out.indexOf("Preferences.setValue(\"demo/on\", on)") > 0)
+        verify(out.indexOf("key: \"perso/x\"") > 0); verify(out.indexOf("key: \"a\"") < 0)
     }
 }

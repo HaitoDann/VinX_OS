@@ -2,8 +2,9 @@ import QtQuick
 import Vinx.Theme
 import Vinx.Controls
 import Vinx.Studio  // types C++ du module (StudioFile), import explicite requis avant Qt 6.5
-import "Document.js" as Doc
-import "Components.js" as Kit
+import Vinx.Shell
+import "qrc:/qt/qml/Vinx/Shell/StudioDocument.js" as Doc
+import "qrc:/qt/qml/Vinx/Shell/StudioComponents.js" as Kit
 
 // Travailler avec Claude sans compte ni clé dans VinX : la demande part par le presse-papiers, et la
 // réponse revient de même, ou directement dans le fichier que le Studio suit.

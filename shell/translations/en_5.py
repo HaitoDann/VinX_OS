@@ -1,0 +1,22 @@
+# Traduction anglaise (5) : widgets personnels du bureau (ADR 0085).
+T = {
+'Aucun widget personnel': 'No personal widgets',
+"Ce n'est pas un widget.": 'This is not a widget.',
+"Ce widget contient du code (%1) : le bureau ne l'exécute pas.": 'This widget contains code (%1): the desktop does not run it.',
+'Ce widget est trop gros.': 'This widget is too large.',
+'Dessinez-le dans VinX Studio, puis « Poser sur le bureau ».': 'Design it in VinX Studio, then “Place on desktop”.',
+'Donnez un identifiant au widget (Propriétés de la racine).': 'Give the widget an identifier (root properties).',
+'Fichier illisible (ligne %1 : %2).': 'Unreadable file (line %1: %2).',
+'Impossible de poser ce widget sur le bureau.': 'This widget could not be placed on the desktop.',
+"Le bureau s'est arrêté deux fois en les affichant. Paramètres → Bureau permet de les retirer ou de les réactiver.": 'The desktop stopped twice while showing them. Remove or re-enable them in Settings → Desktop.',
+"Le bureau s'est arrêté deux fois en les affichant. Retirez le dernier ajouté, puis réactivez-les.": 'The desktop stopped twice while showing them. Remove the last one added, then re-enable them.',
+'Mes widgets': 'My widgets',
+'Mettre à jour sur le bureau': 'Update on desktop',
+'Ouvrir VinX Studio': 'Open VinX Studio',
+'Poser sur le bureau': 'Place on desktop',
+'Remplacer le widget « %1 » ?': 'Replace the widget “%1”?',
+'Réactiver': 'Re-enable',
+'Sur le bureau': 'On desktop',
+"Un widget du bureau porte déjà cet identifiant. Pour garder les deux, changez l'identifiant de celui-ci.": 'A desktop widget already uses this identifier. To keep both, change the identifier of this one.',
+'Vos widgets sont en pause': 'Your widgets are paused',
+}

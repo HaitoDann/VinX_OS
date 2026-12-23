@@ -1,8 +1,9 @@
 import QtQuick
 import Vinx.Theme
 import Vinx.Controls
-import "Document.js" as Doc
-import "Components.js" as Kit
+import Vinx.Shell
+import "qrc:/qt/qml/Vinx/Shell/StudioDocument.js" as Doc
+import "qrc:/qt/qml/Vinx/Shell/StudioComponents.js" as Kit
 
 // Aperçu réel : le QML du document est chargé tel quel par Qt, dans une fausse fenêtre de Paramètres
 // ou sur un fond de bureau. En mode « Dessiner », un calque reçoit la souris : choisir, déplacer, déposer.

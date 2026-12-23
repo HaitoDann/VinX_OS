@@ -5,8 +5,8 @@ import Vinx.System
 import Vinx.Shell
 import QtQuick.Dialogs
 import Vinx.Studio  // types C++ du module (StudioFile), import explicite requis avant Qt 6.5
-import "Document.js" as Doc
-import "Components.js" as Kit
+import "qrc:/qt/qml/Vinx/Shell/StudioDocument.js" as Doc
+import "qrc:/qt/qml/Vinx/Shell/StudioComponents.js" as Kit
 
 // VinX Studio (ADR 0084) : dessiner une page de Paramètres ou un widget avec les composants VinX.
 // Le fichier QML est la seule source de vérité : le dessin, la vue QML et un autre programme
@@ -23,6 +23,7 @@ Window {
     AppearanceSync {}
 
     property string file: ""                 // fichier donné en argument
+    property string start: "page"            // nouveau document au démarrage : page | widget
     property string view: "both"             // design | both | code
     property bool diskConflict: false
     property string notice: ""
@@ -32,14 +33,17 @@ Window {
     Project { id: project; objectName: "studioProject" }
     readonly property alias document: project
     Component.onCompleted: {
-        if (file === "" || !openFile(Qt.resolvedUrl("file://" + encodeURI(file).replace(/#/g, "%23").replace(/\?/g, "%3F")))) fresh("page")
+        if (file === "" || !openFile(Qt.resolvedUrl("file://" + encodeURI(file).replace(/#/g, "%23").replace(/\?/g, "%3F")))) fresh(start === "widget" ? "widget" : "page")
     }
 
     // ---------- Fichier ----------
-    function fresh(kind) { StudioFile.close(); diskConflict = false; project.load(Kit.template(kind), false); project.savedText = project.text }
+    function fresh(kind) { placedName = ""; StudioFile.close(); diskConflict = false; project.load(Kit.template(kind), false); project.savedText = project.text }
     function openFile(url) {
         if (!StudioFile.open(url)) { notice = qsTr("Impossible d'ouvrir ce fichier : %1").arg(StudioFile.error); return false }
         notice = ""; diskConflict = false
+        // Ouvert depuis le dossier des widgets (Paramètres → Bureau → Modifier) : c'est déjà le sien.
+        const own = UserWidgets.items.find(w => w.path === StudioFile.path)
+        placedName = own ? own.name : ""; placedText = own ? own.text : ""
         project.load(StudioFile.text(), true)
         return true
     }
@@ -94,6 +98,22 @@ Window {
         nameFilters: [qsTr("Fichiers QML (*.qml)")]
         onAccepted: win.write(selectedFile)
         onRejected: win.pending = null
+    }
+
+    // ---------- Poser sur le bureau (ADR 0085) ----------
+    property string placedName: ""           // widget posé depuis ce document : le reposer le met à jour
+    property string placedText: ""
+    readonly property string widgetName: project.doc && project.kind === "widget" ? UserWidgets.nameFor(Kit.identifier(project.doc)) : ""
+    function place(replace) {
+        codeView.flush()
+        const no = project.error ? "" : widgetName === "" ? qsTr("Donnez un identifiant au widget (Propriétés de la racine).") : Kit.refusal(project.text)
+        if (project.error || stage.buildError !== "") return      // déjà expliqué par un bandeau
+        if (no !== "") { notice = no; return }
+        if (!replace && placedName !== widgetName && UserWidgets.exists(widgetName)) { askReplace.show(placeButton); return }
+        if (!UserWidgets.install(widgetName, project.text)) { notice = qsTr("Impossible de poser ce widget sur le bureau."); return }
+        notice = ""
+        Preferences.setValue("widgets/perso/" + widgetName, true)
+        placedName = widgetName; placedText = project.text
     }
 
     // ---------- Clavier ----------
@@ -215,6 +235,24 @@ Window {
             clip: true
             onActivated: body.forceActiveFocus()
         }
+        Row {
+            visible: stage.visible && project.kind === "widget"
+            anchors { right: stage.right; bottom: stage.bottom; margins: Theme.space4 }
+            spacing: Theme.space3
+            readonly property bool placed: win.placedName !== "" && win.placedName === win.widgetName
+            Rectangle {
+                visible: parent.placed && win.placedText === project.text
+                width: placedLabel.implicitWidth + Theme.space3 * 2; height: 28; radius: Theme.radiusSm
+                color: Theme.surfaceWindow
+                Label { id: placedLabel; anchors.centerIn: parent; text: qsTr("Sur le bureau"); color: Theme.accentForeground; font.weight: Font.Medium }
+            }
+            Rectangle {
+                width: placeButton.width; height: placeButton.height; radius: Theme.radiusSm
+                color: Theme.surfaceWindow
+                visible: !(parent.placed && win.placedText === project.text)
+                Button { id: placeButton; text: parent.parent.placed ? qsTr("Mettre à jour sur le bureau") : qsTr("Poser sur le bureau"); iconName: "monitor"; onClicked: win.place(false) }
+            }
+        }
         CodeView {
             id: codeView
             project: project
@@ -278,6 +316,22 @@ Window {
                     Button { text: qsTr("Enregistrer"); variant: Button.Primary; onClicked: { const next = win.pending; ask.close(); win.pending = next; win.save() } }
                     Button { text: qsTr("Ne pas enregistrer"); onClicked: { const next = win.pending; ask.close(); if (next) next() } }
                     Button { text: qsTr("Annuler"); variant: Button.Ghost; onClicked: ask.close() }
+                }
+            }
+        }
+        Popover {
+            id: askReplace
+            opaque: true
+            align: Popover.End
+            padding: Theme.space4
+            Column {
+                spacing: Theme.space3
+                Label { text: qsTr("Remplacer le widget « %1 » ?").arg(win.widgetName); font.weight: Font.DemiBold; font.pixelSize: Theme.fsLg }
+                Label { width: 320; wrapMode: Text.WordWrap; level: Label.Secondary; text: qsTr("Un widget du bureau porte déjà cet identifiant. Pour garder les deux, changez l'identifiant de celui-ci.") }
+                Row {
+                    spacing: Theme.space2
+                    Button { text: qsTr("Remplacer"); variant: Button.Primary; onClicked: { askReplace.close(); win.place(true) } }
+                    Button { text: qsTr("Annuler"); variant: Button.Ghost; onClicked: askReplace.close() }
                 }
             }
         }

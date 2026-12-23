@@ -172,11 +172,12 @@ Item {
             { header: qsTr("Widgets") },
             { text: qsTr("Horloge"), checked: on("clock", true), act: "w", key: "clock", def: true },
             { text: qsTr("Calendrier"), checked: on("calendar", false), act: "w", key: "calendar", def: false },
-            { text: qsTr("Note rapide"), checked: on("note", false), act: "w", key: "note", def: false },
+            { text: qsTr("Note rapide"), checked: on("note", false), act: "w", key: "note", def: false }
+        ].concat(UserWidgets.items.map(w => ({ text: w.title, checked: on("perso/" + w.name, true), act: "w", key: "perso/" + w.name, def: true }))).concat([
             { separator: true },
             { text: qsTr("Changer le fond d'écran…"), iconName: "image", act: "wallpaper" },
             { text: qsTr("Paramètres…"), iconName: "sliders", act: "settings" }
-        ]
+        ])
         onTriggered: (i, e) => {
             ShellState.close()
             switch (e.act) {

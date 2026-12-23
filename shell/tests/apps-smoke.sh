@@ -10,7 +10,7 @@ B=$1
 # Chemin d'un programme : dans le dossier de compilation, ou installé.
 exe() { if [ "$B" = --installed ]; then echo "/usr/bin/$(basename "$1")"; else echo "$B/$1"; fi; }
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-export XDG_CONFIG_HOME="$T/config" XDG_STATE_HOME="$T/state" QT_QPA_PLATFORM=offscreen LANG=C.UTF-8 VINX_TASKS_BACKEND=preview
+export XDG_CONFIG_HOME="$T/config" XDG_STATE_HOME="$T/state" XDG_DATA_HOME="$T/data" QT_QPA_PLATFORM=offscreen LANG=C.UTF-8 VINX_TASKS_BACKEND=preview
 mkdir -p "$XDG_CONFIG_HOME"
 PATTERN='is ambiguous|module .* is not installed|TypeError|ReferenceError|Binding loop|Unable to assign|is not defined|Cannot read property|Cannot call method|is not a function|Non-existent attached|Cannot assign|Type .* unavailable|failed to load component|is not a type'
 fail=0

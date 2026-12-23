@@ -1,3 +1,18 @@
+vinx-shell (0.64.0) trixie; urgency=medium
+
+  * Widgets personnels sur le bureau (ADR 0085) : « Poser sur le bureau » dans
+    VinX Studio, puis affichage, modification et retrait dans Paramètres →
+    Bureau ou par clic droit sur le bureau.
+  * Seuls les widgets sans code sont chargés ; un widget refusé ou en erreur
+    n'affecte pas les autres, et tous sont mis en pause si le bureau s'arrête
+    deux fois en les affichant.
+  * VinX Studio : un texte contenant du HTML compte comme du code (il pouvait
+    aller chercher une image distante) ; vinx-studio --new page|widget.
+  * Installer un paquet : le nom et la description de l'application ne sont
+    plus remplacés, une fois sur quelques-unes, par ceux du paquet.
+
+ -- VinX OS <vinx@localhost>  Wed, 23 Dec 2026 16:00:00 +0100
+
 vinx-shell (0.63.0) trixie; urgency=medium
 
   * Nouvelle application VinX Studio (ADR 0084) : dessiner une page de

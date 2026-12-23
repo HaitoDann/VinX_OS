@@ -1,7 +1,8 @@
 import QtQuick
 import Vinx.Theme
 import Vinx.Controls
-import "Components.js" as Kit
+import Vinx.Shell
+import "qrc:/qt/qml/Vinx/Shell/StudioComponents.js" as Kit
 
 // Composants à glisser sur l'écran ; double-clic ou Entrée : ajouter à la sélection.
 Flickable {

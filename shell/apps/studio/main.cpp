@@ -59,7 +59,8 @@ int main(int argc, char *argv[])
     const QCommandLineOption shot(QStringLiteral("screenshot"), QStringLiteral("Enregistre une capture de la fenêtre puis quitte."), QStringLiteral("image"));
     const QCommandLineOption view(QStringLiteral("view"), QStringLiteral("Vue de départ : design, both ou code."), QStringLiteral("vue"), QStringLiteral("both"));
     const QCommandLineOption delay(QStringLiteral("delay"), QStringLiteral("Délai avant la capture (ms)."), QStringLiteral("ms"), QStringLiteral("1000"));
-    parser.addOptions({guide, check, render, shot, view, delay});
+    const QCommandLineOption fresh(QStringLiteral("new"), QStringLiteral("Nouveau document : page ou widget."), QStringLiteral("type"), QStringLiteral("page"));
+    parser.addOptions({fresh, guide, check, render, shot, view, delay});
     parser.addPositionalArgument(QStringLiteral("fichier"), QStringLiteral("Écran QML à ouvrir."));
     vinxAddWindowOptions(parser);
     parser.process(app);
@@ -111,7 +112,7 @@ int main(int argc, char *argv[])
     if (parser.isSet(render))
         engine.setInitialProperties({{QStringLiteral("startText"), text}});
     else
-        engine.setInitialProperties({{QStringLiteral("file"), file}, {QStringLiteral("view"), parser.value(view)}});
+        engine.setInitialProperties({{QStringLiteral("file"), file}, {QStringLiteral("start"), parser.value(fresh)}, {QStringLiteral("view"), parser.value(view)}});
     QStringList errors;
     QObject::connect(&engine, &QQmlEngine::warnings, &app, [&errors](const QList<QQmlError> &w) {
         for (const QQmlError &e : w)

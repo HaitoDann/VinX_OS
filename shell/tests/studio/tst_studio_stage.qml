@@ -3,8 +3,8 @@ import QtTest
 import Vinx.Theme
 import Vinx.Controls
 import "../../apps/studio"
-import "../../apps/studio/Document.js" as Doc
-import "../../apps/studio/Components.js" as Kit
+import "../../qml/Vinx/Shell/StudioDocument.js" as Doc
+import "../../qml/Vinx/Shell/StudioComponents.js" as Kit
 
 // VinX Studio (ADR 0084) : glisser-déposer, sélection, inspecteur et historique, sur l'aperçu réel.
 Item {

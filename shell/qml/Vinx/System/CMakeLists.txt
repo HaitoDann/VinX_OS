@@ -42,6 +42,7 @@ qt_add_qml_module(vinxsystem
         media.h media.cpp
         pointer.h pointer.cpp
         storage.h storage.cpp
+        userwidgets.h userwidgets.cpp
 )
 find_package(Qt6 REQUIRED COMPONENTS Network)
 target_link_libraries(vinxsystem PRIVATE Qt6::Qml Qt6::Quick Qt6::Gui Qt6::Widgets Qt6::DBus Qt6::Network crypt)

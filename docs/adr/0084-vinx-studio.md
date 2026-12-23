@@ -1,6 +1,6 @@
 # ADR 0084 — VinX Studio : dessiner des écrans VinX
 
-- Statut : étape 1 réalisée (23/12/2026, version 0.63.0), design à valider sur captures ; étape 2 proposée
+- Statut : étape 1 réalisée (23/12/2026, version 0.63.0), design validé ; étape 2 : [ADR 0085](0085-widgets-personnels.md)
 
 ## Contexte
 
@@ -30,15 +30,12 @@ modifier, et le résultat se voit tout de suite.
 - Appel direct de l'API de Claude : clé à garder, coût et envoi de données. À revoir si le presse-papiers gêne.
 - Qt Design Studio : ne connaît pas les composants VinX, lourd à installer.
 
-## Étape 2 (à valider avant de coder)
+## Étape 2
 
-Poser un widget dessiné sur le bureau : `vinx-shell` chargerait les fichiers d'un dossier de
-l'utilisateur (`~/.local/share/vinx/widgets`). Une erreur ou une boucle dans un widget toucherait alors
-tout le bureau. Proposition : ne charger que les widgets sans code selon la règle du point 4, un bouton
-« Poser sur le bureau » dans le Studio, et aucun widget personnel dans la session de secours.
+Poser un widget dessiné sur le bureau : validée et décrite dans l'[ADR 0085](0085-widgets-personnels.md).
 
 ## Conséquences
 
-- Jusqu'à l'étape 2, un écran s'utilise en l'ajoutant au code (`docs/STUDIO.md`).
+- Une page s'utilise en l'ajoutant au code (`docs/STUDIO.md`) ; un widget se pose sur le bureau (ADR 0085).
 - Une modification à la souris remet le fichier en forme (retrait de 4 espaces) ; l'ouvrir ne le change pas.
 - Non vérifié ici : glisser-déposer et boîtes de dialogue sous KWin, rendu avec Qt 6.8.
